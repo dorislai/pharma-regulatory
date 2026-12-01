@@ -698,6 +698,8 @@ Things worth knowing up front:
 
 Common options: `--port 9000` (another port) and `--no-open` (do not open the browser). Full help: `uv run pharma-reg-web --help`.
 
+For a guided run-through, [examples/manual-test/](examples/manual-test/) holds a manual test workbook (in Traditional Chinese): six fictional test documents, 18 flow checks that can be run today (each states what to do and what you should see), and 41 judgement checks with answer sheets that only become meaningful once a real model is connected.
+
 This version is for your own computer only; a hosted version for other people has not been built.
 
 ---
