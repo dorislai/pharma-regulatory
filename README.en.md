@@ -93,6 +93,7 @@ The procedure is also offered as an MCP prompt: in Claude Code, type `/mcp__phar
 | `source_unavailable` | Source unreachable and nothing stored locally | **No** |
 | `invalid_input` | A parameter is malformed, such as a bad date | No |
 | `partial` | Part succeeded and part failed (searching several sources, or syncing several scopes) | Depends |
+| `suspicious` | (Bulk sync) The data fetched this time failed the pre-storage checks; nothing was written and a person must confirm | No |
 
 `search_clauses` results also carry `search_mode`: `local_database` means keywords were matched in the local database, and `ecfr_search_api` means the eCFR's online search was used.
 
@@ -284,6 +285,126 @@ A few things stated plainly:
 
 ---
 
+## Where the regulation data lives and how it stays current
+
+The data is kept in two places. The content is the same; the purpose differs.
+
+| Where | What it is | Who uses it |
+|-------|------------|-------------|
+| The [`data/`](data/) folder in this repository | A plain-text snapshot (JSON). Every field of every clause version is in it; it is versioned with the project, so each change shows up in the commit history | Written by the daily scheduled job. An environment that cannot write to disk (a hosted website, for instance) can read it directly |
+| A database on each machine (`~/.pharma-reg-mcp/regulations.db` by default) | A SQLite file; what the MCP server actually reads and writes while running | The eight MCP tools |
+
+**What is in `data/`**
+
+| File | Content |
+|------|---------|
+| `data/us-21cfr/part-11.json`, `part-210.json`, `part-211.json` | 21 CFR, one file per Part |
+| `data/tw-pharmaceutical-affairs-act.json` | Pharmaceutical Affairs Act |
+| `data/tw-drug-gmp-regulations.json` | Pharmaceutical Good Manufacturing Practice Regulations |
+| `data/status.json` | When each source was last checked, and the result |
+| [`data/README.md`](data/README.md) | The file format in detail |
+
+Clause files are ordered by clause number, versions of the same clause sit together, and the text is stored one line per element. When a regulation is amended, the commit diff shows which clause gained a version. The snapshot is **append-only**: an older version is never overwritten or removed.
+
+**The daily job**
+
+[`.github/workflows/sync-regulations.yml`](.github/workflows/sync-regulations.yml) has GitHub run the sync once a day (21:23 UTC; it may start later when GitHub is busy). It can also be started by hand with **Run workflow** on the repository's Actions page. Each run does five things:
+
+1. Loads the snapshot in `data/` into a fresh temporary database, verifying the checksum of every record.
+2. Syncs every registered source from the official APIs. Before anything is stored it must pass the pre-storage checks (below).
+3. Writes the result back to `data/` and works out the change list, after confirming that every record already there is still present and unchanged.
+4. Commits if `data/` changed.
+5. Opens an issue if something needs attention (below).
+
+Every run leaves a commit (at the least, the check time in `status.json` changes). The first line of the commit message says what happened (dates are UTC) and the body holds the change list:
+
+- `data: daily check 2026-12-02 — no changes`: every source was confirmed and nothing changed.
+- `data: sync 2026-12-02 — 3 new clause versions`: three new clause versions were stored; the body lists each with its old and new version date and checksum.
+- `data: daily check 2026-12-02 — nothing new stored; could not reach us-21cfr`: that source could not be reached; the body says "not confirmed", never "no changes".
+
+Notes:
+
+- **When a source cannot be reached, the existing clause files are left untouched.** Only `status.json` and the run summary record the failure, and the run still counts as successful. "Unreachable" is never written as "no change".
+- **Three things make a run fail, and a failed run commits nothing**: a program error; a failed integrity check (text that does not match its checksum; an existing record that would disappear or be rewritten); data that the pre-storage checks consider suspicious.
+- **No secrets to configure.** The job uses only the temporary credential GitHub issues to each run, with two permissions: writing to this repository and opening issues.
+- **GitHub disables schedules in inactive repositories.** Under GitHub's rules, scheduled workflows in a public repository are disabled automatically after 60 days without repository activity. This job commits every day, which keeps the repository active; if it is disabled anyway (for example because runs kept failing and nothing was committed), re-enable it on the Actions page.
+- **The MCP server does not read `data/` yet.** It still syncs from the official sources into the local database when needed. Loading the snapshot at start-up is not built.
+
+**Pre-storage checks**
+
+The job writes its result to a public repository every day, so bad data must not be stored as if a regulation had been amended. Before a sync writes anything, it compares what it just fetched with what was stored last time. The rules are fixed code; the thresholds and the reasons for them are in [`guard.py`](src/pharma_reg_mcp/guard.py).
+
+| Situation | What happens |
+|-----------|--------------|
+| The source returns an error page, an empty body, or something that is not the expected format | Treated as unreachable: nothing is written; recorded as `source_unavailable` |
+| Nothing could be parsed, or a clause has no text | Suspicious: nothing is written |
+| eCFR's version record lists a section as current but the downloaded text does not contain it (even one section) | Suspicious: nothing is written |
+| A fifth or more of the previously stored clauses are gone (and at least 2) | Suspicious: nothing is written |
+| More than half of the clauses have different text at once (and at least 5) | Suspicious: nothing is written |
+
+When data is judged suspicious, nothing in that scope is written, existing data is untouched, and the result is marked `suspicious` with the reasons. That run of the daily job fails without committing, and an issue is opened.
+
+This does not mean the data is wrong. A genuine large revision triggers it too: in February 2026, 21 CFR Part 820 lost three quarters of its sections at once. Code cannot tell the two apart, so a person decides. After checking the official website, run the workflow by hand with `accept_suspicious` ticked (or pass `--accept-suspicious` on your own machine); that run stores the data and records that a person confirmed it. Only a person can do this: the MCP tool has no such parameter, so the AI cannot wave data through.
+
+The thresholds were set against eCFR's official version record (Parts 11, 58, 210, 211, 312, 314 and 600): since the record began in 2017 no issue removed a section from any of them, and apart from Part 210, which has only 3 sections, at most 27% of a Part's sections changed in a single issue.
+
+**The change list**
+
+Each time the snapshot is written, the code compares the old and new snapshots and lists the clauses that gained a new version, were newly stored, or were removed: source, clause number, heading, the old version's date and checksum, the new version's date and checksum, and the official URL. The list appears in the run summary, in the body of the commit message (up to 20 entries, then a total), and in the notification issue. You can also get it yourself:
+
+```bash
+uv run pharma-reg-sync --export data --changes-file changes.json
+```
+
+The list reaches one of three conclusions and never blurs them: **changes**, **no changes** (every source was confirmed), or **not confirmed** (a source could not be reached, or its data was held back as suspicious — this is never reported as "no changes"). When a Taiwan law is amended every article gets a record with the new version date; the list shows only articles whose text actually differs and counts the rest.
+
+**Notifications**
+
+When a regulation changes or the job runs into trouble, the job opens an issue assigned to the repository owner, and GitHub emails that person. No mail service, no secrets, and nobody's email address is stored in the repository.
+
+| Situation | Notification |
+|-----------|--------------|
+| A clause gained a new version, was newly stored, or was removed | A new issue (label `regulation-change`) containing the change list. One issue per batch; closing it means someone has looked at that batch |
+| The pre-storage checks held back suspicious data | An issue (label `needs-review`) explaining why and how to confirm. Until it is dealt with, a comment is added to the same issue each day; once a later run passes the checks, the issue is commented on and closed automatically |
+| The same source has not been confirmed for 3 days in a row | An issue (label `source-unreachable`). While it lasts, a reminder is added to the same issue every 7 days; on recovery the issue is commented on and closed automatically |
+| The job itself fails (a program error, for example) | GitHub's built-in failure notification sends an email |
+| A routine check with no changes, or a source unreachable for a single day | Nothing |
+
+To receive the emails, **the repository owner must turn on email notifications in their own GitHub account**: profile picture → Settings → Notifications, and make sure Email is ticked under both "Participating, @mentions and custom" and "Actions". To check the path works, run the workflow by hand with `test_notification` ticked: it opens a single issue clearly titled as a test (in Chinese: 測試通知), without syncing or committing.
+
+Whether to notify, and what to say, is decided by fixed rules ([`notify.py`](src/pharma_reg_mcp/notify.py), with offline tests). Issue titles and bodies are written in Traditional Chinese and contain only public regulatory information: source, clause number, version dates, checksums, official URLs, and a link to the run.
+
+**Reading `status.json`**
+
+Each source has six entries:
+
+| Field | Meaning |
+|-------|---------|
+| `last_check` | The latest check. `result` is one of `ok` (reached and confirmed), `source_unavailable` (could not be reached, so it is not confirmed up to date) or `suspicious` (reached, but the data looked wrong and was not stored; a person must confirm) |
+| `last_successful_check` | The latest successful check. When the latest check did not succeed, this shows when the data was last confirmed |
+| `failing_since` | The check at which the current run of unsuccessful checks began; `null` when the latest check succeeded |
+| `unconfirmed_days` | How many days in a row the source has gone unconfirmed (0 when the latest check succeeded). An issue is opened at 3 |
+| `last_change_detected` | The latest check that saw the source's own "last amended" date change |
+| `stored` | What the snapshot holds: clauses, versions, the newest version date, when new data was last added, and the files |
+
+All times are UTC. Two things that are easy to misread:
+
+- For 21 CFR, the source's "last amended" date covers **all of Title 21**, not only the Parts kept here. A newer `last_change_detected` does not mean a stored clause changed; for that, look at `stored.last_added_at`, the commit message or the change list.
+- For Taiwan laws, a `source_last_amended_on` (the date on the official website) later than `stored.newest_version_date` means the website has been amended but the official open data does not have the new text yet.
+
+**Doing it yourself**
+
+```bash
+uv run pharma-reg-sync --export data    # write the database out as a snapshot
+uv run pharma-reg-sync --import data    # load a snapshot into the database
+```
+
+Both commands only read and write local files; neither uses the network. On import, the checksum of every record is recomputed and the whole import is rejected if any does not match.
+
+Import into a fresh database: point the `PHARMA_REG_MCP_HOME` environment variable at an empty folder first. If the database already holds records you synced yourself, their serial numbers collide with the snapshot's and the import is refused with an explanation. Likewise, to update `data/`, follow the job's order (import, then sync, then export); exporting from an unrelated database is stopped by the append-only check.
+
+---
+
 ## Quick start
 
 You need [uv](https://docs.astral.sh/uv/), a Python package and version manager. You do not need to install Python yourself; uv takes care of it.
@@ -437,7 +558,7 @@ A few things stated plainly:
 - ***C. Outputs*** *— an explanation in the conversation, and a report with comments placed beside the original text.*
 - ***D. Design highlights*** *— human review is a hard gate; every conclusion has a source; regulations have versions and dates; code, AI and people each do their own job.*
 
-**The diagram shows the complete design. v0.2 implements the parts that code is responsible for** — in the "regulation MCP" lane, looking up clauses, pinning versions and verifying citations; and for the knowledge base, syncing and keeping versions. The AI and human steps in the diagram (proposing scope, reviewing scope, comparing clause by clause, explaining and suggesting) are carried out by the AI assistant following the comparison procedure. Document parsing, a review gate enforced in code, daily scheduling and annotated reports are not built yet.
+**The diagram shows the complete design. v0.2 implements the parts that code is responsible for** — in the "regulation MCP" lane, looking up clauses, pinning versions and verifying citations; and for the knowledge base, syncing and keeping versions. The AI and human steps in the diagram (proposing scope, reviewing scope, comparing clause by clause, explaining and suggesting) are carried out by the AI assistant following the comparison procedure. Document parsing, a review gate enforced in code and annotated reports are not built yet. Daily scheduling covers syncing every day, checking the data before it is stored, writing the result to the repository, and opening an issue when something changes or goes wrong (see "Where the regulation data lives and how it stays current").
 
 How it runs is simple:
 
@@ -458,9 +579,10 @@ The AI only decides *whether to look something up and what to ask for*. *How it 
 - **A version date is never passed off as an amendment date.** Results explain in plain language what the version date means, and attach the source's amendment history note separately.
 - **When something is not found, it says so.** The result then contains no clause text at all, and explicitly tells the AI not to fill the gap. The actual message, translated: "Not found: 21 CFR as of 2026-11-20 has no section 211.9999 (No matching content found.). Tell the user so, and do not supply clause text from the model's own memory."
 - **When it cannot confirm something is current, it says so.** If a source is unreachable and an older local copy exists, the result is marked `unverified` with a warning. If nothing is stored locally, it reports that it has nothing to give. "Unreachable" is never reported as "no changes".
+- **Suspicious data is left out.** When what the source returns looks wrong (many clauses suddenly missing, empty text, most clauses changing at once), nothing is written, existing data is untouched, and the result is marked "suspicious — needs a person to confirm". Only a person can then let it in.
 - **Each judgement is left to whoever should make it.** Which authority a document is headed for is decided by the AI reading the document, which must quote its basis and ask a person when it cannot tell. The code only answers "which regulations belong to this authority".
 
-The local version records are also **append-only**. This is not left to the code's good behaviour: the database itself rejects any update or delete.
+The local version records are also **append-only**. This is not left to the code's good behaviour: the database itself rejects any update or delete. The snapshot in `data/` is append-only too: before anything is written, every record already there must still be present and unchanged, otherwise the export stops and writes nothing.
 
 ---
 
@@ -474,7 +596,10 @@ pharma-regulatory/
 │   ├── library.py               The regulation library: bulk sync, table of contents, local search, quote verification
 │   ├── store.py                 Local SQLite: check log and clause versions (append-only)
 │   ├── registry.py              The registered regulations, with authority and applicability (add new ones here)
-│   ├── cli.py                   Bulk sync from the command line (pharma-reg-sync)
+│   ├── guard.py                 Pre-storage checks: suspicious data is not written until a person confirms it (rules and thresholds live here)
+│   ├── snapshot.py              The snapshot: writes the database out as text files (export), loads them back (import), and builds the change list
+│   ├── notify.py                Notifications: fixed rules decide whether to open an issue and what it says (pharma-reg-notify)
+│   ├── cli.py                   The command line (pharma-reg-sync): bulk sync, snapshot export and import
 │   ├── comparison_procedure.md  The comparison procedure (the exact text the server hands to Claude)
 │   ├── http.py                  Outbound requests; separates "unreachable" from "source says no"
 │   ├── config.py                Settings: where data is stored, timeouts
@@ -485,11 +610,15 @@ pharma-regulatory/
 ├── scripts/
 │   ├── smoke_test.py            End-to-end smoke test (real sources, over MCP)
 │   ├── isolated-session.sh      Opens a Claude Code conversation that loads only this project
+│   ├── apply_notifications.sh   Calls gh as the notification plan says (used by the daily job; makes no decisions itself)
 │   └── verify_examples.py       Checks that quotes in the answer key match the official text
 ├── examples/
 │   ├── sample-sop/              A fictional SOP with planted compliant and non-compliant points
 │   └── answer-key/              Expected verdicts and scoring rubric (keep it away from the AI under test)
+├── data/                        The regulation snapshot (text files), refreshed by the daily job; format in data/README.md
 ├── docs/                        Diagrams, the comparison procedure, and the full output of one smoke-test run
+├── .github/workflows/
+│   └── sync-regulations.yml     The daily job: syncs the regulations, writes the result back to data/, opens an issue when needed
 ├── .mcp.json                    Project-level MCP config: offers this project's server when Claude Code is opened here
 ├── CLAUDE.md                    Instructions for Claude working in this folder: clause text comes only from this project's tools
 ├── LICENSE                      MIT license
@@ -514,7 +643,7 @@ sqlite3 ~/.pharma-reg-mcp/regulations.db "SELECT citation, version_date, fetched
 uv run pytest
 ```
 
-**Unit tests** (167, no network): a fake official website is used to check behaviour in each situation — a normal lookup, not found, connection failure, open data lagging the website, old and new versions coexisting after an amendment, the database rejecting updates and deletes, bulk sync adding without overwriting, authority mapping, and word-for-word quote verification.
+**Unit tests** (275, no network): a fake official website is used to check behaviour in each situation — a normal lookup, not found, connection failure, open data lagging the website, old and new versions coexisting after an amendment, the database rejecting updates and deletes, bulk sync adding without overwriting, authority mapping, and word-for-word quote verification. They also cover the snapshot: a round trip that is byte-for-byte identical, the append-only check, rejection of text that does not match its checksum, and honest recording of an unreachable source; the pre-storage checks (no kind of bad data gets written); the change list (changes, no changes and not confirmed are never confused); and the notification rules (which situation opens an issue, adds a comment, closes one, or stays quiet), with a fake `gh` confirming that the job's script does what the plan says. The committed snapshot and the daily job's workflow file are checked too.
 
 ```bash
 uv run python scripts/smoke_test.py
@@ -537,7 +666,7 @@ Where each item actually stands:
 | Item | Status | Not done yet |
 |------|--------|--------------|
 | Ingesting regulations with version records | **Done**: `sync_source` and `pharma-reg-sync` sync in bulk, record each clause's version, and report additions and changes | — |
-| Daily automatic checks | **Planned.** For now you run the sync command yourself (or schedule it yourself) | A built-in daily schedule and change notifications |
+| Daily automatic checks | **Partly done**: GitHub runs the sync once a day, checks the data before storing it, and keeps the result as a text snapshot in `data/`; an issue is opened (and GitHub sends an email) on changes, suspicious data, or a source unreachable for 3 days | The job and its notifications are still being verified on GitHub; loading the snapshot when the MCP server starts |
 | More sources | **Planned** | Other Taiwan pharmaceutical regulations, EU GMP, PIC/S, ICH and others, each subject to its licensing terms; backfilling past versions of Taiwan laws |
 | Identifying the authority | **Partly done**: the code answers "which regulations belong to this authority"; the AI works out the authority from the document, following the procedure | — |
 | Document upload and scope gate | **Partly done**: scope confirmation is written into the procedure as a soft gate followed by the AI | A hard gate in code (refuse to compare until a person confirms the scope); document upload and parsing |

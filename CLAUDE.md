@@ -31,6 +31,7 @@ uv run python scripts/verify_examples.py # 核對範例對照表裡的引述
 
 - 抓取、解析與核對全部是固定程式；`src/` 裡不可以呼叫任何語言模型。
 - 資料庫只能新增，不可修改或刪除既有的版本紀錄。
+- `data/` 是每日排程寫入的法規快照：只增不減，不要手動編輯裡面的 JSON；要更新就照「先 `--import`、再同步、再 `--export`」的順序。
 - 每個工具的回傳都要帶出處；查不到就回報查不到；連不上來源就回報無法確認是否最新。
 - 只使用公開的法規資料。不要把密鑰、本機的絕對路徑或任何非公開的資訊寫進專案。
 - `src/pharma_reg_mcp/comparison_procedure.md` 與 `docs/comparison-procedure.md` 必須是同一份文字（有測試檢查）。
