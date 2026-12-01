@@ -1,0 +1,63 @@
+# 比對流程的設定檔
+#
+# 這裡集中放「可以調整」的東西：哪個機構比對哪些法規、用哪個模型、一次送幾條、多久算過期。
+# 有三件事是鎖住的，在這裡關不掉（[locked] 那一段）：引述核對、版本鎖定、報告裡的限制說明。
+# 改了設定請一併更新 config_version；每一份報告都會記下這個版本和整個檔案的指紋。
+
+config_version = "2026-12-01.1"
+
+[snapshot]
+# 某個法源最近一次「成功」向官方來源確認，距離現在超過幾天，就在報告最上面放過期警告。
+# 每日排程正常時是 0–1 天；和排程的通知門檻一樣取 3 天。
+stale_after_days = 3
+
+[brain]
+# 真大腦用的模型（--brain anthropic）。假大腦不會用到。
+model = "claude-opus-5-5"
+# 思考深度：low、medium、high、xhigh、max。合規判讀取 high。
+effort = "high"
+# 每一次呼叫最多可以輸出多少 token（含模型的思考）。
+max_output_tokens = 32000
+# 要用哪一版提示詞。必須是程式裡有的版本（見 prompts.py）。
+prompt_version = "2026-12-01.1"
+# 一次送幾條條文給大腦判定；同時最多送幾批。
+clauses_per_batch = 10
+concurrent_batches = 4
+# 大腦的輸出沒有通過格式檢查時，重試幾次。重試後還是不過，那一批會標成「判定失敗」，不會寫進判定結果。
+retries_on_invalid_output = 1
+
+[steps]
+# 可以開關的選用步驟。
+write_markdown = true          # 除了 JSON 之外，另外寫一份給人看的 Markdown 報告
+list_not_applicable = true     # 在 Markdown 報告裡逐筆列出「不適用」的條文與理由（關掉時只列筆數）
+
+[locked]
+# 鎖住的步驟：一定會執行。把任何一項改成 false，程式會拒絕啟動並說明原因。
+verify_quotes = true           # 每一段引述都由程式逐字核對
+lock_versions = true           # 記下每一條條文是哪個版本、整份快照的指紋
+limitations_section = true     # 報告裡一定有「這次比對的限制」
+
+# ── 各機構適用的法規範圍 ─────────────────────────────────────────
+# 比對時會取出範圍內的「全部」條文逐條判定；和文件無關的條文會判為「不適用」並寫出理由。
+# scopes 的寫法：21 CFR 寫 Part 編號；台灣法規寫章節名稱的開頭（條文所在的編／章以它開頭就算），
+# ["*"] 代表整部法規。
+
+[agencies.FDA]
+name = "美國食品藥物管理局（FDA）"
+
+[[agencies.FDA.sources]]
+source_id = "us-21cfr"
+scopes = ["211"]               # 成品藥 cGMP。需要時可以加 "210"（定義與適用範圍）、"11"（電子紀錄與電子簽章）
+
+[agencies.TFDA]
+name = "衛生福利部食品藥物管理署（TFDA）"
+
+[[agencies.TFDA.sources]]
+source_id = "tw-pharmaceutical-affairs-act"
+scopes = ["第 五 章 藥物之販賣及製造"]
+
+[[agencies.TFDA.sources]]
+source_id = "tw-drug-gmp-regulations"
+# 預設只比對總則與西藥的章節。中藥是「第 二 編 藥品優良製造規範 > 第 二 章 中藥」，
+# 醫療器材是「第 三 編 醫療器材優良製造規範」，需要時加進來。
+scopes = ["第 一 編 總則", "第 二 編 藥品優良製造規範 > 第 一 章 西藥"]
