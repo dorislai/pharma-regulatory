@@ -1,0 +1,94 @@
+{
+  "format": "pharma-reg-mcp/status/1",
+  "sources": {
+    "us-21cfr": {
+      "last_check": {
+        "checked_at": "2026-12-01T02:00:57+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2026-11-25",
+        "detail": "整批同步。Part 11：共 10 條；新增 10、變更 0、移除 0、沒變 0；Part 210：共 3 條；新增 3、變更 0、移除 0、沒變 0；Part 211：共 60 條；新增 60、變更 0、移除 0、沒變 0"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-01T02:00:57+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2026-11-25",
+        "detail": "整批同步。Part 11：共 10 條；新增 10、變更 0、移除 0、沒變 0；Part 210：共 3 條；新增 3、變更 0、移除 0、沒變 0；Part 211：共 60 條；新增 60、變更 0、移除 0、沒變 0"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 73,
+        "clause_versions": 73,
+        "supporting_records": 76,
+        "newest_version_date": "2025-12-18",
+        "last_added_at": "2026-12-01T02:00:57+00:00",
+        "files": [
+          "us-21cfr/part-11.json",
+          "us-21cfr/part-210.json",
+          "us-21cfr/part-211.json"
+        ]
+      }
+    },
+    "tw-pharmaceutical-affairs-act": {
+      "last_check": {
+        "checked_at": "2026-12-01T02:01:01+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2026-03-04",
+        "detail": "官網修正日期 2026-03-04；本機版本 2026-03-04"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-01T02:01:01+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2026-03-04",
+        "detail": "官網修正日期 2026-03-04；本機版本 2026-03-04"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 149,
+        "clause_versions": 149,
+        "supporting_records": 2,
+        "newest_version_date": "2026-03-04",
+        "last_added_at": "2026-12-01T02:01:01+00:00",
+        "files": [
+          "tw-pharmaceutical-affairs-act.json"
+        ]
+      }
+    },
+    "tw-drug-gmp-regulations": {
+      "last_check": {
+        "checked_at": "2026-12-01T02:01:17+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2013-07-30",
+        "detail": "官網修正日期 2013-07-30；本機版本 2013-07-30"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-01T02:01:17+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2013-07-30",
+        "detail": "官網修正日期 2013-07-30；本機版本 2013-07-30"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 146,
+        "clause_versions": 146,
+        "supporting_records": 1,
+        "newest_version_date": "2013-07-30",
+        "last_added_at": "2026-12-01T02:01:17+00:00",
+        "files": [
+          "tw-drug-gmp-regulations.json"
+        ]
+      }
+    }
+  }
+}
