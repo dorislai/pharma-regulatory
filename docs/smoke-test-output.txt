@@ -4,23 +4,39 @@
 步驟 0｜連線：啟動 server 並「握手」
 ──────────────────────────────────────────────────────────────────────
    server 名稱：pharma-reg-mcp（MCP 協定版本 2025-11-25）
-   工具：list_sources — 列出已登錄的法源，以及各自的最後檢查時間與最後變更時間。
+   工具：list_sources — 列出已登錄的法源：各自的主管機關、適用情境、最後檢查時間與最後變更時間。
+   工具：sync_source — 把法規整批抓進本機資料庫，並記下每一條是哪一版。
+   工具：list_clauses — 列出某個範圍的完整條文目錄：每一條的條號、標題、版本日期。
    工具：check_updates — 即時向官方來源查詢：某法源自某日起有哪些條文改版。
    工具：get_clause — 取得某一條條文的原文（逐字），可指定日期回查當時的版本。
    工具：search_clauses — 用關鍵字檢索條文，找出「可能相關的是哪幾條」。
-   ✅ server 提供的正好是 4 個工具
+   工具：verify_quote — 用程式核對：一段引述是不是逐字出現在指定條文的官方原文裡。
+   工具：get_comparison_procedure — 取得「文件與法規的比對程序」全文。要拿文件比對法規時，先呼叫這個工具，再照程序做。
+   ✅ server 提供的正好是這 8 個工具
+   MCP prompt：['compare_document']
+   ✅ 提供比對程序的 MCP prompt
 
 ──────────────────────────────────────────────────────────────────────
 步驟 1｜list_sources：一開始還沒檢查過任何法源
 ──────────────────────────────────────────────────────────────────────
 
-▶ list_sources()  [0.1 秒]
+▶ list_sources()  [0.0 秒]
    status = ok
    us-21cfr：美國聯邦法規 21 CFR（Title 21: Food and Drugs）｜最後檢查 None
    tw-pharmaceutical-affairs-act：藥事法｜最後檢查 None
    tw-drug-gmp-regulations：藥物優良製造準則｜最後檢查 None
    ✅ 登錄了 3 個法源（21 CFR、藥事法、藥物優良製造準則）
    ✅ 全新資料庫：都還沒檢查過
+
+▶ list_sources(authority='FDA')  [0.0 秒]
+   status = ok
+   FDA（美國）→ us-21cfr｜藥品要在美國上市、銷售或輸往美國，或文件要送交 FDA 審查、接受 FDA 查核時適用。
+   ✅ 依主管機關查詢：FDA 只對應 21 CFR
+
+▶ list_sources(authority='EMA')  [0.0 秒]
+   status = ok
+   沒有登錄主管機關「EMA」的法源，所以這個工具無法比對該機關的法規。目前登錄的主管機關只有：FDA、TFDA。請如實告知使用者，不要改用其他機關的法規代替，也不要憑記憶補上條文。
+   ✅ 沒有登錄的機關（EMA）：明講無法比對，沒有拿別的法規代替
 
 ──────────────────────────────────────────────────────────────────────
 步驟 2｜check_updates：21 CFR Part 211 自 2025-01-01 起改了哪些條
@@ -38,7 +54,7 @@
    - 21 CFR 211.52｜版本日期 2025-05-27｜§ 211.52   Washing and toilet facilities.
    - 21 CFR 211.52｜版本日期 2016-11-29｜§ 211.52   Washing and toilet facilities.（非實質變更）
    來源網址：https://www.ecfr.gov/api/versioner/v1/versions/title-21.json?part=211&issue_date[gte]=2025-01-01
-   擷取時間：2026-11-24T16:11:55+08:00
+   擷取時間：2026-11-24T17:24:26+08:00
    ✅ 查到改版紀錄
    ✅ 清單裡有 211.52（2025-05-27 修訂）
 
@@ -46,42 +62,54 @@
 步驟 3｜get_clause：取得 21 CFR 211.52 的現行原文
 ──────────────────────────────────────────────────────────────────────
 
-▶ get_clause(source_id='us-21cfr', clause_id='211.52')  [0.8 秒]
+▶ get_clause(source_id='us-21cfr', clause_id='211.52')  [0.9 秒]
    status = ok
    標題：§ 211.52 Washing and toilet facilities.
    原文：Adequate washing facilities shall be provided, including hot and cold water, soap or detergent, air driers or single-service towels, and clean toilet facilities easily accesible to working areas.
    條號：21 CFR 211.52
    版本日期：2025-05-27（查詢基準日 2026-11-20）
+   版本日期的意思：version_date（2025-05-27）是 eCFR 版本紀錄裡這個版本的日期。eCFR 記錄這一條在這一天有異動，並於 2025-05-27 發布這一版，取代了先前的版本。
+   修訂沿革註記：（來源未附）
    來源網址：https://www.ecfr.gov/api/versioner/v1/full/2026-11-20/title-21.xml?part=211&section=211.52
    官方網頁：https://www.ecfr.gov/on/2026-11-20/title-21/section-211.52
-   擷取時間：2026-11-24T16:11:56+08:00
+   擷取時間：2026-11-24T17:24:27+08:00
    內容指紋：sha256:bf2ea8eb9cf542d1…
    ✅ 拿到原文
    ✅ 出處齊全（版本日期、來源網址、擷取時間、內容指紋）
    ✅ 已向來源確認是最新版
+   逐字照錄的說明：text 是 eCFR 原文逐字照錄，包含來源自己的拼字、標點與大小寫。看起來像錯字的地方也是來源的原樣，請不要更正，也不要因此懷疑工具抓錯。最後一行若是方括號的 Federal Register 引註，那是來源附的修訂沿革註記（與 amendment_history_note 相同），不是條文的要求。
+   ✅ 原文照錄來源的拼字（accesible），並明講這不是工具出錯
 
 ──────────────────────────────────────────────────────────────────────
 步驟 4｜get_clause + as_of：回查同一條在 2025-04-01 當時的版本
 ──────────────────────────────────────────────────────────────────────
 
-▶ get_clause(source_id='us-21cfr', clause_id='211.52', as_of='2025-04-01')  [5.0 秒]
+▶ get_clause(source_id='us-21cfr', clause_id='211.52', as_of='2025-04-01')  [0.8 秒]
    status = ok
    原文：Adequate washing facilities shall be provided, including hot and cold water, soap or detergent, air driers or single-service towels, and clean toilet facilities easily accessible to working areas.
    條號：21 CFR 211.52
    版本日期：2016-11-29（查詢基準日 2025-04-01）
+   版本日期的意思：version_date（2016-11-29）是 eCFR 版本紀錄裡這個版本的日期。eCFR 的版本紀錄從 2016-12-31 發布的那一期開始，這一版就是當時的內容，到查詢基準日（2025-04-01）為止沒有變過。所以這個日期只代表「eCFR 有版本紀錄以來內容沒變」，不代表這一條是在 2016-11-29 修訂的；更早的修訂沿革請看 amendment_history_note。
+   修訂沿革註記：（來源未附）
    來源網址：https://www.ecfr.gov/api/versioner/v1/full/2025-04-01/title-21.xml?part=211&section=211.52
    官方網頁：https://www.ecfr.gov/on/2025-04-01/title-21/section-211.52
-   擷取時間：2026-11-24T16:12:01+08:00
+   擷取時間：2026-11-24T17:24:28+08:00
    內容指紋：sha256:4c56cf333802f22e…
    ✅ 拿到歷史版本
    ✅ 版本日期不同（當時 2016-11-29 → 現行 2025-05-27）
    ✅ 內容指紋不同：兩個版本的文字確實有差異
+   ✅ 舊版的版本日期（2016-11-29）被標明是版本紀錄的起點，不是修訂日
+
+▶ get_clause(source_id='us-21cfr', clause_id='211.67')  [5.0 秒]
+   status = ok
+   21 CFR 211.67 的修訂沿革註記：[43 FR 45077, Sept. 29, 1978, as amended at 73 FR 51931, Sept. 8, 2008]
+   ✅ 有沿革註記的條文：註記原文照錄
 
 ──────────────────────────────────────────────────────────────────────
 步驟 5｜get_clause：查一條不存在的條文，應該明講查不到
 ──────────────────────────────────────────────────────────────────────
 
-▶ get_clause(source_id='us-21cfr', clause_id='211.9999')  [5.2 秒]
+▶ get_clause(source_id='us-21cfr', clause_id='211.9999')  [0.7 秒]
    status = not_found
    查不到：2026-11-20 當時的 21 CFR 沒有 211.9999 這一條（No matching content found.）。請如實告知使用者，不要用模型自己的記憶補上條文內容。
    ✅ 回報 not_found
@@ -91,7 +119,7 @@
 步驟 6｜check_updates：藥事法自 2025-01-01 起有沒有改版
 ──────────────────────────────────────────────────────────────────────
 
-▶ check_updates(source_id='tw-pharmaceutical-affairs-act', since='2025-01-01')  [8.4 秒]
+▶ check_updates(source_id='tw-pharmaceutical-affairs-act', since='2025-01-01')  [5.1 秒]
    status = ok
    藥事法 最近一次修正日期是 2026-03-04，在 2025-01-01 之後，有改版。
    - 藥事法｜版本日期 2026-03-04
@@ -112,23 +140,27 @@
    原文：製造藥物，應由藥物製造工廠為之；藥物製造工廠，應依藥物製造工廠設廠標準設立，並依工廠管理輔導法規定，辦理工廠登記。但依工廠管理輔導法規定免辦理工廠登記，或經中央衛生主管機關核准為研發而製造者，不在此限。 藥物製造，其廠房設施、設備、組織與人事、生產、品質管制、儲存、運銷、客戶申訴及其他應遵行事項，應符合藥物優良製造準則之規定，並經中央衛生主管機關檢查合格，取得藥物製造許可後，始得製造。但經中央衛生…
    條號：藥事法 第 57 條
    版本日期：2026-03-04（查詢基準日 2026-11-24）
+   版本日期的意思：version_date（2026-03-04）是這部法規最近一次修正的日期（官方資料的「法規異動日期」）。它是整部法規的版本日期，不代表這一條在那一天有修正。
+   修訂沿革註記：（來源未附）
    來源網址：https://law.moj.gov.tw/api/Ch/Law/JSON
    官方網頁：https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0030001&flno=57
-   擷取時間：2026-11-24T16:12:14+08:00
+   擷取時間：2026-11-24T17:24:38+08:00
    內容指紋：sha256:0eba098296628a79…
    ⚠ 這部法規有「生效內容」註記（見 law_effective_note）：部分條文的施行日期另定，引用前請確認這一條是否已經生效。
    生效內容註記：一百十五年三月四日修正公布之第 27-2、27-3、96-1 條條文，依第 106 條規定：施行日期由行政院定之。
    ✅ 藥事法第 57 條：原文與出處齊全
 
-▶ get_clause(source_id='tw-drug-gmp-regulations', clause_id='第 3 條')  [16.5 秒]
+▶ get_clause(source_id='tw-drug-gmp-regulations', clause_id='第 3 條')  [11.0 秒]
    status = ok
    所在章節：第 二 編 藥品優良製造規範 > 第 一 章 西藥
    原文：西藥藥品含外銷專用產品之製造、加工、分裝、包裝、儲存及運銷，應符合中央衛生主管機關參照國際醫藥品稽查協約組織（PIC/S）其規範所訂定之西藥藥品優良製造規範。該規範之適用，得分階段施行；其分階段施行之項目、時程，由中央衛生主管機關公告之。
    條號：藥物優良製造準則 第 3 條
    版本日期：2013-07-30（查詢基準日 2026-11-24）
+   版本日期的意思：version_date（2013-07-30）是這部法規最近一次修正的日期（官方資料的「法規異動日期」）。它是整部法規的版本日期，不代表這一條在那一天有修正。
+   修訂沿革註記：（來源未附）
    來源網址：https://law.moj.gov.tw/api/Ch/Order/JSON
    官方網頁：https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0030073&flno=3
-   擷取時間：2026-11-24T16:12:31+08:00
+   擷取時間：2026-11-24T17:24:49+08:00
    內容指紋：sha256:296149202948d307…
    ✅ 藥物優良製造準則第 3 條：原文與出處齊全
 
@@ -138,37 +170,81 @@
 
 ▶ get_clause(source_id='tw-pharmaceutical-affairs-act', clause_id='57', as_of='2020-01-01')  [0.0 秒]
    status = not_found
-   查不到 藥事法 第 57 條 在 2020-01-01 當時的版本：官方開放資料只提供現行版，本機最早收錄的版本晚於 2020-01-01，v0.1 無法回查更早的條文。請如實告知使用者，不要用模型自己的記憶補上條文內容。
+   查不到 藥事法 第 57 條 在 2020-01-01 當時的版本：官方開放資料只提供現行版，本機最早收錄的版本晚於 2020-01-01，目前無法回查更早的條文。請如實告知使用者，不要用模型自己的記憶補上條文內容。
    ✅ 回報 not_found，沒有拿現行版充數
 
 ──────────────────────────────────────────────────────────────────────
-步驟 9｜search_clauses：關鍵字檢索
+步驟 9｜sync_source：把 21 CFR 預設範圍整批抓進資料庫，並記下每一條是哪一版
 ──────────────────────────────────────────────────────────────────────
 
-▶ search_clauses(query='quality control unit', source_id='us-21cfr', scope='211', limit=3)  [0.9 秒]
+▶ sync_source(source_id='us-21cfr')  [2.9 秒]
    status = ok
-   - 21 CFR 211.22｜Responsibilities of quality control unit.｜版本日期 2016-11-29
-     摘要：(a) There shall be a quality control unit that shall have the responsibility and authority…have been fully inv…
-     來源：https://www.ecfr.gov/on/2026-11-20/title-21/section-211.22（擷取 2026-11-24T16:12:32+08:00）
-   - 21 CFR 211.165｜Testing and release for distribution.｜版本日期 2016-11-29
-     摘要：the method of sampling and the number of units per batch to be tested; such written procedure…sampling and tes…
-     來源：https://www.ecfr.gov/on/2026-11-20/title-21/section-211.165（擷取 2026-11-24T16:12:32+08:00）
-   - 21 CFR 211.160｜General requirements.｜版本日期 2016-11-29
-     摘要：plans, test procedures, or other laboratory control mechanisms required by this subpart, including…laboratory …
-     來源：https://www.ecfr.gov/on/2026-11-20/title-21/section-211.160（擷取 2026-11-24T16:12:32+08:00）
+   同步完成：新增 71 條、變更 0 條、移除 0 條。
+   - Part 11：共 10 條；新增 10、變更 0、移除 0、沒變 0
+   - Part 210：共 3 條；新增 3、變更 0、移除 0、沒變 0
+   - Part 211：共 60 條；新增 58、變更 0、移除 0、沒變 2
+   ✅ 三個預設的 Part（11、210、211）都同步成功
+   ✅ 資料庫裡有三個 Part 的全部條文
+
+▶ sync_source(source_id='us-21cfr')  [1.0 秒]
+   status = ok
+   同步完成：資料庫已經是最新的，沒有新增或變更。
+   ✅ 再同步一次：沒有新增或變更，也沒有重新下載全文
+
+──────────────────────────────────────────────────────────────────────
+步驟 10｜list_clauses：Part 211 的完整條文目錄
+──────────────────────────────────────────────────────────────────────
+
+▶ list_clauses(source_id='us-21cfr', scope='211')  [0.0 秒]
+   status = ok
+   共 60 條（Part 211）。這是完整目錄，請從中挑選要比對的條文；要看原文請用 get_clause。
+   PART 211—CURRENT GOOD MANUFACTURING PRACTICE FOR FINISHED PHARMACEUTICALS
+   Part 層級的來源註記：Source:43 FR 45077, Sept. 29, 1978, unless otherwise noted.
+   - 21 CFR 211.1｜§ 211.1 Scope.｜Part 211 > Subpart A—General Provisions｜2025-12-18（後來有異動）
+   - 21 CFR 211.3｜§ 211.3 Definitions.｜Part 211 > Subpart A—General Provisions｜2016-11-29（起算版本）
+   - 21 CFR 211.22｜§ 211.22 Responsibilities of quality control unit.｜Part 211 > Subpart B—Organization and Personnel｜2016-11-29（起算版本）
+   - 21 CFR 211.25｜§ 211.25 Personnel qualifications.｜Part 211 > Subpart B—Organization and Personnel｜2016-11-29（起算版本）
+   - 21 CFR 211.28｜§ 211.28 Personnel responsibilities.｜Part 211 > Subpart B—Organization and Personnel｜2016-11-29（起算版本）
+   …（共 60 條）
+   ✅ 列出 Part 211 的全部條文
+   ✅ 目錄裡有 211.22、211.67、211.180、211.182
+   ✅ 附上 Part 層級的來源註記
+
+──────────────────────────────────────────────────────────────────────
+步驟 11｜search_clauses：關鍵字檢索
+──────────────────────────────────────────────────────────────────────
+
+▶ search_clauses(query='quality control unit', source_id='us-21cfr', scope='211', limit=3)  [0.0 秒]
+   status = ok
+   搜尋方式：local_database｜在本機資料庫搜尋 21 CFR Part 211：符合 14 條，回傳 3 條。比對方式是標題或內文必須包含每一個關鍵字（以空白分隔，不分大小寫）。只搜尋了上述 Part；要搜尋整個 Title 21，把 scope 設為 title（改用 eCFR 的線上搜尋）。
+   - 21 CFR 211.22｜§ 211.22 Responsibilities of quality control unit.｜版本日期 2016-11-29
+     摘要：(a) There shall be a quality control unit that shall have the responsibility and authority to approve or rejec…
+     來源：https://www.ecfr.gov/on/2026-11-20/title-21/section-211.22（擷取 2026-11-24T17:24:52+08:00）
+   - 21 CFR 211.160｜§ 211.160 General requirements.｜版本日期 2016-11-29
+     摘要：…priate organizational unit and reviewed and approved by the quality control unit. The requirements in this su…
+     來源：https://www.ecfr.gov/on/2026-11-20/title-21/section-211.160（擷取 2026-11-24T17:24:52+08:00）
+   - 21 CFR 211.165｜§ 211.165 Testing and release for distribution.｜版本日期 2016-11-29
+     摘要：…ance criteria for the sampling and testing conducted by the quality control unit shall be adequate to assure …
+     來源：https://www.ecfr.gov/on/2026-11-20/title-21/section-211.165（擷取 2026-11-24T17:24:52+08:00）
    ✅ 英文關鍵字找到 21 CFR 211.22
+   ✅ 已同步的範圍：直接查本機資料庫
+
+▶ search_clauses(query='quality control unit', source_id='us-21cfr', scope='title', limit=3)  [0.5 秒]
+   status = ok
+   搜尋方式：ecfr_search_api｜找到 ['900.12', '211.22', '820.30']
+   ✅ 指定整個 Title 21：改用 eCFR 的線上搜尋
 
 ▶ search_clauses(query='確效', source_id='tw-drug-gmp-regulations', limit=3)  [0.0 秒]
    status = ok
    - 藥物優良製造準則 第 4 條｜版本日期 2013-07-30
      摘要：…、符號或其組合。 九、含量：指藥品中所含成分之單位量。 十、確效：指有可靠文件足以證實任何程序、製造過程、機械設備、原材料、行動或系統，確實能達成預期之效果。 十一、原料藥：指經物理、化學處理所得，具藥理…
-     來源：https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0030073&flno=4（擷取 2026-11-24T16:12:31+08:00）
+     來源：https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0030073&flno=4（擷取 2026-11-24T17:24:49+08:00）
    - 藥物優良製造準則 第 5 條｜版本日期 2013-07-30
      摘要：中藥藥品製造業者（以下稱中藥廠）應執行確效作業；其施行項目、方法、時程，由中央衛生主管機關公告之。
-     來源：https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0030073&flno=5（擷取 2026-11-24T16:12:31+08:00）
+     來源：https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0030073&flno=5（擷取 2026-11-24T17:24:49+08:00）
    - 藥物優良製造準則 第 9 條｜版本日期 2013-07-30
      摘要：…原有設備兼製食品、化粧品或一般商品者，應避免交叉污染，並完成確效。
-     來源：https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0030073&flno=9（擷取 2026-11-24T16:12:31+08:00）
+     來源：https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0030073&flno=9（擷取 2026-11-24T17:24:49+08:00）
    ✅ 中文關鍵字在藥物優良製造準則找到條文
 
 ▶ search_clauses(query='zzqx-no-such-term', source_id='tw-pharmaceutical-affairs-act')  [0.0 秒]
@@ -177,41 +253,80 @@
    ✅ 找不到時明講沒有找到
 
 ──────────────────────────────────────────────────────────────────────
-步驟 10｜list_sources：現在每個法源都有檢查紀錄了
+步驟 12｜verify_quote：用程式核對引述是否與官方原文逐字一致
+──────────────────────────────────────────────────────────────────────
+
+▶ verify_quote(source_id='us-21cfr', clause_id='211.22', quote='The quality control unit shall have the responsibility for approving or rejecting all procedures or specifications impacting on the identity, strength, quality, and purity of the drug product.')  [0.0 秒]
+   status = ok
+   核對通過：引述逐字出現在 21 CFR 211.22 的官方原文裡。
+   ✅ 逐字照錄的引述：核對通過
+
+▶ verify_quote(source_id='us-21cfr', clause_id='211.22', quote='The quality control unit shall have the responsibility for approving all procedures or specifications impacting on the identity, strength, quality, and purity of the drug product.')  [0.0 秒]
+   status = ok
+   核對不通過：引述和 21 CFR 211.22 的官方原文不一致，請不要採用這段引述。請改用 get_clause 回傳的 text 重新引述。
+   對不上的地方：前 69 個字元與原文一致，從「all procedures or specifications impacti」開始對不上。
+   ✅ 被改過的引述：核對不通過，並指出從哪裡開始對不上
+
+▶ verify_quote(source_id='us-21cfr', clause_id='211.52', quote='clean toilet facilities easily accessible to working areas')  [0.0 秒]
+   status = ok
+   核對不通過：引述和 21 CFR 211.52 的官方原文不一致，請不要採用這段引述。請改用 get_clause 回傳的 text 重新引述。
+   ✅ 把來源的拼字「更正」成 accessible：核對不通過（官方原文是 accesible）
+
+──────────────────────────────────────────────────────────────────────
+步驟 13｜get_comparison_procedure：取得比對程序
+──────────────────────────────────────────────────────────────────────
+
+▶ get_comparison_procedure()  [0.0 秒]
+   status = ok
+   版本 0.2.0，共 2877 個字
+   1. 讀文件
+   2. 判斷送審機構或市場
+   3. 取得對應的法源
+   4. 提議比對範圍
+   5. 停下來，請使用者確認範圍
+   6. 逐條取得原文
+   7. 逐項判定
+   8. 核對每一段引述
+   9. 依固定格式輸出
+   ✅ 程序包含五種判定、引述核對與等待使用者確認
+   ✅ MCP prompt 給的是同一份程序
+
+──────────────────────────────────────────────────────────────────────
+步驟 14｜list_sources：現在每個法源都有檢查紀錄了
 ──────────────────────────────────────────────────────────────────────
 
 ▶ list_sources()  [0.0 秒]
    status = ok
    us-21cfr
-     最後檢查：2026-11-24T16:12:32+08:00（成功：True）
+     最後檢查：2026-11-24T17:24:54+08:00（成功：True）
      來源最後修訂日：2026-11-12
-     本機紀錄：5 次檢查、2 筆條文版本
+     本機紀錄：8 次檢查、74 筆條文版本
    tw-pharmaceutical-affairs-act
-     最後檢查：2026-11-24T16:12:14+08:00（成功：True）
+     最後檢查：2026-11-24T17:24:38+08:00（成功：True）
      來源最後修訂日：2026-03-04
      本機紀錄：1 次檢查、149 筆條文版本
    tw-drug-gmp-regulations
-     最後檢查：2026-11-24T16:12:31+08:00（成功：True）
+     最後檢查：2026-11-24T17:24:49+08:00（成功：True）
      來源最後修訂日：2013-07-30
      本機紀錄：1 次檢查、146 筆條文版本
    ✅ 三個法源都有成功的檢查紀錄
    ✅ 都記下了來源的最後修訂日
 
 ──────────────────────────────────────────────────────────────────────
-步驟 11｜直接打開本機 SQLite 資料庫，確認紀錄真的存下來了
+步驟 15｜直接打開本機 SQLite 資料庫，確認紀錄真的存下來了
 ──────────────────────────────────────────────────────────────────────
-   checks 表：7 筆檢查紀錄（其中 7 筆成功）
-   clause_versions 表：300 筆條文版本
-   - 21 CFR 211.52｜版本 2016-11-29｜sha256:4c56cf333802…｜擷取於 2026-11-24T08:12:01+00:00（UTC）
-   - 21 CFR 211.52｜版本 2025-05-27｜sha256:bf2ea8eb9cf5…｜擷取於 2026-11-24T08:11:56+00:00（UTC）
+   checks 表：10 筆檢查紀錄（其中 10 筆成功）
+   clause_versions 表：369 筆條文版本
+   - 21 CFR 211.52｜版本 2016-11-29｜sha256:4c56cf333802…｜擷取於 2026-11-24T09:24:28+00:00（UTC）
+   - 21 CFR 211.52｜版本 2025-05-27｜sha256:bf2ea8eb9cf5…｜擷取於 2026-11-24T09:24:27+00:00（UTC）
    ✅ 檢查紀錄與條文版本都已寫入資料庫
    ✅ 21 CFR 211.52 的新舊兩個版本並存，沒有互相覆蓋
 
-   這次測試中，server 一共向官方來源發出 17 次請求。
+   這次測試中，server 一共向官方來源發出 32 次請求。
    完整的連線紀錄：<暫存資料夾>/server.log
 
 ──────────────────────────────────────────────────────────────────────
 結果
 ──────────────────────────────────────────────────────────────────────
-   總耗時 39 秒
-   ✅ 全部檢查通過：4 個工具都能透過 MCP 取得真實法規資料。
+   總耗時 29 秒
+   ✅ 全部檢查通過：8 個工具都能透過 MCP 取得真實法規資料。

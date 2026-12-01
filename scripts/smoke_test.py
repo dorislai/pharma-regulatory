@@ -8,7 +8,7 @@
     uv run python scripts/smoke_test.py
 
 每次執行都用全新的暫存資料夾當本機資料庫，所以也會測到「第一次使用」的流程
-（台灣法規要下載官方整包資料，約需 10–30 秒）。
+（要下載 21 CFR 三個 Part 的全文與台灣的官方整包資料，整個測試約需 1 分鐘）。
 """
 
 from __future__ import annotations
@@ -26,7 +26,10 @@ from typing import Any
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-EXPECTED_TOOLS = {"list_sources", "check_updates", "get_clause", "search_clauses"}
+EXPECTED_TOOLS = {
+    "list_sources", "check_updates", "get_clause", "search_clauses",
+    "sync_source", "list_clauses", "verify_quote", "get_comparison_procedure",
+}
 US = "us-21cfr"
 ACT = "tw-pharmaceutical-affairs-act"
 GMP = "tw-drug-gmp-regulations"
@@ -58,6 +61,8 @@ def show_provenance(result: dict[str, Any]) -> None:
     p = result["provenance"]
     print(f"   條號：{result['citation']}")
     print(f"   版本日期：{p['version_date']}（查詢基準日 {p['as_of']}）")
+    print(f"   版本日期的意思：{p.get('version_date_note')}")
+    print(f"   修訂沿革註記：{p.get('amendment_history_note') or '（來源未附）'}")
     print(f"   來源網址：{p['source_url']}")
     print(f"   官方網頁：{p['web_url']}")
     print(f"   擷取時間：{p['retrieved_at']}")
@@ -117,7 +122,10 @@ async def exercise(session: ClientSession) -> None:
     tools = (await session.list_tools()).tools
     for tool in tools:
         print(f"   工具：{tool.name} — {(tool.description or '').strip().splitlines()[0]}")
-    check({t.name for t in tools} == EXPECTED_TOOLS, "server 提供的正好是 4 個工具")
+    check({t.name for t in tools} == EXPECTED_TOOLS, f"server 提供的正好是這 {len(EXPECTED_TOOLS)} 個工具")
+    prompts = (await session.list_prompts()).prompts
+    print(f"   MCP prompt：{[prompt.name for prompt in prompts]}")
+    check([prompt.name for prompt in prompts] == ["compare_document"], "提供比對程序的 MCP prompt")
 
     title("步驟 1｜list_sources：一開始還沒檢查過任何法源")
     listed = await call(session, "list_sources")
@@ -125,6 +133,14 @@ async def exercise(session: ClientSession) -> None:
         print(f"   {src['source_id']}：{src['name']}｜最後檢查 {src['last_checked_at']}")
     check(len(listed["sources"]) == 3, "登錄了 3 個法源（21 CFR、藥事法、藥物優良製造準則）")
     check(all(s["last_checked_at"] is None for s in listed["sources"]), "全新資料庫：都還沒檢查過")
+
+    by_authority = await call(session, "list_sources", authority="FDA")
+    for src in by_authority["sources"]:
+        print(f"   {src['authority']}（{src['jurisdiction_name']}）→ {src['source_id']}｜{src['applies_when']}")
+    check([s["source_id"] for s in by_authority["sources"]] == [US], "依主管機關查詢：FDA 只對應 21 CFR")
+    unknown = await call(session, "list_sources", authority="EMA")
+    print(f"   {unknown['message']}")
+    check(unknown["sources"] == [], "沒有登錄的機關（EMA）：明講無法比對，沒有拿別的法規代替")
 
     title("步驟 2｜check_updates：21 CFR Part 211 自 2025-01-01 起改了哪些條")
     updates = await call(session, "check_updates", source_id=US, since="2025-01-01", scope="211")
@@ -147,6 +163,9 @@ async def exercise(session: ClientSession) -> None:
     check(current["status"] == "ok" and bool(current.get("text")), "拿到原文")
     check(has_provenance(current), "出處齊全（版本日期、來源網址、擷取時間、內容指紋）")
     check(current.get("freshness", {}).get("confirmed") is True, "已向來源確認是最新版")
+    print(f"   逐字照錄的說明：{current.get('text_note')}")
+    check(current.get("text_is_verbatim") is True and "accesible" in current.get("text", ""),
+          "原文照錄來源的拼字（accesible），並明講這不是工具出錯")
 
     title("步驟 4｜get_clause + as_of：回查同一條在 2025-04-01 當時的版本")
     past = await call(session, "get_clause", source_id=US, clause_id="211.52", as_of="2025-04-01")
@@ -165,6 +184,17 @@ async def exercise(session: ClientSession) -> None:
         )
     else:
         check(False, "兩個版本都要拿到，才能比較版本日期與內容指紋")
+    past_provenance = past.get("provenance", {})
+    check(
+        past_provenance.get("version_is_record_baseline") is True
+        and "不代表" in (past_provenance.get("version_date_note") or ""),
+        f"舊版的版本日期（{past_provenance.get('version_date')}）被標明是版本紀錄的起點，不是修訂日",
+    )
+
+    with_note = await call(session, "get_clause", source_id=US, clause_id="211.67")
+    note = with_note.get("provenance", {}).get("amendment_history_note")
+    print(f"   21 CFR 211.67 的修訂沿革註記：{note}")
+    check(bool(note) and note.startswith("[43 FR 45077"), "有沿革註記的條文：註記原文照錄")
 
     title("步驟 5｜get_clause：查一條不存在的條文，應該明講查不到")
     missing = await call(session, "get_clause", source_id=US, clause_id="211.9999")
@@ -210,16 +240,60 @@ async def exercise(session: ClientSession) -> None:
     print(f"   {too_early.get('message', '')}")
     check(too_early["status"] == "not_found" and "text" not in too_early, "回報 not_found，沒有拿現行版充數")
 
-    title("步驟 9｜search_clauses：關鍵字檢索")
+    title("步驟 9｜sync_source：把 21 CFR 預設範圍整批抓進資料庫，並記下每一條是哪一版")
+    synced = await call(session, "sync_source", source_id=US)
+    print(f"   {synced['message']}")
+    scopes = synced["results"][0].get("scopes", []) if synced.get("results") else []
+    for scope in scopes:
+        print(f"   - Part {scope['scope']}：{scope['message']}")
+    check(synced["status"] == "ok" and len(scopes) == 3, "三個預設的 Part（11、210、211）都同步成功")
+    check(sum(s.get("clauses_total", 0) for s in scopes) >= 70, "資料庫裡有三個 Part 的全部條文")
+
+    again = await call(session, "sync_source", source_id=US)
+    print(f"   {again['message']}")
+    again_scopes = again["results"][0].get("scopes", []) if again.get("results") else []
+    check(
+        again["status"] == "ok" and all(not s["added"] and not s["changed"] for s in again_scopes)
+        and all(s["downloaded_full_text"] is False for s in again_scopes),
+        "再同步一次：沒有新增或變更，也沒有重新下載全文",
+    )
+
+    title("步驟 10｜list_clauses：Part 211 的完整條文目錄")
+    catalog = await call(session, "list_clauses", source_id=US, scope="211")
+    print(f"   {catalog.get('message', '')}")
+    for part in catalog.get("parts", []):
+        print(f"   {part['heading']}")
+        print(f"   Part 層級的來源註記：{part['source_note']}")
+    for clause in catalog.get("clauses", [])[:5]:
+        baseline = "起算版本" if clause["version_is_record_baseline"] else "後來有異動"
+        print(f"   - {clause['citation']}｜{clause['heading']}｜{clause['group']}｜{clause['version_date']}（{baseline}）")
+    print(f"   …（共 {catalog.get('total')} 條）")
+    ids = [c["clause_id"] for c in catalog.get("clauses", [])]
+    check(catalog["status"] == "ok" and catalog.get("total", 0) >= 50, "列出 Part 211 的全部條文")
+    check(all(x in ids for x in ("211.22", "211.67", "211.180", "211.182")), "目錄裡有 211.22、211.67、211.180、211.182")
+    check(bool(catalog.get("parts")) and "unless otherwise noted" in catalog["parts"][0]["source_note"],
+          "附上 Part 層級的來源註記")
+
+    title("步驟 11｜search_clauses：關鍵字檢索")
     found = await call(
         session, "search_clauses", query="quality control unit", source_id=US, scope="211", limit=3
     )
+    mode = found["sources_searched"][0].get("search_mode")
+    print(f"   搜尋方式：{mode}｜{found['sources_searched'][0].get('message', '')}")
     for hit in found["results"]:
         print(f"   - {hit['citation']}｜{hit['heading']}｜版本日期 {hit['version_date']}")
         print(f"     摘要：{shorten(hit['excerpt'])}")
         print(f"     來源：{hit['web_url']}（擷取 {hit['retrieved_at']}）")
     check(found["status"] == "ok" and any(h["clause_id"] == "211.22" for h in found["results"]),
           "英文關鍵字找到 21 CFR 211.22")
+    check(mode == "local_database", "已同步的範圍：直接查本機資料庫")
+
+    whole_title = await call(
+        session, "search_clauses", query="quality control unit", source_id=US, scope="title", limit=3
+    )
+    mode = whole_title["sources_searched"][0].get("search_mode")
+    print(f"   搜尋方式：{mode}｜找到 {[h['clause_id'] for h in whole_title['results']]}")
+    check(whole_title["status"] == "ok" and mode == "ecfr_search_api", "指定整個 Title 21：改用 eCFR 的線上搜尋")
 
     found_tw = await call(session, "search_clauses", query="確效", source_id=GMP, limit=3)
     for hit in found_tw["results"]:
@@ -234,7 +308,40 @@ async def exercise(session: ClientSession) -> None:
     print(f"   {nothing['message']}")
     check(nothing["results"] == [] and "沒有找到" in nothing["message"], "找不到時明講沒有找到")
 
-    title("步驟 10｜list_sources：現在每個法源都有檢查紀錄了")
+    title("步驟 12｜verify_quote：用程式核對引述是否與官方原文逐字一致")
+    exact = (
+        "The quality control unit shall have the responsibility for approving or rejecting all "
+        "procedures or specifications impacting on the identity, strength, quality, and purity of the drug product."
+    )
+    verified = await call(session, "verify_quote", source_id=US, clause_id="211.22", quote=exact)
+    print(f"   {verified.get('message', '')}")
+    check(verified.get("verified") is True, "逐字照錄的引述：核對通過")
+
+    altered = exact.replace("approving or rejecting all procedures", "approving all procedures")
+    rejected = await call(session, "verify_quote", source_id=US, clause_id="211.22", quote=altered)
+    print(f"   {rejected.get('message', '')}")
+    for fragment in rejected.get("fragments", []):
+        print(f"   對不上的地方：{fragment.get('problem')}")
+    check(rejected.get("verified") is False, "被改過的引述：核對不通過，並指出從哪裡開始對不上")
+
+    corrected = "clean toilet facilities easily accessible to working areas"
+    spelling = await call(session, "verify_quote", source_id=US, clause_id="211.52", quote=corrected)
+    print(f"   {spelling.get('message', '')}")
+    check(spelling.get("verified") is False, "把來源的拼字「更正」成 accessible：核對不通過（官方原文是 accesible）")
+
+    title("步驟 13｜get_comparison_procedure：取得比對程序")
+    procedure = await call(session, "get_comparison_procedure")
+    text = procedure.get("procedure", "")
+    print(f"   版本 {procedure.get('version')}，共 {len(text)} 個字")
+    for line in text.splitlines():
+        if line.startswith("### "):
+            print(f"   {line[4:]}")
+    check(all(word in text for word in ("部分符合", "文件未提及", "verify_quote", "等使用者確認")),
+          "程序包含五種判定、引述核對與等待使用者確認")
+    prompt = await session.get_prompt("compare_document", {})
+    check(text in prompt.messages[0].content.text, "MCP prompt 給的是同一份程序")
+
+    title("步驟 14｜list_sources：現在每個法源都有檢查紀錄了")
     listed = await call(session, "list_sources")
     for src in listed["sources"]:
         print(
@@ -248,14 +355,16 @@ async def exercise(session: ClientSession) -> None:
 
 
 def inspect_database(home: Path) -> None:
-    title("步驟 11｜直接打開本機 SQLite 資料庫，確認紀錄真的存下來了")
+    title("步驟 15｜直接打開本機 SQLite 資料庫，確認紀錄真的存下來了")
     conn = sqlite3.connect(home / "regulations.db")
     try:
         checks = conn.execute("SELECT COUNT(*), SUM(ok) FROM checks").fetchone()
-        versions = conn.execute("SELECT COUNT(*) FROM clause_versions").fetchone()[0]
+        versions = conn.execute(
+            "SELECT COUNT(*) FROM clause_versions WHERE substr(clause_id, 1, 1) != '_'"
+        ).fetchone()[0]
         us_versions = conn.execute(
             "SELECT clause_id, version_date, substr(checksum, 1, 19), fetched_at "
-            "FROM clause_versions WHERE source_id = ? ORDER BY version_date",
+            "FROM clause_versions WHERE source_id = ? AND clause_id = '211.52' ORDER BY version_date",
             (US,),
         ).fetchall()
     finally:
@@ -298,7 +407,7 @@ def main() -> int:
         for failure in failures:
             print(f"      - {failure}")
         return 1
-    print("   ✅ 全部檢查通過：4 個工具都能透過 MCP 取得真實法規資料。")
+    print(f"   ✅ 全部檢查通過：{len(EXPECTED_TOOLS)} 個工具都能透過 MCP 取得真實法規資料。")
     return 0
 
 
