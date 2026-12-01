@@ -10,21 +10,27 @@ requires-python = ">=3.11"
 dependencies = [
     "mcp>=1.9,<2",   # 官方 MCP SDK（內含 FastMCP）
     "httpx>=0.27",   # 用來呼叫官方 API 的 HTTP 套件
+    # 本機測試頁面（pharma-reg-web）直接用到的兩個套件。它們本來就會跟著 mcp 一起裝進來，
+    # 這裡只是把「直接用到」這件事寫明白；預設安裝不會因此多裝任何東西。
+    "starlette>=0.40",
+    "uvicorn>=0.31",
 ]
 
 [project.urls]
 Repository = "https://github.com/dorislai/pharma-regulatory"
 
 [project.scripts]
-# 安裝後會多五個指令：
+# 安裝後會多六個指令：
 # `pharma-reg-mcp` 啟動 MCP server；`pharma-reg-sync` 把法規整批同步到本機資料庫、匯出與匯入快照；
 # `pharma-reg-notify` 依同步結果寫出通知計畫（給每日排程用）；
 # `pharma-reg-compare` 拿一份文件跑完不需對話的比對流程；`pharma-reg-score` 拿對照表替一份報告評分
+# `pharma-reg-web` 在這台電腦上開一個測試頁面，用瀏覽器手動測試比對流程（只綁 127.0.0.1）
 pharma-reg-mcp = "pharma_reg_mcp.server:main"
 pharma-reg-sync = "pharma_reg_mcp.cli:main"
 pharma-reg-notify = "pharma_reg_mcp.notify:main"
 pharma-reg-compare = "pharma_reg_compare.cli:main"
 pharma-reg-score = "pharma_reg_compare.scoring:main"
+pharma-reg-web = "pharma_reg_web.cli:main"
 
 [project.optional-dependencies]
 # 選用：LangGraph 的流程外殼，以及透過 LangChain 呼叫真的語言模型。
@@ -43,7 +49,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/pharma_reg_mcp", "src/pharma_reg_compare"]
+packages = ["src/pharma_reg_mcp", "src/pharma_reg_compare", "src/pharma_reg_web"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

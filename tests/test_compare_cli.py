@@ -193,7 +193,9 @@ def test_the_sample_document_runs_with_the_built_in_settings_and_the_committed_s
 def test_the_frameworks_are_an_optional_extra_not_a_default_dependency():
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     base = " ".join(project["project"]["dependencies"])
-    assert [re.match(r"[a-z0-9-]+", dep).group(0) for dep in project["project"]["dependencies"]] == ["mcp", "httpx"]
+    # starlette 與 uvicorn 是本機測試頁面直接用到的；它們本來就跟著 mcp 一起裝，所以預設安裝沒有多任何套件
+    assert [re.match(r"[a-z0-9-]+", dep).group(0) for dep in project["project"]["dependencies"]] == [
+        "mcp", "httpx", "starlette", "uvicorn"]
     assert "langgraph" not in base and "langchain" not in base and "anthropic" not in base
     assert [re.match(r"[a-z0-9-]+", dep).group(0) for dep in project["dependency-groups"]["dev"]] == ["pytest"]
     extra = [re.match(r"[a-z0-9-]+", dep).group(0) for dep in project["project"]["optional-dependencies"]["agent"]]
@@ -205,13 +207,18 @@ def test_the_frameworks_are_an_optional_extra_not_a_default_dependency():
 
     lock = (ROOT / "uv.lock").read_text(encoding="utf-8")
     assert 'name = "langgraph"' in lock and 'name = "langchain-anthropic"' in lock  # 版本鎖在 uv.lock
+    # mcp 自己就需要 starlette 與 uvicorn：把它們寫進預設相依，不會讓預設安裝多裝任何東西
+    mcp_block = lock.split('[[package]]\nname = "mcp"\n', 1)[1].split("[[package]]", 1)[0]
+    assert '{ name = "starlette"' in mcp_block and '{ name = "uvicorn"' in mcp_block
 
 
 def test_the_daily_job_still_installs_only_the_default_set():
     workflow = (ROOT / ".github" / "workflows" / "sync-regulations.yml").read_text(encoding="utf-8")
     assert "run: uv sync --locked\n" in workflow
     assert "--extra" not in workflow and "--all-extras" not in workflow and "pharma-reg-compare" not in workflow
-    # 每日排程用到的三個指令所在的套件，不會把比對流程或任何框架拉進來
+    assert "pharma-reg-web" not in workflow
+    # 每日排程用到的三個指令所在的套件，不會把比對流程、測試頁面或任何框架拉進來
     for name in ("cli.py", "notify.py", "snapshot.py", "guard.py", "server.py"):
         source = (ROOT / "src" / "pharma_reg_mcp" / name).read_text(encoding="utf-8")
         assert "pharma_reg_compare" not in source and "langgraph" not in source and "langchain" not in source
+        assert "pharma_reg_web" not in source
