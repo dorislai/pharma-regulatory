@@ -38,11 +38,21 @@ def test_urls_use_documented_endpoints():
 
 
 def test_parse_section_xml_returns_heading_and_text():
-    heading, text = ecfr.parse_section_xml(fixture_bytes("ecfr_211_52_current.xml"), "211.52")
-    assert heading == "§ 211.52 Washing and toilet facilities."
-    assert text.startswith("Adequate washing facilities shall be provided")
-    assert "accesible" in text  # 現行版的原文就是這樣拼，程式不可以自作主張修正
-    assert "<" not in text
+    parsed = ecfr.parse_section_xml(fixture_bytes("ecfr_211_52_current.xml"), "211.52")
+    assert parsed.heading == "§ 211.52 Washing and toilet facilities."
+    assert parsed.text.startswith("Adequate washing facilities shall be provided")
+    assert "accesible" in parsed.text  # 現行版的原文就是這樣拼，程式不可以自作主張修正
+    assert "<" not in parsed.text
+    assert parsed.amendment_note is None  # 這一條來源沒有附修訂沿革註記
+
+
+def test_parse_section_xml_extracts_the_amendment_history_note():
+    """來源附在條文最後的 <CITA>：原文照錄、單獨取出，同時仍留在內文最後一行。"""
+    parsed = ecfr.parse_section_xml(fixture_bytes("ecfr_211_67_current.xml"), "211.67")
+    note = "[43 FR 45077, Sept. 29, 1978, as amended at 73 FR 51931, Sept. 8, 2008]"
+    assert parsed.amendment_note == note
+    assert parsed.text.split("\n")[-1] == note
+    assert "(6) Inspection of equipment for cleanliness immediately before use." in parsed.text
 
 
 def test_parse_section_xml_keeps_paragraphs_inline_marks_and_tables():
@@ -54,9 +64,10 @@ def test_parse_section_xml_keeps_paragraphs_inline_marks_and_tables():
         b"<TR><TD>A</TD><TD>10 mg</TD></TR></TABLE></DIV>\n"
         b"<CITA>[43 FR 45077, Sept. 29, 1978]</CITA></DIV8>"
     )
-    heading, text = ecfr.parse_section_xml(raw, "1.1")
-    assert heading == "§ 1.1 Demo."
-    assert text.split("\n") == [
+    parsed = ecfr.parse_section_xml(raw, "1.1")
+    assert parsed.heading == "§ 1.1 Demo."
+    assert parsed.amendment_note == "[43 FR 45077, Sept. 29, 1978]"
+    assert parsed.text.split("\n") == [
         "(a) First paragraph with spaces.",
         "(b) Second.",
         "Item | Limit",
@@ -79,6 +90,20 @@ def test_pick_version_chooses_the_one_in_force_on_the_date():
     assert ecfr.pick_version(VERSIONS_211_52, "2025-05-26")["date"] == "2016-11-29"
     assert ecfr.pick_version(VERSIONS_211_52, "2010-01-01") is None
     assert ecfr.pick_version([], "2026-11-20") is None
+
+
+def test_earliest_version_is_the_first_one_issued():
+    assert ecfr.earliest_version(VERSIONS_211_52)["issue_date"] == "2016-12-31"
+    assert ecfr.earliest_version([]) is None
+
+
+def test_count_issued_before_asks_about_the_day_before(http: FakeHttp):
+    """查「某個發布日之前有幾筆紀錄」：用來從資料判斷版本紀錄的起算日。"""
+    http.add("versions/title-21.json", ecfr_versions([]))
+    assert ecfr.count_issued_before(http, "2016-12-31") == 0
+    assert http.calls[-1].endswith("versions/title-21.json?issue_date[lte]=2016-12-30")
+    http.add("versions/title-21.json", ecfr_versions([ecfr_version("1.1", "2016-12-29", "2016-12-31")]))
+    assert ecfr.count_issued_before(http, "2020-05-01") == 1
 
 
 def test_fetch_title_status_reads_title_21(http: FakeHttp):
@@ -136,3 +161,44 @@ def test_search_keeps_only_title_21_sections_and_strips_markup(http: FakeHttp):
     assert page.total == 3
     assert "agency_slugs[]=food-and-drug-administration" in page.url
     assert "date=2026-11-20" in page.url
+
+
+def test_parse_part_xml_splits_a_whole_part_into_sections():
+    """Part 11（真實回應）：10 條、三個 Subpart，Part 開頭有來源註記。"""
+    part = ecfr.parse_part_xml(fixture_bytes("ecfr_part_11.xml"), "11")
+    assert part.heading == "PART 11—ELECTRONIC RECORDS; ELECTRONIC SIGNATURES"
+    assert part.source_note == "Source:62 FR 13464, Mar. 20, 1997, unless otherwise noted."
+    assert part.authority_note.startswith("Authority:21 U.S.C. 321-393")
+    assert [s.section for s in part.sections] == [
+        "11.1", "11.2", "11.3", "11.10", "11.30", "11.50", "11.70", "11.100", "11.200", "11.300",
+    ]
+    by_id = {s.section: s for s in part.sections}
+    assert by_id["11.10"].subpart == "B"
+    assert by_id["11.10"].subpart_heading == "Subpart B—Electronic Records"
+    assert by_id["11.100"].heading == "§ 11.100 General requirements."
+    assert by_id["11.100"].amendment_note == (
+        "[62 FR 13464, Mar. 20, 1997, as amended at 88 FR 13018, Mar. 2, 2023]"
+    )
+    assert by_id["11.3"].amendment_note is None
+    assert by_id["11.100"].text.startswith(
+        "(a) Each electronic signature shall be unique to one individual"
+    )
+
+
+def test_parse_part_xml_handles_a_part_without_subparts():
+    part = ecfr.parse_part_xml(fixture_bytes("ecfr_part_210.xml"), "210")
+    assert [(s.section, s.subpart) for s in part.sections] == [("210.1", ""), ("210.2", ""), ("210.3", "")]
+    assert all(s.amendment_note for s in part.sections)
+
+
+def test_parse_part_xml_rejects_a_different_part_or_a_single_section():
+    with pytest.raises(SourceUnavailable, match="不是所要求的 Part"):
+        ecfr.parse_part_xml(fixture_bytes("ecfr_part_210.xml"), "211")
+    with pytest.raises(SourceUnavailable, match="不是所要求的 Part"):
+        ecfr.parse_part_xml(fixture_bytes("ecfr_211_67_current.xml"), "211")
+
+
+def test_part_url_asks_for_the_whole_part_in_one_request():
+    assert ecfr.part_url("211", "2026-11-20") == (
+        "https://www.ecfr.gov/api/versioner/v1/full/2026-11-20/title-21.xml?part=211"
+    )

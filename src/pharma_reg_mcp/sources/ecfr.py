@@ -18,6 +18,8 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
+from datetime import date as Date
+from datetime import timedelta
 from typing import Any
 from urllib.parse import urlencode
 
@@ -145,6 +147,27 @@ def fetch_versions(
     return VersionList(entries, first_url, total, truncated=total_pages > MAX_VERSION_PAGES)
 
 
+def count_issued_before(http: HttpClient, issue_date: str) -> int:
+    """整個 Title 在某個發布日「之前」有幾筆版本紀錄。
+
+    用途：判斷 eCFR 版本紀錄的起算日。如果某個發布日之前一筆都沒有，
+    那個發布日就是版本紀錄開始的那一期——由資料得出，不是寫死的。
+    """
+    day_before = (Date.fromisoformat(issue_date) - timedelta(days=1)).isoformat()
+    url = _url(f"/api/versioner/v1/versions/title-{TITLE}.json", [("issue_date[lte]", day_before)])
+    payload = _json(http.get(url), url)
+    meta = payload.get("meta") or {}
+    return int(meta.get("result_count") or len(payload.get("content_versions") or []))
+
+
+def earliest_version(entries: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """版本清單裡最早發布的那一筆（也就是 eCFR 對這一條所保存的最早版本）。"""
+    dated = [e for e in entries if e.get("issue_date") and e.get("date")]
+    if not dated:
+        return None
+    return min(dated, key=lambda e: (e["issue_date"], e["date"]))
+
+
 def pick_version(entries: list[dict[str, Any]], as_of: str) -> dict[str, Any] | None:
     """從版本清單挑出「as_of 那一天有效的版本」：版本日期不晚於 as_of 的最新一筆。"""
     candidates = [e for e in entries if e.get("date") and e["date"] <= as_of]
@@ -157,10 +180,18 @@ def pick_version(entries: list[dict[str, Any]], as_of: str) -> dict[str, Any] | 
 
 
 @dataclass
+class ParsedSection:
+    heading: str
+    text: str                   # 條文原文（逐字照錄；結尾含來源附的沿革註記那一行）
+    amendment_note: str | None  # 來源附的修訂沿革註記（XML 的 <CITA>）；來源沒附就是 None
+
+
+@dataclass
 class SectionText:
     heading: str
     text: str
     url: str
+    amendment_note: str | None = None
 
 
 def section_url(section: str, date: str) -> str:
@@ -174,12 +205,12 @@ def section_url(section: str, date: str) -> str:
 def fetch_section(http: HttpClient, section: str, date: str) -> SectionText:
     """取得某條在某一天當時的原文。來源說沒有時，http 會丟出 NotFound。"""
     url = section_url(section, date)
-    heading, text = parse_section_xml(http.get(url), section)
-    return SectionText(heading, text, url)
+    parsed = parse_section_xml(http.get(url), section)
+    return SectionText(parsed.heading, parsed.text, url, parsed.amendment_note)
 
 
-def parse_section_xml(raw: bytes, expected_section: str) -> tuple[str, str]:
-    """把 eCFR 的 XML 轉成（標題, 內文）。回傳的不是指定條文就視為失敗，絕不將錯就錯。"""
+def parse_section_xml(raw: bytes, expected_section: str) -> ParsedSection:
+    """把 eCFR 的 XML 轉成標題、內文與沿革註記。回傳的不是指定條文就視為失敗，絕不將錯就錯。"""
     try:
         root = ET.fromstring(raw)
     except ET.ParseError as exc:
@@ -189,16 +220,106 @@ def parse_section_xml(raw: bytes, expected_section: str) -> tuple[str, str]:
             f"來源回傳的不是所要求的條文（要求 {expected_section}，"
             f"收到 {root.tag} {root.get('N')}）"
         )
+    return parse_section_element(root)
+
+
+def parse_section_element(element: ET.Element) -> ParsedSection:
+    """解析一個條文節點（<DIV8>）。
+
+    <CITA> 是來源附在條文最後的修訂沿革註記，例如
+    "[43 FR 45077, Sept. 29, 1978, as amended at 73 FR 51931, Sept. 8, 2008]"。
+    它照樣留在內文的最後一行（官方條文頁也是這樣顯示），另外單獨取出一份方便引用。
+    """
     heading = ""
     blocks: list[str] = []
-    for child in root:
+    notes: list[str] = []
+    for child in element:
         if child.tag == "HEAD" and not heading:
             heading = _clean("".join(child.itertext()))
             continue
         block = _block_text(child)
-        if block:
-            blocks.append(block)
-    return heading, "\n".join(blocks)
+        if not block:
+            continue
+        blocks.append(block)
+        if child.tag == "CITA":
+            notes.append(block)
+    return ParsedSection(heading, "\n".join(blocks), " ".join(notes) or None)
+
+
+# ── 3b. 整個 Part 一次取回（整批同步用）──────────────────────────
+
+
+@dataclass
+class PartSection:
+    section: str                # 條號
+    heading: str
+    text: str
+    amendment_note: str | None
+    subpart: str                # 所屬 Subpart 的代號（沒有分 Subpart 時為空字串）
+    subpart_heading: str        # 所屬 Subpart 的標題
+
+
+@dataclass
+class PartText:
+    part: str
+    heading: str             # Part 的標題
+    authority_note: str      # Part 開頭的法源依據（Authority）
+    source_note: str         # Part 開頭的來源註記（Source）：條文沒有自己的沿革註記時適用
+    url: str
+    sections: list[PartSection]
+
+
+def part_url(part: str, date: str) -> str:
+    return _url(f"/api/versioner/v1/full/{date}/title-{TITLE}.xml", [("part", part)])
+
+
+def fetch_part(http: HttpClient, part: str, date: str) -> PartText:
+    """取得整個 Part 在某一天當時的全部條文（一次請求）。"""
+    url = part_url(part, date)
+    return parse_part_xml(http.get(url), part, url)
+
+
+def parse_part_xml(raw: bytes, expected_part: str, url: str = "") -> PartText:
+    """把整個 Part 的 XML 拆成一條一條。回傳的不是指定的 Part 就視為失敗。"""
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError as exc:
+        raise SourceUnavailable("來源回傳的 XML 無法解析") from exc
+    if root.tag != "DIV5" or root.get("N") != expected_part:
+        raise SourceUnavailable(
+            f"來源回傳的不是所要求的 Part（要求 {expected_part}，收到 {root.tag} {root.get('N')}）"
+        )
+
+    def child_text(tag: str) -> str:
+        node = root.find(tag)
+        return _clean("".join(node.itertext())) if node is not None else ""
+
+    sections: list[PartSection] = []
+
+    def walk(node: ET.Element, subpart: str, subpart_heading: str) -> None:
+        for child in node:
+            if child.tag == "DIV8":  # 條文
+                parsed = parse_section_element(child)
+                sections.append(
+                    PartSection(child.get("N") or "", parsed.heading, parsed.text,
+                                parsed.amendment_note, subpart, subpart_heading)
+                )
+            elif child.tag == "DIV6":  # Subpart
+                heading = child.find("HEAD")
+                label = _clean("".join(heading.itertext())) if heading is not None else ""
+                walk(child, child.get("N") or "", label)
+            elif child.tag.startswith("DIV"):  # 其他層級（例如主題分組），沿用目前的 Subpart
+                walk(child, subpart, subpart_heading)
+
+    walk(root, "", "")
+    return PartText(
+        part=expected_part,
+        heading=child_text("HEAD"),
+        authority_note=child_text("AUTH"),
+        source_note=child_text("SOURCE"),
+        url=url,
+        sections=[section for section in sections if section.section],
+    )
 
 
 def _block_text(element: ET.Element) -> str:
