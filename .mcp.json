@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pharma-reg": {
+      "command": "uv",
+      "args": ["run", "pharma-reg-mcp"]
+    }
+  }
+}
