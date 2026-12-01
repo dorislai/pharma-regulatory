@@ -12,7 +12,8 @@
 - outdated            來源已有新版，但還拿不到新版條文；附的是舊版
 - source_unavailable  連不上來源，本機也沒有資料可給
 - invalid_input       參數寫法有問題
-- partial             （僅搜尋）部分法源成功、部分失敗
+- partial             （搜尋與整批同步）部分法源成功、部分失敗
+- suspicious          （僅整批同步）這次抓到的資料可疑，沒有寫入，需要人工確認（規則在 guard.py）
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from typing import Any
 
+from . import guard
 from .config import TW_RECHECK_AFTER_SECONDS
 from .http import HttpClient, NotFound, SourceUnavailable
 from .library import LibraryMixin
@@ -98,9 +100,12 @@ class _TwSync:
 class RegulationService(LibraryMixin):
     """查詢工具的邏輯。整批同步、條文目錄、引述核對放在 library.py（LibraryMixin）。"""
 
-    def __init__(self, store: Store, http: HttpClient) -> None:
+    def __init__(self, store: Store, http: HttpClient, accept_suspicious: bool = False) -> None:
         self.store = store
         self.http = http
+        # 入庫前把關擋下可疑資料時，要不要照樣收錄。只有人確認過才會打開（命令列的 --accept-suspicious）；
+        # MCP 工具沒有這個選項，所以模型無法自己放行。
+        self.accept_suspicious = accept_suspicious
         # eCFR 版本紀錄的起算日。第一次需要時向來源查證，之後沿用（它是不會變的歷史事實）。
         self._ecfr_record_start: str | None = None
         # 21 CFR 各個 Part 最近一次確認是最新的時間（只存在記憶體裡，重新啟動就會重新確認）。
@@ -646,16 +651,17 @@ class RegulationService(LibraryMixin):
     def _clause_from_cache(
         self, src: Source, clause_id: str, as_of: str | None, exc: Exception
     ) -> dict[str, Any]:
-        """連不上來源時的處理：有本機舊資料就給，但一定標示「無法確認是否最新」。"""
+        """連不上來源（或來源這次給的資料可疑）時的處理：有本機舊資料就給，但一定標示「無法確認是否最新」。"""
         check = self.store.record_check(src.id, False, None, str(exc))
         row = self.store.get_version(src.id, clause_id, as_of)
+        why = _why(src, exc)
         if row is None:
             return {
                 "status": "source_unavailable",
                 "source_id": src.id,
                 "clause_id": clause_id,
                 "message": (
-                    f"連不上來源（{src.provider_name}），本機也沒有收錄過這一條，"
+                    f"{why}，本機也沒有收錄過這一條，"
                     f"所以無法提供內容，也無法確認是否最新。{NO_GUESS}"
                 ),
                 "error": str(exc),
@@ -677,11 +683,11 @@ class RegulationService(LibraryMixin):
             freshness={
                 "confirmed": False,
                 "checked_at": to_local(check["checked_at"]),
-                "note": f"連不上來源，無法確認是否最新（{exc}）。",
+                "note": f"{why}，無法確認是否最新（{exc}）。",
             },
             warnings=[
                 (
-                    f"連不上來源，無法確認這是不是{when}的版本。以下是本機在 {fetched_at} "
+                    f"{why}，無法確認這是不是{when}的版本。以下是本機在 {fetched_at} "
                     f"擷取的內容（版本日期 {row['version_date'] or '不明'}），引用前請重新查詢確認。"
                 )
             ],
@@ -991,7 +997,19 @@ class RegulationService(LibraryMixin):
             else:
                 bulk_update_date = law.bulk_update_date
                 if law.modified_date not in dates:
+                    # 入庫前把關：和本機最新的版本比一比，不對勁就整個版本都不寫入（規則與門檻在 guard.py）
+                    concerns = guard.review(
+                        previous=(
+                            {clause: row["content"] for clause, row in self._articles(src, dates[0]).items()}
+                            if dates else None
+                        ),
+                        incoming={article.no: (article.heading, article.content) for article in law.articles},
+                    )
+                    if concerns and not self.accept_suspicious:
+                        raise guard.SuspiciousData(src.name, concerns)
                     self._store_tw_law(src, law)
+                    if concerns:
+                        warnings.append(f"已由人工確認後收錄；原本的疑點：{'；'.join(concerns)}。")
                 local_date = max(local_date or "", law.modified_date)
                 if local_date < page_date:
                     warnings.append(
@@ -1028,7 +1046,7 @@ class RegulationService(LibraryMixin):
             "status": "source_unavailable",
             "source_id": src.id,
             "message": (
-                f"連不上來源（{src.provider_name}），無法確認是否最新，"
+                f"{_why(src, exc)}，無法確認是否最新，"
                 f"也無法列出改版內容。{NO_GUESS}"
             ),
             "error": str(exc),
@@ -1039,6 +1057,13 @@ class RegulationService(LibraryMixin):
     def _unknown_source(self, source_id: str) -> dict[str, Any]:
         known = "、".join(SOURCES)
         return _invalid(f"沒有登錄代號為「{source_id}」的法源。已登錄的有：{known}。")
+
+
+def _why(src: Source, exc: Exception) -> str:
+    """為什麼無法確認是否最新：連不上，還是來源這次給的資料被入庫前把關擋下來了。"""
+    if isinstance(exc, guard.SuspiciousData):
+        return f"來源（{src.provider_name}）這次給的資料可疑，沒有收錄"
+    return f"連不上來源（{src.provider_name}）"
 
 
 def _tw_version_facts(version_date: str) -> dict[str, Any]:

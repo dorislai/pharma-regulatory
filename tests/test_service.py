@@ -443,6 +443,9 @@ def test_tw_new_version_is_added_and_old_version_stays_retrievable(
         ("A", "第 7 條", "（測試用虛構新增條文）"),
     ]
     add_tw_act(http, law=tw_law(modified="20260304", articles=revised), page=tw_page(115, 3, 4))
+    # 這個小樣本只有 4 條，一次刪掉 2 條會被入庫前把關攔下（見 test_guard.py）。
+    # 這裡要測的是新舊版本並存，所以當作這次改版已經有人確認過。
+    service.accept_suspicious = True
 
     updates = service.check_updates(ACT, "2025-01-01")
     assert updates["status"] == "ok"

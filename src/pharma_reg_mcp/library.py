@@ -17,6 +17,7 @@ import time
 from collections import defaultdict
 from typing import Any
 
+from . import guard
 from .config import ECFR_RECHECK_AFTER_SECONDS
 from .http import NotFound, SourceUnavailable
 from .registry import SOURCES, Source
@@ -72,7 +73,10 @@ class LibraryMixin:
 
         results = [self._sync_one(src, scope) for src in targets]
         good = [r for r in results if r["status"] == "ok"]
-        if len(good) == len(results):
+        flagged = [r["source_id"] for r in results if r["status"] == "suspicious"]
+        if flagged:
+            status = "suspicious"
+        elif len(good) == len(results):
             status = "ok"
         elif not good and all(r["status"] == "source_unavailable" for r in results):
             status = "source_unavailable"
@@ -84,9 +88,14 @@ class LibraryMixin:
         message = f"同步完成：新增 {added} 條、變更 {changed} 條、移除 {removed} 條。"
         if added == changed == removed == 0 and status == "ok":
             message = "同步完成：資料庫已經是最新的，沒有新增或變更。"
-        if status != "ok":
-            failed = "、".join(r["source_id"] for r in results if r["status"] != "ok")
-            message += f" 注意：以下法源沒有同步成功或無法確認是否最新：{failed}。"
+        failed = [r["source_id"] for r in results if r["status"] not in ("ok", "suspicious")]
+        if failed:
+            message += f" 注意：以下法源沒有同步成功或無法確認是否最新：{'、'.join(failed)}。"
+        if flagged:
+            message += (
+                f" 注意：以下法源這次抓到的資料可疑，沒有寫入，需要人工確認：{'、'.join(flagged)}。"
+                "確認屬實後，用 pharma-reg-sync --accept-suspicious 收錄。"
+            )
         return {
             "status": status,
             "synced_at": to_local(now_utc()),
@@ -118,19 +127,35 @@ class LibraryMixin:
             except NotFound as exc:
                 scopes.append({"scope": part, "status": "not_found",
                                "message": f"來源沒有 Part {part} 的條文（{exc}）。"})
+            except guard.SuspiciousData as exc:  # 入庫前把關擋下來的：這個 Part 什麼都沒有寫入
+                scopes.append({"scope": part, "status": "suspicious", "message": str(exc),
+                               "reasons": exc.reasons})
             except SourceUnavailable as exc:
                 scopes.append({"scope": part, "status": "source_unavailable",
                                "message": f"Part {part} 同步失敗，無法確認是否最新。", "error": str(exc)})
         good = [s for s in scopes if s["status"] == "ok"]
+        flagged = [s for s in scopes if s["status"] == "suspicious"]
         summary = "；".join(f"Part {s['scope']}：{s['message']}" for s in scopes)
+        # 只要有一個 Part 連不上或資料可疑，這次檢查就記成「沒有成功」：
+        # 不能讓「一部分沒有確認」在檢查紀錄裡看起來像「已確認是最新的」。
+        confirmed = bool(good) and not flagged and not any(s["status"] == "source_unavailable" for s in scopes)
+        detail = f"整批同步。{summary}"
+        if flagged:  # 檢查紀錄以「可疑，需要人工確認」開頭，status.json 才分得出這不是單純連不上
+            detail = "；".join(s["message"] for s in flagged) + "｜" + detail
         check = self.store.record_check(
-            src.id, bool(good), status.latest_amended_on if good else None, f"整批同步。{summary}"
+            src.id, confirmed, status.latest_amended_on if confirmed else None, detail
         )
         for scope in good:
             self._remember_ecfr_part(scope["scope"], status.up_to_date_as_of, to_local(check["checked_at"]))
+        if flagged:
+            overall = "suspicious"
+        elif len(good) == len(scopes):
+            overall = "ok"
+        else:
+            overall = "partial" if good else scopes[0]["status"]
         return {
             "source_id": src.id,
-            "status": "ok" if len(good) == len(scopes) else ("partial" if good else scopes[0]["status"]),
+            "status": overall,
             "source_last_amended_on": status.latest_amended_on,
             "source_up_to_date_as_of": status.up_to_date_as_of,
             "checked_at": to_local(check["checked_at"]),
@@ -151,11 +176,16 @@ class LibraryMixin:
             picked = ecfr.pick_version(entries, as_of)
             if picked and not picked.get("removed"):
                 current[section] = picked
+        previous = self._part_meta(src, part)  # 上一次存的目錄；還沒同步過就是 None
+        label = f"{ecfr.TITLE} CFR Part {part} "
         if not current:
+            if previous and previous["sections"] and not self.accept_suspicious:
+                raise guard.SuspiciousData(label, [
+                    f"來源的版本紀錄裡沒有任何現行條文，但上一次這個 Part 有 {len(previous['sections'])} 條"
+                ])
             raise NotFound(f"eCFR 的版本紀錄裡沒有 Part {part}")
 
         # 資料庫裡已經有什麼？少了哪些、哪些版本日期對不上？
-        previous = self._part_meta(src, part)
         known = {section: self.store.get_version(src.id, section) for section in current}
         outdated = [
             section
@@ -179,6 +209,25 @@ class LibraryMixin:
         start, start_known = (
             self._find_ecfr_record_start(first["issue_date"]) if first else (None, False)
         )
+        if first and not start_known:
+            # 每一條的附屬資訊要記「是不是版本紀錄的起算版本」。查證不了就先不寫入、下次再試：
+            # 紀錄只能新增，一旦存進「不知道」的附屬資訊，之後就改不掉，還會蓋過先前查證過的那一筆。
+            raise SourceUnavailable(
+                "下載到了條文，但無法向 eCFR 查證版本紀錄的起算日；為了不存進不完整的紀錄，這次沒有寫入"
+            )
+        # 入庫前把關：和上一次存的比一比，不對勁就整個 Part 都不寫入（規則與門檻在 guard.py）
+        stored = {
+            section: row["content"]
+            for section in (previous["sections"] if previous else [])
+            if (row := self.store.get_version(src.id, section)) is not None
+        }
+        concerns = guard.review(
+            previous=stored if previous else None,
+            incoming={item.section: (item.heading, item.text) for item in text.sections},
+            declared=set(current),
+        )
+        if concerns and not self.accept_suspicious:
+            raise guard.SuspiciousData(label, concerns)
         added: list[str] = []
         changed: list[dict[str, Any]] = []
         unchanged = 0
@@ -233,7 +282,7 @@ class LibraryMixin:
             json.dumps(part_meta, ensure_ascii=False, sort_keys=True), text.url,
         )
         removed = sorted(set(previous["sections"]) - set(toc)) if previous else []
-        return {
+        report = {
             "scope": part, "status": "ok", "as_of": as_of, "clauses_total": len(toc),
             "added": added, "changed": changed, "removed": removed, "unchanged": unchanged,
             "downloaded_full_text": True, "source_url": text.url,
@@ -242,11 +291,23 @@ class LibraryMixin:
                 f"移除 {len(removed)}、沒變 {unchanged}"
             ),
         }
+        if concerns:  # 有疑點，但執行的人已經確認屬實（--accept-suspicious）
+            report["accepted_concerns"] = concerns
+            report["message"] += f"（已由人工確認後收錄；原本的疑點：{'；'.join(concerns)}）"
+        return report
 
     def _sync_tw_report(self, src: Source) -> dict[str, Any]:
         before = [d for d in self.store.version_dates(src.id) if d]
         try:
             sync = self._sync_tw(src, force=True)
+        except guard.SuspiciousData as exc:  # 入庫前把關擋下來的：這個版本什麼都沒有寫入
+            self.store.record_check(src.id, False, None, str(exc))
+            return {
+                "source_id": src.id,
+                "status": "suspicious",
+                "message": str(exc),
+                "scopes": [{"scope": "", "status": "suspicious", "message": str(exc), "reasons": exc.reasons}],
+            }
         except SourceUnavailable as exc:
             self.store.record_check(src.id, False, None, str(exc))
             return {
@@ -651,6 +712,7 @@ class LibraryMixin:
             return outcome
         outcome["as_of"] = status.up_to_date_as_of
         notes = []
+        flagged = []
         confirmed = True
         for part in parts:
             try:
@@ -664,6 +726,8 @@ class LibraryMixin:
             except SourceUnavailable as exc:
                 confirmed = False
                 outcome["error"] = str(exc)
+                if isinstance(exc, guard.SuspiciousData):
+                    flagged.append(str(exc))
                 outcome["problems"][part] = {
                     "status": "source_unavailable",
                     "message": f"Part {part} 無法同步，也無法確認是否最新。",
@@ -671,7 +735,7 @@ class LibraryMixin:
                 outcome["warnings"].append(f"Part {part} 無法向來源確認是否最新（{exc}）。")
         check = self.store.record_check(
             src.id, confirmed, status.latest_amended_on if confirmed else None,
-            "；".join(notes) or "同步檢查",
+            "；".join(flagged + notes) or "同步檢查",
         )
         outcome["confirmed"] = confirmed
         outcome["checked_at"] = to_local(check["checked_at"])

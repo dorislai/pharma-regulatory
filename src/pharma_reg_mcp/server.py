@@ -126,6 +126,9 @@ async def sync_source(
     可以重複執行：資料庫只新增、不覆蓋，沒變的條文不會重複存。
     回傳這次新增（added）、變更（changed）、移除（removed）了哪些條文，以及檢查時間。
     連不上來源時 status 為 source_unavailable 或 partial，代表無法確認是否最新。
+    status 為 suspicious 代表這次抓到的資料沒有通過入庫前的檢查（例如條文突然少了很多、內文是空的、
+    大量條文同時變更）：那個範圍沒有寫入，既有資料不動，原因在 reasons。這需要人對照官方網站確認，
+    請如實轉告使用者；這個工具無法放行，確認屬實後要由人在命令列執行 pharma-reg-sync --accept-suspicious。
     """
     return await _run("sync_source", source_id=source_id, scope=scope)
 
