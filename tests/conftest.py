@@ -7,17 +7,26 @@
 
 from __future__ import annotations
 
+import dataclasses
 import io
 import json
 import zipfile
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
 
+import pharma_reg_mcp.store as store_module
+from pharma_reg_mcp import registry
+from pharma_reg_mcp.http import SourceUnavailable
 from pharma_reg_mcp.service import RegulationService
 from pharma_reg_mcp.store import Store
 
 FIXTURES = Path(__file__).parent / "fixtures"
+US = "us-21cfr"
+ACT = "tw-pharmaceutical-affairs-act"
+GMP = "tw-drug-gmp-regulations"
+DOWN = SourceUnavailable("連線失敗（ConnectTimeout）：https://example.test")
 
 
 class FakeHttp:
@@ -230,3 +239,88 @@ def add_tw_gmp(http: FakeHttp) -> None:
                  articles=GMP_ARTICLES, histories="")
     http.add("LawAll.aspx?pcode=L0030073", tw_page(102, 7, 30))
     http.add("api/Ch/Order/JSON", tw_bulk_zip([OTHER_LAW, law]))
+
+
+# ── 快照、把關、通知的測試共用：一個同步好的資料庫、假的時鐘、照排程的步驟跑一天 ──────
+
+
+@pytest.fixture
+def small_scope(monkeypatch: pytest.MonkeyPatch) -> None:
+    """測試時把 21 CFR 的預設同步範圍縮成 Part 210 與 Part 11（有真實樣本的兩個）。"""
+    source = registry.SOURCES[US]
+    monkeypatch.setitem(registry.SOURCES, US, dataclasses.replace(source, sync_scopes=("210", "11")))
+
+
+@pytest.fixture
+def clock(monkeypatch: pytest.MonkeyPatch) -> list[datetime]:
+    """假的時鐘：資料庫每記一筆就往前走一秒，讓每筆紀錄的時間都不同而且可預期。"""
+    now = [datetime(2026, 12, 1, 21, 23, 0, tzinfo=timezone.utc)]
+
+    def tick() -> str:
+        now[0] += timedelta(seconds=1)
+        return now[0].isoformat(timespec="seconds")
+
+    monkeypatch.setattr(store_module, "now_utc", tick)
+    return now
+
+
+def all_sources(http: FakeHttp) -> None:
+    add_ecfr_part(http, "210")
+    add_ecfr_part(http, "11")
+    add_tw_act(http)
+    add_tw_gmp(http)
+
+
+def synced(tmp_path: Path, name: str = "first.db") -> tuple[Store, RegulationService, FakeHttp]:
+    """一個已經同步過全部法源的資料庫（要搭配 small_scope）。"""
+    http = FakeHttp()
+    all_sources(http)
+    store = Store(tmp_path / name)
+    service = RegulationService(store, http)  # type: ignore[arg-type]
+    assert service.sync_source()["status"] == "ok"
+    return store, service, http
+
+
+def revise_210_1(http: FakeHttp) -> None:
+    """模擬來源改版（修訂內容是測試用的虛構資料）：210.1 有新版本，Title 21 的最後修訂日也跟著變。"""
+    versions = json.loads(fixture_bytes("ecfr_versions_part_210.json"))["content_versions"]
+    versions.append(ecfr_version("210.1", "2026-11-19"))
+    http.add("versions/title-21.json?part=210&", ecfr_versions(versions))
+    http.add("title-21.xml?part=210",
+             fixture_bytes("ecfr_part_210.xml").replace(b"minimum current good", b"minimum CURRENT good"))
+    http.add("titles.json", ecfr_titles(amended="2026-11-19"))
+
+
+def run_day(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, clock: list[datetime], number: int,
+            http: FakeHttp, sync_options: tuple[str, ...] = ()) -> tuple[list[int], str, str]:
+    """照 workflow 的步驟跑一天：全新的資料庫 → 載入快照 → 同步 → 寫回快照。
+
+    和排程一樣，前一步失敗就不做後面的步驟。回傳（各步驟的結束碼, 提交訊息, 執行摘要）。
+    這一天的同步結果與變更清單寫在 tmp_path 底下的 sync-result.json 與 changes.json（沒跑到的就不存在）。
+    """
+    from pharma_reg_mcp import cli
+
+    clock[0] = datetime(2026, 12, number, 21, 23, 0, tzinfo=timezone.utc)
+    monkeypatch.setenv("PHARMA_REG_MCP_HOME", str(tmp_path / f"runner-day-{number}"))
+    monkeypatch.setattr(cli, "HttpClient", lambda: http)
+    data, summary, message = tmp_path / "data", tmp_path / f"summary-{number}.md", tmp_path / "message.txt"
+    result_file, changes_file = tmp_path / "sync-result.json", tmp_path / "changes.json"
+    for leftover in (message, result_file, changes_file):
+        leftover.unlink(missing_ok=True)
+    steps = []
+    if any(data.rglob("*.json")):
+        steps.append(["--import", str(data), "--summary", str(summary)])
+    steps.append(["--tolerate-unavailable", "--result-file", str(result_file), "--summary", str(summary),
+                  *sync_options])
+    steps.append(["--export", str(data), "--summary", str(summary), "--message-file", str(message),
+                  "--changes-file", str(changes_file)])
+    codes = []
+    for arguments in steps:
+        codes.append(cli.main(arguments))
+        if codes[-1] != 0:
+            break
+    return (
+        codes,
+        message.read_text(encoding="utf-8") if message.exists() else "",
+        summary.read_text(encoding="utf-8") if summary.exists() else "",
+    )
