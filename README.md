@@ -4,7 +4,7 @@
 
 讓 AI 助理查得到**官方、最新、帶出處**的製藥法規，不靠記憶回答。
 
-<sub>v0.1 原型 · Python 3.10+ · MCP（Model Context Protocol）</sub>
+<sub>v0.2 原型 · Python 3.10+ · MCP（Model Context Protocol）</sub>
 
 ![設計思路：設計法規比對 Agent 時問自己的七個問題，以及每個問題對應的設計決定](docs/design-thinking.png)
 
@@ -18,24 +18,34 @@
 2. **人工逐條比對又慢又容易漏。** 一份文件常常要對照好幾國的法規。
 3. **直接問 AI，可能拿到過期或根本不存在的條文。** 模型的記憶停在訓練當時，而且會把條號說得很像真的。
 
-完整的解法是一隻「法規比對 Agent」（見上圖與下方的系統設計圖）。**v0.1 先解決最底層的一段：讓 AI 查得到、有版本、有出處。**
+完整的解法是一隻「法規比對 Agent」（見上圖與下方的系統設計圖）。**目前的版本（v0.2）做好的是底層這幾段：**
 
 - **查得到**：條文由固定程式向官方 API 取得，不是模型背出來的。
-- **有版本**：每個抓到的版本都留在本機，只新增、不覆蓋；美國法規可以指定日期回查當時的條文。
+- **有版本**：法規整批抓進本機資料庫，每一條都記下是哪一版；只新增、不覆蓋。美國法規可以指定日期回查當時的條文。
 - **有出處**：每一筆回傳都帶條號、版本日期、來源網址、擷取時間。
+- **範圍不靠猜**：文件要送哪個主管機關，就取出那個機關對應的法規，再從**完整的條文目錄**挑比對範圍，而不是用關鍵字碰運氣。
+- **引述可核對**：報告裡每一段條文引述，都能用程式逐字核對是不是官方原文。
+
+文件的解讀與判定，由 AI 助理依一份固定的[比對程序](docs/comparison-procedure.md)進行，再由人確認。這個專案的程式本身不做解讀，也不使用任何語言模型。
 
 ---
 
 ## 它能做什麼
 
-接上之後，Claude 會多出四個工具：
+接上之後，Claude 會多出八個工具：
 
 | 工具 | 做什麼 | 可以這樣問 Claude |
 |------|--------|------------------|
-| `list_sources` | 列出已收錄的法規，以及各自最後檢查、最後變更的時間 | 「法規查詢工具收了哪些法規？上次確認是什麼時候？」 |
+| `list_sources` | 列出已收錄的法規與各自的主管機關；可依機關篩選，回答「這個機關對應哪些法規」 | 「這份文件要送 FDA，該比對哪些法規？」 |
+| `sync_source` | 把法規整批抓進本機資料庫，記下每一條是哪一版，並回報這次新增或變更了哪些條 | 「把法規庫更新到最新，告訴我這次有哪些條文變了。」 |
+| `list_clauses` | 列出某個範圍的完整條文目錄：條號、標題、版本日期 | 「列出 21 CFR Part 211 的全部條文。」 |
 | `check_updates` | 即時向官方來源查：某部法規自某日起有哪些條文改版 | 「21 CFR Part 211 從 2025 年到現在改了哪些條？」 |
 | `get_clause` | 取得某一條的原文，可指定日期回查當時的版本 | 「21 CFR 211.52 在 2025 年 4 月 1 日的條文是什麼？和現在差在哪？」 |
 | `search_clauses` | 用關鍵字找出可能相關的條文 | 「藥物優良製造準則有哪些條文提到確效？」 |
+| `verify_quote` | 用程式核對一段引述是不是逐字出現在官方原文裡 | 「幫我核對這句話是不是 21 CFR 211.22 的原文。」 |
+| `get_comparison_procedure` | 取得「文件與法規的比對程序」，讓 Claude 照著一步一步比對 | 「請依比對程序，比對這份 SOP。」 |
+
+比對程序也提供成一個 MCP prompt：在 Claude Code 裡輸入 `/mcp__pharma-reg__compare_document`。
 
 <details>
 <summary>參數與回傳狀態一覽</summary>
@@ -44,17 +54,21 @@
 
 | 工具 | 參數 | 說明 |
 |------|------|------|
-| `check_updates` | `source_id` | 法源代號：`us-21cfr`、`tw-pharmaceutical-affairs-act`、`tw-drug-gmp-regulations` |
-| | `since` | 起始日期 `YYYY-MM-DD` |
-| | `scope`（選填） | 21 CFR 可填 Part 編號（如 `211`）縮小範圍 |
-| | `max_items`（選填） | 最多列出幾筆，預設 50 |
-| `get_clause` | `source_id` | 同上 |
-| | `clause_id` | 條號。21 CFR 寫 `211.22`；台灣法規寫 `57` 或 `6-1`（第 6 條之 1） |
+| `list_sources` | `authority`（選填） | 只列出這個主管機關或管轄地的法源，例如 `FDA`、`TFDA`、`美國`、`台灣` |
+| `sync_source` | `source_id`（選填） | 只同步這個法源；不填就同步全部 |
+| | `scope`（選填） | 21 CFR 可填 Part 編號（如 `314`）只同步那個 Part |
+| `list_clauses` | `source_id` | 法源代號：`us-21cfr`、`tw-pharmaceutical-affairs-act`、`tw-drug-gmp-regulations` |
+| | `scope`（選填） | 21 CFR 填 Part 編號（如 `211`）；不填就列出預設收錄的各 Part |
+| `check_updates` | `source_id`、`since` | 法源代號；起始日期 `YYYY-MM-DD` |
+| | `scope`、`max_items`（選填） | 21 CFR 可填 Part 編號；最多列出幾筆，預設 50 |
+| `get_clause` | `source_id`、`clause_id` | 條號：21 CFR 寫 `211.22`；台灣法規寫 `57` 或 `6-1`（第 6 條之 1） |
 | | `as_of`（選填） | `YYYY-MM-DD`，回查這一天當時有效的版本；不填就是最新版 |
 | `search_clauses` | `query` | 關鍵字。21 CFR 用英文；台灣法規用中文，多個詞以空白分隔 |
 | | `source_id`（選填） | 只搜尋某個法源；不填就全部搜尋 |
-| | `scope`（選填） | 21 CFR 可填 Part 編號 |
+| | `scope`（選填） | 21 CFR：Part 編號只搜該 Part；`title` 搜尋整個 Title 21；不填則搜尋預設收錄的各 Part |
 | | `limit`（選填） | 每個法源最多回傳幾筆，預設 10 |
+| `verify_quote` | `source_id`、`clause_id`、`quote` | 要核對的引述。節錄時用刪節號（…）標出省略處，每一段分開核對 |
+| | `as_of`（選填） | 核對這一天當時有效的版本 |
 
 **回傳的 `status`**
 
@@ -66,7 +80,9 @@
 | `outdated` | 來源已有新版，但還拿不到新版條文；附的是舊版 | 有，附警告 |
 | `source_unavailable` | 連不上來源，本機也沒有資料 | **沒有** |
 | `invalid_input` | 參數寫法有問題（例如日期格式不對） | 沒有 |
-| `partial` | （僅搜尋）部分法源成功、部分失敗 | 視情況 |
+| `partial` | 部分成功、部分失敗（搜尋多個法源，或同步多個範圍時） | 視情況 |
+
+`search_clauses` 的回傳另有 `search_mode`：`local_database` 是在本機資料庫裡比對關鍵字，`ecfr_search_api` 是 eCFR 的線上搜尋。
 
 </details>
 
@@ -88,17 +104,24 @@
   "citation": "21 CFR 211.52",
   "heading": "§ 211.52 Washing and toilet facilities.",
   "text": "Adequate washing facilities shall be provided, including hot and cold water, soap or detergent, air driers or single-service towels, and clean toilet facilities easily accesible to working areas.",
+  "text_is_verbatim": true,
+  "text_note": "text 是 eCFR 原文逐字照錄，包含來源自己的拼字、標點與大小寫。看起來像錯字的地方也是來源的原樣，請不要更正，也不要因此懷疑工具抓錯。最後一行若是方括號的 Federal Register 引註，那是來源附的修訂沿革註記（與 amendment_history_note 相同），不是條文的要求。",
   "provenance": {
     "version_date": "2025-05-27",
+    "version_date_note": "version_date（2025-05-27）是 eCFR 版本紀錄裡這個版本的日期。eCFR 記錄這一條在這一天有異動，並於 2025-05-27 發布這一版，取代了先前的版本。",
+    "version_is_record_baseline": false,
+    "version_record_starts_on": "2016-12-31",
+    "amendment_history_note": null,
+    "amendment_history_explanation": "eCFR 沒有在這一條附修訂沿革註記。這不代表這一條從未修訂；所屬 Part 開頭的來源註記（Source）可能適用於這一條。",
     "as_of": "2026-11-20",
     "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-20/title-21.xml?part=211&section=211.52",
     "web_url": "https://www.ecfr.gov/on/2026-11-20/title-21/section-211.52",
-    "retrieved_at": "2026-11-24T16:05:43+08:00",
+    "retrieved_at": "2026-11-24T17:02:30+08:00",
     "checksum": "sha256:bf2ea8eb9cf542d1180bab219ca4d165256fb91b56982213438277e430953022"
   },
   "freshness": {
     "confirmed": true,
-    "checked_at": "2026-11-24T16:05:43+08:00",
+    "checked_at": "2026-11-24T17:02:30+08:00",
     "note": "已向 eCFR 確認，這是 2026-11-20 當時有效的版本（eCFR 資料更新至 2026-11-20）。"
   },
   "warnings": []
@@ -107,8 +130,13 @@
 
 | 欄位 | 意思 |
 |------|------|
-| `text` | 條文原文，逐字照錄 |
-| `provenance.version_date` | 這個版本的日期 |
+| `text` | 條文原文，逐字照錄，包含來源自己的拼字與標點 |
+| `text_is_verbatim`、`text_note` | 明講 `text` 是照錄來源：看起來像錯字的地方也是來源的原樣，不要更正，也不要因此懷疑工具 |
+| `provenance.version_date` | 版本紀錄裡這個版本的日期。**它不一定是條文的修訂日**，意思請看下一欄 |
+| `provenance.version_date_note` | 用白話說明這個版本日期代表什麼（依來源的版本紀錄判斷） |
+| `provenance.version_is_record_baseline` | 這一版是不是 eCFR 版本紀錄的「起算版本」。是的話，版本日期只代表自那時起內容沒變 |
+| `provenance.version_record_starts_on` | eCFR 版本紀錄從哪一期開始（程式向來源查證得出，不是寫死的） |
+| `provenance.amendment_history_note` | 來源附在條文最後的修訂沿革註記，原文照錄；來源沒附就是空值，並在 `amendment_history_explanation` 說明 |
 | `provenance.as_of` | 這次查的是「哪一天當時有效」的版本 |
 | `provenance.source_url` | 程式實際抓資料的網址，任何人都能重抓驗證 |
 | `provenance.web_url` | 人可以直接打開核對的官方網頁 |
@@ -125,16 +153,23 @@
   "text": "Adequate washing facilities shall be provided, including hot and cold water, soap or detergent, air driers or single-service towels, and clean toilet facilities easily accessible to working areas.",
   "provenance": {
     "version_date": "2016-11-29",
+    "version_date_note": "version_date（2016-11-29）是 eCFR 版本紀錄裡這個版本的日期。eCFR 的版本紀錄從 2016-12-31 發布的那一期開始，這一版就是當時的內容，到查詢基準日（2025-04-01）為止沒有變過。所以這個日期只代表「eCFR 有版本紀錄以來內容沒變」，不代表這一條是在 2016-11-29 修訂的；更早的修訂沿革請看 amendment_history_note。",
+    "version_is_record_baseline": true,
+    "version_record_starts_on": "2016-12-31",
+    "amendment_history_note": null,
+    "amendment_history_explanation": "eCFR 沒有在這一條附修訂沿革註記。這不代表這一條從未修訂；所屬 Part 開頭的來源註記（Source）可能適用於這一條。",
     "as_of": "2025-04-01",
     "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2025-04-01/title-21.xml?part=211&section=211.52",
     "web_url": "https://www.ecfr.gov/on/2025-04-01/title-21/section-211.52",
-    "retrieved_at": "2026-11-24T16:05:48+08:00",
+    "retrieved_at": "2026-11-24T17:02:31+08:00",
     "checksum": "sha256:4c56cf333802f22e73cbb7697ae1ca08e08a91a0b296455959b9c083d45821ba"
   }
 }
 ```
 
-兩個版本只差一個字：2016-11-29 版寫 `accessible`，2025-05-27 版寫 `accesible`（少一個 s）。版本日期和內容指紋都不同——程式照錄來源的原文，不會自作主張「修正」拼字。
+兩個版本只差一個字：2025-04-01 當時的條文寫 `accessible`，現行條文（eCFR 記錄 2025-05-27 有異動）寫 `accesible`，少一個 s。程式照錄來源的原文，不會自作主張「修正」拼字。
+
+**注意舊版的 `version_date` 是 2016-11-29，但這不代表這一條在 2016 年修訂過。** `version_date_note` 說得很清楚：eCFR 的版本紀錄從 2016-12-31 那一期開始，2016-11-29 只是那一期的版本日期，意思是「自有版本紀錄以來內容沒變」。條文真正的修訂沿革要看 `amendment_history_note`——例如 21 CFR 211.67 回傳的是 `[43 FR 45077, Sept. 29, 1978, as amended at 73 FR 51931, Sept. 8, 2008]`，最後一次修訂在 2008 年；211.52 這一條來源沒有附註記，所以是空值。
 
 ### 範例 3｜台灣法規，連同生效註記
 
@@ -148,17 +183,22 @@
   "citation": "藥事法 第 6-1 條",
   "heading": "第 一 章 總則",
   "text": "經中央衛生主管機關公告類別之藥品，其販賣業者或製造業者，應依其產業模式建立藥品來源及流向之追溯或追蹤系統。\n中央衛生主管機關應建立前項追溯或追蹤申報系統；前項業者應以電子方式申報之，其電子申報方式，由中央衛生主管機關定之。\n前項追溯或追蹤系統之建立、應記錄之事項、查核及其他應遵行事項之辦法，由中央衛生主管機關定之。",
+  "text_is_verbatim": true,
+  "text_note": "text 是全國法規資料庫原文逐字照錄，包含來源自己的用字與標點，請不要更正，也不要因此懷疑工具抓錯。",
   "provenance": {
     "version_date": "2026-03-04",
+    "version_date_note": "version_date（2026-03-04）是這部法規最近一次修正的日期（官方資料的「法規異動日期」）。它是整部法規的版本日期，不代表這一條在那一天有修正。",
+    "amendment_history_note": null,
+    "amendment_history_explanation": "全國法規資料庫的開放資料沒有逐條的修訂沿革；整部法規最近一次修了哪些條，請用 check_updates 看官方沿革原文（amendment_note）。",
     "as_of": "2026-11-24",
     "source_url": "https://law.moj.gov.tw/api/Ch/Law/JSON",
     "web_url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0030001&flno=6-1",
-    "retrieved_at": "2026-11-24T16:05:52+08:00",
+    "retrieved_at": "2026-11-24T17:02:36+08:00",
     "checksum": "sha256:e652a7626651f32d23ea5a2eb1c34bba86b92b1b4aae5687de3c79508228af8d"
   },
   "freshness": {
     "confirmed": true,
-    "checked_at": "2026-11-24T16:05:52+08:00",
+    "checked_at": "2026-11-24T17:02:36+08:00",
     "note": "已向全國法規資料庫確認：官網修正日期 2026-03-04，這是目前適用的版本（版本日期 2026-03-04）。"
   },
   "warnings": [
@@ -170,20 +210,59 @@
 
 `law_effective_note` 是官方資料裡的原文註記：有些條文已經公布、但還沒生效。這種資訊會原封不動帶出來，不會被略過。
 
+### 範例 4｜核對引述：擋下被「更正」過的拼字
+
+`verify_quote(source_id="us-21cfr", clause_id="211.52", quote="clean toilet facilities easily accessible to working areas")`
+
+```json
+{
+  "status": "ok",
+  "verified": false,
+  "source_id": "us-21cfr",
+  "clause_id": "211.52",
+  "citation": "21 CFR 211.52",
+  "fragments": [
+    {
+      "text": "clean toilet facilities easily accessible to working areas",
+      "found": false,
+      "matched_prefix": "clean toilet facilities easily acces",
+      "problem": "前 36 個字元與原文一致，從「sible to working areas」開始對不上。"
+    }
+  ],
+  "comparison": "逐字比對、區分大小寫；只把連續的空白（含換行）視為一個空白。引述最外層的引號會去掉；引述中的刪節號（… 或 ...）視為分段，每一段都必須依序出現在原文裡。",
+  "clause_status": "ok",
+  "provenance": {
+    "version_date": "2025-05-27",
+    "as_of": "2026-11-20",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-20/title-21.xml?part=211",
+    "web_url": "https://www.ecfr.gov/on/2026-11-20/title-21/section-211.52",
+    "retrieved_at": "2026-11-24T17:25:36+08:00",
+    "checksum": "sha256:bf2ea8eb9cf542d1180bab219ca4d165256fb91b56982213438277e430953022"
+  },
+  "warnings": [],
+  "message": "核對不通過：引述和 21 CFR 211.52 的官方原文不一致，請不要採用這段引述。請改用 get_clause 回傳的 text 重新引述。"
+}
+```
+
+這段引述把 `accesible`「更正」成了正確的拼法 `accessible`，結果核對不通過：`fragments` 指出前 36 個字元一致，從 `sible to working areas` 開始對不上——因為官方原文就是寫 `accesible`。照原文的拼法再核對一次，`verified` 就是 `true`。核對由固定程式逐字比對，只把連續的空白視為一個空白，其他一律不放寬。
+
 ---
 
 ## 目前收錄的法規
 
-| 法源 | 官方來源 | 能否回查歷史版本 |
-|------|---------|-----------------|
-| 美國聯邦法規 21 CFR（Title 21: Food and Drugs） | [eCFR 官方 API](https://www.ecfr.gov/developers/documentation/api/v1) | **可以。** 指定任一天，取得當時有效的條文 |
-| 台灣《藥事法》 | [全國法規資料庫 OpenAPI](https://law.moj.gov.tw/api/swagger/docs/v1) | **官方 API 只有現行版。** 本工具從第一次抓取起保留每個版本，之前的版本查不到 |
-| 台灣《藥物優良製造準則》 | 同上 | 同上 |
+| 法源 | 主管機關 | 官方來源 | 能否回查歷史版本 |
+|------|----------|---------|-----------------|
+| 美國聯邦法規 21 CFR（Title 21: Food and Drugs） | 美國 FDA | [eCFR 官方 API](https://www.ecfr.gov/developers/documentation/api/v1) | **可以。** 指定任一天，取得當時有效的條文 |
+| 台灣《藥事法》 | 台灣 TFDA | [全國法規資料庫 OpenAPI](https://law.moj.gov.tw/api/swagger/docs/v1) | **官方 API 只有現行版。** 本工具從第一次抓取起保留每個版本，之前的版本查不到 |
+| 台灣《藥物優良製造準則》 | 台灣 TFDA | 同上 | 同上 |
 
 幾點老實說明：
 
+- **21 CFR 整批同步的預設範圍是 Part 11、210、211。** 其他 Part 可以指定編號當場同步（例如 `list_clauses` 帶 `scope="314"`）。
+- **台灣西藥的具體 GMP 要求不在收錄範圍內。** 《藥物優良製造準則》第 3 條把西藥的要求指向主管機關參照 PIC/S 訂定的規範，那份規範還沒有收錄，所以無法比對。
+- **沒有登錄的主管機關就是無法比對。** 例如查 EMA 會得到空的結果與明確的說明，不會拿別的機關的法規代替。
 - **台灣法規回查更早的日期會得到 `not_found`**，不會拿現行版充數。
-- **台灣的官方開放資料會比官網慢幾天。** 程式會對照官網上的「修正日期」；若官網已改版而開放資料還沒跟上，回傳會標示 `outdated`，說明手上的條文可能不是最新。
+- **台灣的官方開放資料會比官網慢幾天。** 程式會對照官網上的「修正日期」；若官網已改版而開放資料還沒跟上，回傳會標示 `outdated`。
 - **21 CFR 以整條（section）為單位**，還不支援附錄與單獨取某一款；條文裡的表格會轉成純文字。
 - **eCFR 是持續更新的線上版本，不是 CFR 的法定正式版。**
 - **台灣法規目前只收中文版。**
@@ -203,15 +282,23 @@ cd pharma-regulatory
 uv sync
 ```
 
-**2. 確認能跑**
+**2. 把法規抓進本機資料庫**
+
+```bash
+uv run pharma-reg-sync
+```
+
+這會把登錄範圍內的全部條文連同版本資訊存進本機資料庫，並印出這次新增或變更了哪些條。之後隨時可以再執行一次來更新；資料庫只新增、不覆蓋。（不先執行也可以，工具在第一次用到時會自動同步，只是第一次會比較慢。）
+
+**3. 確認能跑**
 
 ```bash
 uv run python scripts/smoke_test.py
 ```
 
-這會實際連上兩個官方來源、把四個工具都呼叫一遍，約 30–60 秒。平常不需要自己啟動 server——接到 Claude 之後，Claude 會在需要時自動啟動它（想手動啟動可以執行 `uv run pharma-reg-mcp`）。
+這會實際連上兩個官方來源、把八個工具都呼叫一遍，約 1 分鐘。平常不需要自己啟動 server——接到 Claude 之後，Claude 會在需要時自動啟動它（想手動啟動可以執行 `uv run pharma-reg-mcp`）。
 
-**3. 接到 Claude**
+**4. 接到 Claude**
 
 把 `/path/to/pharma-regulatory` 換成專案資料夾的完整路徑（在專案資料夾裡執行 `pwd` 可以看到）：
 
@@ -243,7 +330,9 @@ claude mcp remove --scope user pharma-reg
 
 </details>
 
-**4. 問第一個問題**
+也可以不註冊，直接在專案資料夾裡開 Claude Code：專案附了 `.mcp.json`，Claude Code 會先問你要不要啟用裡面的 `pharma-reg`。同一個資料夾裡的 `CLAUDE.md` 會告訴 Claude：在這個專案裡，法規條文只能透過本專案的工具取得。
+
+**5. 問第一個問題**
 
 開一個新對話，試試：
 
@@ -251,16 +340,86 @@ claude mcp remove --scope user pharma-reg
 
 ---
 
+## 只用這個專案測試比對
+
+你的 Claude 可能還裝了其他和法規有關的技能或工具。想確定比對結果**只來自這個專案**，可以開一個隔離的對話來測。專案裡附了一份虛構的 SOP 和對照表，可以直接拿來試。
+
+**1. 開一個只載入本專案的對話**
+
+```bash
+bash scripts/isolated-session.sh
+```
+
+這個對話裡只有 9 個工具：本專案的 8 個，加上一個用來讀檔的內建工具 `Read`。你個人設定裡的技能、外掛、其他 MCP server 和各層資料夾的說明檔（CLAUDE.md）都不會載入，也沒有網路搜尋。
+
+<details>
+<summary>腳本實際執行的指令，以及它是怎麼驗證的</summary>
+
+```bash
+claude --strict-mcp-config --mcp-config '{"mcpServers":{"pharma-reg":{"command":"uv","args":["run","pharma-reg-mcp"]}}}' --setting-sources "" --disable-slash-commands --tools Read --allowedTools mcp__pharma-reg
+```
+
+要在專案資料夾裡執行（腳本會自己切換過去）。
+
+| 選項 | 作用 |
+|------|------|
+| `--strict-mcp-config --mcp-config '…'` | 只使用這裡指定的 MCP server，忽略其他所有 MCP 設定 |
+| `--setting-sources ""` | 不載入使用者、專案、本機任何一層的設定與 CLAUDE.md |
+| `--disable-slash-commands` | 停用技能與自訂指令（本專案的 MCP prompt 仍然可用） |
+| `--tools Read` | 內建工具只留 `Read` |
+| `--allowedTools mcp__pharma-reg` | 本專案的工具不必逐一按允許 |
+
+這組選項是用 Claude Code 2.1 的非互動模式（`claude -p`）實測出來的：啟動時回報的清單顯示工具只有上述 9 個、技能 0 個、MCP server 只有 `pharma-reg`，而且模型能成功呼叫本專案的工具。互動模式用的是同一組選項。實測時也確認了兩件事：`--safe-mode` 會連這裡指定的 MCP server 一起停用，所以不能用；`--setting-sources project` 會把上層資料夾的 CLAUDE.md 讀進來，所以要用空字串。
+
+</details>
+
+**2. 請它比對範例文件**
+
+在對話裡輸入 `/mcp__pharma-reg__compare_document`，再告訴它要比對哪一份文件：
+
+> 請比對 examples/sample-sop/SOP-MF-014_設備清潔與人員衛生管理作業程序.md
+
+如果你的用戶端沒有這個指令，直接這樣說也可以：
+
+> 請先呼叫 get_comparison_procedure，再依程序比對 examples/sample-sop/SOP-MF-014_設備清潔與人員衛生管理作業程序.md
+
+**3. 看它有沒有照程序做**
+
+照[比對程序](docs/comparison-procedure.md)，它應該依序做這些事：
+
+1. 讀文件，判斷要送哪個主管機關，並引出文件原句當依據。這份範例應該判斷出美國 FDA 與台灣 TFDA。
+2. 用 `list_sources` 取得各機關對應的法規，再用 `list_clauses` 從完整目錄提議比對範圍，連同排除了哪些條文與理由。
+3. **停下來請你確認範圍。** 你確認或修改後它才繼續。
+4. 逐條取得原文，以「一個要求一筆」做五種判定：符合、不符合、部分符合、文件未提及、不適用。
+5. 每一段引述都用 `verify_quote` 核對，最後依固定格式輸出：結論、逐項結果、這次比對的限制。
+
+**4. 對答案**
+
+把結果和 [examples/answer-key/](examples/answer-key/) 裡的對照表比一比，裡面列了預期的判定和評分標準。**不要把對照表交給負責比對的 AI**，否則等於先給了答案。對照表裡的英文引述可以用這個指令重新核對：
+
+```bash
+uv run python scripts/verify_examples.py
+```
+
+幾點老實說明：
+
+- **「停下來請人確認範圍」目前是軟性關卡。** 它寫在比對程序裡，由 AI 助理遵守；程式本身不會擋。程式層的硬關卡還在規劃中。
+- **隔離的對話不會讀專案的 `CLAUDE.md`。** 它刻意不載入任何一層的設定，避免上層資料夾的說明檔混進來；「條文只能來自本專案」這條規則，在這裡是靠 server 的使用規則、工具說明與比對程序傳達的。`CLAUDE.md` 是給平常直接在專案資料夾裡開的對話用的。
+- **判定是 AI 做的，不是這個專案的程式做的。** 程式負責的是提供原文、版本、目錄，以及核對引述。同一份文件每次比對的結果可能略有不同，所以才需要對照表與人的確認。
+- 範例 SOP 是虛構的，公司名稱與內容皆為杜撰。
+
+---
+
 ## 運作方式
 
 ![法規比對 AI Agent 系統設計：文件比對流程、法規知識庫、輸出形式與設計重點](docs/system-design.png)
 
-**這張圖畫的是完整設計；v0.1 只實作其中「法規查詢」這一塊**——也就是圖中「法規 MCP」負責的查條文、查版本，以及「法規知識庫」的版本保存。文件上傳、比對、人工審核和報告輸出都還沒做。
+**這張圖畫的是完整設計；v0.2 實作的是其中由程式負責的幾塊**——圖中「法規 MCP」那一列的查條文、鎖定版本與核對引用，以及「法規知識庫」的同步與版本保存。圖中 AI 與人的步驟（提議範圍、審核範圍、逐條比對、說明與建議），目前由 AI 助理依比對程序進行；文件解析、程式層的審核閘門、每日排程與註解報告都還沒做。
 
-v0.1 的運作很單純：
+運作方式很單純：
 
-1. Claude 啟動這支程式，問它「你有哪些工具」，程式回覆四個工具的名稱、說明和參數。兩邊用標準輸入／輸出互傳訊息，程式就跑在你自己的電腦上，不必架網站。
-2. 你問法規問題時，Claude 讀工具說明，自己判斷要呼叫哪個工具、帶什麼參數。
+1. Claude 啟動這支程式，問它「你有哪些工具」，程式回覆八個工具的名稱、說明和參數。兩邊用標準輸入／輸出互傳訊息，程式就跑在你自己的電腦上，不必架網站。
+2. 你問法規問題或請它比對文件時，Claude 讀工具說明，自己判斷要呼叫哪個工具、帶什麼參數。
 3. 程式用固定規則向官方 API 取資料，存進本機的 SQLite，把原文和出處傳回去。
 4. Claude 根據拿到的原文回答，並附上條號、版本日期和網址。
 
@@ -270,11 +429,14 @@ AI 只決定「要不要查、查什麼」；「怎麼查、回什麼」全是�
 
 ## 設計原則
 
-- **抓法規用固定程式，不用 LLM。** 解析 XML、JSON、換算日期都是寫死的規則，程式碼裡沒有呼叫任何語言模型。
+- **抓法規用固定程式，不用 LLM。** 解析 XML、JSON、換算日期、核對引述都是寫死的規則，程式碼裡沒有呼叫任何語言模型。
 - **每筆回傳都帶出處。** 條號、版本日期、來源網址、擷取時間，外加一個內容指紋。
+- **原文逐字照錄。** 來源怎麼寫就怎麼給，包含來源自己的拼字；回傳會明講這一點，避免被當成工具出錯。
+- **版本日期不冒充修訂日。** 回傳會用白話說明版本日期的意思，並另外附上來源的修訂沿革註記。
 - **查不到就說查不到。** 此時回傳裡沒有任何條文內容，並明確提醒 AI 不要補答。實際的回傳訊息長這樣：
   > 查不到：2026-11-20 當時的 21 CFR 沒有 211.9999 這一條（No matching content found.）。請如實告知使用者，不要用模型自己的記憶補上條文內容。
 - **無法確認最新就明講。** 連不上來源時，就算拿本機存過的舊資料出來，也會標示 `unverified` 並附警告；本機也沒有資料時，直接回報無法提供。「連不上」不會被當成「沒有改版」。
+- **誰該判斷的事，就留給誰。** 文件要送哪個機關，由讀文件的 AI 判斷並引出依據，判斷不出來就問人；程式只回答「這個機關對應哪些法規」。
 
 另外，本機的版本紀錄**只能新增、不能修改或刪除**。這不是靠程式自律，而是資料庫本身設了鎖，任何修改或刪除指令都會被拒絕。
 
@@ -285,28 +447,40 @@ AI 只決定「要不要查、查什麼」；「怎麼查、回什麼」全是�
 ```
 pharma-regulatory/
 ├── src/pharma_reg_mcp/
-│   ├── server.py        MCP 外殼：把四個功能登記成 Claude 看得懂的工具
-│   ├── service.py       四個工具的核心邏輯，「誠實回報」的規則都在這裡
-│   ├── store.py         本機 SQLite：檢查紀錄＋條文版本（只能新增）
-│   ├── registry.py      已收錄的法源清單（要加法規從這裡加）
-│   ├── http.py          對外連線：分清楚「連不上」和「來源說沒有」
-│   ├── config.py        設定：資料存哪裡、最多等幾秒
+│   ├── server.py                MCP 外殼：把功能登記成 Claude 看得懂的工具與 prompt
+│   ├── service.py               查詢工具的核心邏輯，「誠實回報」的規則都在這裡
+│   ├── library.py               法規庫：整批同步、條文目錄、本機搜尋、引述核對
+│   ├── store.py                 本機 SQLite：檢查紀錄＋條文版本（只能新增）
+│   ├── registry.py              已收錄的法源清單，含主管機關與適用情境（要加法規從這裡加）
+│   ├── cli.py                   命令列的整批同步（pharma-reg-sync）
+│   ├── comparison_procedure.md  比對程序的全文（server 交給 Claude 的就是這一份）
+│   ├── http.py                  對外連線：分清楚「連不上」和「來源說沒有」
+│   ├── config.py                設定：資料存哪裡、最多等幾秒
 │   └── sources/
-│       ├── ecfr.py      美國 eCFR 的轉接頭（解析條文、版本清單、搜尋結果）
-│       └── twlaw.py     台灣全國法規資料庫的轉接頭（解析整包資料、官網修正日期）
-├── tests/               單元測試（不連網路）
+│       ├── ecfr.py              美國 eCFR 的轉接頭（條文、整個 Part、版本紀錄、搜尋）
+│       └── twlaw.py             台灣全國法規資料庫的轉接頭（整包資料、官網修正日期）
+├── tests/                       單元測試（不連網路）
 ├── scripts/
-│   └── smoke_test.py    端到端冒煙測試（透過 MCP 連真實來源）
-├── docs/                設計圖與一次冒煙測試的完整輸出
-├── LICENSE              MIT 授權條款
-└── pyproject.toml       專案設定與相依套件
+│   ├── smoke_test.py            端到端冒煙測試（透過 MCP 連真實來源）
+│   ├── isolated-session.sh      開一個只載入本專案的 Claude Code 對話
+│   └── verify_examples.py       核對範例對照表裡的引述是否與官方原文一致
+├── examples/
+│   ├── sample-sop/              一份虛構的 SOP，內含安排好的符合與不符合之處
+│   └── answer-key/              對照表：預期的判定與評分標準（不要交給負責比對的 AI）
+├── docs/                        設計圖、比對程序、一次冒煙測試的完整輸出
+├── .mcp.json                    專案層級的 MCP 設定：在這個資料夾開 Claude Code 時提供本專案的 server
+├── CLAUDE.md                    給在這個資料夾工作的 Claude 的說明：法規條文只能透過本專案的工具取得
+├── LICENSE                      MIT 授權條款
+└── pyproject.toml               專案設定與相依套件
 ```
 
 資料預設存在 `~/.pharma-reg-mcp/regulations.db`（單一個 SQLite 檔；可用環境變數 `PHARMA_REG_MCP_HOME` 改位置）。裡面有兩張表：`checks` 記每一次檢查，`clause_versions` 記每一個抓到的條文版本。想親眼看看：
 
 ```bash
-sqlite3 ~/.pharma-reg-mcp/regulations.db "SELECT citation, version_date, fetched_at FROM clause_versions LIMIT 10;"
+sqlite3 ~/.pharma-reg-mcp/regulations.db "SELECT citation, version_date, fetched_at FROM clause_versions WHERE substr(clause_id, 1, 1) != '_' LIMIT 10;"
 ```
+
+（條號以 `_` 開頭的是附屬紀錄，例如每一條的修訂沿革註記和每個 Part 的目錄。）
 
 ---
 
@@ -316,27 +490,35 @@ sqlite3 ~/.pharma-reg-mcp/regulations.db "SELECT citation, version_date, fetched
 uv run pytest
 ```
 
-**單元測試**（91 個，不連網路）：用一個假的官方網站，驗證各種情況下的行為——正常查詢、查不到、斷線、官方開放資料落後官網、法規改版後新舊版本並存、資料庫拒絕修改與刪除。
+**單元測試**（167 個，不連網路）：用一個假的官方網站，驗證各種情況下的行為——正常查詢、查不到、斷線、官方開放資料落後官網、法規改版後新舊版本並存、資料庫拒絕修改與刪除、整批同步只新增不覆蓋、主管機關的對應、引述逐字核對。
 
 ```bash
 uv run python scripts/smoke_test.py
 ```
 
-**端到端冒煙測試**（連真實來源）：像 Claude 一樣透過 MCP 啟動 server，實際呼叫四個工具，並打開資料庫確認紀錄有寫入。一次實際執行的完整輸出放在 [docs/smoke-test-output.txt](docs/smoke-test-output.txt)。
+**端到端冒煙測試**（連真實來源）：像 Claude 一樣透過 MCP 啟動 server，實際呼叫八個工具，並打開資料庫確認紀錄有寫入。一次實際執行的完整輸出放在 [docs/smoke-test-output.txt](docs/smoke-test-output.txt)。
+
+```bash
+uv run python scripts/verify_examples.py
+```
+
+**範例對照表的引述核對**（連真實來源）：確認對照表裡每一段英文引述都與官方原文逐字一致。
 
 ---
 
 ## 後續規劃
 
-以下全部是**規劃中**，尚未實作：
+每一項做到哪裡，照實寫：
 
-| 項目 | 內容 | 狀態 |
-|------|------|------|
-| 每日自動檢查 | 排程每天檢查各來源是否改版（v0.1 是被問到才查） | 規劃中 |
-| 更多法源 | 台灣其他藥事法規、歐盟 EU GMP、PIC/S、ICH 等，依各來源的授權條件逐一確認；補齊台灣法規的歷史版本 | 規劃中 |
-| 文件上傳與範圍確認閘門 | 上傳文件後由 AI 提議適用法規，必須經人確認範圍才能往下執行；關卡寫在程式裡 | 規劃中 |
-| 逐條比對與引用核對 | 鎖定法規版本後逐條比對，分五種判定（「不符合」與「文件未提及」分開）；AI 引用的條文由程式和原文逐字核對 | 規劃中 |
-| 註解報告 | 以註解的形式標在原文旁，不改動原始文件 | 規劃中 |
+| 項目 | 現況 | 還沒做的 |
+|------|------|---------|
+| 法規入庫與版本紀錄 | **已完成**：`sync_source` 與 `pharma-reg-sync` 整批同步，記下每一條的版本，回報新增與變更 | — |
+| 每日自動檢查 | **規劃中**。目前要自己執行同步指令（或自行排程） | 內建的每日排程與變更通知 |
+| 更多法源 | **規劃中** | 台灣其他藥事法規、歐盟 EU GMP、PIC/S、ICH 等，依各來源的授權條件逐一確認；補齊台灣法規的歷史版本 |
+| 判斷送審機構 | **部分完成**：程式能回答「這個機關對應哪些法規」；由 AI 依比對程序從文件判斷機關 | — |
+| 文件上傳與範圍確認閘門 | **部分完成**：範圍確認寫在比對程序裡，是由 AI 遵守的軟性關卡 | 程式層的硬關卡（範圍沒經人確認就拒絕比對）；文件上傳與解析 |
+| 逐條比對與引用核對 | **部分完成**：引用核對已由程式執行（`verify_quote`）；五種判定定義在比對程序裡，由 AI 執行 | 由程式鎖定比對所用的法規版本，並保存每一次比對的紀錄 |
+| 註解報告 | **規劃中** | 以註解的形式標在原文旁，不改動原始文件 |
 
 ---
 
