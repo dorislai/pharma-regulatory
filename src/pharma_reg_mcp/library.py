@@ -604,11 +604,7 @@ class LibraryMixin:
         self, source_id: str, clause_id: str, quote: str, as_of: str | None = None
     ) -> dict[str, Any]:
         """用程式核對：這段引述是不是逐字出現在指定條文的官方原文裡。"""
-        text = (quote or "").strip()
-        while len(text) >= 2 and text[0] in _QUOTE_MARKS and text[-1] in _QUOTE_MARKS:
-            text = text[1:-1].strip()  # 去掉包在最外面的引號
-        fragments = [_normalize_spaces(part) for part in _ELLIPSIS_RE.split(text)]
-        fragments = [fragment for fragment in fragments if fragment]
+        fragments = split_quote(quote)
         if not fragments:
             return {"status": "invalid_input", "verified": False, "message": "quote（引述）不可以是空的。"}
 
@@ -625,29 +621,7 @@ class LibraryMixin:
                 "message": f"無法核對，因為取不到這一條的原文。{clause.get('message', '')}",
             }
 
-        official = _normalize_spaces(f"{clause['heading']}\n{clause['text']}")
-        position = 0
-        checked = []
-        for fragment in fragments:
-            index = official.find(fragment, position)
-            if index >= 0:
-                checked.append({"text": fragment, "found": True})
-                position = index + len(fragment)
-                continue
-            anywhere = official.find(fragment)
-            item: dict[str, Any] = {"text": fragment, "found": False}
-            if anywhere >= 0:
-                item["problem"] = "這一段在原文裡有，但出現的順序和引述不同。"
-            else:
-                matched = _longest_matching_prefix(fragment, official)
-                item["matched_prefix"] = fragment[:matched]
-                item["problem"] = (
-                    f"前 {matched} 個字元與原文一致，從「{fragment[matched:matched + 40]}」開始對不上。"
-                    if matched >= 10
-                    else "原文裡找不到這一段。"
-                )
-            checked.append(item)
-        verified = all(item["found"] for item in checked)
+        verified, checked = match_quote(quote, f"{clause['heading']}\n{clause['text']}")
 
         warnings = list(clause.get("warnings", []))
         if verified and sum(len(f) for f in fragments) < 20:
@@ -662,10 +636,7 @@ class LibraryMixin:
             "clause_id": clause["clause_id"],
             "citation": clause["citation"],
             "fragments": checked,
-            "comparison": (
-                "逐字比對、區分大小寫；只把連續的空白（含換行）視為一個空白。"
-                "引述最外層的引號會去掉；引述中的刪節號（… 或 ...）視為分段，每一段都必須依序出現在原文裡。"
-            ),
+            "comparison": QUOTE_COMPARISON,
             "clause_status": clause["status"],
             "provenance": {
                 "version_date": provenance["version_date"],
@@ -805,6 +776,53 @@ class LibraryMixin:
             for row in self.store.snapshot(src.id, version_date)
             if not row["clause_id"].startswith("_")
         }
+
+
+QUOTE_COMPARISON = (
+    "逐字比對、區分大小寫；只把連續的空白（含換行）視為一個空白。"
+    "引述最外層的引號會去掉；引述中的刪節號（… 或 ...）視為分段，每一段都必須依序出現在原文裡。"
+)
+
+
+def split_quote(quote: str | None) -> list[str]:
+    """把一段引述整理成要核對的片段：去掉最外層的引號，在刪節號的地方分段，空白正規化。"""
+    text = (quote or "").strip()
+    while len(text) >= 2 and text[0] in _QUOTE_MARKS and text[-1] in _QUOTE_MARKS:
+        text = text[1:-1].strip()  # 去掉包在最外面的引號
+    fragments = [_normalize_spaces(part) for part in _ELLIPSIS_RE.split(text)]
+    return [fragment for fragment in fragments if fragment]
+
+
+def match_quote(quote: str | None, original: str) -> tuple[bool, list[dict[str, Any]]]:
+    """核對一段引述是不是逐字出現在原文裡。回傳（全部通過嗎, 每個片段的核對結果）。
+
+    固定規則的程式，不使用語言模型；規則見 QUOTE_COMPARISON。引述是空的時回傳（False, []）。
+    verify_quote 工具和不需對話的比對流程用的是同一個函式。
+    """
+    fragments = split_quote(quote)
+    official = _normalize_spaces(original)
+    position = 0
+    checked: list[dict[str, Any]] = []
+    for fragment in fragments:
+        index = official.find(fragment, position)
+        if index >= 0:
+            checked.append({"text": fragment, "found": True})
+            position = index + len(fragment)
+            continue
+        anywhere = official.find(fragment)
+        item: dict[str, Any] = {"text": fragment, "found": False}
+        if anywhere >= 0:
+            item["problem"] = "這一段在原文裡有，但出現的順序和引述不同。"
+        else:
+            matched = _longest_matching_prefix(fragment, official)
+            item["matched_prefix"] = fragment[:matched]
+            item["problem"] = (
+                f"前 {matched} 個字元與原文一致，從「{fragment[matched:matched + 40]}」開始對不上。"
+                if matched >= 10
+                else "原文裡找不到這一段。"
+            )
+        checked.append(item)
+    return bool(checked) and all(item["found"] for item in checked), checked
 
 
 def _longest_matching_prefix(fragment: str, official: str) -> int:
