@@ -16,8 +16,10 @@ import pharma_reg_mcp.service as service_module
 from conftest import (
     ACT_ARTICLES,
     FakeHttp,
+    RECORD_START_CHECK,
     VERSIONS_211_52,
     add_ecfr_211_52,
+    add_ecfr_211_67,
     add_tw_act,
     ecfr_titles,
     ecfr_version,
@@ -185,6 +187,140 @@ def test_ecfr_paragraph_reference_returns_whole_section_with_a_note(
     result = service.get_clause(US, "211.52(a)")
     assert result["clause_id"] == "211.52"
     assert any("以整條為單位" in w for w in result["warnings"])
+
+
+# ══ get_clause：版本日期的意思、修訂沿革註記、逐字照錄 ═════════════
+
+
+def test_version_date_of_the_baseline_version_is_not_presented_as_an_amendment_date(
+    service: RegulationService, http: FakeHttp
+):
+    """2016-11-29 是 eCFR 版本紀錄的起點，不是 211.67 的修訂日（它最後一次修訂是 2008 年）。"""
+    add_ecfr_211_67(http)
+    provenance = service.get_clause(US, "211.67")["provenance"]
+    assert provenance["version_date"] == "2016-11-29"
+    assert provenance["version_is_record_baseline"] is True
+    assert provenance["version_record_starts_on"] == "2016-12-31"  # 由來源資料查證得出
+    note = provenance["version_date_note"]
+    assert "eCFR 的版本紀錄從 2016-12-31 發布的那一期開始" in note
+    assert "不代表這一條是在 2016-11-29 修訂的" in note
+    # 真正的修訂沿革在來源附的註記裡，原文照錄
+    assert provenance["amendment_history_note"] == (
+        "[43 FR 45077, Sept. 29, 1978, as amended at 73 FR 51931, Sept. 8, 2008]"
+    )
+
+
+def test_version_date_of_a_later_version_is_described_as_a_change(
+    service: RegulationService, http: FakeHttp
+):
+    add_ecfr_211_52(http)
+    current = service.get_clause(US, "211.52")["provenance"]
+    assert current["version_date"] == "2025-05-27"
+    assert current["version_is_record_baseline"] is False
+    assert current["version_record_starts_on"] == "2016-12-31"
+    assert "於 2025-05-27 發布這一版，取代了先前的版本" in current["version_date_note"]
+
+    past = service.get_clause(US, "211.52", as_of="2025-04-01")["provenance"]
+    assert past["version_date"] == "2016-11-29"
+    assert past["version_is_record_baseline"] is True
+    assert "到查詢基準日（2025-04-01）為止沒有變過" in past["version_date_note"]
+
+
+def test_record_start_is_checked_with_the_source_once_and_then_reused(
+    service: RegulationService, http: FakeHttp
+):
+    add_ecfr_211_67(http)
+    service.get_clause(US, "211.67")
+    service.get_clause(US, "211.67")
+    assert sum(RECORD_START_CHECK in url for url in http.calls) == 1
+
+
+def test_clause_first_recorded_after_the_record_start_is_not_called_a_baseline(
+    service: RegulationService, http: FakeHttp
+):
+    """版本紀錄開始之後才出現的條文：它最早的版本日期就是它出現的日期。"""
+    http.add("titles.json", ecfr_titles())
+    http.add("versions/title-21.json", ecfr_versions([ecfr_version("211.52", "2020-05-01")]))
+    http.add("full/", fixture_bytes("ecfr_211_52_current.xml"))
+    # 查證時，來源回覆「2020-05-01 之前已有別的紀錄」→ 2020-05-01 不是起算日
+    http.add("issue_date[lte]=2020-04-30", ecfr_versions([ecfr_version("1.1", "2016-12-29", "2016-12-31")]))
+    provenance = service.get_clause(US, "211.52")["provenance"]
+    assert provenance["version_is_record_baseline"] is False
+    assert "在版本紀錄開始之後才出現" in provenance["version_date_note"]
+    assert "不代表" not in provenance["version_date_note"]
+
+
+def test_text_is_still_returned_when_the_record_start_cannot_be_checked(
+    service: RegulationService, http: FakeHttp
+):
+    add_ecfr_211_67(http)
+    http.add(RECORD_START_CHECK, DOWN)
+    result = service.get_clause(US, "211.67")
+    assert result["status"] == "ok"  # 查不到起算日，不影響已經取得的原文
+    assert result["provenance"]["version_is_record_baseline"] is None
+    assert "不能單憑這個日期判斷" in result["provenance"]["version_date_note"]
+
+
+def test_missing_amendment_note_is_an_explicit_empty_value_with_an_explanation(
+    service: RegulationService, http: FakeHttp
+):
+    add_ecfr_211_52(http)
+    provenance = service.get_clause(US, "211.52")["provenance"]
+    assert "amendment_history_note" in provenance
+    assert provenance["amendment_history_note"] is None
+    assert "沒有在這一條附修訂沿革註記" in provenance["amendment_history_explanation"]
+    assert "不代表這一條從未修訂" in provenance["amendment_history_explanation"]
+
+
+def test_text_is_marked_verbatim_including_the_source_own_spelling(
+    service: RegulationService, http: FakeHttp
+):
+    """211.52 現行官方原文確實寫 accesible：照錄，並明講這不是工具出錯。"""
+    add_ecfr_211_52(http)
+    result = service.get_clause(US, "211.52")
+    assert "easily accesible to working areas" in result["text"]
+    assert result["text_is_verbatim"] is True
+    assert "逐字照錄" in result["text_note"]
+    assert "請不要更正" in result["text_note"]
+    assert "不要因此懷疑工具抓錯" in result["text_note"]
+
+
+def test_tool_descriptions_tell_the_model_not_to_correct_the_source():
+    from pharma_reg_mcp import server
+
+    for text in (server.INSTRUCTIONS, server.get_clause.__doc__):
+        assert "逐字照錄" in text
+        assert "不要更正" in text
+        assert "懷疑工具" in text
+    assert "version_date_note" in server.get_clause.__doc__
+
+
+def test_tw_version_date_is_explained_as_the_date_of_the_whole_law(
+    service: RegulationService, http: FakeHttp
+):
+    add_tw_act(http)
+    result = service.get_clause(ACT, "4")
+    assert result["text_is_verbatim"] is True and "逐字照錄" in result["text_note"]
+    note = result["provenance"]["version_date_note"]
+    assert "整部法規的版本日期" in note and "不代表這一條在那一天有修正" in note
+    assert result["provenance"]["amendment_history_note"] is None
+    assert "check_updates" in result["provenance"]["amendment_history_explanation"]
+
+
+def test_unverified_local_copy_does_not_guess_what_the_version_date_means(
+    service: RegulationService, http: FakeHttp
+):
+    add_ecfr_211_67(http)
+    service.get_clause(US, "211.67")
+    http.add("ecfr.gov", DOWN)
+    result = service.get_clause(US, "211.67")
+    assert result["status"] == "unverified"
+    assert result["text_is_verbatim"] is True
+    assert result["provenance"]["version_is_record_baseline"] is None
+    assert "無法判斷它是不是版本紀錄的起算版本" in result["provenance"]["version_date_note"]
+    assert result["provenance"]["amendment_history_note"] is None
+    assert "text 的最後一行" in result["provenance"]["amendment_history_explanation"]
+    assert result["text"].endswith("as amended at 73 FR 51931, Sept. 8, 2008]")
 
 
 # ══ get_clause：台灣法規 ════════════════════════════════════════
@@ -455,8 +591,9 @@ def test_search_ecfr_results_carry_citation_version_and_url(
 ):
     http.add("titles.json", ecfr_titles())
     http.add("search/v1/results", ecfr_search_payload("900.12", "211.22", "211.165"))
-    result = service.search_clauses("quality control", source_id=US, limit=2)
+    result = service.search_clauses("quality control", source_id=US, scope="title", limit=2)
     assert result["status"] == "ok"
+    assert result["sources_searched"][0]["search_mode"] == "ecfr_search_api"
     assert [r["clause_id"] for r in result["results"]] == ["900.12", "211.22"]
     hit = result["results"][1]
     assert hit["citation"] == "21 CFR 211.22"
@@ -465,14 +602,6 @@ def test_search_ecfr_results_carry_citation_version_and_url(
     assert hit["web_url"] == "https://www.ecfr.gov/on/2026-11-20/title-21/section-211.22"
     assert hit["retrieved_at"]
     assert "date=2026-11-20" in result["sources_searched"][0]["provenance"]["source_url"]
-
-
-def test_search_ecfr_scope_keeps_only_that_part(service: RegulationService, http: FakeHttp):
-    http.add("titles.json", ecfr_titles())
-    http.add("search/v1/results", ecfr_search_payload("900.12", "211.22", "211.165"))
-    result = service.search_clauses("quality control", source_id=US, scope="211")
-    assert [r["clause_id"] for r in result["results"]] == ["211.22", "211.165"]
-    assert result["sources_searched"][0]["matched"] == 2
 
 
 def test_search_tw_matches_all_keywords_and_ranks_by_frequency(
@@ -491,6 +620,13 @@ def test_search_tw_matches_all_keywords_and_ranks_by_frequency(
 
     both = service.search_clauses("藥物 醫療器材", source_id=ACT)
     assert [r["clause_id"] for r in both["results"]] == ["4"]
+
+
+def test_search_says_which_kind_of_search_was_used(service: RegulationService, http: FakeHttp):
+    add_tw_act(http)
+    searched = service.search_clauses("藥物", source_id=ACT)["sources_searched"][0]
+    assert searched["search_mode"] == "local_database"
+    assert searched["searched_scope"] == ["藥事法"]
 
 
 def test_search_with_no_match_says_so(service: RegulationService, http: FakeHttp):
@@ -557,6 +693,34 @@ def test_list_sources_before_and_after_checks(service: RegulationService, http: 
     assert us["checks_recorded"] == 2
 
 
+def test_list_sources_answers_which_sources_belong_to_an_authority(service: RegulationService):
+    """「要送 FDA 就比對 FDA 的法規」：server 只負責回答這個機關對應哪些法源。"""
+    fda = service.list_sources(authority="FDA")
+    assert [s["source_id"] for s in fda["sources"]] == [US]
+    source = fda["sources"][0]
+    assert source["jurisdiction_name"] == "美國" and source["authority"] == "FDA"
+    assert "FDA" in source["applies_when"] and source["coverage_note"]
+    assert fda["authorities_registered"] == ["FDA", "TFDA"]
+
+    # 「Taiwan FDA」裡雖然也有 FDA 三個字母，但查 FDA 不可以對到台灣的法源
+    tfda = service.list_sources(authority="tfda")
+    assert [s["source_id"] for s in tfda["sources"]] == [ACT, "tw-drug-gmp-regulations"]
+    assert [s["source_id"] for s in service.list_sources(authority="台灣")["sources"]] == [
+        ACT, "tw-drug-gmp-regulations",
+    ]
+    assert "PIC/S" in tfda["sources"][1]["coverage_note"]  # 老實寫出還沒收錄的部分
+
+
+def test_list_sources_for_an_unregistered_authority_says_it_cannot_be_compared(
+    service: RegulationService,
+):
+    result = service.list_sources(authority="EMA")
+    assert result["status"] == "ok"
+    assert result["sources"] == []
+    assert "沒有登錄主管機關「EMA」" in result["message"]
+    assert "不要改用其他機關的法規代替" in result["message"]
+
+
 @pytest.mark.parametrize(
     ("call", "expected"),
     [
@@ -575,6 +739,13 @@ def test_list_sources_before_and_after_checks(service: RegulationService, http: 
         (lambda s: s.check_updates("no-such-source", "2025-01-01"), "沒有登錄"),
         (lambda s: s.search_clauses("   "), "不可以是空的"),
         (lambda s: s.search_clauses("x", source_id="no-such-source"), "沒有登錄"),
+        (lambda s: s.sync_source("no-such-source"), "沒有登錄"),
+        (lambda s: s.sync_source(scope="211"), "必須同時指定 source_id"),
+        (lambda s: s.sync_source(US, scope="Part 211"), "scope 看不懂"),
+        (lambda s: s.list_clauses("no-such-source"), "沒有登錄"),
+        (lambda s: s.list_clauses(US, scope="subpart B"), "scope 看不懂"),
+        (lambda s: s.verify_quote(US, "211.22", "  "), "不可以是空的"),
+        (lambda s: s.verify_quote(US, "211.22", "「…」"), "不可以是空的"),
     ],
 )
 def test_invalid_input_is_rejected_without_contacting_the_source(

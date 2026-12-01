@@ -25,11 +25,23 @@ from typing import Any
 
 from .config import TW_RECHECK_AFTER_SECONDS
 from .http import HttpClient, NotFound, SourceUnavailable
-from .registry import SOURCES, Source
+from .library import LibraryMixin
+from .registry import SOURCES, Source, authorities, sources_for
 from .sources import ecfr, twlaw
 from .store import Store, now_utc, to_local
 
 NO_GUESS = "請如實告知使用者，不要用模型自己的記憶補上條文內容。"
+
+# text 是逐字照錄：這句話會跟著每一筆條文回傳，避免閱讀的人（或模型）把來源的原樣當成工具出錯。
+TEXT_NOTE_ECFR = (
+    "text 是 eCFR 原文逐字照錄，包含來源自己的拼字、標點與大小寫。看起來像錯字的地方也是來源的原樣，"
+    "請不要更正，也不要因此懷疑工具抓錯。最後一行若是方括號的 Federal Register 引註，"
+    "那是來源附的修訂沿革註記（與 amendment_history_note 相同），不是條文的要求。"
+)
+TEXT_NOTE_TW = (
+    "text 是全國法規資料庫原文逐字照錄，包含來源自己的用字與標點，"
+    "請不要更正，也不要因此懷疑工具抓錯。"
+)
 
 # 台灣法規的「沿革」與「生效內容註記」跟著每個版本一起存，用特殊代號和一般條文區分。
 HISTORY_ID = "_history"
@@ -83,19 +95,40 @@ class _TwSync:
     warnings: list[str] = field(default_factory=list)
 
 
-class RegulationService:
+class RegulationService(LibraryMixin):
+    """查詢工具的邏輯。整批同步、條文目錄、引述核對放在 library.py（LibraryMixin）。"""
+
     def __init__(self, store: Store, http: HttpClient) -> None:
         self.store = store
         self.http = http
+        # eCFR 版本紀錄的起算日。第一次需要時向來源查證，之後沿用（它是不會變的歷史事實）。
+        self._ecfr_record_start: str | None = None
+        # 21 CFR 各個 Part 最近一次確認是最新的時間（只存在記憶體裡，重新啟動就會重新確認）。
+        self._ecfr_part_checks: dict[str, dict[str, Any]] = {}
 
     # ════════════════════════════════════════════════════════════
     # 工具 1：list_sources —— 有哪些法源、各自最後檢查與變更時間
     # ════════════════════════════════════════════════════════════
 
-    def list_sources(self) -> dict[str, Any]:
+    def list_sources(self, authority: str | None = None) -> dict[str, Any]:
+        authority = (authority or "").strip() or None
+        selected = sources_for(authority)
+        if authority and not selected:
+            return {
+                "status": "ok",
+                "authority_filter": authority,
+                "authorities_registered": authorities(),
+                "sources": [],
+                "warnings": [],
+                "message": (
+                    f"沒有登錄主管機關「{authority}」的法源，所以這個工具無法比對該機關的法規。"
+                    f"目前登錄的主管機關只有：{'、'.join(authorities())}。"
+                    "請如實告知使用者，不要改用其他機關的法規代替，也不要憑記憶補上條文。"
+                ),
+            }
         sources = []
         warnings = []
-        for src in SOURCES.values():
+        for src in selected:
             last = self.store.last_check(src.id)
             last_ok = self.store.last_check(src.id, only_ok=True)
             change = self.store.last_change(src.id)
@@ -108,6 +141,11 @@ class RegulationService:
                     "source_id": src.id,
                     "name": src.name,
                     "jurisdiction": src.jurisdiction,
+                    "jurisdiction_name": src.jurisdiction_name,
+                    "authority": src.authority,
+                    "authority_name": src.authority_name,
+                    "applies_when": src.applies_when,
+                    "coverage_note": src.coverage_note,
                     "language": src.language,
                     "provider": src.provider_name,
                     "homepage": src.homepage,
@@ -126,10 +164,15 @@ class RegulationService:
             )
         return {
             "status": "ok",
+            "authority_filter": authority,
+            "authorities_registered": authorities(),
             "sources": sources,
             "warnings": warnings,
             "message": (
-                f"已登錄 {len(sources)} 個法源。last_checked_at 是本工具最後一次向來源確認的時間；"
+                (f"主管機關「{authority}」對應 {len(sources)} 個法源。" if authority
+                 else f"已登錄 {len(sources)} 個法源。")
+                + "authority 是主管機關，applies_when 說明什麼情況下適用。"
+                "last_checked_at 是本工具最後一次向來源確認的時間；"
                 "source_last_amended_on 是來源自己公告的最後修訂日（以最近一次成功檢查為準）；"
                 "last_change_detected_at 是本工具最近一次在檢查時發現來源改版的時間。"
             ),
@@ -231,7 +274,7 @@ class RegulationService:
             "returned": len(items),
             "items": items,
             "field_notes": (
-                "version_date：eCFR 記錄的該版本日期；issue_date：該版本在 eCFR 發布的日期；"
+                "version_date：eCFR 版本紀錄裡該版本的日期；issue_date：該版本在 eCFR 發布的日期；"
                 "substantive=false：來源標記為非實質變更；removed=true：該條文已移除。"
             ),
             "provenance": {
@@ -374,7 +417,7 @@ class RegulationService:
             return _invalid(f"看不懂條號「{clause_id}」。寫法：{src.clause_id_hint}。")
         warnings = []
         if re.search(r"\(\w+\)", clause_id or ""):
-            warnings.append(f"v0.1 以整條為單位回傳，以下是 {section} 全文，請在其中找指定的款項。")
+            warnings.append(f"本工具以整條為單位回傳，以下是 {section} 全文，請在其中找指定的款項。")
 
         # 第一步：問來源「你的資料更新到哪一天」，同時也是一次改版檢查
         try:
@@ -392,10 +435,11 @@ class RegulationService:
             warnings.append("eCFR 正在匯入新資料，稍後內容可能更新。")
         check_detail = f"eCFR 資料更新至 {status.up_to_date_as_of}"
 
-        # 第二步：查這一條的版本日期；第三步：抓那一天當時的原文
+        # 第二步：查這一條的全部版本紀錄；第三步：抓那一天當時的原文
         try:
             versions = ecfr.fetch_versions(
-                self.http, until=target, part=section.split(".")[0], section=section
+                self.http, until=status.up_to_date_as_of, part=section.split(".")[0],
+                section=section,
             )
             picked = ecfr.pick_version(versions.entries, target)
             if picked and picked.get("removed"):
@@ -449,7 +493,82 @@ class RegulationService:
                 f"（eCFR 資料更新至 {status.up_to_date_as_of}）。",
             },
             warnings=warnings,
+            text_note=TEXT_NOTE_ECFR,
+            details={
+                **self._ecfr_version_facts(versions.entries, picked, target),
+                "amendment_history_note": fetched.amendment_note,
+                "amendment_history_explanation": (
+                    "eCFR 附在這一條最後的修訂沿革註記（Federal Register 引註），原文照錄。"
+                    if fetched.amendment_note
+                    else "eCFR 沒有在這一條附修訂沿革註記。這不代表這一條從未修訂；"
+                    "所屬 Part 開頭的來源註記（Source）可能適用於這一條。"
+                ),
+            },
         )
+
+    def _ecfr_version_facts(
+        self, entries: list[dict[str, Any]], picked: dict[str, Any] | None, as_of: str
+    ) -> dict[str, Any]:
+        """用白話說明 version_date 的意思。每一句都依來源的版本紀錄判斷，不靠假設。"""
+        if not picked:
+            return {
+                "version_date_note": "來源沒有提供這一條的版本紀錄，版本日期不明。",
+                "version_is_record_baseline": None,
+                "version_record_starts_on": None,
+            }
+        version_date = picked["date"]
+        issued_on = picked.get("issue_date")
+        note = f"version_date（{version_date}）是 eCFR 版本紀錄裡這個版本的日期。"
+        first = ecfr.earliest_version(entries) or picked
+        # 向來源查證 eCFR 版本紀錄是從哪一期開始的（查過一次就沿用）
+        start, known = self._find_ecfr_record_start(first.get("issue_date") or version_date)
+        if first["date"] != version_date:
+            # 版本紀錄裡還有更早的版本 → 這一版確實是後來的異動
+            note += f"eCFR 記錄這一條在這一天有異動，並於 {issued_on} 發布這一版，取代了先前的版本。"
+            return {
+                "version_date_note": note,
+                "version_is_record_baseline": False,
+                "version_record_starts_on": start,
+            }
+        # 這是 eCFR 對這一條所保存的最早版本 → 判斷它是不是「版本紀錄的起算版本」
+        if not known:
+            note += (
+                "這是 eCFR 對這一條所保存的最早版本。目前無法向來源查證版本紀錄的起點，"
+                "所以不能單憑這個日期判斷這一條當天有沒有修訂。"
+            )
+            baseline = None
+        elif first.get("issue_date") == start:
+            note += (
+                f"eCFR 的版本紀錄從 {start} 發布的那一期開始，這一版就是當時的內容，"
+                f"到查詢基準日（{as_of}）為止沒有變過。所以這個日期只代表「eCFR 有版本紀錄以來內容沒變」，"
+                f"不代表這一條是在 {version_date} 修訂的；更早的修訂沿革請看 amendment_history_note。"
+            )
+            baseline = True
+        else:
+            note += (
+                f"這是 eCFR 對這一條所保存的最早版本，於 {first.get('issue_date')} 發布，"
+                "晚於 eCFR 版本紀錄的起點，也就是這一條在版本紀錄開始之後才出現。"
+            )
+            baseline = False
+        return {
+            "version_date_note": note,
+            "version_is_record_baseline": baseline,
+            "version_record_starts_on": start,
+        }
+
+    def _find_ecfr_record_start(self, candidate: str) -> tuple[str | None, bool]:
+        """判斷 eCFR 版本紀錄的起算日。回傳（起算日, 是否查證成功）。
+
+        做法：整個 Title 在 candidate 這個發布日之前如果一筆紀錄都沒有，candidate 就是起算日。
+        """
+        if self._ecfr_record_start:
+            return self._ecfr_record_start, True
+        try:
+            if ecfr.count_issued_before(self.http, candidate) == 0:
+                self._ecfr_record_start = candidate
+        except (SourceUnavailable, NotFound):
+            return None, False
+        return self._ecfr_record_start, True
 
     def _get_clause_tw(self, src: Source, clause_id: str, as_of: str | None) -> dict[str, Any]:
         article = twlaw.normalize_article_no(clause_id)
@@ -468,7 +587,7 @@ class RegulationService:
             else:
                 message = (
                     f"查不到 {cite} 在 {as_of} 當時的版本：官方開放資料只提供現行版，"
-                    f"本機最早收錄的版本晚於 {as_of}，v0.1 無法回查更早的條文。"
+                    f"本機最早收錄的版本晚於 {as_of}，目前無法回查更早的條文。"
                 )
             return {
                 "status": "not_found",
@@ -512,6 +631,8 @@ class RegulationService:
                 "note": note,
             },
             warnings=warnings,
+            text_note=TEXT_NOTE_TW,
+            details=_tw_version_facts(row["version_date"]),
         )
         effective = self.store.get_version(src.id, EFFECTIVE_NOTE_ID, row["version_date"])
         if effective and effective["version_date"] == row["version_date"]:
@@ -564,6 +685,25 @@ class RegulationService:
                     f"擷取的內容（版本日期 {row['version_date'] or '不明'}），引用前請重新查詢確認。"
                 )
             ],
+            text_note=TEXT_NOTE_ECFR if src.provider == "ecfr" else TEXT_NOTE_TW,
+            details=(
+                {
+                    "version_date_note": (
+                        f"version_date（{row['version_date'] or '不明'}）是 eCFR 版本紀錄裡這個版本的日期。"
+                        "目前連不上來源，無法判斷它是不是版本紀錄的起算版本，"
+                        "所以不能單憑這個日期判斷這一條當天有沒有修訂。"
+                    ),
+                    "version_is_record_baseline": None,
+                    "version_record_starts_on": None,
+                    "amendment_history_note": None,
+                    "amendment_history_explanation": (
+                        "目前連不上來源，無法另外取得修訂沿革註記。"
+                        "來源若有附註記，它也會出現在 text 的最後一行。"
+                    ),
+                }
+                if src.provider == "ecfr"
+                else _tw_version_facts(row["version_date"])
+            ),
         )
 
     def _clause_result(
@@ -578,8 +718,13 @@ class RegulationService:
         retrieved_at: str,
         freshness: dict[str, Any],
         warnings: list[str],
+        text_note: str,
+        details: dict[str, Any],
     ) -> dict[str, Any]:
-        """所有「有條文內容」的回傳都長同一個樣子。"""
+        """所有「有條文內容」的回傳都長同一個樣子。
+
+        details 是對版本日期與修訂沿革的補充說明，會放進 provenance。
+        """
         return {
             "status": status,
             "source_id": src.id,
@@ -587,8 +732,11 @@ class RegulationService:
             "citation": row["citation"],
             "heading": row["heading"],
             "text": row["content"],
+            "text_is_verbatim": True,
+            "text_note": text_note,
             "provenance": {
                 "version_date": row["version_date"] or None,
+                **details,
                 "as_of": as_of,
                 "source_url": source_url,
                 "web_url": web_url,
@@ -627,10 +775,12 @@ class RegulationService:
         results: list[dict[str, Any]] = []
         searched = []
         for src in targets:
-            if src.provider == "ecfr":
-                outcome = self._search_ecfr(src, query, scope, limit)
-            else:
+            if src.provider != "ecfr":
                 outcome = self._search_tw(src, query, limit)
+            elif scope and scope.lower() in ("title", "all"):
+                outcome = self._search_ecfr(src, query, None, limit)  # 整個 Title：用 eCFR 的線上搜尋
+            else:
+                outcome = self._search_ecfr_local(src, query, scope, limit)  # 已同步的範圍：查本機資料庫
             results.extend(outcome.pop("results"))
             searched.append(outcome)
 
@@ -704,6 +854,8 @@ class RegulationService:
         return {
             "source_id": src.id,
             "status": "ok",
+            "search_mode": "ecfr_search_api",
+            "searched_scope": ["Title 21（全部）"],
             "matched": matched,
             "returned": len(results),
             "provenance": {
@@ -712,9 +864,13 @@ class RegulationService:
                 "as_of": status.up_to_date_as_of,
             },
             "message": (
-                f"eCFR 搜尋（{status.up_to_date_as_of} 當時有效的條文"
+                f"用 eCFR 的線上搜尋找整個 Title 21（{status.up_to_date_as_of} 當時有效的條文"
                 + (f"，限 Part {part}" if part else "")
                 + f"）：符合 {matched} 筆，回傳相關度最高的 {len(results)} 筆。"
+            ),
+            "field_notes": (
+                "version_date 是 eCFR 版本紀錄裡該版本的日期。若它是版本紀錄的起算版本，"
+                "只代表自那時起內容沒變，不代表當天有修訂；請用 get_clause 看 version_date_note。"
             ),
             "results": results,
         }
@@ -769,6 +925,8 @@ class RegulationService:
         return {
             "source_id": src.id,
             "status": status,
+            "search_mode": "local_database",
+            "searched_scope": [src.name],
             "matched": len(hits),
             "returned": len(results),
             "provenance": {
@@ -881,6 +1039,21 @@ class RegulationService:
     def _unknown_source(self, source_id: str) -> dict[str, Any]:
         known = "、".join(SOURCES)
         return _invalid(f"沒有登錄代號為「{source_id}」的法源。已登錄的有：{known}。")
+
+
+def _tw_version_facts(version_date: str) -> dict[str, Any]:
+    """台灣法規的 version_date 是整部法規的日期，不是單一條文的修正日。"""
+    return {
+        "version_date_note": (
+            f"version_date（{version_date}）是這部法規最近一次修正的日期（官方資料的「法規異動日期」）。"
+            "它是整部法規的版本日期，不代表這一條在那一天有修正。"
+        ),
+        "amendment_history_note": None,
+        "amendment_history_explanation": (
+            "全國法規資料庫的開放資料沒有逐條的修訂沿革；"
+            "整部法規最近一次修了哪些條，請用 check_updates 看官方沿革原文（amendment_note）。"
+        ),
+    }
 
 
 def _lag_warning(src: Source, page_date: str, local_date: str) -> str:

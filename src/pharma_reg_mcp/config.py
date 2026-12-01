@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 # 向官方網站發出請求時的自我介紹。只寫工具名稱，不放任何個人或單位資訊。
-USER_AGENT = "pharma-reg-mcp/0.1 (public regulation lookup prototype)"
+USER_AGENT = "pharma-reg-mcp/0.2 (public regulation lookup prototype)"
 
 # 一般查詢最多等 25 秒（逾時會自動重試）；下載整包法規檔（數十 MB）最多等 180 秒。
 HTTP_TIMEOUT_SECONDS = 25.0
@@ -15,6 +15,10 @@ BULK_TIMEOUT_SECONDS = 180.0
 # 台灣法規：查條文或搜尋時，如果 10 分鐘內才向官網確認過修正日期，就不重複確認
 # （回傳裡會如實寫出上次確認的時間）。check_updates 不受此限，永遠即時查。
 TW_RECHECK_AFTER_SECONDS = 600
+
+# 21 CFR：列目錄、本機搜尋、核對引述時，同一個 Part 如果 10 分鐘內才向 eCFR 確認過，就不重複確認
+# （回傳裡同樣會寫出上次確認的時間）。sync_source、check_updates、get_clause 不受此限。
+ECFR_RECHECK_AFTER_SECONDS = 600
 
 
 def data_dir() -> Path:

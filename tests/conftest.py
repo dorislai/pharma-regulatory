@@ -105,12 +105,25 @@ VERSIONS_211_52 = [
 ]
 
 
+# eCFR 版本紀錄的起算：整個 Title 在 2016-12-31 那一期之前沒有任何紀錄（真實情況）
+RECORD_START_CHECK = "issue_date[lte]=2016-12-30"
+
+
 def add_ecfr_211_52(http: FakeHttp) -> None:
     """準備好查詢 21 CFR 211.52（現行版與 2025-04-01 舊版）所需的全部假回應。"""
     http.add("titles.json", ecfr_titles())
     http.add("versions/title-21.json", ecfr_versions(VERSIONS_211_52))
+    http.add(RECORD_START_CHECK, ecfr_versions([]))
     http.add("full/2026-11-20/title-21.xml", fixture_bytes("ecfr_211_52_current.xml"))
     http.add("full/2025-04-01/title-21.xml", fixture_bytes("ecfr_211_52_2025-04-01.xml"))
+
+
+def add_ecfr_211_67(http: FakeHttp) -> None:
+    """21 CFR 211.67：從版本紀錄開始就沒變過，而且來源附有修訂沿革註記（<CITA>）。"""
+    http.add("titles.json", ecfr_titles())
+    http.add("versions/title-21.json", ecfr_versions([ecfr_version("211.67", "2016-11-29", "2016-12-31")]))
+    http.add(RECORD_START_CHECK, ecfr_versions([]))
+    http.add("full/2026-11-20/title-21.xml", fixture_bytes("ecfr_211_67_current.xml"))
 
 
 # ── 台灣全國法規資料庫假資料 ────────────────────────────────────
@@ -192,3 +205,28 @@ def add_tw_act(http: FakeHttp, law: dict | None = None, page: bytes | None = Non
     """準備好查詢藥事法所需的假回應（法規頁 + 整包資料）。"""
     http.add("LawAll.aspx?pcode=L0030001", page or tw_page())
     http.add("api/Ch/Law/JSON", tw_bulk_zip([OTHER_LAW, law or tw_law()]))
+
+
+def add_ecfr_part(http: FakeHttp, part: str) -> None:
+    """準備好同步 21 CFR 某個 Part 所需的假回應（Part 210 與 Part 11 用的是官方真實回應）。"""
+    http.add("titles.json", ecfr_titles())
+    http.add(f"versions/title-21.json?part={part}&", fixture_bytes(f"ecfr_versions_part_{part}.json"))
+    http.add(RECORD_START_CHECK, ecfr_versions([]))
+    http.add(f"title-21.xml?part={part}", fixture_bytes(f"ecfr_part_{part}.xml"))
+
+
+GMP_ARTICLES = [
+    ("C", "", "第 一 編 總則"),
+    ("A", "第 1 條", "本準則依藥事法（以下簡稱本法）第五十七條第五項規定訂定之。"),
+    ("C", "", "第 二 編 藥品優良製造規範"),
+    ("C", "", "   第 一 章 西藥"),
+    ("A", "第 3 條", "西藥藥品含外銷專用產品之製造、加工、分裝、包裝、儲存及運銷，應符合中央衛生主管機關參照國際醫藥品稽查協約組織（PIC/S）其規範所訂定之西藥藥品優良製造規範。"),
+]
+
+
+def add_tw_gmp(http: FakeHttp) -> None:
+    """準備好查詢藥物優良製造準則所需的假回應（法規頁 + 命令的整包資料）。"""
+    law = tw_law(pcode="L0030073", name="藥物優良製造準則", modified="20130730",
+                 articles=GMP_ARTICLES, histories="")
+    http.add("LawAll.aspx?pcode=L0030073", tw_page(102, 7, 30))
+    http.add("api/Ch/Order/JSON", tw_bulk_zip([OTHER_LAW, law]))
