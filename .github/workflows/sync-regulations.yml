@@ -1,0 +1,118 @@
+# 每日法規同步：向官方來源確認有沒有改版，把結果寫回專案裡的 data/ 資料夾，有狀況時開 Issue 通知。
+#
+# 每次執行都會留下一筆提交（至少 data/status.json 會更新），所以從提交紀錄就看得出「哪一天檢查過、結果如何」。
+# 連不上來源時不會動到既有的條文檔，只會在 status.json 與執行摘要裡照實記下「連不上」；這種情況仍算執行成功。
+# 會讓執行失敗、而且不提交的只有三種情況：程式出錯、快照的完整性檢查沒過（內容指紋不符、既有紀錄會消失或被改寫）、
+# 入庫前把關認為這次抓到的資料可疑（需要人工確認）。
+#
+# 通知的方式是 GitHub Issue：開一張指派給專案擁有者的 Issue，GitHub 就會寄 email。
+# 要不要通知、通知什麼，由 pharma-reg-notify 依固定規則決定（src/pharma_reg_mcp/notify.py），這裡只照著執行。
+name: Sync regulations
+
+on:
+  schedule:
+    # 每天 UTC 21:23（台灣時間隔天 05:23）。刻意避開整點，整點是排程最擁擠的時段。
+    - cron: "23 21 * * *"
+  workflow_dispatch:
+    inputs:
+      test_notification:
+        description: "只測試通知：開一張「測試通知」的 Issue 就結束，不同步、不提交"
+        type: boolean
+        default: false
+      accept_suspicious:
+        description: "我已對照官方網站確認：之前被擋下的大幅變動是真的，這次照實收錄"
+        type: boolean
+        default: false
+
+# 只需要兩項權限：把 data/ 寫回這個專案、開 Issue 通知。其他一律不給。
+# 用的是每次執行自動發的臨時憑證，不需要設定任何密鑰。
+permissions:
+  contents: write
+  issues: write
+
+# 同一時間只跑一個，避免兩次執行同時改寫 data/。
+concurrency:
+  group: sync-regulations
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 取出專案
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: 安裝 uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: false
+
+      - name: 安裝專案（照 uv.lock 鎖定的版本）
+        run: uv sync --locked
+
+      - name: 資料庫放在這次執行的暫存資料夾
+        run: echo "PHARMA_REG_MCP_HOME=$RUNNER_TEMP/pharma-reg-mcp" >> "$GITHUB_ENV"
+
+      - name: 載入專案裡既有的快照
+        if: ${{ !inputs.test_notification }}
+        run: |
+          if [ -n "$(find data -name '*.json' -print -quit 2>/dev/null)" ]; then
+            uv run pharma-reg-sync --import data --summary "$GITHUB_STEP_SUMMARY"
+          else
+            echo "data/ 裡還沒有快照，從空的資料庫開始。"
+          fi
+
+      - name: 向官方來源同步全部法源
+        if: ${{ !inputs.test_notification }}
+        env:
+          ACCEPT_SUSPICIOUS: ${{ inputs.accept_suspicious }}
+        run: |
+          options=(--tolerate-unavailable --result-file "$RUNNER_TEMP/sync-result.json" --summary "$GITHUB_STEP_SUMMARY")
+          if [ "$ACCEPT_SUSPICIOUS" = "true" ]; then
+            options+=(--accept-suspicious)
+          fi
+          uv run pharma-reg-sync "${options[@]}"
+
+      - name: 把結果寫回 data/
+        if: ${{ !inputs.test_notification }}
+        run: >
+          uv run pharma-reg-sync --export data
+          --summary "$GITHUB_STEP_SUMMARY"
+          --message-file "$RUNNER_TEMP/commit-message.txt"
+          --changes-file "$RUNNER_TEMP/changes.json"
+
+      - name: data/ 有變動就提交並推上去
+        id: push
+        if: ${{ !inputs.test_notification }}
+        run: |
+          git add data
+          if git diff --cached --quiet; then
+            echo "data/ 沒有變動，不需要提交。"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -F "$RUNNER_TEMP/commit-message.txt"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      # 前面的步驟失敗時也要執行：入庫前把關擋下資料的那一次，執行本身是失敗的，但正是需要通知人的時候。
+      - name: 有狀況就開 Issue 通知
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ASSIGNEE: ${{ github.repository_owner }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PUSH_OUTCOME: ${{ steps.push.outcome }}
+          TEST_NOTIFICATION: ${{ inputs.test_notification }}
+        run: |
+          gh issue list --state all --limit 200 --json number,state,labels,closedAt > "$RUNNER_TEMP/issues.json"
+          options=(--out "$RUNNER_TEMP/notify" --issues "$RUNNER_TEMP/issues.json" --run-url "$RUN_URL" --summary "$GITHUB_STEP_SUMMARY")
+          if [ "$TEST_NOTIFICATION" = "true" ]; then
+            options+=(--test)
+          else
+            options+=(--sync-result "$RUNNER_TEMP/sync-result.json" --changes "$RUNNER_TEMP/changes.json" --push-outcome "$PUSH_OUTCOME")
+          fi
+          uv run pharma-reg-notify "${options[@]}"
+          bash scripts/apply_notifications.sh "$RUNNER_TEMP/notify"
