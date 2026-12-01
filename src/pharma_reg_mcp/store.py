@@ -138,6 +138,17 @@ class Store:
             (source_id,),
         )
 
+    def failing_since(self, source_id: str) -> dict[str, Any] | None:
+        """目前這一輪「沒有成功確認」是從哪一次檢查開始的：最近一次成功之後的第一筆失敗紀錄。
+
+        最近一次檢查是成功的（或還沒有檢查過）就回傳 None。
+        """
+        return self._one(
+            "SELECT * FROM checks WHERE source_id = ? AND ok = 0 AND id > COALESCE("
+            "(SELECT MAX(id) FROM checks WHERE source_id = ? AND ok = 1), 0) ORDER BY id LIMIT 1",
+            (source_id, source_id),
+        )
+
     def count_checks(self, source_id: str) -> int:
         row = self._one("SELECT COUNT(*) AS n FROM checks WHERE source_id = ?", (source_id,))
         return int(row["n"]) if row else 0
@@ -226,6 +237,49 @@ class Store:
             (source_id,),
         )
         return int(row["n"]) if row else 0
+
+    # ── 快照匯出／匯入用（邏輯在 snapshot.py，這裡只負責讀寫資料庫）──────────
+
+    def all_versions(self) -> list[dict[str, Any]]:
+        """資料庫裡的每一筆條文版本（含「_」開頭的附屬紀錄），依存入的先後順序。"""
+        with self._conn() as conn:
+            rows = conn.execute("SELECT * FROM clause_versions ORDER BY id").fetchall()
+        return [dict(row) for row in rows]
+
+    def checks_of(self, source_id: str) -> list[dict[str, Any]]:
+        """某個法源的全部檢查紀錄，依時間先後。"""
+        with self._conn() as conn:
+            rows = conn.execute(
+                "SELECT * FROM checks WHERE source_id = ? ORDER BY id", (source_id,)
+            ).fetchall()
+        return [dict(row) for row in rows]
+
+    def checked_source_ids(self) -> list[str]:
+        """檢查紀錄裡出現過哪些法源。"""
+        with self._conn() as conn:
+            rows = conn.execute("SELECT DISTINCT source_id FROM checks ORDER BY source_id").fetchall()
+        return [row["source_id"] for row in rows]
+
+    def import_rows(self, versions: list[dict[str, Any]], checks: list[dict[str, Any]]) -> None:
+        """把快照裡的紀錄原樣寫進資料庫（只新增）。
+
+        和 add_version、record_check 不同：這裡不重新計算任何欄位，連流水號與擷取時間都照快照寫，
+        這樣載回來的資料庫才會和匯出當時一模一樣。要不要寫、有沒有衝突，由 snapshot.py 先判斷好。
+        全部在同一個交易裡完成：中途出錯就整批不寫。
+        """
+        with self._conn() as conn:
+            conn.executemany(
+                "INSERT INTO clause_versions (id, source_id, clause_id, citation, heading, "
+                "version_date, content, checksum, source_url, fetched_at) "
+                "VALUES (:id, :source_id, :clause_id, :citation, :heading, "
+                ":version_date, :content, :checksum, :source_url, :fetched_at)",
+                versions,
+            )
+            conn.executemany(
+                "INSERT INTO checks (source_id, checked_at, ok, changed, source_last_amended_on, detail) "
+                "VALUES (:source_id, :checked_at, :ok, :changed, :source_last_amended_on, :detail)",
+                checks,
+            )
 
     def _one(self, sql: str, params: Any) -> dict[str, Any] | None:
         with self._conn() as conn:
