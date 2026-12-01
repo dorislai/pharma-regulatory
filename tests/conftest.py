@@ -324,3 +324,120 @@ def run_day(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, clock: list[datetim
         message.read_text(encoding="utf-8") if message.exists() else "",
         summary.read_text(encoding="utf-8") if summary.exists() else "",
     )
+
+
+# ── 比對流程（v0.3）的測試共用：一份小型的法規快照、指向它的設定、可以照劇本作答的大腦 ──────
+
+COMPARE_SETTINGS = '''
+config_version = "test-1"
+
+[snapshot]
+stale_after_days = 3
+
+[brain]
+model = "claude-opus-5-5"
+effort = "high"
+max_output_tokens = 32000
+prompt_version = "2026-12-01.1"
+clauses_per_batch = 4
+concurrent_batches = 2
+retries_on_invalid_output = 1
+
+[steps]
+write_markdown = true
+list_not_applicable = true
+
+[agencies.FDA]
+name = "美國食品藥物管理局（FDA）"
+
+[[agencies.FDA.sources]]
+source_id = "us-21cfr"
+scopes = ["11", "210"]
+
+[agencies.TFDA]
+name = "衛生福利部食品藥物管理署（TFDA）"
+
+[[agencies.TFDA.sources]]
+source_id = "tw-pharmaceutical-affairs-act"
+scopes = ["*"]
+
+[[agencies.TFDA.sources]]
+source_id = "tw-drug-gmp-regulations"
+scopes = ["第 一 編 總則", "第 二 編 藥品優良製造規範 > 第 一 章 西藥"]
+'''
+
+SAMPLE_DOCUMENT = """# 電子紀錄管理作業程序
+
+本程序適用於外銷美國之產品，並依 21 CFR Part 11 辦理；國內市場之產品另依藥事法辦理。
+
+## 1. 電子簽章
+
+1.1 每一位人員的電子簽章都是唯一的，不得轉讓或重複使用。
+
+1.2 人員使用電子簽章前，須經主管確認身分。
+
+## 2. 紀錄
+
+2.1 電子紀錄應保留完整的稽核軌跡，並由製造部保存。
+"""
+
+
+def compare_settings(text: str = COMPARE_SETTINGS, **replace: str):
+    """測試用的流程設定。replace 可以把設定文字裡的某一段換掉，例如 clauses_per_batch。"""
+    from pharma_reg_compare.settings import parse_settings
+
+    for old, new in replace.items():
+        assert old in text, old
+        text = text.replace(old, new)
+    return parse_settings(text.encode("utf-8"), "測試設定")
+
+
+@pytest.fixture
+def snapshot_dir(tmp_path: Path, small_scope: None, clock: list[datetime]) -> Path:
+    """一份小型的法規快照：21 CFR Part 11 與 Part 210（官方真實樣本）、兩部台灣法規的測試樣本。"""
+    from pharma_reg_mcp import snapshot
+
+    store, _, _ = synced(tmp_path, "snapshot-source.db")
+    folder = tmp_path / "snapshot"
+    snapshot.export_snapshot(store, folder)
+    return folder
+
+
+class ScriptedBrain:
+    """照劇本作答的大腦：沒有指定的部分就交給假大腦。會記下每一次收到的請求。"""
+
+    name = "scripted"
+    model = "scripted-1"
+    is_real = True
+
+    def __init__(self, agencies=None, judge=None) -> None:
+        from pharma_reg_compare.brain import FakeBrain
+
+        self._fake = FakeBrain()
+        self._agencies = agencies
+        self._judge = judge
+        self.agency_requests: list = []
+        self.judge_requests: list = []
+
+    def identify_agencies(self, request):
+        self.agency_requests.append(request)
+        if self._agencies is None:
+            return self._fake.identify_agencies(request)
+        return self._agencies(request) if callable(self._agencies) else self._agencies
+
+    def judge(self, request):
+        self.judge_requests.append(request)
+        return self._judge(request, self._fake.judge(request)) if self._judge else self._fake.judge(request)
+
+
+def compare_job(snapshot_dir: Path, brain=None, document: str = SAMPLE_DOCUMENT, settings=None, **options):
+    """組出一次比對要用的東西。時間固定在快照同步之後不久，所以預設不會觸發過期警告。"""
+    from pharma_reg_compare.brain import FakeBrain
+    from pharma_reg_compare.corpus import Corpus
+    from pharma_reg_compare.pipeline import Job
+
+    options.setdefault("clock", lambda: datetime(2026, 12, 2, 8, 0, 0, tzinfo=timezone.utc))
+    return Job(
+        document_name="測試文件.md", document_text=document, settings=settings or compare_settings(),
+        brain=brain or FakeBrain(), corpus=Corpus(snapshot_dir), **options,
+    )
