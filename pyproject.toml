@@ -1,6 +1,6 @@
 [project]
 name = "pharma-reg-mcp"
-version = "0.2.0"
+version = "0.2.1"
 description = "法規查詢 MCP：用固定程式把官方公開法規（美國 eCFR Title 21、台灣全國法規資料庫）抓進本機資料庫，每筆回傳都帶出處與版本紀錄，並提供條文目錄、引述核對與比對程序"
 readme = "README.md"
 license = "MIT"
@@ -16,10 +16,12 @@ dependencies = [
 Repository = "https://github.com/dorislai/pharma-regulatory"
 
 [project.scripts]
-# 安裝後會多兩個指令：
-# `pharma-reg-mcp` 啟動 MCP server；`pharma-reg-sync` 把法規整批同步到本機資料庫
+# 安裝後會多三個指令：
+# `pharma-reg-mcp` 啟動 MCP server；`pharma-reg-sync` 把法規整批同步到本機資料庫、匯出與匯入快照；
+# `pharma-reg-notify` 依同步結果寫出通知計畫（給每日排程用）
 pharma-reg-mcp = "pharma_reg_mcp.server:main"
 pharma-reg-sync = "pharma_reg_mcp.cli:main"
+pharma-reg-notify = "pharma_reg_mcp.notify:main"
 
 [dependency-groups]
 dev = ["pytest>=8"]
