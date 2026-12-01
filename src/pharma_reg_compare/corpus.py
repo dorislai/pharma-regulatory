@@ -152,6 +152,44 @@ class Corpus:
             if any(scope == "*" or row["heading"].startswith(scope) for scope in scoped.scopes)
         ]
 
+    # ── 快照裡有哪些範圍可以選 ──────────────────────────────────
+
+    def available_scopes(self, source_id: str) -> list[dict[str, Any]]:
+        """這部法規在快照裡有哪些範圍可以寫進設定：每一項是 {"scope", "label", "clauses"}。
+
+        21 CFR 是快照裡有的 Part；台灣法規是現行版本的章（條文在「編 > 章 > 節」底下時取到章）。
+        設定頁面用它列出可以勾選的範圍；快照裡沒有這部法規就回傳空清單。
+        """
+        own = [row for row in self._rows if row["source_id"] == source_id]
+        source = SOURCES.get(source_id)
+        if not own or source is None:
+            return []
+        if source.provider == "ecfr":
+            present = {row["clause_id"] for row in own}
+            parts = {}
+            for row in own:
+                if row["clause_id"].startswith(PART_PREFIX):
+                    parts.setdefault(row["clause_id"][len(PART_PREFIX):], []).append(row)
+            options = []
+            for part in sorted(parts, key=lambda number: (len(number), number)):
+                index = json.loads(_newest(parts[part])["content"])
+                # 來源的標題長得像「PART 211—CURRENT GOOD…」：前面的編號已經另外寫了，只留後面的名稱
+                title = re.sub(rf"^PART {part}\s*[—–-]\s*", "", index.get("heading") or "", flags=re.IGNORECASE)
+                options.append({
+                    "scope": part,
+                    "label": f"Part {part}：{title}" if title else f"Part {part}",
+                    "clauses": sum(1 for section in index["sections"] if section in present),
+                })
+            return options
+        articles = [row for row in own if not row["clause_id"].startswith("_")]
+        latest = max(row["version_date"] for row in articles)
+        counts: dict[str, int] = {}
+        for row in sorted((row for row in articles if row["version_date"] == latest), key=lambda row: row["id"]):
+            chapter = " > ".join(row["heading"].split(" > ")[:2])  # 取到「編 > 章」；只有章的法規就是章
+            counts[chapter] = counts.get(chapter, 0) + 1
+        return [{"scope": chapter, "label": chapter or "（沒有分章）", "clauses": count}
+                for chapter, count in counts.items() if chapter]
+
     # ── 資料有多新 ──────────────────────────────────────────────
 
     def freshness(self, source_id: str, now: datetime, stale_after_days: int) -> Freshness:

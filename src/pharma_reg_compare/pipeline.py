@@ -30,7 +30,7 @@ from pharma_reg_mcp.registry import SOURCES
 from .brain import AgencyRequest, Brain, BrainError, JudgeRequest
 from .corpus import Corpus
 from .schema import VERDICTS, Clause, InvalidOutput, check_agency_output, check_judgement_output
-from .settings import Settings
+from .settings import Settings, changes_from_default
 
 REPORT_FORMAT = "pharma-reg-compare/report/1"
 MAX_DOCUMENT_CHARACTERS = 400_000  # 超過就請使用者先拆開，不會默默截斷
@@ -403,6 +403,8 @@ def build_report(job: Job, document: dict[str, Any], agencies: dict[str, Any], s
             "retries_on_invalid_output": job.settings.retries_on_invalid_output,
             "effort": job.settings.effort, "stale_after_days": job.settings.stale_after_days,
             "list_not_applicable": job.settings.list_not_applicable,
+            # 和內建預設不同的設定（沒有不同就是空的）。讀報告的人要看得出這次不是用預設值跑的
+            "changes_from_default": changes_from_default(job.settings),
         },
         "agencies": agencies["agencies"],
         "agency_explanation": agencies["explanation"],

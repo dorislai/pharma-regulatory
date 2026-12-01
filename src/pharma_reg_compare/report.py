@@ -47,9 +47,11 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- **比對範圍**：{scope}。共 {summary['clauses']} 條條文、{summary['findings']} 筆判定。",
         f"- **判定的大腦**：{report['brain']['name']}（{report['brain']['model']}）"
         + ("" if report["brain"]["is_real"] else "——示範用的假大腦，判定不是真的"),
-        "",
-        "| 判定 | 筆數 |", "|---|---:|",
     ]
+    changed = report["settings"].get("changes_from_default") or []
+    if changed:
+        lines.append(f"- **流程設定**：有 {len(changed)} 項和內建預設不同（列在第六節）。拿這份報告和別份比較時請留意。")
+    lines += ["", "| 判定 | 筆數 |", "|---|---:|"]
     lines += [f"| {verdict} | {summary['by_verdict'][verdict]} |" for verdict in VERDICTS]
     lines += [
         f"| {QUOTE_FAILED} | {summary['quote_check_failed']} |",
@@ -170,6 +172,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"| 提示詞版本 | {report['brain']['prompt_version']} |",
         f"| 流程設定 | 版本 {report['settings']['config_version']}（{_cell(report['settings']['origin'])}），指紋 `{report['settings']['fingerprint']}` |",
         f"| 分批方式 | 每批 {report['settings']['clauses_per_batch']} 條，同時最多 {report['settings']['concurrent_batches']} 批 |",
+        "| 和內建預設的差異 | " + (f"有 {len(changed)} 項不同，列在下面" if changed else "沒有，用的是內建預設") + " |",
         f"| 法規快照指紋 | `{snapshot['fingerprint']}` |",
         f"| 文件指紋 | `{document['sha256']}` |",
         f"| 流程外殼 | {report['engine']} |",
@@ -183,6 +186,9 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"| {source['name']}（`{source['source_id']}`） | {_cell('、'.join(source['scopes']))} | {source['clauses']} "
             f"| {source['last_successful_check_at'] or '—'} | {days}{'　⚠️ 已超過門檻' if source['stale'] else ''} |"
         )
+    if changed:
+        lines += ["", "和內建預設不同的設定：", "", "| 項目 | 內建預設 | 這次用的 |", "|---|---|---|"]
+        lines += [f"| {_cell(c['item'])} | {_cell(c['default'])} | {_cell(c['value'])} |" for c in changed]
     lines += ["", "條文檔的指紋（對照專案 `data/` 資料夾在那個時間點的內容）：", ""]
     lines += [f"- `{name}`：`{digest}`" for name, digest in snapshot["files"].items()]
     lines += ["", f"引述的核對方式：{report['quote_comparison']}", ""]

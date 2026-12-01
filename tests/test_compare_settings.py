@@ -11,7 +11,11 @@ import pytest
 
 from conftest import COMPARE_SETTINGS, compare_job, compare_settings
 from pharma_reg_compare import pipeline, prompts
-from pharma_reg_compare.settings import LOCKED_STEPS, SettingsError, default_settings_bytes, load_settings, parse_settings
+from pharma_reg_compare.report import render_markdown
+from pharma_reg_compare.settings import (
+    LABELS, LIMITS, LOCKED_STEPS, SettingsError, as_document, changes_from_default, default_settings_bytes,
+    load_settings, parse_settings,
+)
 
 ROOT = Path(__file__).parent.parent
 
@@ -117,3 +121,70 @@ def test_a_custom_settings_file_is_recorded_in_the_report(tmp_path: Path, snapsh
     assert report["settings"]["config_version"] == "後台-2026-12-05"
     assert report["settings"]["fingerprint"] == "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
     assert report["settings"]["fingerprint"] != load_settings().fingerprint  # 設定改了，指紋就不同
+
+
+# ══ 和內建預設的差異 ═══════════════════════════════════════════
+
+
+def test_differences_from_the_packaged_defaults_are_listed_in_plain_words():
+    assert changes_from_default(load_settings()) == []
+    # 只改版本名稱、多幾行註解：不算有差異（比的是會影響比對的內容，不是檔案的寫法）
+    raw = default_settings_bytes().decode("utf-8")
+    renamed = parse_settings(("# 多一行註解\n" + raw.replace('config_version = "2026-12-01.1"', 'config_version = "我的版本"')).encode("utf-8"), "x")
+    assert renamed.fingerprint != load_settings().fingerprint and changes_from_default(renamed) == []
+
+    changed = raw
+    for old, new in [
+        ("stale_after_days = 3", "stale_after_days = 14"),
+        ('effort = "high"', 'effort = "max"'),
+        ("clauses_per_batch = 10", "clauses_per_batch = 5"),
+        ("write_markdown = true", "write_markdown = false"),
+        ('scopes = ["211"] ', 'scopes = ["211", "11"] '),
+        ('scopes = ["第 五 章 藥物之販賣及製造"]', 'scopes = ["*"]'),
+    ]:
+        assert old in changed, old
+        changed = changed.replace(old, new)
+    # 再把 TFDA 的一部法規整個拿掉
+    head, _, _ = changed.partition('[[agencies.TFDA.sources]]\nsource_id = "tw-drug-gmp-regulations"')
+    assert changes_from_default(parse_settings(head.encode("utf-8"), "x")) == [
+        {"item": "快照幾天沒更新算過期", "default": "3", "value": "14"},
+        {"item": "思考深度", "default": "high", "value": "max"},
+        {"item": "每批送幾條條文", "default": "10", "value": "5"},
+        {"item": "另外寫一份 Markdown 報告", "default": "開", "value": "關"},
+        {"item": "FDA 的比對範圍：美國聯邦法規 21 CFR（Title 21: Food and Drugs）", "default": "211", "value": "211、11"},
+        {"item": "TFDA 的比對範圍：藥事法", "default": "第 五 章 藥物之販賣及製造", "value": "*"},
+        {"item": "TFDA 的比對範圍：藥物優良製造準則",
+         "default": "第 一 編 總則、第 二 編 藥品優良製造規範 > 第 一 章 西藥", "value": "（不比對）"},
+    ]
+
+
+def test_a_report_shows_which_settings_differ_from_the_defaults(snapshot_dir: Path):
+    report = pipeline.run(compare_job(snapshot_dir, agencies=("FDA",)))  # 測試用的設定：每批 4 條、範圍是 Part 11 與 210
+    changes = report["settings"]["changes_from_default"]
+    assert changes == changes_from_default(compare_settings())
+    assert {"item": "每批送幾條條文", "default": "10", "value": "4"} in changes
+    markdown = render_markdown(report)
+    assert f"- **流程設定**：有 {len(changes)} 項和內建預設不同（列在第六節）" in markdown
+    assert f"| 和內建預設的差異 | 有 {len(changes)} 項不同，列在下面 |" in markdown
+    assert "| 項目 | 內建預設 | 這次用的 |" in markdown and "| 每批送幾條條文 | 10 | 4 |" in markdown
+    # 設定和預設相同時照實寫「沒有」；舊版報告沒有這個欄位也讀得了
+    report["settings"]["changes_from_default"] = []
+    same = render_markdown(report)
+    assert "| 和內建預設的差異 | 沒有，用的是內建預設 |" in same and "**流程設定**" not in same
+    del report["settings"]["changes_from_default"]
+    assert render_markdown(report) == same
+
+
+def test_names_and_ranges_cover_every_adjustable_setting():
+    packaged = tomllib.loads(default_settings_bytes().decode("utf-8"))
+    adjustable = {key for section in ("snapshot", "brain", "steps") for key in packaged[section]}
+    assert set(LABELS) == adjustable  # 每個可調的項目都有一個給人看的名稱
+    assert set(LIMITS) == {key for key in adjustable if type({**packaged["snapshot"], **packaged["brain"]}.get(key)) is int}
+    for key, (low, high) in LIMITS.items():
+        section = "snapshot" if key in packaged["snapshot"] else "brain"
+        for bad in (low - 1, high + 1):
+            with pytest.raises(SettingsError, match=f"{key} 要是 {low} 到 {high} 之間的整數"):
+                compare_settings(default_settings_bytes().decode("utf-8"), **{f"{key} = {packaged[section][key]}": f"{key} = {bad}"})
+    # 轉回設定檔的結構：和內建設定檔的內容一一對應（鎖住的那一段與版本名稱不在裡面）
+    document = as_document(load_settings())
+    assert document == {name: packaged[name] for name in ("snapshot", "brain", "steps", "agencies")}

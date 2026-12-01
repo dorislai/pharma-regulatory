@@ -21,6 +21,29 @@ from .prompts import AVAILABLE_PROMPT_VERSIONS
 
 EFFORT_LEVELS = ("low", "medium", "high", "xhigh", "max")
 
+# 可以調整的數值各自允許的範圍（最小、最大）。檢查和給人看的說明都用這一份。
+LIMITS = {
+    "stale_after_days": (1, 365),
+    "max_output_tokens": (1024, 128000),
+    "clauses_per_batch": (1, 50),
+    "concurrent_batches": (1, 16),
+    "retries_on_invalid_output": (0, 3),
+}
+
+# 每個可調項目給人看的名稱。報告列出「和內建預設不同的設定」時用，設定頁面也用同一份。
+LABELS = {
+    "stale_after_days": "快照幾天沒更新算過期",
+    "model": "模型",
+    "effort": "思考深度",
+    "max_output_tokens": "每次呼叫的輸出上限",
+    "prompt_version": "提示詞版本",
+    "clauses_per_batch": "每批送幾條條文",
+    "concurrent_batches": "同時最多送幾批",
+    "retries_on_invalid_output": "輸出格式不合時重試幾次",
+    "write_markdown": "另外寫一份 Markdown 報告",
+    "list_not_applicable": "逐筆列出不適用的條文",
+}
+
 # 鎖住的步驟：設定檔關不掉。值是「為什麼不能關」，會出現在錯誤訊息裡。
 LOCKED_STEPS = {
     "verify_quotes": "報告裡的每一段引述都必須由程式逐字核對，否則無法保證引述真的出自條文或文件",
@@ -114,18 +137,69 @@ def parse_settings(raw: bytes, origin: str = "（記憶體中的設定）") -> S
         config_version=version.strip(),
         fingerprint="sha256:" + hashlib.sha256(raw).hexdigest(),
         origin=origin,
-        stale_after_days=_whole(snapshot, "stale_after_days", "snapshot", 1, 365),
+        stale_after_days=_whole(snapshot, "stale_after_days", "snapshot"),
         model=_text(brain, "model", "brain"),
         effort=effort,
-        max_output_tokens=_whole(brain, "max_output_tokens", "brain", 1024, 128000),
+        max_output_tokens=_whole(brain, "max_output_tokens", "brain"),
         prompt_version=prompt_version,
-        clauses_per_batch=_whole(brain, "clauses_per_batch", "brain", 1, 50),
-        concurrent_batches=_whole(brain, "concurrent_batches", "brain", 1, 16),
-        retries_on_invalid_output=_whole(brain, "retries_on_invalid_output", "brain", 0, 3),
+        clauses_per_batch=_whole(brain, "clauses_per_batch", "brain"),
+        concurrent_batches=_whole(brain, "concurrent_batches", "brain"),
+        retries_on_invalid_output=_whole(brain, "retries_on_invalid_output", "brain"),
         write_markdown=_flag(steps, "write_markdown", "steps"),
         list_not_applicable=_flag(steps, "list_not_applicable", "steps"),
         agencies=_agencies(document.get("agencies")),
     )
+
+
+def as_document(settings: Settings) -> dict[str, Any]:
+    """把一份設定轉回設定檔的結構（和 TOML 檔的段落、鍵名一一對應）。設定頁面顯示與送回的就是這個結構。"""
+    return {
+        "snapshot": {"stale_after_days": settings.stale_after_days},
+        "brain": {
+            "model": settings.model, "effort": settings.effort, "max_output_tokens": settings.max_output_tokens,
+            "prompt_version": settings.prompt_version, "clauses_per_batch": settings.clauses_per_batch,
+            "concurrent_batches": settings.concurrent_batches,
+            "retries_on_invalid_output": settings.retries_on_invalid_output,
+        },
+        "steps": {"write_markdown": settings.write_markdown, "list_not_applicable": settings.list_not_applicable},
+        "agencies": {
+            code: {
+                "name": agency.name,
+                "sources": [{"source_id": scoped.source_id, "scopes": list(scoped.scopes)} for scoped in agency.sources],
+            }
+            for code, agency in settings.agencies.items()
+        },
+    }
+
+
+def changes_from_default(settings: Settings) -> list[dict[str, str]]:
+    """這份設定和內建預設不同的地方。每一項是 {"item", "default", "value"}，都是給人看的文字。
+
+    比的是實際會影響比對的內容；設定的版本名稱、指紋、檔名不算。沒有不同就回傳空清單。
+    """
+    default = parse_settings(default_settings_bytes(), "內建預設（pipeline.toml）")
+
+    def show(value: Any) -> str:
+        return {True: "開", False: "關"}[value] if isinstance(value, bool) else str(value)
+
+    changes = [
+        {"item": label, "default": show(getattr(default, name)), "value": show(getattr(settings, name))}
+        for name, label in LABELS.items() if getattr(default, name) != getattr(settings, name)
+    ]
+    for code in dict.fromkeys([*default.agencies, *settings.agencies]):
+        before = {s.source_id: s.scopes for s in default.agencies[code].sources} if code in default.agencies else {}
+        after = {s.source_id: s.scopes for s in settings.agencies[code].sources} if code in settings.agencies else {}
+        for source_id in dict.fromkeys([*before, *after]):
+            if before.get(source_id) != after.get(source_id):
+                changes.append({
+                    "item": f"{code} 的比對範圍：{SOURCES[source_id].name}",
+                    "default": "、".join(before[source_id]) if source_id in before else "（不比對）",
+                    "value": "、".join(after[source_id]) if source_id in after else "（不比對）",
+                })
+        if code in default.agencies and code in settings.agencies and default.agencies[code].name != settings.agencies[code].name:
+            changes.append({"item": f"{code} 的名稱", "default": default.agencies[code].name,
+                            "value": settings.agencies[code].name})
+    return changes
 
 
 def _check_locked(locked: Any) -> None:
@@ -217,7 +291,8 @@ def _text(table: dict[str, Any], key: str, where: str) -> str:
     return value.strip()
 
 
-def _whole(table: dict[str, Any], key: str, where: str, low: int, high: int) -> int:
+def _whole(table: dict[str, Any], key: str, where: str) -> int:
+    low, high = LIMITS[key]
     value = table.get(key)
     if type(value) is not int or not low <= value <= high:
         raise SettingsError(f"[{where}] {key} 要是 {low} 到 {high} 之間的整數，讀到的是 {value!r}。")

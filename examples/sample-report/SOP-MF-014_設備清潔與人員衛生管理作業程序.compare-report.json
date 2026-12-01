@@ -1,6 +1,6 @@
 {
   "format": "pharma-reg-compare/report/1",
-  "generated_at": "2026-12-01T03:37:24+00:00",
+  "generated_at": "2026-12-01T06:21:47+00:00",
   "tool_version": "0.3.0",
   "engine": "langgraph",
   "document": {
@@ -25,7 +25,8 @@
     "retries_on_invalid_output": 1,
     "effort": "high",
     "stale_after_days": 3,
-    "list_not_applicable": true
+    "list_not_applicable": true,
+    "changes_from_default": []
   },
   "agencies": [
     {
@@ -65,8 +66,8 @@
           "211"
         ],
         "clauses": 60,
-        "last_successful_check_at": "2026-12-01T03:09:21+00:00",
-        "last_check_at": "2026-12-01T03:09:21+00:00",
+        "last_successful_check_at": "2026-12-01T05:48:13+00:00",
+        "last_check_at": "2026-12-01T05:48:13+00:00",
         "last_check_result": "ok",
         "days_since_success": 0,
         "stale": false
@@ -79,8 +80,8 @@
           "第 五 章 藥物之販賣及製造"
         ],
         "clauses": 12,
-        "last_successful_check_at": "2026-12-01T03:09:24+00:00",
-        "last_check_at": "2026-12-01T03:09:24+00:00",
+        "last_successful_check_at": "2026-12-01T05:48:17+00:00",
+        "last_check_at": "2026-12-01T05:48:17+00:00",
         "last_check_result": "ok",
         "days_since_success": 0,
         "stale": false
@@ -94,8 +95,8 @@
           "第 二 編 藥品優良製造規範 > 第 一 章 西藥"
         ],
         "clauses": 3,
-        "last_successful_check_at": "2026-12-01T03:09:27+00:00",
-        "last_check_at": "2026-12-01T03:09:27+00:00",
+        "last_successful_check_at": "2026-12-01T05:48:20+00:00",
+        "last_check_at": "2026-12-01T05:48:20+00:00",
         "last_check_result": "ok",
         "days_since_success": 0,
         "stale": false
@@ -6986,7 +6987,7 @@
       "index": 1,
       "name": "讀文件",
       "status": "started",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": null,
       "total": null,
       "message": ""
@@ -6996,7 +6997,7 @@
       "index": 1,
       "name": "讀文件",
       "status": "finished",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": null,
       "total": null,
       "message": "SOP-MF-014_設備清潔與人員衛生管理作業程序.md，1,308 個字元"
@@ -7006,7 +7007,7 @@
       "index": 2,
       "name": "判斷送審機構",
       "status": "started",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": null,
       "total": null,
       "message": ""
@@ -7016,7 +7017,7 @@
       "index": 2,
       "name": "判斷送審機構",
       "status": "finished",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": null,
       "total": null,
       "message": "FDA、TFDA（依文件判斷）"
@@ -7026,7 +7027,7 @@
       "index": 3,
       "name": "取出條文並鎖定版本",
       "status": "started",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": null,
       "total": null,
       "message": ""
@@ -7036,7 +7037,7 @@
       "index": 3,
       "name": "取出條文並鎖定版本",
       "status": "finished",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": null,
       "total": null,
       "message": "75 條，快照指紋 4813fa06bcd2"
@@ -7046,7 +7047,7 @@
       "index": 4,
       "name": "逐項判定",
       "status": "started",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": null,
       "total": 75,
       "message": ""
@@ -7056,7 +7057,7 @@
       "index": 4,
       "name": "逐項判定",
       "status": "progress",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": 10,
       "total": 75,
       "message": ""
@@ -7066,7 +7067,7 @@
       "index": 4,
       "name": "逐項判定",
       "status": "progress",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": 20,
       "total": 75,
       "message": ""
@@ -7076,7 +7077,7 @@
       "index": 4,
       "name": "逐項判定",
       "status": "progress",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": 30,
       "total": 75,
       "message": ""
@@ -7086,7 +7087,7 @@
       "index": 4,
       "name": "逐項判定",
       "status": "progress",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": 40,
       "total": 75,
       "message": ""
@@ -7096,7 +7097,7 @@
       "index": 4,
       "name": "逐項判定",
       "status": "progress",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": 50,
       "total": 75,
       "message": ""
@@ -7106,7 +7107,7 @@
       "index": 4,
       "name": "逐項判定",
       "status": "progress",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": 60,
       "total": 75,
       "message": ""
@@ -7116,7 +7117,7 @@
       "index": 4,
       "name": "逐項判定",
       "status": "progress",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": 70,
       "total": 75,
       "message": ""
@@ -7126,7 +7127,7 @@
       "index": 4,
       "name": "逐項判定",
       "status": "progress",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": 72,
       "total": 75,
       "message": ""
@@ -7136,7 +7137,7 @@
       "index": 4,
       "name": "逐項判定",
       "status": "progress",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": 75,
       "total": 75,
       "message": ""
@@ -7146,7 +7147,7 @@
       "index": 4,
       "name": "逐項判定",
       "status": "finished",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": 75,
       "total": 75,
       "message": "共 186 筆判定"
@@ -7156,7 +7157,7 @@
       "index": 5,
       "name": "核對引述",
       "status": "started",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": null,
       "total": null,
       "message": ""
@@ -7166,7 +7167,7 @@
       "index": 5,
       "name": "核對引述",
       "status": "finished",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": null,
       "total": null,
       "message": "186 筆全部通過"
@@ -7176,7 +7177,7 @@
       "index": 6,
       "name": "寫報告",
       "status": "started",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": null,
       "total": null,
       "message": ""
@@ -7186,7 +7187,7 @@
       "index": 6,
       "name": "寫報告",
       "status": "finished",
-      "at": "2026-12-01T03:37:24+00:00",
+      "at": "2026-12-01T06:21:47+00:00",
       "current": null,
       "total": null,
       "message": ""

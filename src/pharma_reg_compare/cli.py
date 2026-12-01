@@ -38,7 +38,7 @@ def _agencies(values: list[str] | None) -> tuple[str, ...] | None:
     return tuple(code.upper() for code in codes)
 
 
-def _engine(choice: str):
+def pick_engine(choice: str):
     """決定用什麼把六個步驟串起來。auto：有裝 LangGraph 就用它，沒有就用普通的 Python。"""
     if choice == "plain":
         return pipeline.run
@@ -111,7 +111,7 @@ def main(argv: list[str] | None = None) -> int:
             note=note, agencies=agencies,
             on_event=(lambda event: None) if args.quiet else (lambda event: print(event.line(), file=sys.stderr)),
         )
-        report = _engine(args.engine)(job)
+        report = pick_engine(args.engine)(job)
     except (SettingsError, CorpusError, PipelineError, BrainError) as exc:
         print(f"無法完成比對：{exc}", file=sys.stderr)
         return 1

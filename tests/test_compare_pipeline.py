@@ -236,6 +236,23 @@ def test_a_damaged_or_missing_snapshot_is_refused(snapshot_dir: Path, tmp_path: 
         Corpus(snapshot_dir)
 
 
+def test_the_snapshot_can_list_the_scopes_that_settings_may_choose(snapshot_dir: Path):
+    corpus = Corpus(snapshot_dir)
+    parts = corpus.available_scopes("us-21cfr")
+    assert [(option["scope"], option["clauses"]) for option in parts] == [("11", 10), ("210", 3)]
+    assert parts[0]["label"] == "Part 11：ELECTRONIC RECORDS; ELECTRONIC SIGNATURES"
+    chapters = corpus.available_scopes("tw-drug-gmp-regulations")
+    assert chapters and all(option["scope"] == option["label"] and option["clauses"] >= 1 for option in chapters)
+    assert all(len(option["scope"].split(" > ")) <= 2 for option in chapters)  # 最細只列到章
+    # 列出來的每一項都真的能寫進設定，而且取到的條數和列出來的一樣
+    for source_id, options in (("us-21cfr", parts), ("tw-drug-gmp-regulations", chapters)):
+        code = "FDA" if source_id == "us-21cfr" else "TFDA"
+        for option in options:
+            agency = type(compare_settings().agencies[code])(code, code, (type(compare_settings().agencies[code].sources[0])(source_id, (option["scope"],)),))
+            assert len(corpus.clauses_for(agency)) == option["clauses"], option["scope"]
+    assert corpus.available_scopes("not-registered") == []
+
+
 def test_a_scope_that_matches_nothing_is_an_error_not_an_empty_comparison(snapshot_dir: Path):
     settings = compare_settings(**{'scopes = ["11", "210"]': 'scopes = ["820"]'})
     with pytest.raises(CorpusError, match="Part 820"):
