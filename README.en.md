@@ -622,7 +622,7 @@ The report states which snapshot was used. If a source's last **successful** con
 
 ### What can be adjusted
 
-Everything adjustable lives in one settings file: [src/pharma_reg_compare/pipeline.toml](src/pharma_reg_compare/pipeline.toml). To use your own, copy it, edit it and pass `--config`. The report records the file's version and fingerprint.
+Everything adjustable lives in one settings file: [src/pharma_reg_compare/pipeline.toml](src/pharma_reg_compare/pipeline.toml). To use your own, copy it, edit it and pass `--config`. The report records the file's version and fingerprint. You can also adjust them in the Settings part of the [test page](#a-test-page-on-your-own-computer) instead of editing a file. When the settings differ from the packaged defaults, the report lists each difference.
 
 | Adjustable | Default |
 |------------|---------|
@@ -665,6 +665,40 @@ These can only be verified by actually calling a real model, and **none of them 
 - The quality of the verdicts: what score the answer key gives.
 - Whether the model resists instructions planted in a document.
 - Actual cost and running time. `--estimate` gives only a rough figure based on text length.
+
+---
+
+## A test page on your own computer
+
+If you would rather not type commands, you can open a test page that runs only on your own computer and try the comparison flow above by hand in a browser:
+
+```bash
+uv run pharma-reg-web
+```
+
+Your browser opens `http://127.0.0.1:8765` (paste that address in yourself if it does not). To stop it, press Ctrl+C in the window that started it. Only this computer can reach the page, and it loads nothing from any outside site, so it works offline. The page itself is written in Traditional Chinese.
+
+It has two parts:
+
+| Part | What you can do |
+|------|-----------------|
+| **Test (front)** | Pick a document (two built-in samples, an uploaded `.md`/`.txt`, or pasted text), choose the authority (worked out automatically or named by you), add an optional note, and press Start. The six steps are shown live, and step 4 shows which clause it has reached out of how many. When it finishes you read the report on the page and can download the `.md` and `.json`. Earlier runs are listed and can be reopened |
+| **Settings (back)** | Every setting in effect is listed with a plain sentence on what it is and what changing it does. You can adjust each authority's scope, batching, the staleness threshold, the model, thinking effort and so on. The three locked steps are shown but cannot be changed, with the reason given |
+
+Things worth knowing up front:
+
+- **Only the fake brain is offered by default.** The top of the page always says the brain is fake and its verdicts are not real. It costs nothing and uses no network.
+- **A real model appears only when two conditions both hold**: the page was started with `--allow-real-brain`, and the environment variable `ANTHROPIC_API_KEY` holds a key (you also need `uv sync --extra agent`). The key cannot be typed into the page and is never written to a file. Before every real run the page shows an estimate and asks for two confirmations: that it costs money, and that the document will be sent to the model provider (do not upload real confidential documents). **This path is wired and tested with a stand-in only; it has never actually been run.**
+- **The document is not saved separately.** Only the report is written, under `compare-output/web-runs/` (not committed).
+- **Changed settings are saved to `pipeline.local.toml`** in the project folder (not committed); the packaged defaults are never modified. Saving goes through the same validation as the command line: if it fails nothing is saved and the page says which item and why. "Restore defaults" deletes that file. To use the same settings from the command line, add `--config pipeline.local.toml`.
+- **A report produced with non-default settings says so.** The conclusion states how many items differ, and the versions-and-settings section lists the default and the value used for each.
+- **The built-in sample procedure is also scored against the answer key** once its report exists. The answer key is handed only to the scoring program, never to the brain.
+- **One comparison at a time.** A second request is told plainly to wait; it does not hang.
+- Only UTF-8 `.md`/`.txt` files are accepted. Word, PDF and other formats are not supported yet, and an upload says so.
+
+Common options: `--port 9000` (another port) and `--no-open` (do not open the browser). Full help: `uv run pharma-reg-web --help`.
+
+This version is for your own computer only; a hosted version for other people has not been built.
 
 ---
 
@@ -742,6 +776,12 @@ pharma-regulatory/
 │   ├── estimate.py              Estimates the number of model calls without making any
 │   ├── scoring.py               Scores a report against the answer key (pharma-reg-score)
 │   └── cli.py                   The command line (pharma-reg-compare)
+├── src/pharma_reg_web/          The test page that runs on your own computer (pharma-reg-web)
+│   ├── app.py                   Back end: a local-only API (start a run, progress stream, report, estimate, settings)
+│   ├── runs.py                  Runs a comparison in the background, collects progress events, writes the report (one at a time)
+│   ├── overrides.py             The local settings override file: save, restore defaults, and a plain explanation of each setting
+│   ├── cli.py                   The start command (binds 127.0.0.1 only)
+│   └── static/                  The page itself (HTML, CSS, JavaScript; loads nothing from outside)
 ├── tests/                       Unit tests (no network, no model calls)
 ├── scripts/
 │   ├── smoke_test.py            End-to-end smoke test (real sources, over MCP)
@@ -781,7 +821,7 @@ sqlite3 ~/.pharma-reg-mcp/regulations.db "SELECT citation, version_date, fetched
 uv run pytest
 ```
 
-**Unit tests** (377; 367 with the default install, the other 10 need the optional packages. No network, no model calls): a fake official website is used to check behaviour in each situation — a normal lookup, not found, connection failure, open data lagging the website, old and new versions coexisting after an amendment, the database rejecting updates and deletes, bulk sync adding without overwriting, authority mapping, and word-for-word quote verification. They also cover the snapshot: a round trip that is byte-for-byte identical, the append-only check, rejection of text that does not match its checksum, and honest recording of an unreachable source; the pre-storage checks (no kind of bad data gets written); the change list (changes, no changes and not confirmed are never confused); and the notification rules (which situation opens an issue, adds a comment, closes one, or stays quiet), with a fake `gh` confirming that the job's script does what the plan says. The committed snapshot and the daily job's workflow file are checked too. The v0.3 comparison flow is tested here as well: the six steps and progress events, settings validation and the locked steps, format checks and retries on the brain's output, what happens when a quote is not verified, keeping data apart from instructions, the answer key never reaching the brain, the scoring program, and the real brain's wiring exercised with a stand-in (no model is called).
+**Unit tests** (410; 400 with the default install, the other 10 need the optional packages. No network, no model calls): a fake official website is used to check behaviour in each situation — a normal lookup, not found, connection failure, open data lagging the website, old and new versions coexisting after an amendment, the database rejecting updates and deletes, bulk sync adding without overwriting, authority mapping, and word-for-word quote verification. They also cover the snapshot: a round trip that is byte-for-byte identical, the append-only check, rejection of text that does not match its checksum, and honest recording of an unreachable source; the pre-storage checks (no kind of bad data gets written); the change list (changes, no changes and not confirmed are never confused); and the notification rules (which situation opens an issue, adds a comment, closes one, or stays quiet), with a fake `gh` confirming that the job's script does what the plan says. The committed snapshot and the daily job's workflow file are checked too. The v0.3 comparison flow is tested here as well: the six steps and progress events, settings validation and the locked steps, format checks and retries on the brain's output, what happens when a quote is not verified, keeping data apart from instructions, the answer key never reaching the brain, the scoring program, and the real brain's wiring exercised with a stand-in (no model is called). The local test page is tested here too: starting a run and the order of progress events, fetching and downloading the report, settings validation and the locked steps staying locked, the real model being unavailable without both the start flag and the key, a second simultaneous request being refused, uploaded documents not being saved, and the page loading nothing from outside.
 
 ```bash
 uv run python scripts/smoke_test.py
@@ -807,9 +847,9 @@ Where each item actually stands:
 | Daily automatic checks | **Partly done**: GitHub runs the sync once a day, checks the data before storing it, and keeps the result as a text snapshot in `data/`; an issue is opened (and GitHub sends an email) on changes, suspicious data, or a source unreachable for 3 days | The job and its notifications are still being verified on GitHub; loading the snapshot when the MCP server starts |
 | More sources | **Planned** | Other Taiwan pharmaceutical regulations, EU GMP, PIC/S, ICH and others, each subject to its licensing terms; backfilling past versions of Taiwan laws |
 | Identifying the authority | **Partly done**: step 2 of the comparison flow has the brain work it out from the document, and code confirms the sentence it relies on is in the document verbatim; it can also be named directly | Verifying the quality of that judgement with a real model |
-| Documents and scope | **Partly done**: the comparison flow reads plain text and Markdown; the scope comes from the settings file and every clause in it is compared, with human review moved to reading the report. In the conversational way, scope confirmation is still a soft gate followed by the AI | Parsing other formats (Word, PDF); upload through a web page |
+| Documents and scope | **Partly done**: the comparison flow reads plain text and Markdown; the scope comes from the settings file and every clause in it is compared, with human review moved to reading the report. In the conversational way, scope confirmation is still a soft gate followed by the AI | Parsing other formats (Word, PDF) |
 | Clause-by-clause comparison and citation check | **Partly done**: the fixed flow, version pinning, word-for-word quote verification, and a report that records the model and settings are all built and tested with the fake brain | **It has never been run with a real model**: verdict quality, cost and running time are unverified |
-| Reports | **Partly done**: Markdown and JSON reports | Findings placed as comments beside the original text; a web front end and an admin back end |
+| Reports and web page | **Partly done**: Markdown and JSON reports; a test page on your own computer for uploading a document, watching the six steps, reading the report and adjusting settings | Findings placed as comments beside the original text; a hosted front end and admin back end that other people can use |
 
 ---
 

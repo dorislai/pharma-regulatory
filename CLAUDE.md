@@ -25,12 +25,15 @@ uv sync                                  # 安裝
 uv run pytest                            # 單元測試（不連網路）
 uv run python scripts/smoke_test.py      # 端到端冒煙測試（連真實來源）
 uv run python scripts/verify_examples.py # 核對範例對照表裡的引述
+uv run pharma-reg-web                    # 在這台電腦上開測試頁面（只綁 127.0.0.1，預設只有假大腦）
 ```
 
 要守住的設計原則：
 
 - 抓取、解析與核對全部是固定程式；`src/pharma_reg_mcp/` 裡不可以呼叫任何語言模型。語言模型只出現在比對流程（`src/pharma_reg_compare/`）的兩個步驟：判斷送審機構、逐項判定。
 - 不可以執行會產生費用的指令（例如 `pharma-reg-compare --brain anthropic`），除非使用者本人明確要求；測試與示範一律用 `--brain fake`。
+- 啟動測試頁面時不要加 `--allow-real-brain`，除非使用者本人明確要求。頁面上改過的設定存在 `pipeline.local.toml`（不進版本庫），不要改內建的 `pipeline.toml` 來代替。
+- `src/pharma_reg_web/` 只做網頁這一層：比對一律呼叫 `pharma_reg_compare` 的流程，設定的檢查一律走 `parse_settings`，不要在這裡複製流程或檢查規則。
 - 資料庫只能新增，不可修改或刪除既有的版本紀錄。
 - `data/` 是每日排程寫入的法規快照：只增不減，不要手動編輯裡面的 JSON；要更新就照「先 `--import`、再同步、再 `--export`」的順序。
 - 每個工具的回傳都要帶出處；查不到就回報查不到；連不上來源就回報無法確認是否最新。
