@@ -1,1 +1,1455 @@
-REVERTING_TO_ORIGINAL
+// 法規比對頁面的前端程式。同一份程式用在兩個地方：自己電腦上的測試頁面（local），
+// 和放到網路上的線上示範網站（hosted）。是哪一種由後端告訴它；兩邊不同的地方都標了「本機」或「線上示範」。
+//
+// 一次只顯示一個畫面：首頁（丟文件）→ 丟進去之後（六個步驟）→ 比對報告。另外有「設定」，本機還有「之前的比對」。
+//
+// 這個檔案只做畫面：它透過 /api/ 底下的介面向後端要資料、送出請求，自己不做任何比對或檢查。
+// 報告最上面那句結論是用報告裡的數字組出來的，沒有另外叫模型寫。
+// 所有顯示在畫面上的文字（包含報告裡的引述）都是用 textContent 放進去的，不會被當成 HTML 執行。
+// 不使用任何外部的程式庫，也不載入任何外部網站的資源。
+
+(() => {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+
+  // 建立一個畫面元素。attrs 裡的 class、text、on 有特別的意思，其餘當作屬性。
+  function h(tag, attrs, ...children) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(attrs || {})) {
+      if (value === null || value === undefined || value === false) continue;
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else if (key === 'on') for (const [name, handler] of Object.entries(value)) node.addEventListener(name, handler);
+      else if (value === true && key in node) node[key] = true;
+      else node.setAttribute(key, value === true ? '' : String(value));
+    }
+    for (const child of children.flat(Infinity)) {
+      if (child === null || child === undefined || child === false) continue;
+      node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+    }
+    return node;
+  }
+
+  function clear(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+    return node;
+  }
+
+  async function readJson(response) {
+    try {
+      return await response.json();
+    } catch (error) {
+      return { error: `後端回了看不懂的內容（狀態 ${response.status}）。` };
+    }
+  }
+
+  async function api(method, path, body) {
+    const options = { method, headers: {} };
+    if (method !== 'GET') {
+      options.headers['Content-Type'] = 'application/json';
+      options.body = JSON.stringify(body || {});
+    }
+    let response;
+    try {
+      response = await fetch(path, options);
+    } catch (error) {
+      return { ok: false, status: 0, data: { error: offlineMessage() } };
+    }
+    return { ok: response.ok, status: response.status, data: await readJson(response) };
+  }
+
+  const state = {
+    mode: document.body.dataset.mode || 'local',  // local：自己電腦上的測試頁面；hosted：公開的線上示範網站
+    config: null,       // /api/config 的內容
+    settings: null,     // 設定頁面要顯示的資料
+    mainView: 'home',   // 主要動線現在在哪個畫面：home、running、estimate、report
+    busy: false,        // 有比對正在跑
+    request: null,      // 最近一次要比對的東西（文件、機構、補充說明）。文件留在這裡，重跑時不用重新上傳
+    requestName: '',    // 那份文件的名稱（顯示用）
+    action: 'compare',  // 最近一次是直接比對、只估算，還是用真的模型
+    events: [],         // 最近一次比對的進度事件（後端流程發出的，原樣收下）
+    run: null,          // （本機）畫面上那一次比對的紀錄
+    current: null,      // 畫面上那一份結果：報告、Markdown 文字、評分
+    agencyFilter: 'all',  // 報告裡「需要處理的項目」只看哪個機構
+    showAll: {},        // 報告裡哪幾種判定已經按了「顯示全部」
+    estimate: null,     // （本機）最近一次估算；要用真的模型時，確認要綁在這一份估算上
+    ownSettings: null,  // （線上示範）訪客存在自己瀏覽器裡的設定；沒有就是用網站的預設
+    ownSettingsOk: false,  // 那一份設定通過了後端的檢查，可以拿來用
+  };
+
+  const hosted = () => state.mode === 'hosted';
+
+  function offlineMessage() {
+    return hosted()
+      ? '連不到網站。請確認網路連線，稍後再試一次。'
+      : '連不到測試頁面的後端。它可能已經被關掉了；請回到啟動它的視窗看看，必要時重新啟動。';
+  }
+
+  // （線上示範）訪客調整的設定存在他自己的瀏覽器裡，伺服器不存。
+  // 瀏覽器不給讀寫時（例如無痕模式、關掉了網站資料）不能讓頁面壞掉：讀不到就當作沒有。
+  const STORAGE_KEY = 'pharma-reg-web.settings.v1';
+  const browserSettings = {
+    read() {
+      try {
+        const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || 'null');
+        return saved && typeof saved.settings === 'object' && saved.settings !== null ? saved.settings : null;
+      } catch (error) {
+        return null;
+      }
+    },
+    write(settings) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ settings }));
+        return true;
+      } catch (error) {
+        return false;
+      }
+    },
+    clear() {
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+        return true;
+      } catch (error) {
+        return false;
+      }
+    },
+  };
+
+  // 六種判定在畫面上的樣式名稱，以及「需要處理」時的先後（愈前面愈嚴重）
+  const VERDICT_KIND = { '不符合': 'fail', '部分符合': 'partial', '文件未提及': 'silent', '符合': 'pass', '不適用': 'na' };
+  const KIND_LABEL = { fail: '不符合', partial: '部分符合', silent: '文件未提及', review: '需人工確認', pass: '符合', na: '不適用' };
+  const NEEDS_ACTION = ['fail', 'partial', 'silent', 'review'];
+  const FIRST_SHOWN = 5;  // 每一種判定先顯示幾筆
+  const STEPS_BY_AI = new Set(['identify_agencies', 'judge']);
+
+  // 報告最上面、結論旁邊一定要看得到的那一句：這些判定不是真的
+  const NOT_REAL_HOSTED = '示範用，判定不是真的';
+  const NOT_REAL_LOCAL = '假大腦，判定不是真的';
+
+  function localTime(iso) {
+    const date = new Date(iso);
+    return Number.isNaN(date.getTime()) ? String(iso || '') : date.toLocaleString('zh-TW', { hour12: false });
+  }
+
+  function localDate(iso) {
+    const date = new Date(iso);
+    return Number.isNaN(date.getTime()) ? String(iso || '') : date.toLocaleDateString('zh-TW');
+  }
+
+  function checkedValue(name) {
+    const input = document.querySelector(`input[name="${name}"]:checked`);
+    return input ? input.value : null;
+  }
+
+  function tag(kind, text) {
+    return h('span', { class: `tag v-${kind}`, text: text || KIND_LABEL[kind] });
+  }
+
+  // ════════════════════════════════════════════════════════════
+  // 一次只顯示一個畫面
+  // ════════════════════════════════════════════════════════════
+
+  const VIEWS = ['home', 'running', 'estimate', 'report', 'history', 'settings'];
+
+  function show(name, focus) {
+    for (const view of VIEWS) $(`view-${view}`).hidden = view !== name;
+    for (const link of document.querySelectorAll('.topnav a')) {
+      if (link.getAttribute('href') === `#${name}`) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    if (focus) {
+      const heading = $(`view-${name}`).querySelector('h1');
+      if (heading) heading.focus();
+      window.scrollTo(0, 0);
+    }
+  }
+
+  // 主要動線換畫面（首頁 → 丟進去之後 → 報告）。人如果正在看設定，就把他帶回主要動線。
+  function goMain(name) {
+    state.mainView = name;
+    $('back-to-report').hidden = !(name === 'home' && state.current);  // 手上還有一份報告時，首頁給一個回去看的連結
+    if (location.hash === '#settings' || location.hash === '#history') history.replaceState(null, '', '#home');
+    show(name, true);
+  }
+
+  function route() {
+    if (location.hash === '#settings') {
+      show('settings', true);
+      if (!state.settings) loadSettings();
+    } else if (location.hash === '#history' && !hosted()) {
+      show('history', true);
+      loadHistory();
+    } else {
+      show(state.mainView, false);
+    }
+  }
+  window.addEventListener('hashchange', route);
+
+  // 左上角的名稱：回首頁。比對正在跑的時候留在進度畫面，不讓它被蓋掉。
+  document.querySelector('.brand').addEventListener('click', (event) => {
+    event.preventDefault();
+    goMain(state.busy ? state.mainView : 'home');
+  });
+  $('back-to-report-button').addEventListener('click', () => goMain('report'));
+  $('again').addEventListener('click', () => goMain('home'));
+  $('estimate-back').addEventListener('click', () => goMain('home'));
+
+  // ════════════════════════════════════════════════════════════
+  // 一開始：讀後端的狀態
+  // ════════════════════════════════════════════════════════════
+
+  async function loadConfig() {
+    const result = await api('GET', '/api/config');
+    const problems = clear($('page-problems'));
+    if (!result.ok) {
+      problems.append(h('p', { class: 'notice is-error', text: result.data.error }));
+      return false;
+    }
+    const config = result.data;
+    state.config = config;
+    state.mode = config.mode || 'local';
+    if (config.settings_problem) {
+      problems.append(h('p', { class: 'notice is-error' }, config.settings_problem, hosted() ? ' 現在沒辦法比對。' : ' 在修好之前不能比對。'));
+    }
+    if (config.snapshot_problem) {
+      problems.append(h('p', { class: 'notice is-error' }, `法規資料有問題，現在沒辦法比對：${config.snapshot_problem}`));
+    }
+    renderExamples(config);
+    renderAgencyChoices(config);
+    renderRealBrainChoice(config);
+    $('dropzone-hint').textContent = config.accepted_extensions.join('、');
+    if (!hosted()) {
+      $('override-name').textContent = (config.settings && config.settings.override_file) || 'pipeline.local.toml';
+      $('history-help').textContent = `報告存在這台電腦的 ${config.output_folder}，點一筆就能重新打開。`;
+      $('footer-text').textContent = `法規比對　本機測試頁面（工具版本 ${config.version}）`;
+    }
+    updateAvailability();
+    return true;
+  }
+
+  function blocked() {
+    const config = state.config;
+    return !config || Boolean(config.settings_problem) || Boolean(config.snapshot_problem);
+  }
+
+  function updateAvailability() {
+    const off = blocked() || state.busy;
+    $('dropzone').disabled = off;
+    $('dropzone').classList.toggle('is-busy', state.busy);
+    $('dropzone-title').textContent = state.busy ? '送出中…' : '把文件拖到這裡，或點一下選檔';
+    $('paste-start').disabled = off;
+    for (const button of document.querySelectorAll('#example-buttons button')) button.disabled = off;
+  }
+
+  function setBusy(busy) {
+    state.busy = busy;
+    updateAvailability();
+  }
+
+  function renderExamples(config) {
+    const box = clear($('example-buttons'));
+    const available = config.examples.filter((example) => example.available);
+    $('examples-label').textContent = available.length ? '沒有文件？用範例試試' : '（內建範例現在讀不到）';
+    for (const example of available) {
+      // 按鈕上只放短短的名稱；完整的說明滑鼠移上去才出現
+      box.append(h('button', {
+        type: 'button', class: 'chip', text: example.label || example.title, title: `${example.title}：${example.description}`,
+        on: { click: () => begin({ kind: 'example', id: example.id }, example.file_name) },
+      }));
+    }
+  }
+
+  function renderAgencyChoices(config) {
+    const box = clear($('agency-choices'));
+    for (const agency of config.agencies) {
+      box.append(h('label', { class: 'choice' },
+        h('input', { type: 'checkbox', name: 'agency', value: agency.code }),
+        h('span', { text: agency.code, title: agency.name })));
+    }
+  }
+
+  // （本機）真的模型：啟動時有加旗標、環境裡有金鑰才會出現，而且收在展開的進階區裡。
+  function renderRealBrainChoice(config) {
+    const real = config.brain.real;
+    $('action-real').hidden = !real.available;
+    if (!real.available) return;
+    $('action-real-text').textContent =
+      `用真的模型比對${real.model ? `（${real.model}）` : ''}：會產生費用，先看估算再確認`;
+    if (!real.packages_installed) {
+      $('action-real-radio').disabled = true;
+      $('action-real-text').textContent = '用真的模型比對：還不能用，缺少選用的相依套件（關掉頁面後執行 uv sync --extra agent 再啟動）';
+    }
+  }
+
+  // 首頁上傳區旁邊那一行提醒。本機選了真的模型時，要換成另一句更醒目的。
+  function updateNotice() {
+    if (hosted()) return;
+    const real = checkedValue('action') === 'real';
+    const line = $('notice-local');
+    line.classList.toggle('is-real', real);
+    line.textContent = real
+      ? '已選用真的模型：會產生費用，文件內容會送到模型供應商。丟進文件後會先顯示估算，請你確認。'
+      : '目前是假大腦，判定不是真的。';
+  }
+
+  // ════════════════════════════════════════════════════════════
+  // 畫面 1：首頁——丟進文件就開始
+  // ════════════════════════════════════════════════════════════
+
+  function formError(message) {
+    const box = $('form-error');
+    box.hidden = !message;
+    box.textContent = message || '';
+    if (message) box.scrollIntoView({ block: 'nearest' });
+  }
+
+  function toBase64(buffer) {
+    const bytes = new Uint8Array(buffer);
+    let binary = '';
+    for (let start = 0; start < bytes.length; start += 0x8000) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(start, start + 0x8000));
+    }
+    return btoa(binary);
+  }
+
+  // 展開區裡指定的機構。沒有指定就是 null（由大腦從文件判斷）；指定了卻一個都沒勾，回傳 false。
+  function chosenAgencies() {
+    if (checkedValue('agency-mode') !== 'manual') return null;
+    const codes = [...document.querySelectorAll('input[name="agency"]:checked')].map((input) => input.value);
+    return codes.length ? codes : false;
+  }
+
+  // 丟進文件、按範例、或貼上文字之後都走這裡：照展開區的設定組成一次請求，然後直接開始。
+  function begin(documentSpec, name) {
+    if (state.busy || blocked()) return undefined;
+    formError('');
+    const agencies = chosenAgencies();
+    if (agencies === false) {
+      $('options').open = true;
+      return formError('你選了「我來指定」，但還沒勾要對照哪個機構。請勾至少一個，或改回「自動判斷」。');
+    }
+    state.request = { document: documentSpec, agencies, note: $('note-input').value };
+    state.requestName = name;
+    state.action = hosted() ? 'compare' : (checkedValue('action') || 'compare');
+    if (state.action === 'compare') return runComparison(state.request, { brain: 'fake' });
+    return showEstimate(state.request, state.action === 'real');
+  }
+
+  async function beginWithFile(file) {
+    if (!file) return undefined;
+    if (file.size > 2000000) return formError('這個檔案太大了。請先把文件拆成幾份分開比對。');
+    const content = toBase64(await file.arrayBuffer());
+    return begin({ kind: 'file', name: file.name, content_base64: content }, file.name);
+  }
+
+  // 上傳區：點一下（或用鍵盤按 Enter、空白鍵）選檔，也可以把檔案拖進來。
+  $('dropzone').addEventListener('click', () => $('file-input').click());
+  $('file-input').addEventListener('change', async (event) => {
+    const file = event.target.files[0];
+    event.target.value = '';  // 清掉，下次選同一個檔案也會觸發
+    await beginWithFile(file);
+  });
+  for (const name of ['dragenter', 'dragover']) {
+    $('dropzone').addEventListener(name, (event) => {
+      event.preventDefault();
+      if (!$('dropzone').disabled) $('dropzone').classList.add('is-over');
+    });
+  }
+  $('dropzone').addEventListener('dragleave', () => $('dropzone').classList.remove('is-over'));
+  $('dropzone').addEventListener('drop', async (event) => {
+    event.preventDefault();
+    $('dropzone').classList.remove('is-over');
+    const files = event.dataTransfer ? event.dataTransfer.files : null;
+    if (!files || !files.length) return formError('拖進來的不是檔案。請拖一個 .md 或 .txt 檔，或改用「貼上文字」。');
+    if (files.length > 1) return formError('一次只能比對一份文件。請只拖一個檔案進來。');
+    return beginWithFile(files[0]);
+  });
+  // 檔案沒拖準、掉在上傳區外面時，不要讓瀏覽器把頁面換成那個檔案
+  for (const name of ['dragover', 'drop']) {
+    window.addEventListener(name, (event) => {
+      if (!event.target.closest || !event.target.closest('#dropzone')) event.preventDefault();
+    });
+  }
+
+  $('paste-toggle').addEventListener('click', () => {
+    const open = $('paste-area').hidden;
+    $('paste-area').hidden = !open;
+    $('paste-toggle').setAttribute('aria-expanded', String(open));
+    if (open) $('text-input').focus();
+  });
+  $('paste-start').addEventListener('click', () => {
+    const text = $('text-input').value;
+    if (!text.trim()) return formError('還沒有貼上文字。');
+    return begin({ kind: 'text', name: '', text }, '貼上的文字');
+  });
+
+  $('options').addEventListener('change', (event) => {
+    if (event.target.name === 'agency-mode') $('agency-choices').hidden = checkedValue('agency-mode') !== 'manual';
+    if (event.target.name === 'action') updateNotice();
+    formError('');
+  });
+
+  // （線上示範）訪客有自己的設定時，每一次請求都連同文件一起送出，由後端檢查。
+  function withOwnSettings(request) {
+    return hosted() && state.ownSettingsOk ? { ...request, settings: state.ownSettings } : request;
+  }
+
+  // ════════════════════════════════════════════════════════════
+  // 畫面 2：丟進去之後——六個步驟
+  // ════════════════════════════════════════════════════════════
+
+  function renderSteps(list) {
+    clear(list);
+    const steps = (state.config && state.config.steps) || [];
+    for (const step of steps) {
+      const byAi = STEPS_BY_AI.has(step.code);
+      list.append(h('li', { class: 'step is-waiting', 'data-step': step.code },
+        h('span', { class: `dot ${byAi ? 'dot-ai' : 'dot-code'}`, role: 'img', 'aria-label': byAi ? 'AI 做的' : '程式做的' }),
+        h('span', { class: 'step-name', text: step.name }),
+        h('span', { class: 'step-state', text: '' }),
+        h('span', { class: 'step-result' }),
+        h('progress', { max: '1', value: '0', hidden: true })));
+    }
+  }
+
+  // 每一步做完之後那個「很短的結果」：機構用小標籤，條數用數字，其餘取流程訊息裡最要緊的那一段。
+  function shortResult(event) {
+    const message = event.message || '';
+    if (!message) return [];
+    if (event.step === 'identify_agencies' && event.status === 'finished') {
+      const [names, basis] = message.split('（');
+      return [...names.split('、').map((name) => h('span', { class: 'agency-tag', text: name })),
+        basis ? h('span', { text: basis.replace('）', '') }) : null];
+    }
+    if (event.step === 'load_clauses' && event.status === 'finished') return [message.split('，')[0]];
+    if (event.step === 'read_document' && event.status === 'finished') return [message.split('，').pop()];
+    return [message];
+  }
+
+  // 把一則進度事件（後端流程發出的 ProgressEvent，原樣送來）畫到某一份步驟清單上。
+  function applyEvent(event, list) {
+    const item = list.querySelector(`[data-step="${event.step}"]`);
+    if (!item) return;
+    const stateText = item.querySelector('.step-state');
+    const result = item.querySelector('.step-result');
+    const bar = item.querySelector('progress');
+    item.classList.remove('is-waiting', 'is-started', 'is-finished', 'is-failed');
+    if (event.status === 'started' || event.status === 'progress') {
+      item.classList.add('is-started');
+      stateText.textContent = '進行中';
+      if (event.total) {
+        bar.hidden = false;
+        bar.max = event.total;
+        bar.value = event.current || 0;
+        const count = `第 ${event.current || 0}／共 ${event.total} 條`;
+        bar.setAttribute('aria-label', `${event.name}：${count}`);
+        clear(result).append(count);
+      }
+    } else if (event.status === 'finished') {
+      item.classList.add('is-finished');
+      stateText.textContent = '✓ 完成';
+      bar.hidden = true;
+      clear(result).append(...shortResult(event));
+    } else if (event.status === 'failed') {
+      item.classList.add('is-failed');
+      stateText.textContent = '✕ 停在這裡';
+      bar.hidden = true;
+      clear(result);
+    }
+  }
+
+  function onProgress(event) {
+    state.events.push(event);
+    applyEvent(event, $('step-list'));
+  }
+
+  function showRunning(name) {
+    state.events = [];
+    state.run = null;
+    state.current = null;
+    renderSteps($('step-list'));
+    $('running-verb').textContent = '正在比對';
+    $('running-name').textContent = name || '';
+    $('running-note').hidden = false;
+    $('run-failure').hidden = true;
+    clear($('run-failure'));
+    goMain('running');
+  }
+
+  // 讀後端串流送回來的訊息：progress 是一則進度，done 是最後一則。
+  // 回傳 done 的內容；連線中途斷掉、沒收到最後一則，就回傳 null。
+  async function follow(response) {
+    let done = null;
+    const handle = (block) => {
+      let event = 'message';
+      const data = [];
+      for (const line of block.split('\n')) {
+        if (line.startsWith('event:')) event = line.slice(6).trim();
+        else if (line.startsWith('data:')) data.push(line.slice(5).replace(/^ /, ''));
+      }
+      if (!data.length) return;
+      const payload = JSON.parse(data.join('\n'));
+      if (event === 'progress') onProgress(payload);
+      else if (event === 'done') done = payload;
+    };
+    try {
+      if (!response.body || !response.body.getReader) {  // 很舊的瀏覽器：等全部送完再一次處理
+        (await response.text()).split('\n\n').forEach(handle);
+        return done;
+      }
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let buffer = '';
+      for (;;) {
+        const chunk = await reader.read();
+        buffer += decoder.decode(chunk.value || new Uint8Array(), { stream: !chunk.done });
+        let cut = buffer.indexOf('\n\n');
+        while (cut >= 0) {
+          handle(buffer.slice(0, cut));
+          buffer = buffer.slice(cut + 2);
+          cut = buffer.indexOf('\n\n');
+        }
+        if (chunk.done) break;
+      }
+      if (buffer.trim()) handle(buffer);
+    } catch (error) {
+      return done;
+    }
+    return done;
+  }
+
+  // 開始一次比對。後端在同一個回應裡把進度一則一則送回來，最後一則帶著報告。
+  async function runComparison(request, extra) {
+    if (state.busy) return undefined;
+    setBusy(true);
+    let response;
+    try {
+      response = await fetch('/api/compare', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(withOwnSettings({ ...request, ...extra })),
+      });
+    } catch (error) {
+      setBusy(false);
+      goMain('home');
+      return formError(offlineMessage());
+    }
+    if (!response.ok) {  // 還沒開始就被拒絕（格式不支援、文件是空的…）：留在首頁，把原因講清楚
+      const data = await readJson(response);
+      setBusy(false);
+      if (data.running) return followExisting(data.running);  // （本機）已經有一個在跑：接上去看它的進度
+      goMain('home');
+      return formError(data.error);
+    }
+    showRunning(state.requestName);
+    const done = await follow(response);
+    setBusy(false);
+    return showOutcome(done);
+  }
+
+  function showOutcome(done) {
+    if (!done) return showFailure('lost', '');
+    state.run = done.run || null;
+    if (done.status !== 'finished') {
+      const failed = [...state.events].reverse().find((event) => event.status === 'failed');
+      return showFailure(failed && failed.step === 'identify_agencies' ? 'agency' : 'other', done.error || '');
+    }
+    return showReport({
+      report: done.report, markdown: done.markdown, hasMarkdown: typeof done.markdown === 'string',
+      score: done.score, runId: done.run ? done.run.id : null,
+    });
+  }
+
+  // 沒有跑完：停在失敗的那一步，用一句白話說明，並直接給下一步的按鈕。
+  function showFailure(kind, detail) {
+    const box = clear($('run-failure'));
+    $('running-verb').textContent = '沒有跑完';
+    $('running-note').hidden = true;
+    const another = h('button', { type: 'button', class: 'button', text: '換一份文件', on: { click: () => goMain('home') } });
+    const canRetry = Boolean(state.request);  // 文件還在這一頁的記憶體裡，才有辦法用同一份重跑
+    if (kind === 'agency' && canRetry) {
+      const agencies = (state.config && state.config.agencies) || [];
+      const retry = (codes) => () => retryWithAgencies(codes);
+      box.append(
+        h('p', { class: 'failure-title', text: '看不出這份文件要送哪個機構。' }),
+        h('p', { text: '選一個，用同一份文件再比對一次：' }),
+        h('div', { class: 'button-row' },
+          agencies.map((agency) => h('button', {
+            type: 'button', class: 'button is-primary', text: `對照 ${agency.code}`, title: agency.name, on: { click: retry([agency.code]) },
+          })),
+          agencies.length > 1 ? h('button', {
+            type: 'button', class: 'button', text: agencies.length === 2 ? '兩個都對照' : '全部都對照',
+            on: { click: retry(agencies.map((agency) => agency.code)) },
+          }) : null,
+          another));
+    } else if (kind === 'agency') {
+      box.append(
+        h('p', { class: 'failure-title', text: '看不出這份文件要送哪個機構。' }),
+        h('p', { text: '重新丟一次文件，並在「補充說明」裡指定要對照的機構。' }),
+        h('div', { class: 'button-row' }, another));
+    } else if (kind === 'lost') {
+      box.append(
+        h('p', { class: 'failure-title', text: '連線中途斷了，沒有收到結果。' }),
+        h('p', { text: hosted() ? '請再試一次。' : '比對可能還在這台電腦上繼續跑；跑完之後可以從「之前的比對」打開。' }),
+        h('div', { class: 'button-row' },
+          canRetry ? h('button', { type: 'button', class: 'button is-primary', text: '再試一次', on: { click: () => retryWithAgencies(state.request.agencies) } }) : null,
+          another));
+    } else {
+      box.append(
+        h('p', { class: 'failure-title', text: '這一份沒有比對完。' }),
+        h('p', { text: detail || '（沒有錯誤訊息）' }),
+        h('div', { class: 'button-row' }, another));
+    }
+    if (detail && kind === 'agency') {
+      box.append(h('details', null, h('summary', { text: '看詳細的原因' }), h('p', { text: detail })));
+    }
+    box.hidden = false;
+    if (state.mainView !== 'running') goMain('running');
+    const first = box.querySelector('button');
+    if (first) first.focus();
+  }
+
+  // 用同一份文件、改成指定機構再跑一次。文件留在這一頁的記憶體裡，不用重新上傳。
+  function retryWithAgencies(codes) {
+    state.request = { ...state.request, agencies: codes };
+    if (state.action === 'real') return showEstimate(state.request, true);  // 真的模型：機構變了，要重新估算與確認
+    return runComparison(state.request, { brain: 'fake' });
+  }
+
+  // （本機）接上一個已經在跑的比對：重新整理頁面之後，或開始時發現已經有一個在跑。
+  async function followExisting(runId) {
+    setBusy(true);
+    showRunning('');
+    state.request = null;
+    let response = null;
+    try {
+      response = await fetch(`/api/runs/${runId}/events`);
+    } catch (error) {
+      response = null;
+    }
+    if (response && response.ok) await follow(response);
+    setBusy(false);
+    return openRun(runId);
+  }
+
+  // （本機）從「之前的比對」打開某一次：跑完的顯示報告，沒跑完的顯示停在哪一步。
+  async function openRun(runId) {
+    const result = await api('GET', `/api/runs/${runId}`);
+    if (!result.ok) {
+      goMain('home');
+      return formError(result.data.error);
+    }
+    const run = result.data.run;
+    if (run.status === 'running') return followExisting(run.id);
+    state.request = null;  // 那份文件已經不在這一頁的記憶體裡了
+    state.requestName = run.document_name;
+    state.run = run;
+    state.events = run.events || [];
+    if (run.status === 'failed') {
+      renderSteps($('step-list'));
+      state.events.forEach((event) => applyEvent(event, $('step-list')));
+      $('running-name').textContent = run.document_name;
+      const failed = [...state.events].reverse().find((event) => event.status === 'failed');
+      state.current = null;
+      return showFailure(failed && failed.step === 'identify_agencies' ? 'agency' : 'other', run.error || '');
+    }
+    const report = await api('GET', `/api/runs/${runId}/report.json`);
+    if (!report.ok) {
+      goMain('home');
+      return formError(report.data.error);
+    }
+    return showReport({
+      report: report.data, markdown: null, hasMarkdown: Boolean(run.result && run.result.has_markdown),
+      score: run.result ? run.result.score : null, runId,
+    });
+  }
+
+  // ════════════════════════════════════════════════════════════
+  // 畫面 3：比對報告
+  // ════════════════════════════════════════════════════════════
+
+  function showReport(current) {
+    state.current = current;
+    state.agencyFilter = 'all';
+    state.showAll = {};
+    renderReport();
+    goMain('report');
+  }
+
+  // 下載：檔案是瀏覽器用手上的內容當場做出來的（線上示範網站的伺服器沒有存任何報告）。
+  function saveFile(name, text, type) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const link = h('a', { href: url, download: name });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function reportError(message) {
+    $('report-error').hidden = !message;
+    $('report-error').textContent = message || '';
+  }
+
+  async function download(kind) {
+    const current = state.current;
+    if (!current) return undefined;
+    reportError('');
+    const stem = (current.report.document.name || '').replace(/\.[^.]+$/, '') || '文件';
+    if (kind === 'json') {
+      return saveFile(`${stem}.compare-report.json`, `${JSON.stringify(current.report, null, 2)}\n`, 'application/json');
+    }
+    if (typeof current.markdown !== 'string' && current.runId) {  // （本機）從歷史打開的：這時才去拿 Markdown
+      try {
+        const response = await fetch(`/api/runs/${current.runId}/report.md`);
+        if (response.ok) current.markdown = await response.text();
+      } catch (error) {
+        current.markdown = null;
+      }
+    }
+    if (typeof current.markdown !== 'string') return reportError('拿不到 Markdown 報告。請改下載 JSON。');
+    return saveFile(`${stem}.compare-report.md`, current.markdown, 'text/markdown');
+  }
+  $('download-md').addEventListener('click', () => download('md'));
+  $('download-json').addEventListener('click', () => download('json'));
+
+  // 報告最上面那句結論。只用報告裡的數字組出來，沒有另外叫模型寫。
+  function conclusion(summary) {
+    const fails = summary.by_verdict['不符合'];
+    const more = summary.by_verdict['部分符合'] + summary.by_verdict['文件未提及']
+      + summary.quote_check_failed + summary.judgement_failed_clauses;
+    const head = fails ? `這份文件有 ${fails} 項不符合` : '沒有發現不符合的項目';
+    return more ? `${head}，另有 ${more} 項需要補充或確認。` : `${head}。`;
+  }
+
+  // 把報告裡的每一筆判定攤平成一張清單，並標上它在畫面上屬於哪一種。
+  // 引述核對未通過的判定、判定失敗的條文，都算「需人工確認」，會出現在需要處理的項目裡。
+  function collectItems(report) {
+    const items = [];
+    for (const entry of report.clauses) {
+      if (entry.status === 'judgement_failed') items.push({ kind: 'review', failed: true, entry, finding: null });
+      for (const finding of entry.findings) {
+        const kind = finding.quote_check.passed ? (VERDICT_KIND[finding.verdict] || 'review') : 'review';
+        items.push({ kind, failed: false, entry, finding });
+      }
+    }
+    return items;
+  }
+
+  function versionText(entry) {
+    let text = entry.version_date || '來源未提供';
+    if (entry.version_is_record_baseline) text += '（版本紀錄的起算版本，不代表當天有修訂）';
+    return text;
+  }
+
+  function quoteBlock(title, text, extraClass, emptyText) {
+    return h('div', null,
+      h('div', { class: 'col-title', text: title }),
+      h('p', { class: `quote ${extraClass}${text ? '' : ' is-empty'}`, text: text || emptyText }));
+  }
+
+  // 一筆判定：一行（判定、問題、條號），展開後左邊是文件寫的、右邊是法規要求。
+  function renderItem(item, open) {
+    const { entry, finding } = item;
+    const meta = h('p', { class: 'item-meta' },
+      `${entry.citation}　版本日期：${versionText(entry)}　`,
+      entry.web_url ? h('a', { href: entry.web_url, target: '_blank', rel: 'noopener noreferrer', text: '官方頁面' }) : '（沒有官方頁面連結）');
+    if (item.failed) {
+      return h('details', { class: 'item', open },
+        h('summary', null, tag('review', '判定失敗'), h('span', { class: 'item-text', text: entry.heading || entry.citation }),
+          h('span', { class: 'item-cite', text: entry.citation })),
+        h('div', { class: 'item-body' },
+          h('h4', { text: '怎麼了' }),
+          h('p', { text: `大腦沒有交回合格的結果，這一條等於沒有比對，需要重跑或人工判讀。${(entry.failure || []).join('；')}` }),
+          meta));
+    }
+    const unverified = !finding.quote_check.passed;
+    return h('details', { class: 'item', open },
+      h('summary', null, tag(item.kind), h('span', { class: 'item-text', text: finding.requirement }),
+        h('span', { class: 'item-cite', text: entry.citation })),
+      h('div', { class: 'item-body' },
+        unverified ? h('p', { class: 'notice is-warning', text:
+          `引述核對未通過：大腦給的判定是「${finding.verdict}」，但它引用的文字和原文對不起來，所以這一筆不算數，請人工確認。` }) : null,
+        h('div', { class: 'compare-cols' },
+          quoteBlock('文件寫的', finding.document_quote, 'is-document', '文件裡沒有對應的句子'),
+          quoteBlock('法規要求', finding.clause_quote, 'is-clause', '—')),
+        h('h4', { text: '為什麼' }), h('p', { text: finding.reason || '—' }),
+        finding.suggestion ? [h('h4', { text: '建議怎麼改' }), h('p', { text: finding.suggestion })] : null,
+        meta));
+  }
+
+  // 收在最下面、點了才展開的一行。內容在第一次展開時才排出來（符合的項目可能有上百筆）。
+  function fold(title, note, build) {
+    const body = h('div', { class: 'fold-body' });
+    const details = h('details', { class: 'fold' },
+      h('summary', null, h('span', { class: 'fold-title', text: title }), note ? h('span', { class: 'fold-note', text: note }) : null),
+      body);
+    details.addEventListener('toggle', () => {
+      if (details.open && !body.firstChild) body.append(...[build()].flat(Infinity).filter(Boolean));
+    });
+    return details;
+  }
+
+  function renderReport() {
+    const { report, score } = state.current;
+    const summary = report.summary;
+    const fake = !report.brain.is_real;
+    const changed = report.settings.changes_from_default || [];
+    const authorities = report.agencies.map((agency) => agency.authority);
+    reportError('');
+    $('report-meta').textContent = `${report.document.name}・對照 ${authorities.join('、')}・${localDate(report.generated_at)}`;
+    $('download-md').hidden = !state.current.hasMarkdown;
+
+    const body = clear($('report-body'));
+
+    // ── 六個步驟（可以展開回看） ──
+    const stepList = h('ol', { class: 'steps' });
+    renderSteps(stepList);
+    (report.progress || state.events).forEach((event) => applyEvent(event, stepList));
+    body.append(h('details', { class: 'steps-done' }, h('summary', { text: '六個步驟都完成了' }), stepList));
+
+    // ── 結論。旁邊一定看得到「這些判定不是真的」 ──
+    const fakeWarning = report.warnings.find((warning) => warning.includes('假大腦'));
+    body.append(h('div', { class: 'conclusion' },
+      h('p', { class: 'conclusion-text', id: 'conclusion', text: conclusion(summary) }),
+      fake ? h('details', { class: 'demo-note', id: 'not-real' },
+        h('summary', { text: hosted() ? NOT_REAL_HOSTED : NOT_REAL_LOCAL }),
+        h('p', { text: fakeWarning || '這份報告的判定是示範用的，不是真的判讀，不能當作任何合規判斷的依據。' })) : null));
+
+    // ── 報告原本的警告，一項一行（假大腦那一項已經放在結論旁邊） ──
+    const lines = report.warnings.filter((warning) => warning !== fakeWarning);
+    if (changed.length) lines.push(`這次用的設定有 ${changed.length} 項和預設不同（明細在最下面的「法規版本與設定」）。`);
+    if (lines.length) body.append(h('ul', { class: 'warning-lines', id: 'warnings' }, lines.map((text) => h('li', { text }))));
+
+    // ── 四個數字 ──
+    body.append(h('div', { class: 'tiles' }, ['不符合', '部分符合', '文件未提及', '符合'].map((verdict) =>
+      h('div', { class: `tile v-${VERDICT_KIND[verdict]}` }, h('b', { text: String(summary.by_verdict[verdict]) }), h('span', { text: verdict })))));
+    const review = summary.quote_check_failed + summary.judgement_failed_clauses;
+    body.append(h('p', { class: 'small-line', text:
+      `另外：不適用 ${summary.by_verdict['不適用']} 筆` + (review ? `、需人工確認 ${review} 筆` : '')
+      + `。共對照 ${summary.clauses} 條條文。` }));
+
+    // ── 需要處理的項目 ──
+    body.append(h('div', { id: 'action-area' }));
+    renderActionItems();
+
+    // ── 其餘：收在最下面，各自一行可以展開 ──
+    const items = collectItems(report);
+    const passed = items.filter((item) => item.kind === 'pass');
+    const notApplicable = items.filter((item) => item.kind === 'na');
+    const folds = h('div', { class: 'folds' });
+    folds.append(
+      fold(`符合的項目（${passed.length}）`, '', () => (passed.length
+        ? passed.map((item) => renderItem(item, false)) : h('p', { class: 'muted', text: '沒有。' }))),
+      fold(`不適用的條文（${notApplicable.length}）`, '', () => (notApplicable.length
+        ? h('ul', { class: 'plain-list' }, notApplicable.map((item) => h('li', null,
+          h('strong', { text: `${item.entry.citation}　${item.entry.heading || ''}` }), h('br'), item.finding.reason)))
+        : h('p', { class: 'muted', text: '沒有。' }))),
+      fold('送審機構的判斷依據', authorities.join('、'), () => [
+        h('ul', { class: 'plain-list' }, report.agencies.map((agency) => h('li', null,
+          h('strong', { text: `${agency.authority}（${agency.name}）` }), '：',
+          agency.basis === 'user'
+            ? '由使用者指定，沒有經過 AI 判斷。'
+            : [`文件原句「${agency.evidence_quote}」（已由程式確認這句話逐字出現在文件裡）。`, agency.reason]))),
+        report.agency_explanation ? h('p', { class: 'muted', text: report.agency_explanation }) : null]));
+    if (report.note.trim()) {
+      folds.append(fold('補充說明', '原文照錄；只當背景資料', () => h('div', { class: 'note-box', text: report.note })));
+    }
+    folds.append(fold('法規版本與設定', changed.length ? `設定有 ${changed.length} 項和預設不同` : '', () => renderVersions(report, changed)));
+    // 限制是鎖住的步驟：可以收合，但標題和一句摘要一直看得到
+    folds.append(fold('這次比對的限制',
+      `共 ${report.limitations.length} 項。這是輔助比對的結果，不是合規意見，必須由具資格的人審閱後才能採用。`,
+      () => h('ol', { class: 'limits' }, report.limitations.map((text) => h('li', { text })))));
+    if (score) folds.append(fold('對照表評分', `${score.totals.score}／${score.totals.items}`, () => renderScore(score)));
+    body.append(folds);
+  }
+
+  // 「需要處理的項目」：依嚴重程度排，每一種先顯示前幾筆。有兩個機構時可以只看其中一個。
+  function renderActionItems() {
+    const { report } = state.current;
+    const area = clear($('action-area'));
+    const all = collectItems(report).filter((item) => NEEDS_ACTION.includes(item.kind));
+    const authorities = [...new Set(report.clauses.map((entry) => entry.authority))];
+    const head = h('div', { class: 'section-head' }, h('h2', { text: '需要處理的項目' }));
+    if (authorities.length > 1) {
+      head.append(h('span', { class: 'chip-row', role: 'group', 'aria-label': '只看哪個機構' },
+        [['all', '全部'], ...authorities.map((code) => [code, code])].map(([value, label]) => h('button', {
+          type: 'button', class: 'chip', 'aria-pressed': String(state.agencyFilter === value), text: label,
+          on: { click: () => { state.agencyFilter = value; renderActionItems(); } },
+        }))));
+    }
+    area.append(head);
+    const shown = all.filter((item) => state.agencyFilter === 'all' || item.entry.authority === state.agencyFilter);
+    if (!shown.length) {
+      area.append(h('p', { class: 'muted', text: all.length ? '這個機構沒有需要處理的項目。' : '沒有需要處理的項目。' }));
+      return;
+    }
+    let first = true;
+    for (const kind of NEEDS_ACTION) {
+      const group = shown.filter((item) => item.kind === kind);
+      if (!group.length) continue;
+      area.append(h('h3', { class: 'group-title', text: `${KIND_LABEL[kind]}（${group.length}）` }));
+      const visible = state.showAll[kind] ? group : group.slice(0, FIRST_SHOWN);
+      for (const item of visible) {
+        area.append(renderItem(item, first));  // 第一筆預設展開
+        first = false;
+      }
+      if (group.length > visible.length) {
+        area.append(h('button', {
+          type: 'button', class: 'button is-small more-button', text: `顯示全部 ${group.length} 項`,
+          on: { click: () => { state.showAll[kind] = true; renderActionItems(); } },
+        }));
+      }
+    }
+  }
+
+  function changesTable(changes, valueTitle) {
+    return h('div', { class: 'table-scroll', tabindex: '0' }, h('table', null,
+      h('thead', null, h('tr', null, ['項目', '預設', valueTitle].map((text) => h('th', { scope: 'col', text })))),
+      h('tbody', null, changes.map((change) => h('tr', null,
+        h('td', { text: change.item }), h('td', { text: change.default }), h('td', { text: change.value }))))));
+  }
+
+  function renderVersions(report, changed) {
+    const snapshot = report.snapshot;
+    const rows = snapshot.sources.map((source) => h('tr', null,
+      h('td', { text: source.name }), h('td', { text: source.scopes.join('、') }), h('td', { text: String(source.clauses) }),
+      h('td', { text: source.last_successful_check_at ? localTime(source.last_successful_check_at) : '—' }),
+      h('td', { text: (source.days_since_success === null ? '從未成功' : `${source.days_since_success} 天`) + (source.stale ? '　⚠️ 已超過門檻' : '') })));
+    return [
+      h('div', { class: 'table-scroll', tabindex: '0' }, h('table', null,
+        h('thead', null, h('tr', null, ['法規', '對照範圍', '條數', '最近一次成功向官方確認', '距今'].map((text) => h('th', { scope: 'col', text })))),
+        h('tbody', null, rows))),
+      changed.length
+        ? [h('p', null, h('strong', { text: `和預設不同的設定（${changed.length} 項）` })), changesTable(changed, '這次用的')]
+        : h('p', { class: 'muted', text: '設定和預設相同。' }),
+      h('dl', { class: 'kv' },
+        h('dt', { text: '判定的大腦' }), h('dd', { text: `${report.brain.name}／${report.brain.model}${report.brain.is_real ? '' : '（示範用，判定不是真的）'}` }),
+        h('dt', { text: '提示詞版本' }), h('dd', { text: report.brain.prompt_version }),
+        h('dt', { text: '設定' }), h('dd', null, `版本 ${report.settings.config_version}（${report.settings.origin}）`),
+        h('dt', { text: '設定的指紋' }), h('dd', null, h('code', { text: report.settings.fingerprint })),
+        h('dt', { text: '分批方式' }), h('dd', { text: `每批 ${report.settings.clauses_per_batch} 條，同時最多 ${report.settings.concurrent_batches} 批` }),
+        h('dt', { text: '法規資料的指紋' }), h('dd', null, h('code', { text: snapshot.fingerprint })),
+        h('dt', { text: '文件的指紋' }), h('dd', null, h('code', { text: report.document.sha256 })),
+        h('dt', { text: '文件' }), h('dd', { text: `${report.document.name}（${report.document.characters.toLocaleString()} 個字元）` }),
+        h('dt', { text: '產生時間' }), h('dd', { text: localTime(report.generated_at) }),
+        h('dt', { text: '流程外殼／工具版本' }), h('dd', { text: `${report.engine}／${report.tool_version}` })),
+      h('p', { class: 'muted', text: `引述的核對方式：${report.quote_comparison}` }),
+    ];
+  }
+
+  function renderScore(score) {
+    const totals = score.totals;
+    const labels = score.labels || { results: {}, statuses: {} };
+    const rows = score.rows.map((row) => h('tr', null,
+      h('td', { text: String(row.number) }), h('td', { text: row.citation }), h('td', { text: row.expected }),
+      h('td', { text: row.acceptable.join('、') || '—' }), h('td', { text: row.found_verdict || '—' }),
+      h('td', { text: labels.results[row.result] || row.result })));
+    return [
+      h('p', { text: '這份範例裡刻意安排了符合與不符合之處。報告產生之後，程式拿對照表逐項比對；對照表不會給大腦看。' }),
+      score.brain && !score.brain.is_real
+        ? h('p', { class: 'notice is-warning', text: '這份報告的判定不是真的，分數沒有意義，只能確認評分程式跑得通。' }) : null,
+      h('p', null, h('strong', { text: `${totals.items} 項裡：正確 ${totals.correct}、可接受 ${totals.acceptable}、錯誤 ${totals.wrong}、` +
+        `報告裡沒有對應的判定 ${totals.missing}、引述核對未通過 ${totals.unverified}` })),
+      h('div', { class: 'table-scroll', tabindex: '0' }, h('table', null,
+        h('thead', null, h('tr', null, ['#', '依據', '預期', '也可接受', '報告的判定', '結果'].map((text) => h('th', { scope: 'col', text })))),
+        h('tbody', null, rows))),
+      h('ul', { class: 'plain-list' }, score.checkpoints.map((c) => h('li', null,
+        h('strong', { text: `${labels.statuses[c.status] || c.status}　${c.name}` }), `：${c.detail}`))),
+    ];
+  }
+
+  // ════════════════════════════════════════════════════════════
+  // （本機）估算，以及用真的模型之前的確認
+  // ════════════════════════════════════════════════════════════
+
+  async function showEstimate(request, forRealRun) {
+    setBusy(true);
+    const result = await api('POST', '/api/estimate', withOwnSettings(request));
+    setBusy(false);
+    if (!result.ok) {
+      goMain('home');
+      return formError(result.data.error);
+    }
+    const data = result.data;
+    const plan = data.plan;
+    state.estimate = { token: data.confirm_token, forRealRun };
+    clear($('estimate-body')).append(
+      h('p', { text: `如果用真的模型（${data.model}，思考深度 ${data.effort}）比對「${data.document_name}」：` }),
+      h('dl', { class: 'kv' },
+        h('dt', { text: '對照的機構' }),
+        h('dd', { text: plan.agencies.join('、') + (plan.agencies_assumed ? '（還沒指定，先假設每個機構都對照）' : '') }),
+        h('dt', { text: '條文' }), h('dd', { text: `${plan.clauses} 條` }),
+        h('dt', { text: '呼叫模型' }),
+        h('dd', { text: `${plan.model_calls} 次（每批 ${plan.clauses_per_batch} 條；同時最多 ${plan.concurrent_batches} 批，分 ${plan.waves} 輪）` }),
+        h('dt', { text: '送給模型' }), h('dd', { text: `粗估約 ${plan.input_tokens_estimate.toLocaleString()} token` }),
+        h('dt', { text: '模型回覆' }), h('dd', { text: `粗估約 ${plan.output_tokens_estimate.toLocaleString()} token（不含模型的思考）` })),
+      h('p', { class: 'help', text: 'token 是模型計算字數的單位，費用照 token 算。這裡是粗估，實際以模型供應商的計算為準。' }),
+      h('details', null, h('summary', { text: '看每一批的明細' }), h('pre', { class: 'detail', tabindex: '0', text: data.text })));
+    $('confirm-real').hidden = !forRealRun;
+    $('confirm-cost').checked = false;
+    $('confirm-data').checked = false;
+    $('confirm-start').disabled = true;
+    if (forRealRun) {
+      $('confirm-data-warning').textContent = data.data_warning;
+      $('confirm-cost-note').textContent = data.cost_warning;
+    }
+    return goMain('estimate');
+  }
+
+  function updateConfirmButton() {
+    $('confirm-start').disabled = !($('confirm-cost').checked && $('confirm-data').checked) || state.busy;
+  }
+  $('confirm-cost').addEventListener('change', updateConfirmButton);
+  $('confirm-data').addEventListener('change', updateConfirmButton);
+  $('confirm-start').addEventListener('click', () => {
+    if (!state.estimate || !state.estimate.forRealRun || !state.request) return undefined;
+    const token = state.estimate.token;
+    return runComparison(state.request, { brain: 'anthropic', confirm: { token, accept_cost: true, accept_data_leaves: true } });
+  });
+
+  // ════════════════════════════════════════════════════════════
+  // （本機）之前的比對
+  // ════════════════════════════════════════════════════════════
+
+  async function loadHistory() {
+    const result = await api('GET', '/api/runs');
+    const box = clear($('history-list'));
+    if (!result.ok) return box.append(h('p', { class: 'notice is-error', text: result.data.error }));
+    const runs = result.data.runs;
+    if (!runs.length) return box.append(h('p', { class: 'muted', text: '還沒有。' }));
+    return box.append(h('ul', { class: 'history' }, runs.map((run) => {
+      const tags = [];
+      if (run.status === 'running') tags.push(tag('silent', '進行中'));
+      if (run.status === 'failed') tags.push(tag('review', '沒有跑完'));
+      if (run.brain.is_real) tags.push(tag('fail', `真的模型 ${run.brain.model}`));
+      if (run.settings.changes_from_default.length) tags.push(tag('partial', '設定不是預設'));
+      let counts = '';
+      if (run.result) {
+        const by = run.result.summary.by_verdict;
+        counts = `不符合 ${by['不符合']}・部分符合 ${by['部分符合']}・未提及 ${by['文件未提及']}・符合 ${by['符合']}`;
+        const review = run.result.summary.quote_check_failed + run.result.summary.judgement_failed_clauses;
+        if (review) tags.push(tag('review', `需人工確認 ${review}`));
+        if (run.result.score) tags.push(tag('na', `評分 ${run.result.score.totals.score}/${run.result.score.totals.items}`));
+      }
+      return h('li', null, h('button', { type: 'button', on: { click: () => openRun(run.id) } },
+        h('span', { class: 'history-name', text: run.document_name }),
+        h('span', { class: 'history-meta' }, localTime(run.started_at), counts ? `　${counts}` : '', tags)));
+    })));
+  }
+
+  // ════════════════════════════════════════════════════════════
+  // 設定
+  // ════════════════════════════════════════════════════════════
+
+  function settingsMessage(kind, text) {
+    const box = clear($('settings-message'));
+    if (text) box.append(h('p', { class: `notice is-${kind}`, text }));
+  }
+
+  async function loadSettings() {
+    let result;
+    if (hosted() && state.ownSettings) {
+      // （線上示範）把瀏覽器裡那一份交給後端檢查；後端回的就是設定頁面要顯示的資料
+      result = await api('POST', '/api/settings/check', { settings: state.ownSettings });
+      state.ownSettingsOk = result.ok && result.data.using === 'browser';
+      if (!result.ok) {  // 那一份用不了：說明原因，畫面先放網站的預設
+        const problem = result.data.error;
+        result = await api('GET', '/api/settings');
+        if (result.ok) Object.assign(result.data, { using: 'broken', problem });
+      }
+    } else {
+      result = await api('GET', '/api/settings');
+    }
+    if (!result.ok) {
+      clear($('settings-groups')).append(h('p', { class: 'notice is-error', text: result.data.error }));
+      return;
+    }
+    state.settings = result.data;
+    renderSettings(result.data);
+  }
+
+  function renderSettingsStatus(data) {
+    const status = $('settings-status');
+    const changes = clear($('settings-changes'));
+    status.className = 'notice';
+    if (data.using === 'broken') {
+      status.classList.add('is-error');
+      status.textContent = hosted()
+        ? `你存在這台瀏覽器的設定現在用不了，所以用的是網站的預設。原因：${data.problem} 下面是預設的值：按「儲存設定」會取代它，按「恢復預設」會清掉它。`
+        : `${data.problem} 下面是內建預設的值：按「儲存設定」會蓋掉有問題的檔案，按「恢復預設」會刪掉它。`;
+    } else if (data.using === 'browser') {
+      status.classList.add('is-info');
+      status.textContent = `目前用的是你調整過的設定，有 ${data.changes.length} 項和預設不同。報告裡會標明。`;
+      changes.append(changesTable(data.changes, '你的設定'));
+    } else if (data.using === 'override') {
+      status.classList.add('is-info');
+      status.textContent = `目前用的是自訂設定（版本 ${data.config_version}），有 ${data.changes.length} 項和預設不同。報告裡會標明。`;
+      changes.append(changesTable(data.changes, '目前的設定'));
+    } else {
+      status.classList.add('is-ok');
+      status.textContent = `目前用的是預設（版本 ${data.config_version}）。`;
+    }
+  }
+
+  function showValue(value) {
+    if (value === true) return '開';
+    if (value === false) return '關';
+    return String(value);
+  }
+
+  function renderSettings(data) {
+    renderSettingsStatus(data);
+    if (data.override_file) $('override-name').textContent = data.override_file;
+    const root = clear($('settings-groups'));
+    for (const group of data.groups) {
+      const card = h('div', { class: 'settings-group' }, h('h2', { text: group.title }), group.intro ? h('p', { text: group.intro }) : null);
+      if (group.id === 'scope') renderScopeGroup(card, data);
+      else if (group.id === 'locked') renderLockedGroup(card, data);
+      else for (const field of data.fields.filter((item) => item.group === group.id)) card.append(renderField(field, data));
+      root.append(card);
+    }
+    markChangedSettings();
+    state.scopeInfo = data.scope || {};  // 上限與提醒的門檻；勾選有變動時重算要用
+    updateScopeSummaries();
+  }
+
+  function renderField(field, data) {
+    const id = `setting-${field.section}-${field.key}`;
+    const value = data.values[field.section][field.key];
+    const fallback = data.defaults[field.section][field.key];
+    const common = { id, 'data-section': field.section, 'data-key': field.key, 'data-kind': field.kind, 'aria-describedby': `${id}-short` };
+    let control;
+    if (field.kind === 'number') {
+      control = h('input', { ...common, type: 'number', min: field.min, max: field.max, step: 1, inputmode: 'numeric' });
+      control.value = String(value);
+    } else if (field.kind === 'choice') {
+      control = h('select', common, field.choices.map((choice) => h('option', { value: choice, text: choice })));
+      if (!field.choices.includes(value)) control.append(h('option', { value, text: `${value}（目前的值，不在清單裡）` }));
+      control.value = value;
+    } else if (field.kind === 'flag') {
+      control = h('label', { class: 'check' }, h('input', { ...common, type: 'checkbox', checked: value === true }), h('span', { text: '開啟' }));
+    } else {
+      control = h('input', { ...common, type: 'text', autocomplete: 'off', spellcheck: 'false' });
+      control.value = String(value);
+    }
+    const range = field.kind === 'number' ? `可以填 ${field.min.toLocaleString()} 到 ${field.max.toLocaleString()} 的整數。` : '';
+    return h('div', { class: 'setting' },
+      h('div', { class: 'setting-name' },
+        h('label', { for: id, text: field.label }),
+        h('span', { class: 'changed-tag', 'data-changed-for': id, hidden: true, text: '已調整' }),
+        h('span', { class: 'setting-default', text: `預設：${showValue(fallback)}` })),
+      h('div', { class: 'setting-control' }, control,
+        h('p', { class: 'setting-short', id: `${id}-short`, text: `${field.short || ''}${range}` }),
+        h('details', null, h('summary', { text: '調了會怎樣' }), h('p', { text: field.help }))));
+  }
+
+  // 一個範圍的勾選框。條數記在元素上，之後算「已勾選幾條」時用。
+  function scopeCheck(option, checked) {
+    return h('label', { class: 'check', 'data-scope-label': `${option.scope} ${option.label}`.toLowerCase() },
+      h('input', { type: 'checkbox', 'data-role': 'scope', value: option.scope, checked, 'data-clauses': String(option.clauses) }),
+      h('span', null, option.label, ' ', h('small', { text: `（${option.clauses} 條）` })));
+  }
+
+  // 範圍很多的法規（21 CFR 有兩百多個 Part）：已勾選的排最上面，其餘照分章收合，上面有一格可以篩選。
+  function groupedScopes(options, source, scopes) {
+    const filter = h('input', { type: 'search', class: 'scope-filter', 'data-role': 'scope-filter',
+      placeholder: '用編號或名稱篩選，例如 314 或 biologics', 'aria-label': `篩選${source.name}的範圍` });
+    options.append(filter);
+    const picked = source.options.filter((option) => scopes.includes(option.scope));
+    if (picked.length) {
+      options.append(h('details', { class: 'scope-group', open: true },
+        h('summary', { text: `已勾選的（${picked.length} 個）` }),
+        h('div', { class: 'scope-options' }, picked.map((option) => scopeCheck(option, true)))));
+    }
+    const groups = new Map();
+    for (const option of source.options) {
+      if (scopes.includes(option.scope)) continue;
+      const name = option.group || '其他';
+      if (!groups.has(name)) groups.set(name, []);
+      groups.get(name).push(option);
+    }
+    for (const [name, members] of groups) {
+      options.append(h('details', { class: 'scope-group' },
+        h('summary', { text: `${name}（${members.length} 個）` }),
+        h('div', { class: 'scope-options' }, members.map((option) => scopeCheck(option, false)))));
+    }
+    options.append(h('p', { class: 'help', 'data-role': 'no-match', hidden: true, text: '沒有符合的範圍。' }));
+  }
+
+  // 篩選：只留下編號或名稱裡有這幾個字的範圍；有符合的分章自動展開。清空就回到原本的樣子。
+  function filterScopes(box, text) {
+    const wanted = text.trim().toLowerCase();
+    let shown = 0;
+    for (const group of box.querySelectorAll('.scope-group')) {
+      let visible = 0;
+      for (const label of group.querySelectorAll('[data-scope-label]')) {
+        label.hidden = Boolean(wanted) && !label.dataset.scopeLabel.includes(wanted);
+        if (!label.hidden) visible += 1;
+      }
+      group.hidden = visible === 0;
+      if (wanted && visible) group.open = true;
+      shown += visible;
+    }
+    const none = box.querySelector('[data-role="no-match"]');
+    if (none) none.hidden = shown > 0;
+  }
+
+  // 這部法規目前勾了幾條；整個機構加起來超過上限（線上）或很大（本機）時，在這裡說。
+  function updateScopeSummaries() {
+    const scope = state.scopeInfo || {};
+    const totals = {};
+    for (const box of document.querySelectorAll('#settings-groups .scope-source')) {
+      let count = 0;
+      if (box.querySelector('[data-role="include"]').checked) {
+        const whole = box.querySelector('[data-role="scope"][value="*"]');
+        const chosen = whole && whole.checked ? [whole] : [...box.querySelectorAll('[data-role="scope"]:checked')];
+        count = chosen.reduce((sum, input) => sum + Number(input.dataset.clauses || 0), 0);
+      }
+      totals[box.dataset.agency] = (totals[box.dataset.agency] || 0) + count;
+      box.querySelector('[data-role="scope-summary"]').textContent = count ? `已勾選 ${count.toLocaleString()} 條。` : '';
+    }
+    for (const note of document.querySelectorAll('#settings-groups [data-role="agency-total"]')) {
+      const total = totals[note.dataset.agency] || 0;
+      let text = `對照 ${note.dataset.agency} 時，一共會比對 ${total.toLocaleString()} 條。`;
+      note.className = 'help';
+      if (scope.max_clauses && total > scope.max_clauses) {
+        text += `超過這個網站一次最多 ${scope.max_clauses.toLocaleString()} 條的上限，請少勾幾個範圍。`;
+        note.className = 'notice is-warning';
+      } else if (!scope.max_clauses && scope.large_scope_reminder && total > scope.large_scope_reminder) {
+        text += '範圍很大：比對會跑比較久；用真的模型時呼叫次數與費用也會跟著變多，建議先用「只估算」看看。';
+        note.className = 'notice is-warning';
+      }
+      note.textContent = text;
+    }
+  }
+
+  function renderScopeGroup(card, data) {
+    if (data.scope && data.scope.max_clauses) {
+      card.append(h('p', { class: 'help', text: `這個網站一次最多比對 ${data.scope.max_clauses.toLocaleString()} 條條文。` }));
+    }
+    for (const agency of data.agencies) {
+      card.append(h('h3', { text: `${agency.code}　${agency.name}` }),
+        h('p', { class: 'help', 'data-role': 'agency-total', 'data-agency': agency.code }));
+      const current = (data.values.agencies[agency.code] || { sources: [] }).sources;
+      const fallback = (data.defaults.agencies[agency.code] || { sources: [] }).sources;
+      for (const source of agency.sources) {
+        const chosen = current.find((item) => item.source_id === source.source_id);
+        const scopes = chosen ? chosen.scopes : [];
+        const defaults = (fallback.find((item) => item.source_id === source.source_id) || { scopes: [] }).scopes;
+        const box = h('div', { class: 'scope-source', 'data-agency': agency.code, 'data-agency-name': agency.name, 'data-source': source.source_id });
+        const total = source.clauses === null || source.clauses === undefined
+          ? source.options.reduce((sum, option) => sum + option.clauses, 0) : source.clauses;
+        box.dataset.defaultScopes = JSON.stringify(defaults);
+        box.append(
+          h('h4', null, source.name, ' ', h('span', { class: 'changed-tag', 'data-role': 'changed', hidden: true, text: '已調整' })),
+          h('label', { class: 'check' },
+            h('input', { type: 'checkbox', 'data-role': 'include', checked: Boolean(chosen) }),
+            h('span', null, h('strong', { text: `對照 ${agency.code} 時，比對這部法規` }))),
+          h('p', { class: 'help', text: `預設：${defaults.length ? defaults.join('、') : '不比對'}` }),
+          h('p', { class: 'help', 'data-role': 'scope-summary' }));
+        // 附件（表格、附表）沒有收錄的法規：把來源說明寫在這裡。沒有要比對時是一行小字，勾了要比對就變成醒目的提醒
+        if ((source.attachments_not_included || []).length) {
+          box.append(h('p', { class: 'help', 'data-role': 'attachment-note', text: source.coverage_note }));
+        }
+        const grouped = source.options.some((option) => option.group);
+        const options = h('div', { class: grouped ? 'scope-body' : 'scope-options', 'data-role': 'scope-body' });
+        if (source.whole_law_allowed) {
+          options.append(h('label', { class: 'check' },
+            h('input', { type: 'checkbox', 'data-role': 'scope', value: '*', checked: scopes.includes('*'), 'data-clauses': String(total) }),
+            h('span', null, '整部法規 ', h('small', { text: `（共 ${total} 條）` }))));
+        }
+        const known = new Set(source.options.map((option) => option.scope));
+        if (grouped) {
+          groupedScopes(options, source, scopes);
+        } else {
+          for (const option of source.options) options.append(scopeCheck(option, scopes.includes(option.scope)));
+        }
+        for (const scope of scopes.filter((item) => item !== '*' && !known.has(item))) {
+          options.append(h('label', { class: 'check' },
+            h('input', { type: 'checkbox', 'data-role': 'scope', value: scope, checked: true }),
+            h('span', null, scope, ' ', h('small', { text: '（自己寫的範圍，不在上面的清單裡）' }))));
+        }
+        if (!source.options.length) {
+          // 快照裡有這部法規、只是它沒有分章：只能整部勾選，不用另外提醒
+          if (!total) options.append(h('p', { class: 'notice is-warning', text: '法規資料裡沒有這部法規，所以列不出可以勾選的範圍。' }));
+          else options.append(h('p', { class: 'help', text: '這部法規沒有分章，只能整部比對。' }));
+        }
+        box.append(options);
+        card.append(box);
+        syncScopeBox(box);
+      }
+    }
+  }
+
+  // 沒有勾「比對這部法規」時，底下的範圍收起來（機構底下的法規很多，只有要比對的才展開）；
+  // 勾了「整部法規」時，其他範圍不用再勾。
+  function syncScopeBox(box) {
+    const include = box.querySelector('[data-role="include"]').checked;
+    const whole = box.querySelector('[data-role="scope"][value="*"]');
+    box.querySelector('[data-role="scope-body"]').hidden = !include;
+    const note = box.querySelector('[data-role="attachment-note"]');
+    if (note) note.className = include ? 'notice is-warning' : 'help';
+    // 沒有分章的法規只有「整部法規」可以選：勾了要比對，就直接幫忙勾上
+    if (include && whole && box.querySelectorAll('[data-role="scope"]').length === 1) whole.checked = true;
+    for (const input of box.querySelectorAll('[data-role="scope"]')) {
+      input.disabled = !include || (whole && whole.checked && input !== whole);
+    }
+  }
+
+  function renderLockedGroup(card, data) {
+    for (const item of data.locked) {
+      card.append(h('div', { class: 'locked-item' },
+        h('span', { class: 'lock-mark', text: '鎖住' }),
+        h('div', null, h('strong', { text: item.label }), h('p', { text: `${item.why}。` }))));
+    }
+  }
+
+  function scopesOf(box) {
+    if (!box.querySelector('[data-role="include"]').checked) return null;  // 不比對這部法規
+    const whole = box.querySelector('[data-role="scope"][value="*"]');
+    if (whole && whole.checked) return ['*'];
+    return [...box.querySelectorAll('[data-role="scope"]:checked')].map((input) => input.value);
+  }
+
+  // 把畫面上的設定整理成和設定檔一樣的結構。檢查由後端做，這裡只照實收集。
+  function collectSettings() {
+    const document_ = { snapshot: {}, brain: {}, steps: {}, agencies: {} };
+    for (const input of document.querySelectorAll('#settings-groups [data-section]')) {
+      const kind = input.dataset.kind;
+      let value;
+      if (kind === 'flag') value = input.checked;
+      else if (kind === 'number') value = input.value.trim() === '' ? null : Number(input.value);
+      else value = input.value;
+      document_[input.dataset.section][input.dataset.key] = value;
+    }
+    for (const box of document.querySelectorAll('#settings-groups .scope-source')) {
+      const code = box.dataset.agency;
+      const agency = document_.agencies[code] || (document_.agencies[code] = { name: box.dataset.agencyName, sources: [] });
+      const scopes = scopesOf(box);
+      if (scopes !== null) agency.sources.push({ source_id: box.dataset.source, scopes });
+    }
+    return document_;
+  }
+
+  function markChangedSettings() {
+    if (!state.settings) return;
+    for (const box of document.querySelectorAll('#settings-groups .scope-source')) {
+      const defaults = JSON.parse(box.dataset.defaultScopes || '[]');
+      const chosen = scopesOf(box) || [];
+      const same = chosen.length === defaults.length && chosen.every((scope) => defaults.includes(scope));
+      box.querySelector('[data-role="changed"]').hidden = same;
+    }
+    for (const input of document.querySelectorAll('#settings-groups [data-section]')) {
+      const fallback = state.settings.defaults[input.dataset.section][input.dataset.key];
+      const value = input.dataset.kind === 'flag' ? input.checked : (input.dataset.kind === 'number' ? Number(input.value) : input.value);
+      const mark = document.querySelector(`[data-changed-for="${input.id}"]`);
+      if (mark) mark.hidden = value === fallback;
+    }
+  }
+
+  $('settings-form').addEventListener('change', (event) => {
+    if (event.target.dataset.role === 'scope-filter') return;  // 篩選框只是幫忙找，不是設定
+    const box = event.target.closest('.scope-source');
+    if (box) syncScopeBox(box);
+    markChangedSettings();
+    updateScopeSummaries();
+    settingsMessage('', '');
+  });
+  $('settings-form').addEventListener('input', (event) => {
+    if (event.target.dataset.role === 'scope-filter') {
+      filterScopes(event.target.closest('.scope-source'), event.target.value);
+      return;
+    }
+    markChangedSettings();
+  });
+
+  // （線上示範）後端只檢查、不儲存；通過了由瀏覽器自己存，只影響這個訪客。
+  async function saveInBrowser(settings) {
+    const result = await api('POST', '/api/settings/check', { settings });
+    if (!result.ok) return settingsMessage('error', `${result.data.error} 這份設定沒有儲存。`);
+    const changed = result.data.using === 'browser';
+    const stored = changed ? browserSettings.write(settings) : browserSettings.clear();
+    state.ownSettings = changed ? settings : null;
+    state.ownSettingsOk = changed;
+    state.settings = result.data;
+    renderSettings(result.data);
+    if (!changed) return settingsMessage('ok', '和預設完全相同，所以沒有另外儲存。');
+    return settingsMessage(stored ? 'ok' : 'warning', stored
+      ? '已經存在這台瀏覽器裡，下一次比對就會用。只影響你自己。'
+      : '這個瀏覽器不讓網站儲存資料（可能是無痕模式），所以這份設定只在這一頁開著的期間有效。');
+  }
+
+  async function resetInBrowser() {
+    const had = Boolean(state.ownSettings);
+    browserSettings.clear();
+    state.ownSettings = null;
+    state.ownSettingsOk = false;
+    await loadSettings();
+    settingsMessage('ok', had ? '已經清掉這台瀏覽器裡的設定，回到預設。' : '本來就是預設。');
+  }
+
+  $('settings-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (hosted()) return saveInBrowser(collectSettings());
+    const result = await api('PUT', '/api/settings', { settings: collectSettings() });
+    if (!result.ok) return settingsMessage('error', result.data.error);
+    await Promise.all([loadSettings(), loadConfig()]);
+    return settingsMessage('ok', result.data.using === 'override'
+      ? '已經儲存，下一次比對就會用。報告裡會標明它和預設不同。'
+      : '和預設完全相同，所以沒有另外存檔。');
+  });
+
+  $('settings-reset').addEventListener('click', () => {
+    const box = clear($('settings-message'));
+    box.append(h('div', { class: 'notice is-warning' },
+      h('p', { text: hosted()
+        ? '確定要恢復預設嗎？存在這台瀏覽器裡的設定會被清掉。'
+        : '確定要恢復預設嗎？你在這台電腦上改過的設定會被刪掉（已經產生的報告不受影響）。' }),
+      h('div', { class: 'button-row' },
+        h('button', { type: 'button', class: 'button is-danger', id: 'settings-reset-confirm', text: '確定恢復預設', on: { click: async () => {
+          if (hosted()) return resetInBrowser();
+          const result = await api('DELETE', '/api/settings');
+          if (!result.ok) return settingsMessage('error', result.data.error);
+          await Promise.all([loadSettings(), loadConfig()]);
+          return settingsMessage('ok', result.data.had_override ? '已經恢復成預設。' : '本來就是預設。');
+        } } }),
+        h('button', { type: 'button', class: 'button', text: '取消', on: { click: () => settingsMessage('', '') } }))));
+    $('settings-reset-confirm').focus();
+  });
+
+  $('settings-undo').addEventListener('click', () => {
+    if (state.settings) renderSettings(state.settings);
+    settingsMessage('info', '已經放棄還沒儲存的修改。');
+  });
+
+  // ════════════════════════════════════════════════════════════
+  // 啟動
+  // ════════════════════════════════════════════════════════════
+
+  // （線上示範）一打開就看瀏覽器裡有沒有存過設定；有的話先請後端檢查還能不能用。
+  async function useBrowserSettings() {
+    state.ownSettings = browserSettings.read();
+    state.ownSettingsOk = false;
+    if (!state.ownSettings) return;
+    const check = await api('POST', '/api/settings/check', { settings: state.ownSettings });
+    if (check.ok) {
+      state.ownSettingsOk = check.data.using === 'browser';
+      if (!state.ownSettingsOk) state.ownSettings = null;  // 和預設一模一樣：等於沒有
+    } else if (check.status === 422) {
+      $('page-problems').append(h('p', { class: 'notice is-warning', text:
+        `你之前存在這台瀏覽器的設定現在用不了，所以這一次用的是網站的預設。原因：${check.data.error}` +
+        ' 到「設定」重新儲存或按「恢復預設」，就不會再看到這個提醒。' }));
+    }
+  }
+
+  async function start() {
+    const ready = await loadConfig();
+    if (ready && hosted()) await useBrowserSettings();
+    route();
+    if (ready && !hosted() && state.config.running) followExisting(state.config.running);
+  }
+
+  start();
+})();
