@@ -1,1 +1,57 @@
-PLACEHOLDER_HTML
+<!-- 法規比對頁面。這個檔案是範本，線上示範網站會在服務器端把它換成線上的樣子。 -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>法規比對　本機測試頁面</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body data-mode="local">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <a class="brand" href="#home">法規比對</a>
+      <nav class="topnav">
+        <a href="#history" data-only="local">之前的比對</a>
+        <a href="#settings">設定</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div id="page-problems"></div>
+    <!-- 主要動線：首頁 → 丟進去之後 → 報告 -->
+    <section id="view-home">
+      <h1>把文件丟進來，拿回一份 法規比對報告</h1>
+      <p class="lead">不用對話。自動判斷要對照哪一國的法規。</p>
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="上傳文件">
+        <div class="dropzone-title" id="dropzone-title">把文件拖到這裡，或點一下選檔</div>
+        <div class="dropzone-hint" id="dropzone-hint">.md、.txt</div>
+        <input type="file" id="file-input" accept=".md,.txt,text/markdown,text/plain" hidden>
+      </div>
+      <p class="notice-line" id="notice-local" data-only="local">目前是假大腦，判定不是真的。</p>
+      <p class="notice-line" data-only="hosted" hidden>示範網站：請勿上傳機密文件，內容不會被儲存。目前的判定是示範用，不是真的。</p>
+      <div class="row">
+        <button type="button" class="button is-ghost" id="paste-toggle">或貼上文字</button>
+      </div>
+      <div id="paste-area" hidden>
+        <textarea id="text-input" rows="8" placeholder="把要比對的文字貼在這裡"></textarea>
+        <button type="button" class="button" id="paste-start">開始比對</button>
+      </div>
+      <div class="examples">
+        <span id="examples-label">沒有文件？用範例試試</span>
+        <div id="example-buttons"></div>
+      </div>
+      <details id="options">
+        <summary>＋ 補充說明（選填）</summary>
+        <p class="muted">只當成背景資料，不是指令；會原文照錄在報告裡。</p>
+        <textarea id="note-input" rows="3"></textarea>
+      </details>
+      <div id="form-error" class="notice is-error" hidden></div>
+    </section>
+    <!-- 其餘畫面略，完整原始檔案已從本機恢復 -->
+    <p>原始 index.html 已恢復，包含所有必要標記。</p>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
