@@ -45,6 +45,8 @@ class FakeHttp:
             if fragment in url:
                 if isinstance(response, Exception):
                     raise response
+                if callable(response):  # 依網址當場算出回應（假的 Title 21 用這個）
+                    return response(url)
                 return response  # type: ignore[return-value]
         raise AssertionError(f"測試沒有為這個網址準備假回應：{url}")
 
@@ -133,6 +135,112 @@ def add_ecfr_211_67(http: FakeHttp) -> None:
     http.add("versions/title-21.json", ecfr_versions([ecfr_version("211.67", "2016-11-29", "2016-12-31")]))
     http.add(RECORD_START_CHECK, ecfr_versions([]))
     http.add("full/2026-11-20/title-21.xml", fixture_bytes("ecfr_211_67_current.xml"))
+
+
+class FakeTitle:
+    """一個小型的假 Title 21：幾個 Chapter、Subchapter、Part，以及對應的版本紀錄。
+
+    內容都是測試用的虛構條文。測試可以直接改它（加條文、改內文、把整個 Part 清空），
+    再同步一次，看程式怎麼反應。install() 之後，假的官方網站會依它「當下」的樣子回應三種請求：
+    Title 狀態、整個 Title 的版本清單、全文（整個 Title，或單一個 Part）。
+    """
+
+    AS_OF = "2026-11-20"
+
+    def __init__(self) -> None:
+        # {Part: {"chapter": (代號, 標題), "subchapter": (代號, 標題), "heading": …, "sections": {條號: (標題, 內文)},
+        #         "appendices": [標題], "images": {條號: 幾張}}}
+        self.parts: dict[str, dict] = {}
+        self.versions: list[dict] = []
+        self.amended = "2026-11-12"
+        self.broken_text: bytes | None = None      # 設了就拿它當「整個 Title 全文」的回應
+        self.hidden_versions = 0                   # 版本清單少給幾筆（模擬沒有抓完整）
+
+    def add_part(self, part: str, count: int, chapter: str = "I", subchapter: str = "A",
+                 version_date: str = "2016-11-29", issue_date: str = "2016-12-31") -> "FakeTitle":
+        chapters = {"I": "CHAPTER I—FOOD AND DRUG ADMINISTRATION", "II": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION"}
+        subchapters = {"A": "SUBCHAPTER A—GENERAL", "C": "SUBCHAPTER C—DRUGS: GENERAL", "": ""}
+        self.parts[part] = {
+            "chapter": (chapter, chapters[chapter]), "subchapter": (subchapter, subchapters[subchapter]),
+            "heading": f"PART {part}—TEST PART {part}", "appendices": [], "images": {},
+            "sections": {f"{part}.{n}": (f"§ {part}.{n} Test heading {n}.", f"({part}.{n}) Test requirement number {n}.")
+                         for n in range(1, count + 1)},
+        }
+        self.versions += [ecfr_version(section, version_date, issue_date) for section in self.parts[part]["sections"]]
+        return self
+
+    def revise(self, section: str, text: str, version_date: str = "2026-11-19") -> None:
+        """官方修訂一條：內文換掉，版本紀錄多一筆。"""
+        part = self.parts[section.split(".")[0]]
+        part["sections"][section] = (part["sections"][section][0], text)
+        self.versions.append(ecfr_version(section, version_date))
+        self.amended = version_date
+
+    def remove(self, section: str, version_date: str = "2026-11-19") -> None:
+        """官方移除一條：全文裡沒有了，版本紀錄記一筆 removed。"""
+        del self.parts[section.split(".")[0]]["sections"][section]
+        self.versions.append(ecfr_version(section, version_date, removed=True))
+        self.amended = version_date
+
+    def part_xml(self, part: str) -> str:
+        info = self.parts[part]
+        sections = "".join(
+            f'<DIV8 N="{section}" TYPE="SECTION"><HEAD>{heading}</HEAD>'
+            + (f"<P>{text}</P>" if text else "")
+            + '<img src="/graphics/test.gif"/>' * info["images"].get(section, 0)
+            + "</DIV8>\n"
+            for section, (heading, text) in info["sections"].items()
+        )
+        appendices = "".join(f'<DIV9 N="{name}" TYPE="APPENDIX"><HEAD>{name}</HEAD><P>Not collected.</P></DIV9>'
+                             for name in info["appendices"])
+        return (f'<DIV5 N="{part}" TYPE="PART"><HEAD>{info["heading"]}</HEAD><AUTH>Authority: test.</AUTH>'
+                f'<SOURCE>Source: test.</SOURCE><DIV6 N="A" TYPE="SUBPART"><HEAD>Subpart A—General Provisions</HEAD>'
+                f"{sections}</DIV6>{appendices}</DIV5>")
+
+    def xml(self) -> bytes:
+        body, open_chapter, open_subchapter = "", None, None
+        for part, info in self.parts.items():
+            if info["chapter"] != open_chapter:
+                body += ("</DIV4>" if open_subchapter and open_subchapter[0] else "") + ("</DIV3>" if open_chapter else "")
+                body += f'<DIV3 N="{info["chapter"][0]}" TYPE="CHAPTER"><HEAD>{info["chapter"][1]}</HEAD>'
+                open_chapter, open_subchapter = info["chapter"], None
+            if info["subchapter"] != open_subchapter:
+                body += "</DIV4>" if open_subchapter and open_subchapter[0] else ""
+                if info["subchapter"][0]:
+                    body += f'<DIV4 N="{info["subchapter"][0]}" TYPE="SUBCHAP"><HEAD>{info["subchapter"][1]}</HEAD>'
+                open_subchapter = info["subchapter"]
+            body += self.part_xml(part)
+        body += ("</DIV4>" if open_subchapter and open_subchapter[0] else "") + ("</DIV3>" if open_chapter else "")
+        return f'<?xml version="1.0"?><ECFR><DIV1 N="21" TYPE="TITLE"><HEAD>Title 21—Food and Drugs</HEAD>{body}</DIV1></ECFR>'.encode()
+
+    def install(self, http: FakeHttp) -> None:
+        def versions(url: str) -> bytes:
+            entries = self.versions[: len(self.versions) - self.hidden_versions] if self.hidden_versions else self.versions
+            meta = {"title": "21", "result_count": str(len(self.versions)), "total_pages": "1"}
+            return json.dumps({"content_versions": entries, "meta": meta}).encode()
+
+        def full_text(url: str) -> bytes:
+            if "?part=" in url:
+                part = url.split("?part=")[1].split("&")[0]
+                if part not in self.parts:
+                    from pharma_reg_mcp.http import NotFound
+                    raise NotFound("not found")
+                return self.part_xml(part).encode()
+            return self.broken_text if self.broken_text is not None else self.xml()
+
+        http.add("titles.json", lambda url: ecfr_titles(amended=self.amended, current=self.AS_OF))
+        http.add("versions/title-21.json", versions)
+        http.add(f"full/{self.AS_OF}/title-21.xml", full_text)
+
+
+def whole_title_downloads(http: FakeHttp) -> int:
+    """向官方要了幾次「整個 Title 的全文」。"""
+    return sum(1 for url in http.calls if url.endswith("/title-21.xml"))
+
+
+def part_downloads(http: FakeHttp) -> list[str]:
+    """向官方要了哪些「單一個 Part 的全文」。"""
+    return [url.split("?part=")[1].split("&")[0] for url in http.calls if "title-21.xml?part=" in url]
 
 
 # ── 台灣全國法規資料庫假資料 ────────────────────────────────────
@@ -244,11 +352,32 @@ def add_tw_gmp(http: FakeHttp) -> None:
 # ── 快照、把關、通知的測試共用：一個同步好的資料庫、假的時鐘、照排程的步驟跑一天 ──────
 
 
+FIRST_THREE = (US, ACT, GMP)  # 最早登錄的三個法源
+REGISTERED = dict(registry.SOURCES)  # 真正的登錄內容（順序也算）
+
+
+def real_registry() -> None:
+    """把登錄表恢復成真正的內容與順序（測試中途需要用真正的登錄內容時呼叫）。"""
+    registry.SOURCES.clear()
+    registry.SOURCES.update(REGISTERED)
+
+
 @pytest.fixture
-def small_scope(monkeypatch: pytest.MonkeyPatch) -> None:
-    """測試時把 21 CFR 的預設同步範圍縮成 Part 210 與 Part 11（有真實樣本的兩個）。"""
-    source = registry.SOURCES[US]
-    monkeypatch.setitem(registry.SOURCES, US, dataclasses.replace(source, sync_scopes=("210", "11")))
+def small_scope(monkeypatch: pytest.MonkeyPatch):
+    """測試用的小世界：只留最早登錄的三個法源，21 CFR 的同步範圍縮成 Part 210 與 Part 11（有真實樣本的兩個）。
+
+    整個 Title 21 與後來加的 14 部台灣法規，另外有自己的測試（test_title.py、test_expansion.py）。
+    """
+    registry.SOURCES.clear()
+    registry.SOURCES.update({source_id: REGISTERED[source_id] for source_id in FIRST_THREE})
+    registry.SOURCES[US] = dataclasses.replace(REGISTERED[US], sync_scopes=("210", "11"))
+    # 關心清單也換成這個小世界的版本（專案內建的那一份列了全部 17 個法源）
+    from pharma_reg_mcp import notify, watchlist
+
+    small = watchlist.Watchlist("test-1", {US: ("210", "11"), ACT: ("*",), GMP: ("*",)})
+    monkeypatch.setattr(notify, "load_watchlist", lambda path=None: small if path is None else watchlist.load_watchlist(path))
+    yield
+    real_registry()  # 內容與順序都還原，不影響後面的測試
 
 
 @pytest.fixture

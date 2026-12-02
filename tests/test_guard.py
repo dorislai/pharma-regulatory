@@ -88,12 +88,93 @@ def test_nothing_parsed_is_suspicious():
     assert guard.review(clauses(10), {}) == ["來源回傳的內容解析後沒有任何條文（上一次有 10 條）"]
 
 
-def test_a_clause_with_no_text_is_suspicious_unless_it_is_marked_reserved():
+def test_a_clause_that_loses_its_text_is_suspicious_unless_it_is_marked_reserved():
     data = incoming(3)
     data["1.2"] = ("§ 1.2 Scope.", "  \n ")
-    assert guard.review(clauses(3), data) == ["有 1 條的內文是空的（1.2）"]
+    assert guard.review(clauses(3), data) == ["有 1 條上一次有內文、這次變成空的（1.2）"]  # 一條就擋
     data["1.2"] = ("§ 1.2 [Reserved]", "")
     assert guard.review({"1.1": "Text.", "1.3": "Text."}, data) == []
+    assert guard.review(clauses(3), data) == []  # 官方把它改成保留：標題寫明了，不算
+
+
+def test_a_few_heading_only_clauses_are_normal_but_many_at_once_are_suspicious():
+    """官方的全文裡本來就有「只有標題」的條文（Part 520 有 9.7%）；一次超過四分之一才擋。"""
+    assert (guard.MAX_EMPTY_SHARE, guard.MIN_EMPTY_TO_FLAG) == (0.25, 2)
+    data = incoming(40)
+    for number in (5, 6, 7, 8):  # 40 條裡 4 條只有標題：10%
+        data[f"1.{number}"] = (f"§ 1.{number} Some oral dosage forms.", "")
+    assert guard.review(None, data) == []
+    for number in range(9, 16):  # 再加 7 條：11 條，27.5%
+        data[f"1.{number}"] = (f"§ 1.{number} Some oral dosage forms.", "")
+    assert guard.review(None, data) == [
+        "這次的 40 條裡有 11 條只有標題、沒有內文（28%，門檻 25%：1.5、1.6、1.7、1.8、1.9、1.10、1.11、1.12 …等共 11 條）"
+    ]
+    # 很小的範圍：只有一條是空的不擋（比例沒有意義），兩條都空就擋
+    assert guard.review(None, {"1.1": ("Heading.", ""), "1.2": ("Heading.", "Text."), "1.3": ("Heading.", "Text.")}) == []
+    assert len(guard.review(None, {"1.1": ("Heading.", ""), "1.2": ("Heading.", "")})) == 1
+
+
+def test_removals_and_revisions_that_the_official_version_record_states_are_not_suspicious():
+    """只擋「官方版本紀錄解釋不了」的異常：版本紀錄明講移除的、明講有新版本的，是官方的變動。"""
+    # 少了一半，而且版本紀錄逐條記了移除 → 通過；只記了其中一條 → 其餘四條還是擋
+    half = incoming(5)
+    gone = {f"1.{number}" for number in range(6, 11)}
+    assert guard.review(clauses(10), half, removed_officially=gone) == []
+    assert guard.review(clauses(10), half, removed_officially={"1.6"}) == [
+        "上一次的 10 條裡有 4 條不見了，而且來源的版本紀錄沒有說它們被移除（40%，門檻 20%：1.7、1.8、1.9、1.10）"
+    ]
+    # 整個範圍被官方清空（例如整個 Part 改成保留）：每一條都有移除紀錄 → 通過；少記一條 → 擋
+    assert guard.review(clauses(10), {}, removed_officially=set(clauses(10))) == []
+    assert guard.review(clauses(10), {}, removed_officially=set(clauses(9))) == [
+        "來源回傳的內容解析後沒有任何條文（上一次有 10 條）"
+    ]
+    # 每一條都改了，而且版本紀錄說每一條都有新版本 → 通過；版本紀錄只說了兩條 → 其餘八條擋
+    revised = incoming(10, changed=10)
+    assert guard.review(clauses(10), revised, revised_officially=set(clauses(10))) == []
+    assert guard.review(clauses(10), revised, revised_officially={"1.1", "1.2"}) == [
+        "兩次都有的 10 條裡，有 8 條的內文同時不一樣，而且來源的版本紀錄沒有說它們有新版本（80%，門檻 50%）"
+    ]
+    # 沒有版本紀錄可以對照的來源（台灣法規）：照舊，不見的、不一樣的全部都算
+    assert guard.review(clauses(10), half) == ["上一次的 10 條裡有 5 條不見了（50%，門檻 20%：1.6、1.7、1.8、1.9、1.10）"]
+
+
+def numbered(count: int) -> set[str]:
+    return {f"1.{number}" for number in range(1, count + 1)}
+
+
+def test_the_whole_title_is_held_back_when_its_version_record_looks_wrong():
+    """整個 Title 的檢查：版本紀錄是空的、少掉一大片、或一半以上同時換了版本日期，就整個 Title 都不寫入。"""
+    everything = numbered(8000)
+    assert guard.review_title(set(), everything, set(), set()) == []            # 第一次收錄
+    assert guard.review_title(everything, everything, set(), set()) == []       # 沒有變
+    assert guard.review_title(set(), set(), set(), set()) == ["來源的版本紀錄裡沒有任何現行條文"]
+    assert guard.review_title(everything, set(), set(), set()) == ["來源的版本紀錄裡沒有任何現行條文（上一次有 8,000 條）"]
+    # 少了一大半，版本紀錄又沒有說移除
+    [reason] = guard.review_title(everything, numbered(3000), set(), set())
+    assert reason.startswith("上一次的 8,000 條裡有 5,000 條不在這次的版本紀錄裡，版本紀錄也沒有說它們被移除（62%，門檻 2%：")
+    # 一整個 Part（300 條）被官方移除，版本紀錄逐條記了 → 不擋，其他 Part 照常
+    removed = everything - numbered(7700)
+    assert guard.review_title(everything, numbered(7700), removed, set()) == []
+    # 沒有交代的消失：19 條以內（不到 20 條）不擋，交給各個 Part 自己的檢查；超過 2% 才擋
+    assert guard.review_title(everything, numbered(7981), set(), set()) == []
+    assert guard.review_title(everything, numbered(7900), set(), set()) == []   # 100 條 = 1.25%
+    assert len(guard.review_title(everything, numbered(7800), set(), set())) == 1  # 200 條 = 2.5%
+    # 一半以上同時換了版本日期
+    assert guard.review_title(everything, everything, set(), numbered(3999)) == []
+    assert guard.review_title(everything, everything, set(), numbered(4001)) == [
+        "上一次的 8,000 條裡有 4,001 條同時換了版本日期（50%，門檻 50%）"
+    ]
+    assert (guard.TITLE_MIN_UNEXPLAINED_GONE, guard.TITLE_MAX_UNEXPLAINED_GONE_SHARE) == (20, 0.02)
+    assert (guard.TITLE_MIN_REDATED, guard.TITLE_MAX_REDATED_SHARE) == (100, 0.50)
+
+
+def test_a_whole_title_download_that_is_far_shorter_than_the_version_record_is_held_back():
+    assert guard.TITLE_MIN_TEXT_SHARE == 0.80
+    assert guard.review_title_text(8437, 8437) == []
+    assert guard.review_title_text(8437, 6800) == []  # 80.6%
+    assert guard.review_title_text(8437, 4000) == [
+        "下載到的全文裡只有 4,000 條，版本紀錄列為現行有效的有 8,437 條（不到 80%）"
+    ]
 
 
 def test_a_clause_the_source_lists_as_current_but_is_missing_from_the_text_is_always_suspicious():
@@ -123,7 +204,7 @@ def test_several_problems_are_all_reported():
     data = incoming(4)
     data["1.1"] = ("Heading.", "")
     reasons = guard.review(clauses(10), data)
-    assert len(reasons) == 2 and "內文是空的" in reasons[0] and "不見了" in reasons[1]
+    assert len(reasons) == 2 and "這次變成空的" in reasons[0] and "不見了" in reasons[1]
 
 
 # ══ 21 CFR：壞資料不會被當成改版存進去 ══════════════════════════
@@ -150,9 +231,10 @@ def part_11(tmp_path: Path) -> tuple[Store, RegulationService, FakeHttp]:
          "來源的版本紀錄列為現行有效的 5 條，在下載到的全文裡找不到（11.1、11.2、11.3、11.10、11.30）"),
         ("只少了一條", without_sections(PART_11, "11.300"),
          "來源的版本紀錄列為現行有效的 1 條，在下載到的全文裡找不到（11.300）"),
-        ("某一條的內文變成空的", with_empty_body(PART_11, "11.10"), "有 1 條的內文是空的（11.10）"),
+        ("某一條的內文變成空的", with_empty_body(PART_11, "11.10"), "有 1 條上一次有內文、這次變成空的（11.10）"),
+        # 版本紀錄只說 11.1 有新版本；其餘 9 條的內文也變了，這是版本紀錄解釋不了的
         ("每一條的內文同時都變了", PART_11.replace(b" the ", b" THE "),
-         "兩次都有的 10 條裡，有 10 條的內文同時不一樣（100%，門檻 50%）"),
+         "兩次都有的 10 條裡，有 9 條的內文同時不一樣，而且來源的版本紀錄沒有說它們有新版本（90%，門檻 50%）"),
     ],
 )
 def test_bad_ecfr_data_is_held_back_and_nothing_is_written(
@@ -219,7 +301,9 @@ def test_a_person_can_accept_flagged_data_after_checking_it(tmp_path: Path):
     assert result["status"] == "ok"
     scope = result["results"][0]["scopes"][0]
     assert len(scope["changed"]) == 10 and "已由人工確認後收錄" in scope["message"]
-    assert scope["accepted_concerns"] == ["兩次都有的 10 條裡，有 10 條的內文同時不一樣（100%，門檻 50%）"]
+    assert scope["accepted_concerns"] == [
+        "兩次都有的 10 條裡，有 9 條的內文同時不一樣，而且來源的版本紀錄沒有說它們有新版本（90%，門檻 50%）"
+    ]
     assert len(store.all_versions()) > before and store.last_check(US)["ok"] == 1
     latest = store.get_version(US, "11.10")
     assert " THE " in latest["content"]
@@ -279,7 +363,7 @@ def edited(count: int) -> list[tuple[str, str, str]]:
     [
         ("新版本沒有任何條文", SIX[:1], "來源回傳的內容解析後沒有任何條文（上一次有 6 條）"),
         ("新版本只剩一半", SIX[:4], "上一次的 6 條裡有 3 條不見了（50%，門檻 20%：4、5、6）"),
-        ("有條文的內文是空的", [*SIX[:6], ("A", "第 6 條", "")], "有 1 條的內文是空的（6）"),
+        ("有條文的內文是空的", [*SIX[:6], ("A", "第 6 條", "")], "有 1 條上一次有內文、這次變成空的（6）"),
         ("每一條的內文同時都變了", edited(6), "兩次都有的 6 條裡，有 6 條的內文同時不一樣（100%，門檻 50%）"),
     ],
 )

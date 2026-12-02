@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import sqlite3
+import threading
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -78,18 +79,49 @@ def checksum_of(heading: str, content: str) -> str:
 class Store:
     def __init__(self, path: Path | str) -> None:
         self._path = str(path)
+        self._batch = threading.local()  # 正在進行的整批寫入（每個執行緒各自一份）
         with self._conn() as conn:
             conn.executescript(SCHEMA)
 
     @contextmanager
     def _conn(self) -> Iterator[sqlite3.Connection]:
-        """每次操作開一條新連線、做完就關，簡單而且不怕多執行緒。"""
+        """每次操作開一條新連線、做完就關，簡單而且不怕多執行緒。
+
+        例外：這個執行緒正在整批寫入（transaction）時，沿用那一條連線，等整批做完才一起確認。
+        """
+        shared = getattr(self._batch, "conn", None)
+        if shared is not None:
+            yield shared
+            return
         conn = sqlite3.connect(self._path, timeout=30)
         conn.row_factory = sqlite3.Row
         try:
             yield conn
             conn.commit()
         finally:
+            conn.close()
+
+    @contextmanager
+    def transaction(self) -> Iterator[None]:
+        """整批寫入：區塊裡的每一筆要嘛全部寫進去，要嘛（中途出錯時）一筆都不留。
+
+        整批同步一次要寫上萬筆，一筆開一條連線太慢；也讓「一個範圍要嘛整個寫入、要嘛完全不寫」成立。
+        只影響呼叫它的這個執行緒；可以巢狀呼叫（內層沿用外層的那一批）。
+        """
+        if getattr(self._batch, "conn", None) is not None:
+            yield
+            return
+        conn = sqlite3.connect(self._path, timeout=30)
+        conn.row_factory = sqlite3.Row
+        self._batch.conn = conn
+        try:
+            yield
+            conn.commit()
+        except BaseException:
+            conn.rollback()
+            raise
+        finally:
+            self._batch.conn = None
             conn.close()
 
     # ── 檢查紀錄 ────────────────────────────────────────────────
@@ -228,6 +260,36 @@ class Store:
                 (source_id, version_date),
             ).fetchall()
         return [dict(row) for row in rows]
+
+    def latest_index(self, source_id: str) -> dict[str, dict[str, Any]]:
+        """這個法源每一條（含附屬紀錄）最新的那一筆：{條號: {version_date, checksum, id}}。不含內文。
+
+        整批同步時用一次查詢知道「資料庫裡現在有什麼」，不必一條一條問。
+        「最新」的定義和 get_version 一樣：版本日期最新，日期相同就取最後存入的。
+        """
+        with self._conn() as conn:
+            rows = conn.execute(
+                "SELECT clause_id, version_date, checksum, id FROM clause_versions "
+                "WHERE source_id = ? ORDER BY clause_id, version_date DESC, id DESC",
+                (source_id,),
+            ).fetchall()
+        latest: dict[str, dict[str, Any]] = {}
+        for row in rows:
+            latest.setdefault(row["clause_id"], dict(row))
+        return latest
+
+    def latest_with_prefix(self, source_id: str, prefix: str) -> dict[str, dict[str, Any]]:
+        """條號以 prefix 開頭的紀錄各自最新的那一筆（含內文）：{條號: 資料列}。用來一次讀出全部 Part 的目錄。"""
+        with self._conn() as conn:
+            rows = conn.execute(
+                "SELECT * FROM clause_versions WHERE source_id = ? AND substr(clause_id, 1, ?) = ? "
+                "ORDER BY clause_id, version_date DESC, id DESC",
+                (source_id, len(prefix), prefix),
+            ).fetchall()
+        latest: dict[str, dict[str, Any]] = {}
+        for row in rows:
+            latest.setdefault(row["clause_id"], dict(row))
+        return latest
 
     def count_versions(self, source_id: str) -> int:
         """本機存了幾筆條文版本（不含「_」開頭的附屬紀錄，例如沿革）。"""

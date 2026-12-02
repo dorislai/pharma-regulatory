@@ -159,7 +159,7 @@ main { padding-top: 28px; padding-bottom: 48px; }
 .alt-line { margin: 12px 2px 0; }
 .paste-area { margin-top: 10px; display: grid; gap: 10px; justify-items: start; }
 
-input[type="text"], input[type="number"], select, textarea {
+input[type="text"], input[type="number"], input[type="search"], select, textarea {
   width: 100%; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line);
   border-radius: 10px; padding: 9px 12px; min-height: 44px;
 }
@@ -344,6 +344,10 @@ tr:last-child td { border-bottom: 0; }
 .scope-source { border-top: 1px solid var(--line); padding: 14px 0 4px; }
 .scope-source h4 { margin: 0 0 4px; font-size: 1rem; }
 .scope-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2px 14px; margin-top: 6px; }
+.scope-filter { max-width: 420px; margin: 4px 0 8px; }
+.scope-group { border-top: 1px solid var(--line); padding: 6px 0; }
+.scope-group > summary { cursor: pointer; font-weight: 600; font-size: 0.93rem; padding: 4px 0; overflow-wrap: anywhere; }
+.scope-group[open] > summary { color: var(--primary-ink); }
 .check { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; cursor: pointer; }
 .check span { overflow-wrap: anywhere; }
 .check small { color: var(--muted); }

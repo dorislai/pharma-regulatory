@@ -35,6 +35,8 @@ SUSPICIOUS_DATA = 4
 
 MAX_CHANGES_IN_COMMIT = 20   # 提交訊息裡最多逐筆列出幾條變更（其餘只寫總數）
 MAX_CHANGES_IN_SUMMARY = 50  # 執行摘要的表格最多列幾條
+MAX_SCOPES_LISTED = 15       # 同步結果裡最多逐一列出幾個範圍（21 CFR 的 Part）的細節，其餘只寫總數
+MAX_FILES_LISTED = 30        # 寫回快照的檔案明細最多列幾個（只列這次有改寫的）
 
 KIND_TEXT = {"changed": "出現新版本", "added": "新收錄", "removed": "已移除"}
 _STATUS_TEXT = {
@@ -140,20 +142,26 @@ def render(result: dict[str, Any]) -> str:
         lines.append(f"\n{source.name if source else item['source_id']}（{item['source_id']}）— {item['status']}")
         if item.get("source_last_amended_on"):
             lines.append(f"  來源最後修訂日：{item['source_last_amended_on']}；檢查時間：{item.get('checked_at')}")
-        for scope in item.get("scopes", []):
-            label = f"Part {scope['scope']}" if scope.get("scope") else "整部法規"
+        whole_title = "parts_checked" in item  # 整個 Title 一起同步：先給一句總結，底下只列有變動的 Part
+        if whole_title or not item.get("scopes"):
+            lines.append(f"  {item.get('message', '')}")
+        scopes = item.get("scopes", [])
+        for scope in scopes[:MAX_SCOPES_LISTED]:
+            label = f"Part {scope['scope']}" if scope.get("scope") else ("整個 Title" if whole_title else "整部法規")
             lines.append(f"  {label}：{scope['message']}")
             if scope.get("added"):
                 lines.append(f"    新增：{_brief(scope['added'])}")
-            for change in scope.get("changed", []):
+            for change in scope.get("changed", [])[:MAX_SCOPES_LISTED]:
                 lines.append(
                     f"    變更：{change['clause_id']}"
                     f"（{change['previous_version_date']} → {change['version_date']}）"
                 )
+            if len(scope.get("changed", [])) > MAX_SCOPES_LISTED:
+                lines.append(f"    …共變更 {len(scope['changed'])} 條")
             if scope.get("removed"):
                 lines.append(f"    移除：{_brief(scope['removed'])}")
-        if not item.get("scopes"):
-            lines.append(f"  {item.get('message', '')}")
+        if len(scopes) > MAX_SCOPES_LISTED:
+            lines.append(f"  …另外 {len(scopes) - MAX_SCOPES_LISTED} 個範圍的細節沒有列出（完整的在 --result-file 與變更清單）")
         for warning in item.get("warnings", []):
             lines.append(f"  注意：{warning}")
     lines.append(f"\n{result.get('message', '')}")
@@ -163,20 +171,26 @@ def render(result: dict[str, Any]) -> str:
 def render_export(report: dict[str, Any]) -> str:
     """把匯出結果整理成人看的文字。"""
     lines = [report["message"], ""]
-    for item in report["files"]:
+    written = [item for item in report["files"] if item["written"]]
+    total_bytes = sum(item["bytes"] for item in report["files"])
+    lines.append(f"  快照共 {len(report['files'])} 個檔案、{total_bytes:,} 位元組；這次改寫了 {len(written)} 個：")
+    for item in written[:MAX_FILES_LISTED]:
         counts = f"{item['clauses']} 條、{item['versions']} 筆紀錄" if item["versions"] is not None else "各法源的檢查狀態"
-        lines.append(
-            f"  {item['path']}：{item['bytes']:,} 位元組，{counts}"
-            f"（{'這次有改寫' if item['written'] else '內容沒變，沒有改寫'}）"
-        )
+        lines.append(f"  {item['path']}：{item['bytes']:,} 位元組，{counts}")
+    if len(written) > MAX_FILES_LISTED:
+        lines.append(f"  …另外 {len(written) - MAX_FILES_LISTED} 個檔案沒有列出")
     changes = report["changes"]
     lines += ["", f"變更清單：{changes['summary']}"]
     for entry in changes["changes"][:MAX_CHANGES_IN_SUMMARY]:
         lines.append(f"  {_change_line(entry)}")
     if changes["total"] > MAX_CHANGES_IN_SUMMARY:
         lines.append(f"  …共 {changes['total']} 筆，以上只列前 {MAX_CHANGES_IN_SUMMARY} 筆。")
+    with_records = set(report.get("never_checked_with_records", ()))
     for source_id in report["never_checked_sources"]:
-        lines.append(f"  注意：{source_id} 還沒有檢查過，快照裡沒有它的資料。")
+        if source_id in with_records:
+            lines.append(f"  注意：{source_id} 的條文已經在快照裡，但還沒有檢查紀錄；請同步一次再匯出。")
+        else:
+            lines.append(f"  注意：{source_id} 還沒有檢查過，快照裡沒有它的資料。")
     return "\n".join(lines)
 
 
@@ -226,6 +240,8 @@ def commit_message(report: dict[str, Any]) -> str:
             body.append(f"  {entry['web_url'] or entry['source_url']}")
         if changes["total"] > MAX_CHANGES_IN_COMMIT:
             body.append(f"…and {changes['total'] - MAX_CHANGES_IN_COMMIT} more; the full list is in the run summary.")
+            body.append("By source:")
+            body += [f"- {line}" for line in _counts_by_source(changes)]
     elif not changes["unconfirmed_sources"]:
         body.append(f"No changes: all {len(changes['sources'])} sources were checked against the official source.")
     redated = {s: info["redated"] for s, info in changes["sources"].items() if info["redated"]}
@@ -263,15 +279,27 @@ def markdown_sync(result: dict[str, Any]) -> str:
         )
         if item.get("error"):
             details.append(f"- `{item['source_id']}` 的錯誤訊息：{item['error']}")
-        for scope in item.get("scopes", []):
+        scopes = item.get("scopes", [])
+        if len(scopes) > MAX_SCOPES_LISTED:
+            details.append(
+                f"- `{item['source_id']}` 有 {len(scopes)} 個範圍有變動或狀況，以下只列前 {MAX_SCOPES_LISTED} 個的細節"
+                "（可疑或連不上的一定會列）；完整的在變更清單。"
+            )
+        # 有狀況的排前面，才不會被上限擋掉
+        scopes = sorted(scopes, key=lambda scope: scope.get("status") == "ok")
+        for position, scope in enumerate(scopes):
+            if position >= MAX_SCOPES_LISTED and scope.get("status") == "ok":
+                continue
             label = f"`{item['source_id']}`" + (f" Part {scope['scope']}" if scope.get("scope") else "")
             if scope.get("added"):
                 details.append(f"- {label} 新增：{_brief(scope['added'])}")
-            for change in scope.get("changed", []):
+            for change in scope.get("changed", [])[:MAX_SCOPES_LISTED]:
                 details.append(
                     f"- {label} 變更：{change['clause_id']}"
                     f"（{change['previous_version_date']} → {change['version_date']}）"
                 )
+            if len(scope.get("changed", [])) > MAX_SCOPES_LISTED:
+                details.append(f"- {label} …共變更 {len(scope['changed'])} 條")
             if scope.get("removed"):
                 details.append(f"- {label} 移除：{_brief(scope['removed'])}")
             if scope.get("error"):
@@ -297,12 +325,16 @@ def markdown_export(report: dict[str, Any]) -> str:
         "",
         report["message"],
         "",
-        "| 檔案 | 大小（位元組） | 條文數 | 紀錄數 | 這次有改寫 |",
-        "|---|---:|---:|---:|---|",
+        f"快照共 {len(report['files'])} 個檔案、{sum(item['bytes'] for item in report['files']):,} 位元組。"
+        f"下表只列這次有改寫的 {sum(1 for item in report['files'] if item['written'])} 個"
+        f"（最多 {MAX_FILES_LISTED} 個）；每個檔案的指紋與條數在 `data/index.json`。",
+        "",
+        "| 檔案 | 大小（位元組） | 條文數 | 紀錄數 |",
+        "|---|---:|---:|---:|",
         *[
             f"| `{item['path']}` | {item['bytes']:,} | {item['clauses'] if item['versions'] is not None else '—'} "
-            f"| {item['versions'] if item['versions'] is not None else '—'} | {'是' if item['written'] else '否'} |"
-            for item in report["files"]
+            f"| {item['versions'] if item['versions'] is not None else '—'} |"
+            for item in [item for item in report["files"] if item["written"]][:MAX_FILES_LISTED]
         ],
     ]) + "\n"
 
@@ -334,6 +366,25 @@ def markdown_changes(changes: dict[str, Any], limit: int = MAX_CHANGES_IN_SUMMAR
     if redated:
         lines.append(f"\n另有 {'、'.join(redated)}只是多了一個新的版本日期、內文一字不差，沒有列出。")
     return "\n".join(lines) + "\n"
+
+
+def _counts_by_source(changes: dict[str, Any]) -> list[str]:
+    """變更很多時給提交訊息用的摘要：每個法源各幾筆；21 CFR 另外列出動到哪些 Part。"""
+    lines = []
+    for source_id, info in changes["sources"].items():
+        if not any(info[kind] for kind in snapshot.LISTED_KINDS):
+            continue
+        counts = ", ".join(f"{info[kind]} {kind}" for kind in snapshot.LISTED_KINDS if info[kind])
+        parts = list(dict.fromkeys(
+            entry.get("scope") or "" for entry in changes["changes"] if entry["source_id"] == source_id
+        ))
+        parts = [part for part in parts if part]
+        where = ""
+        if parts:
+            shown = ", ".join(parts[:MAX_SCOPES_LISTED]) + (", …" if len(parts) > MAX_SCOPES_LISTED else "")
+            where = f" in {len(parts)} part{'' if len(parts) == 1 else 's'} ({shown})"
+        lines.append(f"{source_id}: {counts}{where}")
+    return lines
 
 
 def _write_json(path: str, document: dict[str, Any]) -> None:

@@ -13,7 +13,9 @@
 |------------------------------------------------|--------------------------------------------------------------|
 | 手動勾選「測試通知」                           | 只開一張標題寫明「測試通知」的 Issue（標籤 test）            |
 | 入庫前把關被觸發（那次執行是失敗的、沒有提交） | 標籤 needs-review：沒有未關閉的就開一張；已經有就在那張留言  |
-| 條文出現新版本、新收錄或被移除（已寫回專案）   | 標籤 regulation-change：每次都開新的一張，內文是變更清單     |
+| 關心清單裡的條文出現新版本、新收錄或被移除     | 標籤 regulation-change：每次都開新的一張，內文是變更清單     |
+| （已寫回專案）                                 | （只列關心清單裡的；清單在 watchlist.toml，可以改）          |
+| 有變更，但都不在關心清單裡                     | 不開 Issue；變更照樣寫在執行摘要與提交訊息裡                 |
 | 同一個來源連續 3 天以上沒有成功確認            | 標籤 source-unreachable：沒有未關閉的就開一張；已經有的話，  |
 |                                                | 只在第 3、10、17…天留言提醒（不每天洗版）                    |
 | 之前連不上，現在每個來源都恢復了               | 在那張 source-unreachable 留言並關閉                         |
@@ -26,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,7 +36,8 @@ from typing import Any
 
 from .cli import markdown_changes
 from .registry import SOURCES
-from .snapshot import short_name
+from .snapshot import LISTED_KINDS, scope_of, short_name
+from .watchlist import Watchlist, WatchlistError, load_watchlist
 
 # 同一個來源連續幾天沒有成功確認才通知。單日連不上很常見（來源維護、網路不穩），不值得打擾人。
 UNREACHABLE_DAYS_BEFORE_NOTIFY = 3
@@ -76,8 +80,11 @@ def plan(
     run_url: str = "",
     test: bool = False,
     today: str | None = None,
+    watchlist: Watchlist | None = None,
 ) -> list[Action]:
     """依這次執行的結果，列出要做的通知動作（可能是空的）。
+
+    watchlist     關心清單：只有清單裡的範圍有變更才開 Issue；不指定就用專案內建的那一份
 
     sync_result   同步的完整結果（pharma-reg-sync --result-file）；同步沒有跑到就是 None
     changes       變更清單（pharma-reg-sync --export … --changes-file）；沒有寫回快照就是 None
@@ -108,10 +115,11 @@ def plan(
     day = changes.get("checked_on") or today
     sources = changes["sources"]
 
-    if changes["changes"] and not changes["first_export"]:
-        # 每一批變更都開新的一張：一張 Issue 代表一批需要有人看過的變更
-        actions += _open(None, "regulation-change", f"法規變更 {day}：{_change_headline(sources)}",
-                         _change_body(changes, day) + footer)
+    watched = watched_changes(changes, watchlist or load_watchlist())
+    if watched["changes"] and not changes["first_export"]:
+        # 每一批變更都開新的一張：一張 Issue 代表一批需要有人看過的變更。只列關心清單裡的。
+        actions += _open(None, "regulation-change", f"法規變更 {day}：{_change_headline(watched['sources'])}",
+                         _change_body(watched, day) + footer)
 
     waiting = _open_issue(issues, "needs-review")
     if waiting and not flagged:
@@ -148,6 +156,40 @@ def plan(
             Action("close", issue=reported),
         ]
     return actions
+
+
+def watched_changes(changes: dict[str, Any], watchlist: Watchlist) -> dict[str, Any]:
+    """變更清單裡「在關心清單上」的那一部分：格式和原本的變更清單一樣，另外記下有幾筆被略過。
+
+    每個法源「出現新版本／新收錄／已移除」的筆數會照留下來的重算；有沒有成功確認等其他欄位原樣保留。
+    """
+    def scope(entry: dict[str, Any]) -> str:
+        return entry["scope"] if "scope" in entry else scope_of(entry["source_id"], entry["clause_id"])
+
+    kept = [entry for entry in changes["changes"] if watchlist.watches(entry["source_id"], scope(entry))]
+    skipped = [entry for entry in changes["changes"] if not watchlist.watches(entry["source_id"], scope(entry))]
+    sources = {}
+    for source_id, info in changes["sources"].items():
+        counts = {kind: sum(1 for entry in kept if entry["source_id"] == source_id and entry["kind"] == kind)
+                  for kind in LISTED_KINDS}
+        sources[source_id] = {**info, **counts}
+    summary = "關心清單裡的範圍有變更：" + _change_headline(sources) + "。" if kept else "關心清單裡的範圍沒有變更。"
+    return {
+        **changes, "changes": kept, "total": len(kept), "sources": sources, "summary": summary,
+        "not_on_watchlist": len(skipped),
+        "not_on_watchlist_scopes": _skipped_scopes(skipped),
+        "watchlist_version": watchlist.version,
+    }
+
+
+def _skipped_scopes(skipped: list[dict[str, Any]], keep: int = 12) -> str:
+    """被略過的變更屬於哪些範圍，寫成一句話：21 CFR Part 73（4 筆）、Part 892（2 筆）…"""
+    counts: dict[tuple[str, str], int] = {}
+    for entry in skipped:
+        key = (entry["source"], entry.get("scope") or scope_of(entry["source_id"], entry["clause_id"]))
+        counts[key] = counts.get(key, 0) + 1
+    names = [f"{source}{f' Part {part}' if part else ''}（{count} 筆）" for (source, part), count in counts.items()]
+    return "、".join(names[:keep]) + (f" …等共 {len(names)} 個範圍" if len(names) > keep else "")
 
 
 def _open(existing: int | None, label: str, title: str, body: str) -> list[Action]:
@@ -237,7 +279,13 @@ def _change_body(changes: dict[str, Any], day: str) -> str:
         "「已移除」：這一條不在現行條文裡了（過去的版本仍然留著）。",
         "- 版本日期不一定是修訂日：21 CFR 是 eCFR 版本紀錄裡該版本的日期；台灣法規是整部法規最近一次修正的日期。",
         "- 「官方頁面」連到官方網站上的那一條；判斷之前請以官方內容為準。",
+        "- 這裡只列「關心清單」裡的範圍（清單是專案裡的 `src/pharma_reg_mcp/watchlist.toml`，可以改）。",
     ]
+    if changes.get("not_on_watchlist"):
+        lines.append(
+            f"- 另有 {changes['not_on_watchlist']} 筆變更不在關心清單裡，沒有列在這裡"
+            f"（{changes['not_on_watchlist_scopes']}）。它們一樣收進了 `data/`，完整的清單在這次執行的摘要與提交訊息。"
+        )
     if changes["unconfirmed_sources"]:
         names = "、".join(changes["sources"][sid]["name"] for sid in changes["unconfirmed_sources"])
         lines.append(f"- ⚠️ {names} 這次沒有成功向來源確認，**無法判斷它有沒有變更**（不是沒有變更）。")
@@ -382,19 +430,34 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--push-outcome", default="", help="「提交並推上去」那一步的結果；只有 success 才通知法規變更")
     parser.add_argument("--run-url", default="", help="這次執行的網址，會附在 Issue 最後")
     parser.add_argument("--test", action="store_true", help="只產生一則測試通知")
+    parser.add_argument("--watchlist", metavar="檔案", help="關心清單（TOML）；不指定就用專案內建的 watchlist.toml")
     parser.add_argument("--summary", metavar="檔案", help="把通知計畫的摘要用 Markdown 附加到這個檔案的最後")
     args = parser.parse_args(argv)
 
     issues = _read_json(args.issues)
+    try:
+        watchlist = load_watchlist(args.watchlist)
+    except WatchlistError as exc:
+        print(f"關心清單有問題，沒有產生通知計畫。{exc}", file=sys.stderr)
+        return 2
+    changes = _read_json(args.changes)
     actions = plan(
         sync_result=_read_json(args.sync_result),
-        changes=_read_json(args.changes),
+        changes=changes,
         issues=issues if isinstance(issues, list) else [],
         push_outcome=args.push_outcome,
         run_url=args.run_url,
         test=args.test,
+        watchlist=watchlist,
     )
     summary = write_plan(actions, args.out)
+    if isinstance(changes, dict) and changes.get("changes") and not args.test:
+        watched = watched_changes(changes, watchlist)
+        if watched["not_on_watchlist"]:
+            summary += (
+                f"\n這次有 {watched['not_on_watchlist']} 筆變更不在關心清單裡（{watched['not_on_watchlist_scopes']}），"
+                "所以沒有為它們開 Issue；它們已經收進 `data/`，列在上面的變更清單裡。\n"
+            )
     print(summary)
     if args.summary:
         with open(args.summary, "a", encoding="utf-8") as handle:

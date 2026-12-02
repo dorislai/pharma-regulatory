@@ -1,0 +1,170 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "1000",
+  "records": [
+    {
+      "clause_id": "_part:1000",
+      "versions": [
+        {
+          "id": 15778,
+          "version_date": "2023-02-21",
+          "citation": "21 CFR Part 1000",
+          "heading": "PART 1000—GENERAL",
+          "checksum": "sha256:90074c8b5cce83cfeae67e65065f32e39e1f7ce61e5a6051147f5c347e4094fd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 360hh-360ss.\", \"heading\": \"PART 1000—GENERAL\", \"images_not_included\": {\"1000.3\": 1}, \"sections\": [\"1000.1\", \"1000.3\", \"1000.15\"], \"source_note\": \"Source:38 FR 28624, Oct. 15, 1973, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1000.1",
+      "versions": [
+        {
+          "id": 15772,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1000.1",
+          "heading": "§ 1000.1 General.",
+          "checksum": "sha256:6fc796c33f79fef86c875d0c28c8dcbfaca2c968e33e0197df85cb7b1a0cbc95",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "References in this subchapter J to regulatory sections of the Code of Federal Regulations are to chapter I of title 21 unless otherwise noted.",
+            "[50 FR 33688, Aug. 20, 1985]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1000.1",
+      "versions": [
+        {
+          "id": 15773,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1000.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:48bf842cc88c76c77b01d09130eaedb64feb7f7d0b22b58f97763da771cec6e2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[50 FR 33688, Aug. 20, 1985]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1000.3",
+      "versions": [
+        {
+          "id": 15774,
+          "version_date": "2023-02-21",
+          "citation": "21 CFR 1000.3",
+          "heading": "§ 1000.3 Definitions.",
+          "checksum": "sha256:1980c07001c051cc64eac9f285adee0db96d165329de0d3343531abe80336b96",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "As used in this subchapter J:",
+            "(a) Accidental radiation occurrence means a single accidental event or series of accidental events that has/have resulted in injurious or potentially injurious exposure of any person to electronic product radiation as a result of the manufacturing, testing, or use of an electronic product.",
+            "(b) Act means the Federal Food, Drug, and Cosmetic Act (21 U.S.C. 360hh-360ss).",
+            "(c) Chassis family means a group of one or more models with all of the following common characteristics:",
+            "(1) The same circuitry in the high voltage, horizontal oscillator, and power supply sections;",
+            "(2) The same worst component failures;",
+            "(3) The same type of high voltage hold-down or safety circuits; and",
+            "(4) The same design and installation.",
+            "(d) Commerce means:",
+            "(1) Commerce between any place in any State and any place outside thereof, and",
+            "(2) Commerce wholly within the District of Columbia.",
+            "(e) Component, for the purposes of this part, means an essential functional part of a subassembly or of an assembled electronic product, and which may affect the quantity, quality, direction, or radiation emission of the finished product.",
+            "(f) Dealer means a person engaged in the business of offering electronic products for sale to purchasers, without regard to whether such person is or has been primarily engaged in such business, and includes persons who offer such products for lease or as prizes or awards.",
+            "(g) Director means the Director of the Center for Devices and Radiological Health.",
+            "(h) Distributor means a person engaged in the business of offering electronic products for sale to dealers, without regard to whether such person is or has been primarily or customarily engaged in such business.",
+            "(i) Electromagnetic radiation includes the entire electromagnetic spectrum of radiation of any wavelength. The electromagnetic spectrum illustrated in figure 1 includes, but is not limited to, gamma rays, x-rays, ultra-violet, visible, infrared, microwave, radiowave, and low frequency radiation.",
+            "(j) Electronic product means:",
+            "(1) Any manufactured or assembled product which, when in operation:",
+            "(i) Contains or acts as part of an electronic circuit and",
+            "(ii) Emits (or in the absence of effective shielding or other controls would emit) electronic product radiation, or",
+            "(2) Any manufactured or assembled article that is intended for use as a component, part, or accessory of a product described in paragraph (j)(1) of this section and which, when in operation, emits (or in the absence of effective shielding or other controls would emit) such radiation.",
+            "(k) Electronic product radiation means:",
+            "(1) Any ionizing or nonionizing electromagnetic or particulate radiation, or",
+            "(2) Any sonic, infrasonic, or ultrasonic wave that is emitted from an electronic product as the result of the operation of an electronic circuit in such product.",
+            "(l) Federal standard means a performance standard issued pursuant to section 534 of the Federal Food, Drug, and Cosmetic Act.",
+            "(m) Infrasonic, sonic (or audible) and ultrasonic waves refer to energy transmitted as an alteration (pressure, particle displacement or density) in a property of an elastic medium (gas, liquid or solid) that can be detected by an instrument or listener.",
+            "(n) Manufacturer means any person engaged in the business of manufacturing, assembling, or importing electronic products.",
+            "(o) Model means any identifiable, unique electronic product design, and refers to products having the same structural and electrical design characteristics and to which the manufacturer has assigned a specific designation to differentiate between it and other products produced by that manufacturer.",
+            "(p) Model family means products having similar design and radiation characteristics but different manufacturer model numbers.",
+            "(q) Modified model means a product that is redesigned so that actual or potential radiation emission, the manner of compliance with a standard, or the manner of radiation safety testing is affected.",
+            "(r) Particulate radiation is defined as:",
+            "(1) Charged particles, such as protons, electrons, alpha particles, or heavy particles, which have sufficient kinetic energy to produce ionization or atomic or electron excitation by collision, electrical attractions or electrical repulsion; or",
+            "(2) Uncharged particles, such as neutrons, which can initiate a nuclear transformation or liberate charged particles having sufficient kinetic energy to produce ionization or atomic or electron excitation.",
+            "(s) Purchaser means the first person who, for value, or as an award or prize, acquires an electronic product for purposes other than resale, and includes a person who leases an electronic product for purposes other than subleasing.",
+            "(t) State means a State, the District of Columbia, the Commonwealth of Puerto Rico, the Virgin Islands, Guam, and American Samoa.",
+            "[60 FR 48380, Sept. 19, 1995; 61 FR 13422, Mar. 27, 1996, as amended at 88 FR 3652, Jan. 20, 2023]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1000.3",
+      "versions": [
+        {
+          "id": 15775,
+          "version_date": "2023-02-21",
+          "citation": "21 CFR 1000.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3cc532e0f2b112d5261f6af5caf5447d806ddd4532601579a782685e9d7bd0f0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[60 FR 48380, Sept. 19, 1995; 61 FR 13422, Mar. 27, 1996, as amended at 88 FR 3652, Jan. 20, 2023]\", \"is_record_baseline\": false, \"issued_on\": \"2023-02-21\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1000.15",
+      "versions": [
+        {
+          "id": 15776,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1000.15",
+          "heading": "§ 1000.15 Examples of electronic products subject to the Radiation Control for Health and Safety Act of 1968.",
+          "checksum": "sha256:8ac248c8f98cb96db6e580e6c1ef488f32def586b32780f7eabccd33b4da1972",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The following listed electronic products are intended to serve as illustrative examples of sources of electronic product radiation to which the regulations of this part apply.",
+            "(a) Examples of electronic products which may emit x-rays and other ionizing electromagnetic radiation, electrons, neutrons, and other particulate radiation include:",
+            "Ionizing electromagnetic radiation: Television receivers. Accelerators. X-ray machines (industrial, medical, research, educational). Particulate radiation and ionizing electromagnetic radiation: Electron microscopes. Neutron generators.",
+            "(b) Examples of electronic products which may emit ultraviolet, visible, infrared, microwaves, radio and low frequency electromagnetic radiation include:",
+            "Ultraviolet: Biochemical and medical analyzers. Tanning and therapeutic lamps. Sanitizing and sterilizing devices. Black light sources. Welding equipment. Visible: White light devices. Infrared: Alarm systems. Diathermy units. Dryers, ovens, and heaters. Microwave: Alarm systems. Diathermy units. Dryers, ovens, and heaters. Medico-biological heaters. Microwave power generating devices. Radar devices. Remote control devices. Signal generators. Radio and low frequency: Cauterizers. Diathermy units. Power generation and transmission equipment. Signal generators. Electromedical equipment.",
+            "(c) Examples of electronic products which may emit coherent electromagnetic radiation produced by stimulated emission include:",
+            "Laser: Art-form, experimental and educational devices. Biomedical analyzers. Cauterizing, burning and welding devices. Cutting and drilling devices. Communications transmitters. Rangefinding devices. Maser: Communications transmitters.",
+            "(d) Examples of electronic products which may emit infrasonic, sonic, and ultrasonic vibrations resulting from operation of an electronic circuit include:",
+            "Infrasonic: Vibrators. Sonic: Electronic oscillators. Sound amplification equipment. Ultrasonic: Cauterizers. Cell and tissue disintegrators. Cleaners. Diagnostic and nondestructive testing equipment. Ranging and detection equipment."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1000.15",
+      "versions": [
+        {
+          "id": 15777,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1000.15 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:44752befe0cf0331d7eb0322c3959d5011a5b19b00139608f839378f578ca362",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Statements of Policy and Interpretation\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

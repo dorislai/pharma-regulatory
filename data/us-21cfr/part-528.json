@@ -1,0 +1,213 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "528",
+  "records": [
+    {
+      "clause_id": "_part:528",
+      "versions": [
+        {
+          "id": 8871,
+          "version_date": "2025-08-22",
+          "citation": "21 CFR Part 528",
+          "heading": "PART 528—INTENTIONAL GENOMIC ALTERATIONS IN ANIMALS",
+          "checksum": "sha256:b6cad296b59fb8b5f3f5b9d8bfe6b250aa0403130935c55e09e9a1c48ea4a007",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 360b.\", \"heading\": \"PART 528—INTENTIONAL GENOMIC ALTERATIONS IN ANIMALS\", \"sections\": [\"528.1080\", \"528.1092\", \"528.2000\", \"528.2001\", \"528.2010\"], \"source_note\": \"Source:74 FR 6823, Feb. 11, 2009, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "528.1080",
+      "versions": [
+        {
+          "id": 8861,
+          "version_date": "2019-04-02",
+          "citation": "21 CFR 528.1080",
+          "heading": "§ 528.1080 Bc2371 recombinant deoxyribonucleic acid construct.",
+          "checksum": "sha256:ed5eaf3f6a2ca9c070ae6eb3f9f83e866dd3acf60d48e7d873e85da109ecac36",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Specifications and intended use. A single copy of Bc2371, a human Factor VII recombinant deoxyribonucleic acid (rDNA) gene construct, located on chromosome 3p1.1-2 in a diploid line (R69) of hemizygous and homozygous New Zealand white rabbits (Oryctolagus cuniculus).",
+            "(b) Sponsor. See No. 086047 in § 510.600 of this chapter.",
+            "(c) Conditions of use—(1) Intended use. The construct directs gene expression of recombinant human Factor VII (hFVII) in the mammary gland such that recombinant hFVII zymogen is present in the rabbit milk, enabling purification and activation of recombinant hFVIIa intended for the treatment of hemophilia A or B in humans with inhibitors to Factors VIII and IX.",
+            "(2) Limitations. Food or feed from R69 rabbits is not permitted in the food or feed supply.",
+            "[84 FR 12494, Apr. 2, 2019]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:528.1080",
+      "versions": [
+        {
+          "id": 8862,
+          "version_date": "2019-04-02",
+          "citation": "21 CFR 528.1080 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:46e31929e5879e43cf03723e900849b056e5fb9ef744ac1fbb27196074ed670b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[84 FR 12494, Apr. 2, 2019]\", \"is_record_baseline\": false, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "528.1092",
+      "versions": [
+        {
+          "id": 8863,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR 528.1092",
+          "heading": "§ 528.1092 opAFP-GHc2 recombinant deoxyribonucleic acid construct.",
+          "checksum": "sha256:e4d7a7a0b3cb80932890de2de06251225af9d0701eeef962a8b61d10f696ba6a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Specifications. A single copy of the α-form of the opAFP-GHc2 recombinant deoxyribonucleic acid (rDNA) construct at the α-locus in the EO-1 α lineage of triploid, hemizygous, all-female Atlantic salmon (Salmo salar).",
+            "(b) Sponsor. See No. 086053 in § 510.600 of this chapter.",
+            "(c) Indications for use. Significantly more of these Atlantic salmon grow to at least 100 grams within 2,700 Celsius degree-days than their comparators.",
+            "(d) Limitations. These Atlantic salmon are produced as eyed-eggs and grown-out only in physically-contained, freshwater culture facilities specified in an FDA-approved application.",
+            "[80 FR 73104, Nov. 24, 2015]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:528.1092",
+      "versions": [
+        {
+          "id": 8864,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR 528.1092 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:6342c86b4a1ed25f1f2383abe10ad9d6fcd327ea9f581a33c9aa9daa69cb4a4b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[80 FR 73104, Nov. 24, 2015]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "528.2000",
+      "versions": [
+        {
+          "id": 8865,
+          "version_date": "2025-08-22",
+          "citation": "21 CFR 528.2000",
+          "heading": "§ 528.2000 Deletion of exon 7 of CD163 gene in domestic pigs.",
+          "checksum": "sha256:dbbac79dbf308d7a7c0f8c21a8ba68d3fdb154d819fe51e542ad65afe647d21b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Specifications. Deletion of one (heterozygous) or two (homozygous) copies of exon 7 of CD163 gene1(abbreviated CD163ΔE7) in domestic pigs (Sus scrofa domesticus).",
+            "(b) Sponsor. See No. 086205 in § 510.600(c) of this chapter.",
+            "(c) Conditions of use—(1) Intended use. Deletion of exon 7 of the CD163 gene in domestic pigs (Sus scrofa domesticus) is intended to confer resistance to porcine reproductive and respiratory syndrome virus (PRRSV) in homozygous pigs. Pigs carrying one or two copies of CD163DE7, and their offspring, are intended for breeding or to be used as sources of food.",
+            "[90 FR 40970, Aug. 22, 2025]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:528.2000",
+      "versions": [
+        {
+          "id": 8866,
+          "version_date": "2025-08-22",
+          "citation": "21 CFR 528.2000 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:bddfe3188c9173fff522f3cdb1f95f54ef47b426d74d5f7830a85c42be2e5ef3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[90 FR 40970, Aug. 22, 2025]\", \"is_record_baseline\": false, \"issued_on\": \"2025-08-22\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "528.2001",
+      "versions": [
+        {
+          "id": 8867,
+          "version_date": "2021-04-01",
+          "citation": "21 CFR 528.2001",
+          "heading": "§ 528.2001 pPL657 recombinant deoxyribonucleic acid construct.",
+          "checksum": "sha256:5e681b22a38271b6c95518a09021d4096ffef82a9396fae5f1234aa46c828ece",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Specifications. pPL657 in the glycoprotein galactosyltransferase alpha-1,3 (GGTA1) gene in domestic pigs.",
+            "(b) Sponsor. See No. 086134 in § 510.600(c) of this chapter.",
+            "(c) Conditions of use—(1) Intended use. pPL657 rDNA construct in the glycoprotein galactosyltransferase alpha-1,3 gene (GGTA1) in the lineage of domestic pigs (Sus scrofa domesticus) hemizygous and homozygous for the intentional genomic alteration resulting in undetectable endogenous galactose alpha-1,3-galactose sugar residues on biological derivatives of domestic pigs homozygous for the intentional genomic alteration lineage that are intended to be used as sources of food or human therapeutics including excipients, devices, drugs, or biological products.",
+            "(2) Limitations. Pigs of this lineage (possessing the intentional genomic alteration (pPL657 rDNA construct)) should not be treated with aminoglycoside drugs and must only be housed in physically contained facilities specified in the approved application.",
+            "[86 FR 17064, Apr. 1, 2021]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:528.2001",
+      "versions": [
+        {
+          "id": 8868,
+          "version_date": "2021-04-01",
+          "citation": "21 CFR 528.2001 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7baacccf3c5da0489822903ef0748ac3a4316f2afd3daa6c3a34cb7a8b667c88",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[86 FR 17064, Apr. 1, 2021]\", \"is_record_baseline\": false, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "528.2010",
+      "versions": [
+        {
+          "id": 8869,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR 528.2010",
+          "heading": "§ 528.2010 Human lysosomal acid lipase recombinant deoxyribonucleic acid construct.",
+          "checksum": "sha256:d0bfa88691e527848ef0668a850a6fb80cdbf836ac0a17a551ad7c08c6d7f812",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Specifications. A single copy of a human lysosomal acid lipase (hLAL) recombinant deoxyribonucleic acid (rDNA) gene construct located at the SYN LAL-C site in chromosome 6 in a specific, diploid line (SBC LAL-C) of hemizygous and homozygous domestic chickens (Gallus gallus), derived from the lineage progenitor XLL 109.",
+            "(b) Sponsor. See No. 069334 in § 510.600 of this chapter.",
+            "(c) Conditions of use—(1) Intended use. The gene construct directs the expression of that encoding gene such that recombinant, human lysosomal acid lipase (rhLAL) protein intended for the treatment of human disease is present in SBC LAL-C chicken egg whites.",
+            "(2) Limitations. Food or feed from XLL 109 chickens is not permitted in the food or feed supply.",
+            "[81 FR 17608, Mar. 30, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:528.2010",
+      "versions": [
+        {
+          "id": 8870,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR 528.2010 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:fe2b78ce58ba1f3858f081cb42eb49cf59538b07f9814fb1634e0839c7980b66",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[81 FR 17608, Mar. 30, 2016]\", \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

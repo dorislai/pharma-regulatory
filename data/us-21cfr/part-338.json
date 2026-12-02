@@ -1,0 +1,180 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "338",
+  "records": [
+    {
+      "clause_id": "_part:338",
+      "versions": [
+        {
+          "id": 6851,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR Part 338",
+          "heading": "PART 338—NIGHTTIME SLEEP-AID DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "checksum": "sha256:509edc73e3f98c541c4e99803b3855d3d9feabc90e9a945eb750ec460fe28b0d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 321, 351, 352, 353, 355, 360, 371.\", \"heading\": \"PART 338—NIGHTTIME SLEEP-AID DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE\", \"sections\": [\"338.1\", \"338.3\", \"338.10\", \"338.50\"], \"source_note\": \"Source:54 FR 6826, Feb. 14, 1989, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "338.1",
+      "versions": [
+        {
+          "id": 6843,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 338.1",
+          "heading": "§ 338.1 Scope.",
+          "checksum": "sha256:d9178bd9c0477b5ca36d7faef68e69b5ed91fdbd426015703595a493a0886891",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) An over-the-counter nighttime sleep-aid drug product in a form suitable for oral administration is generally recognized as safe and effective and is not misbranded if it meets each condition in this part and each general condition established in § 330.1 of this chapter.",
+            "(b) References in this part to regulatory sections of the Code of Federal Regulations are to chapter I of title 21 unless otherwise noted."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:338.1",
+      "versions": [
+        {
+          "id": 6844,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 338.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "338.3",
+      "versions": [
+        {
+          "id": 6845,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 338.3",
+          "heading": "§ 338.3 Definition.",
+          "checksum": "sha256:6e033bf71fcd26f2a712ddd7707461ef2bfefe033cf6007f2593cfb24936ef3f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "As used in this part:",
+            "Nighttime sleep-aid. A drug that is useful for the relief of occasional sleeplessness by individuals who have difficulty falling asleep."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:338.3",
+      "versions": [
+        {
+          "id": 6846,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 338.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "338.10",
+      "versions": [
+        {
+          "id": 6847,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 338.10",
+          "heading": "§ 338.10 Nighttime sleep-aid active ingredients.",
+          "checksum": "sha256:005e2ad1b42249e095d28c834aec924270fd59c2bc935412740c5767985ab693",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The active ingredient of the product consists of any of the following when used within the dosage limits established for each ingredient in § 338.50(d):",
+            "(a) Diphenhydramine hydrochloride.",
+            "(b) Diphenhydramine citrate."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:338.10",
+      "versions": [
+        {
+          "id": 6848,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 338.10 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:374972d04ed0dd87e262848875343ac0c7f6db74cb1a2ab0587c71b0abb4bfe7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Active Ingredients\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "338.50",
+      "versions": [
+        {
+          "id": 6849,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 338.50",
+          "heading": "§ 338.50 Labeling of nighttime sleep-aid drug products.",
+          "checksum": "sha256:260be6d00342f63d34c7f432ab5ae5d7b53b8ac0dbaacc481e2a451fbbc34750",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Statement of identity. The labeling of the product contains the established name of the drug, if any, and identifies the product as a “nighttime sleep-aid.”",
+            "(b) Indications. The labeling of the product states, under the heading “Indications,” one or more of the phrases listed in this paragraph. Other truthful and nonmisleading statements, describing only the indications for use that have been established and listed in this paragraph (b), may also be used, as provided in § 330.1(c)(2) of this chapter, subject to the provisions of section 502 of the act relating to misbranding and the prohibition in section 301(d) of the act against the introduction or delivery for introduction into interstate commerce of unapproved new drugs in violation of section 505(a) of the act.",
+            "(1) (“Helps you” or “Reduces time to”) “fall asleep if you have difficulty falling asleep.”",
+            "(2) “For relief of occasional sleeplessness.”",
+            "(3) “Helps to reduce difficulty falling asleep.”",
+            "(c) Warnings. The labeling of the product contains the following warnings under the heading “Warnings”:",
+            "(1) “Do not give to children under 12 years of age.”",
+            "(2) “If sleeplessness persists continuously for more than 2 weeks, consult your doctor. Insomnia may be a symptom of serious underlying medical illness.”",
+            "(3) “Do not take this product, unless directed by a doctor, if you have a breathing problem such as emphysema or chronic bronchitis, or if you have glaucoma or difficulty in urination due to enlargement of the prostate gland.”",
+            "(4) “Avoid alcoholic beverages while taking this product. Do not take this product if you are taking sedatives or tranquilizers, without first consulting your doctor.”",
+            "(5) “Do not use [bullet] 1 with any other product containing diphenhydramine, even one used on skin”.",
+            "1 See § 201.66(b)(4) of this chapter for definition of bullet symbol.",
+            "(d) Directions. The labeling of the product contains the following information under the heading “Directions”:",
+            "(1) For products containing diphenhydramine hydrochloride identified in § 338.10(a). Adults and children 12 years of age and over: Oral dosage is 50 milligrams at bedtime if needed, or as directed by a doctor.",
+            "(2) For products containing diphenhydramine citrate identified in § 338.10(b). Adults and children 12 years of age and over: Oral dosage is 76 milligrams at bedtime if needed, or as directed by a doctor.",
+            "(e) The word “physician” may be substituted for the word “doctor” in any of the labeling statements in this section.",
+            "[54 FR 6826, Feb. 14, 1989, as amended at 59 FR 16983, Apr. 11, 1994; 67 FR 72559, Dec. 6, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:338.50",
+      "versions": [
+        {
+          "id": 6850,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 338.50 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:857752c45c4204c30b29d71c4e82a777094b1b99818bc3c874452188a973c1fa",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[54 FR 6826, Feb. 14, 1989, as amended at 59 FR 16983, Apr. 11, 1994; 67 FR 72559, Dec. 6, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

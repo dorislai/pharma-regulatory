@@ -45,9 +45,11 @@ TEXT_NOTE_TW = (
     "請不要更正，也不要因此懷疑工具抓錯。"
 )
 
-# 台灣法規的「沿革」與「生效內容註記」跟著每個版本一起存，用特殊代號和一般條文區分。
+# 台灣法規的「沿革」「生效內容註記」「附件清單」跟著每個版本一起存，用特殊代號和一般條文區分。
 HISTORY_ID = "_history"
 EFFECTIVE_NOTE_ID = "_effective_note"
+# 附件清單：一行一個附件，「檔名<Tab>官方下載連結」。附件的內容（PDF）沒有收錄。
+ATTACHMENTS_ID = "_attachments"
 
 
 def _is_date(text: Any) -> bool:
@@ -110,6 +112,8 @@ class RegulationService(LibraryMixin):
         self._ecfr_record_start: str | None = None
         # 21 CFR 各個 Part 最近一次確認是最新的時間（只存在記憶體裡，重新啟動就會重新確認）。
         self._ecfr_part_checks: dict[str, dict[str, Any]] = {}
+        # 台灣的整包資料：整批同步進行中才有這個暫存（同一包只下載一次），同步結束就丟掉。
+        self._tw_bulk_cache: dict[str, bytes] | None = None
 
     # ════════════════════════════════════════════════════════════
     # 工具 1：list_sources —— 有哪些法源、各自最後檢查與變更時間
@@ -165,6 +169,8 @@ class RegulationService(LibraryMixin):
                     "last_change_detected_at": to_local(change["checked_at"]) if change else None,
                     "checks_recorded": self.store.count_checks(src.id),
                     "versions_stored": self.store.count_versions(src.id),
+                    # （台灣）這部法規的附件：只有檔名與官方連結，內容沒有收錄，無法比對
+                    "attachments_not_included": self._attachment_names(src),
                 }
             )
         return {
@@ -984,7 +990,7 @@ class RegulationService(LibraryMixin):
         warnings: list[str] = []
         if local_date is None or local_date < page_date:
             try:
-                law = twlaw.fetch_law(self.http, src.bulk_kind, src.pcode)
+                law = twlaw.fetch_law(self.http, src.bulk_kind, src.pcode, self._tw_bulk_cache)
                 if law is None:
                     raise SourceUnavailable(f"官方整包資料裡找不到 {src.name}（{src.pcode}）")
             except (SourceUnavailable, NotFound) as exc:
@@ -996,6 +1002,11 @@ class RegulationService(LibraryMixin):
                 )
             else:
                 bulk_update_date = law.bulk_update_date
+                if law.name and law.name != src.name:
+                    warnings.append(
+                        f"官方資料裡這部法規的名稱是「{law.name}」，和登錄的「{src.name}」不同；"
+                        "條文照樣收錄，但請更新登錄的名稱（registry.py）。"
+                    )
                 if law.modified_date not in dates:
                     # 入庫前把關：和本機最新的版本比一比，不對勁就整個版本都不寫入（規則與門檻在 guard.py）
                     concerns = guard.review(
@@ -1007,7 +1018,8 @@ class RegulationService(LibraryMixin):
                     )
                     if concerns and not self.accept_suspicious:
                         raise guard.SuspiciousData(src.name, concerns)
-                    self._store_tw_law(src, law)
+                    with self.store.transaction():  # 一個版本要嘛整部寫入，要嘛完全不寫
+                        self._store_tw_law(src, law)
                     if concerns:
                         warnings.append(f"已由人工確認後收錄；原本的疑點：{'；'.join(concerns)}。")
                 local_date = max(local_date or "", law.modified_date)
@@ -1030,13 +1042,25 @@ class RegulationService(LibraryMixin):
                 src.id, article.no, twlaw.citation(src.name, article.no), article.heading,
                 law.modified_date, article.content, law.source_url,
             )
-        extras = ((HISTORY_ID, "沿革", law.histories), (EFFECTIVE_NOTE_ID, "生效內容註記", law.effective_note))
+        attachments = "\n".join(f"{name}\t{url}" for name, url in law.attachments)
+        extras = (
+            (HISTORY_ID, "沿革", law.histories), (EFFECTIVE_NOTE_ID, "生效內容註記", law.effective_note),
+            (ATTACHMENTS_ID, "附件清單", attachments),
+        )
         for clause_id, label, content in extras:
             if content:
                 self.store.add_version(
                     src.id, clause_id, f"{src.name} {label}", "", law.modified_date,
                     content, law.source_url,
                 )
+
+    def _attachment_names(self, src: Source) -> list[str]:
+        """本機存的最新版本裡，這部法規有哪些附件（檔名）。沒有，或還沒同步過，就是空清單。"""
+        latest = next((d for d in self.store.version_dates(src.id) if d), None)
+        row = self.store.get_version(src.id, ATTACHMENTS_ID) if latest else None
+        if row is None or row["version_date"] != latest:
+            return []
+        return [line.split("\t")[0] for line in row["content"].split("\n") if line]
 
     def _unavailable(self, src: Source, exc: Exception) -> dict[str, Any]:
         """連不上來源：記下這次失敗的檢查，並明講無法確認是否最新。"""

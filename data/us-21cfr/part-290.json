@@ -1,0 +1,199 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "290",
+  "records": [
+    {
+      "clause_id": "_part:290",
+      "versions": [
+        {
+          "id": 6271,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR Part 290",
+          "heading": "PART 290—CONTROLLED DRUGS",
+          "checksum": "sha256:fe7c33a0c0ee086c318be76bc41d3d31b8ad61a16cc504f903b594a31ebceded",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 352, 353, 355, 371.\", \"heading\": \"PART 290—CONTROLLED DRUGS\", \"sections\": [\"290.1\", \"290.2\", \"290.5\", \"290.6\", \"290.10\"], \"source_note\": \"Source:40 FR 14040, Mar. 27, 1975, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "290.1",
+      "versions": [
+        {
+          "id": 6261,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 290.1",
+          "heading": "§ 290.1 Controlled substances.",
+          "checksum": "sha256:4c8f45a890b56ac675facb324ebfaf1cea9b9807db682041b09d00a77b4f569c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Any drug that is a controlled substance listed in schedule II, III, IV, or V of the Federal Controlled Substances Act or implementing regulations must be dispensed by prescription only as required by section 503(b)(1) of the Federal Food, Drug, and Cosmetic Act unless specifically exempted in § 290.2.",
+            "[67 FR 4906, Feb. 1, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:290.1",
+      "versions": [
+        {
+          "id": 6262,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 290.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3cd72b17395a0f23910607eeaa1c5b3baf8cdf5df012b6e48ed32354203d07f4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[67 FR 4906, Feb. 1, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "290.2",
+      "versions": [
+        {
+          "id": 6263,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 290.2",
+          "heading": "§ 290.2 Exemption from prescription requirements.",
+          "checksum": "sha256:692c6cabd8ad479498075aed70eee91929c117c9b6930588ecc41b810a78046a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The prescription-dispensing requirements of section 503(b)(1) of the Federal Food, Drug, and Cosmetic Act are not necessary for the protection of the public health with respect to a compound, mixture, or preparation containing not more than 200 milligrams of codeine per 100 milliliters or per 100 grams that also includes one or more nonnarcotic active medicinal ingredients in sufficient proportion to confer upon the compound, mixture, or preparation valuable medicinal qualities other than those possessed by codeine alone.",
+            "[67 FR 4907, Feb. 1, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:290.2",
+      "versions": [
+        {
+          "id": 6264,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 290.2 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:008fe2ae1a8e492d6275969916165ccc456568abd495bb9c2b4c3ea0643fd486",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[67 FR 4907, Feb. 1, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "290.5",
+      "versions": [
+        {
+          "id": 6265,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 290.5",
+          "heading": "§ 290.5 Drugs; statement of required warning.",
+          "checksum": "sha256:5c04bdd78f8be9463cb487e2f2eeb7796866e74f31054d54b6a15c741c5b6ee2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The label of any drug listed as a “controlled substance” in schedule II, III, or IV of the Federal Controlled Substances Act shall, when dispensed to or for a patient, contain the following warning: “Caution: Federal law prohibits the transfer of this drug to any person other than the patient for whom it was prescribed.” This statement is not required to appear on the label of a controlled substance dispensed for use in clinical investigations which are “blind.”"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:290.5",
+      "versions": [
+        {
+          "id": 6266,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 290.5 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "290.6",
+      "versions": [
+        {
+          "id": 6267,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 290.6",
+          "heading": "§ 290.6 Spanish-language version of required warning.",
+          "checksum": "sha256:1cbb2bd06aac6cd00e262708f9cfb573905f509d0b9c53beaeeebe5ca11fbef9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "By direction of section 305(c) of the Federal Controlled Substances Act, § 290.5, promulgated under section 503(b) of the Federal Food, Drug, and Cosmetic Act, requires the following warning on the label of certain drugs when dispensed to or for a patient: “Caution: Federal law prohibits the transfer of this drug to any person other than the patient for whom it was prescribed.” The Spanish version of this is: “Precaucion: La ley Federal prohibe el transferir de esta droga a otra persona que no sea el paciente para quien fue recetada.”"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:290.6",
+      "versions": [
+        {
+          "id": 6268,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 290.6 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "290.10",
+      "versions": [
+        {
+          "id": 6269,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 290.10",
+          "heading": "§ 290.10 Definition of emergency situation.",
+          "checksum": "sha256:a13b85856cf4784f48d724607f2a7bb7259031fa8e5101ef261b22b3e424c7d9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "For the purposes of authorizing an oral prescription of a controlled substance listed in schedule II of the Federal Controlled Substances Act, the term emergency situation means those situations in which the prescribing practitioner determines:",
+            "(a) That immediate administration of the controlled substance is necessary, for proper treatment of the intended ultimate user; and",
+            "(b) That no appropriate alternative treatment is available, including administration of a drug which is not a controlled substance under schedule II of the Act, and",
+            "(c) That it is not reasonably possible for the prescribing practitioner to provide a written prescription to be presented to the person dispensing the substance, prior to the dispensing."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:290.10",
+      "versions": [
+        {
+          "id": 6270,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 290.10 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

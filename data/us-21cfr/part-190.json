@@ -1,0 +1,71 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "190",
+  "records": [
+    {
+      "clause_id": "_part:190",
+      "versions": [
+        {
+          "id": 5675,
+          "version_date": "2023-03-24",
+          "citation": "21 CFR Part 190",
+          "heading": "PART 190—DIETARY SUPPLEMENTS",
+          "checksum": "sha256:0f5501acf961085f3482b2afaba0dd47025d8cdef7b6a747afc092816e7da012",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:Secs. 201(ff), 301, 402, 413, 701 of the Federal Food, Drug, and Cosmetic Act (21 U.S.C. 321(ff), 331, 342, 350b, 371).\", \"heading\": \"PART 190—DIETARY SUPPLEMENTS\", \"sections\": [\"190.6\"], \"source_note\": \"Source:62 FR 49891, Sept. 23, 1997, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "190.6",
+      "versions": [
+        {
+          "id": 5673,
+          "version_date": "2023-03-24",
+          "citation": "21 CFR 190.6",
+          "heading": "§ 190.6 Requirement for premarket notification.",
+          "checksum": "sha256:71508a54af23567c1846a68ee615d0aa3aa73699748cb3592ba654666e11f3fb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) At least 75 days before introducing or delivering for introduction into interstate commerce a dietary supplement that contains a new dietary ingredient that has not been present in the food supply as an article used for food in a form in which the food has not been chemically altered, the manufacturer or distributor of that supplement, or of the new dietary ingredient, shall submit to the Office of Dietary Supplement Programs (HFS-810), Center for Food Safety and Applied Nutrition, Food and Drug Administration, 5001 Campus Dr., College Park, MD 20740, information including any citation to published articles that is the basis on which the manufacturer or distributor has concluded that a dietary supplement containing such dietary ingredient will reasonably be expected to be safe. An original and two copies of this notification shall be submitted.",
+            "(b) The notification required by paragraph (a) of this section shall include:",
+            "(1) The name and complete address of the manufacturer or distributor of the dietary supplement that contains a new dietary ingredient, or of the new dietary ingredient;",
+            "(2) The name of the new dietary ingredient that is the subject of the premarket notification, including the Latin binomial name (including the author) of any herb or other botanical;",
+            "(3) A description of the dietary supplement or dietary supplements that contain the new dietary ingredient including:",
+            "(i) The level of the new dietary ingredient in the dietary supplement; and",
+            "(ii) The conditions of use recommended or suggested in the labeling of the dietary supplement, or if no conditions of use are recommended or suggested in the labeling of the dietary supplement, the ordinary conditions of use of the supplement;",
+            "(4) The history of use or other evidence of safety establishing that the dietary ingredient, when used under the conditions recommended or suggested in the labeling of the dietary supplement, will reasonably be expected to be safe, including any citation to published articles or other evidence that is the basis on which the distributor or manufacturer of the dietary supplement that contains the new dietary ingredient has concluded that the new dietary supplement will reasonably be expected to be safe. Any reference to published information offered in support of the notification shall be accompanied by reprints or photostatic copies of such references. If any part of the material submitted is in a foreign language, it shall be accompanied by an accurate and complete English translation; and",
+            "(5) The signature of the person designated by the manufacturer or distributor of the dietary supplement that contains a new dietary ingredient.",
+            "(c) FDA will acknowledge its receipt of a notification made under section 413 of the Federal Food, Drug, and Cosmetic Act (the act) and will notify the submitter of the date of receipt of such a notification. The date that the agency receives the notification submitted under paragraph (a) of this section is the filing date for the notification. For 75 days after the filing date, the manufacturer or distributor of a dietary supplement that contains a new dietary ingredient shall not introduce, or deliver for introduction, into interstate commerce the dietary supplement that contains the new dietary ingredient.",
+            "(d) If the manufacturer or distributor of a dietary supplement that contains a new dietary ingredient, or of the new dietary ingredient, provides additional information in support of the new dietary ingredient notification, the agency will review all submissions pertaining to that notification, including responses made to inquiries from the agency, to determine whether they are substantive and whether they require that the 75-day period be reset. If the agency determines that the new submission is a substantive amendment, FDA will assign a new filing date. FDA will acknowledge receipt of the additional information and, when applicable, notify the manufacturer of the new filing date, which is the date of receipt by FDA of the information that constitutes the substantive amendment.",
+            "(e) FDA will not disclose the existence of, or the information contained in, the new dietary ingredient notification for 90 days after the filing date of the notification. After the 90th day, all information in the notification will be placed on public display, except for any information that is trade secret or otherwise confidential commercial information.",
+            "(f) Failure of the agency to respond to a notification does not constitute a finding by the agency that the new dietary ingredient or the dietary supplement that contains the new dietary ingredient is safe or is not adulterated under section 402 of the act.",
+            "[62 FR 49891, Sept. 23, 1997, as amended at 66 FR 17359, Mar. 30, 2001, 81 FR 49897, July 29, 2016; 88 FR 17725, Mar. 24, 2023]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:190.6",
+      "versions": [
+        {
+          "id": 5674,
+          "version_date": "2023-03-24",
+          "citation": "21 CFR 190.6 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:2ec00cd86e0d82270f0ade9711d542afd8b73b1736ab7f2288caf7db430244aa",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[62 FR 49891, Sept. 23, 1997, as amended at 66 FR 17359, Mar. 30, 2001, 81 FR 49897, July 29, 2016; 88 FR 17725, Mar. 24, 2023]\", \"is_record_baseline\": false, \"issued_on\": \"2023-03-24\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—New Dietary Ingredient Notification\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

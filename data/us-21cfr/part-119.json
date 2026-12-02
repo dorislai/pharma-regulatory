@@ -1,0 +1,59 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "119",
+  "records": [
+    {
+      "clause_id": "_part:119",
+      "versions": [
+        {
+          "id": 3391,
+          "version_date": "2016-12-19",
+          "citation": "21 CFR Part 119",
+          "heading": "PART 119—DIETARY SUPPLEMENTS THAT PRESENT A SIGNIFICANT OR UNREASONABLE RISK",
+          "checksum": "sha256:d3226b21647393e217f217435889d466c55f8cbcadea8b2dfd4946b62e405724",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 321, 342, 343, 371.\", \"heading\": \"PART 119—DIETARY SUPPLEMENTS THAT PRESENT A SIGNIFICANT OR UNREASONABLE RISK\", \"sections\": [\"119.1\"], \"source_note\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "119.1",
+      "versions": [
+        {
+          "id": 3389,
+          "version_date": "2016-12-19",
+          "citation": "21 CFR 119.1",
+          "heading": "§ 119.1 Dietary supplements containing ephedrine alkaloids.",
+          "checksum": "sha256:9fa3ea5b62aedf784b191ca100b07be1834019e068c2db3cb4df96cef85d6f68",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Dietary supplements containing ephedrine alkaloids present an unreasonable risk of illness or injury under conditions of use recommended or suggested in the labeling, or if no conditions of use are recommended or suggested in the labeling, under ordinary conditions of use. Therefore, dietary supplements containing ephedrine alkaloids are adulterated under section 402(f)(1)(A) of the Federal Food, Drug, and Cosmetic Act.",
+            "[69 FR 6853, Feb. 11, 2004]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:119.1",
+      "versions": [
+        {
+          "id": 3390,
+          "version_date": "2016-12-19",
+          "citation": "21 CFR 119.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7ce64e4a2b952b4271ebdbb724f05cc205deb342798f85a21eeb6d4af024cb35",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[69 FR 6853, Feb. 11, 2004]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

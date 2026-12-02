@@ -1,0 +1,1767 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "801",
+  "records": [
+    {
+      "clause_id": "_part:801",
+      "versions": [
+        {
+          "id": 10662,
+          "version_date": "2026-02-02",
+          "citation": "21 CFR Part 801",
+          "heading": "PART 801—LABELING",
+          "checksum": "sha256:e463367b2338dad44b2687fff8e83d45085c8f4a3df82d47a79392faa9f26096",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 321, 331-334, 351, 352, 360d, 360i, 360j, 371, 374.\", \"heading\": \"PART 801—LABELING\", \"images_not_included\": {\"801.422\": 12, \"801.430\": 2}, \"sections\": [\"801.1\", \"801.3\", \"801.4\", \"801.5\", \"801.6\", \"801.15\", \"801.16\", \"801.18\", \"801.20\", \"801.30\", \"801.35\", \"801.40\", \"801.45\", \"801.50\", \"801.55\", \"801.57\", \"801.60\", \"801.61\", \"801.62\", \"801.63\", \"801.109\", \"801.110\", \"801.116\", \"801.119\", \"801.122\", \"801.125\", \"801.127\", \"801.128\", \"801.150\", \"801.405\", \"801.410\", \"801.415\", \"801.417\", \"801.422\", \"801.430\", \"801.433\", \"801.435\", \"801.437\"], \"source_note\": \"Source:41 FR 6896, Feb. 13, 1976, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.1",
+      "versions": [
+        {
+          "id": 10586,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.1",
+          "heading": "§ 801.1 Medical devices; name and place of business of manufacturer, packer or distributor.",
+          "checksum": "sha256:2f1d59cf50a68250f288ce6ec3c8efbd381a71a62e95ea623c6858462978cca6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The label of a device in package form shall specify conspicuously the name and place of business of the manufacturer, packer, or distributor.",
+            "(b) The requirement for declaration of the name of the manufacturer, packer, or distributor shall be deemed to be satisfied, in the case of a corporation, only by the actual corporate name which may be preceded or followed by the name of the particular division of the corporation. Abbreviations for “Company,” “Incorporated,” etc., may be used and “The” may be omitted. In the case of an individual, partnership, or association, the name under which the business is conducted shall be used.",
+            "(c) Where a device is not manufactured by the person whose name appears on the label, the name shall be qualified by a phrase that reveals the connection such person has with such device; such as, “Manufactured for ___”, “Distributed by _____”, or any other wording that expresses the facts.",
+            "(d) The statement of the place of business shall include the street address, city, State, and Zip Code; however, the street address may be omitted if it is shown in a current city directory or telephone directory. The requirement for inclusion of the ZIP Code shall apply only to consumer commodity labels developed or revised after the effective date of this section. In the case of nonconsumer packages, the ZIP Code shall appear on either the label or the labeling (including the invoice).",
+            "(e) If a person manufactures, packs, or distributes a device at a place other than his principal place of business, the label may state the principal place of business in lieu of the actual place where such device was manufactured or packed or is to be distributed, unless such statement would be misleading."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.1",
+      "versions": [
+        {
+          "id": 10587,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:464256513a4960976adcc77ce245484107ed1a754da90d1ebe357ce46388714c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Labeling Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.3",
+      "versions": [
+        {
+          "id": 10588,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.3",
+          "heading": "§ 801.3 Definitions.",
+          "checksum": "sha256:e8956b14f250f08a80803b257887f34d25276a9831c57bee9416ba5801bd3ae1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "As used in this part:",
+            "Automatic identification and data capture (AIDC) means any technology that conveys the unique device identifier or the device identifier of a device in a form that can be entered into an electronic patient record or other computer system via an automated process.",
+            "Center Director means the Director of the Center for Devices and Radiological Health or the Director of the Center for Biologics Evaluation and Research, depending on which Center has been assigned lead responsibility for the device.",
+            "Combination product has the meaning set forth in § 3.2(e) of this chapter.",
+            "Convenience kit means two or more different medical devices packaged together for the convenience of the user.",
+            "Device package means a package that contains a fixed quantity of a particular version or model of a device.",
+            "Expiration date means the date by which the label of a device states the device must or should be used.",
+            "FDA, we, or us means the Food and Drug Administration.",
+            "Finished device means any device or accessory to any device that is suitable for use or capable of functioning.",
+            "Global Unique Device Identification Database (GUDID) means the database that serves as a repository of information to facilitate the identification of medical devices through their distribution and use.",
+            "Human cells, tissues, or cellular or tissue-based product (HCT/P) regulated as a device means an HCT/P as defined in § 1271.3(d) of this chapter that does not meet the criteria in § 1271.10(a) and that is also regulated as a device.",
+            "Implantable device means a device that is intended to be placed in a surgically or naturally formed cavity of the human body. A device is regarded as an implantable device for the purpose of this part only if it is intended to remain implanted continuously for a period of 30 days or more, unless the Commissioner of Food and Drugs determines otherwise in order to protect human health.",
+            "Label has the meaning set forth in section 201(k) of the Federal Food, Drug, and Cosmetic Act.",
+            "Labeler means:",
+            "(1) Any person who causes a label to be applied to a device with the intent that the device will be commercially distributed without any intended subsequent replacement or modification of the label; and",
+            "(2) Any person who causes the label of a device to be replaced or modified with the intent that the device will be commercially distributed without any subsequent replacement or modification of the label, except that the addition of the name of, and contact information for, a person who distributes the device, without making any other changes to the label, is not a modification for the purposes of determining whether a person is a labeler.",
+            "Lot or batch means one finished device or more that consist of a single type, model, class, size, composition, or software version that are manufactured under essentially the same conditions and that are intended to have uniform characteristics and quality within specified limits.",
+            "Shipping container means a container used during the shipment or transportation of devices, and whose contents may vary from one shipment to another.",
+            "Specification means any requirement with which a device must conform.",
+            "Unique device identifier (UDI) means an identifier that adequately identifies a device through its distribution and use by meeting the requirements of § 830.20 of this chapter. A unique device identifier is composed of:",
+            "(1) A device identifier—a mandatory, fixed portion of a UDI that identifies the specific version or model of a device and the labeler of that device; and",
+            "(2) A production identifier—a conditional, variable portion of a UDI that identifies one or more of the following when included on the label of the device:",
+            "(i) The lot or batch within which a device was manufactured;",
+            "(ii) The serial number of a specific device;",
+            "(iii) The expiration date of a specific device;",
+            "(iv) The date a specific device was manufactured;",
+            "(v) For an HCT/P regulated as a device, the distinct identification code required by § 1271.290(c) of this chapter.",
+            "Universal product code (UPC) means the product identifier used to identify an item sold at retail in the United States.",
+            "Version or model means all devices that have specifications, performance, size, and composition, within limits set by the labeler.",
+            "[78 FR 58817, Sept. 24, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.3",
+      "versions": [
+        {
+          "id": 10589,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7c887dcb68c46b0b56c5a549621bae51594f9729361c663e2a524b524ca13094",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[78 FR 58817, Sept. 24, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Labeling Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.4",
+      "versions": [
+        {
+          "id": 10590,
+          "version_date": "2021-09-01",
+          "citation": "21 CFR 801.4",
+          "heading": "§ 801.4 Meaning of intended uses.",
+          "checksum": "sha256:c3753588b07714343d0f8080a60003f59cedb351a20c89ad40efdc1bc3d4fd5b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Link to an amendment published at 82 FR 2217, Jan. 9, 2017.",
+            "This amendment was delayed until Mar. 21, 2017, at 82 FR 9501, Feb. 7, 2017.",
+            "This amendment was further delayed until Mar. 19, 2018, at 82 FR 14319, Mar. 20, 2017.",
+            "This amendment delayed indefinitely at 83 FR 11639, Mar. 16, 2018.",
+            "The words intended uses or words of similar import in §§ 801.5, 801.119, 801.122, and 1100.5 of this chapter refer to the objective intent of the persons legally responsible for the labeling of an article (or their representatives). The intent may be shown by such persons' expressions, the design or composition of the article, or by the circumstances surrounding the distribution of the article. This objective intent may, for example, be shown by labeling claims, advertising matter, or oral or written statements by such persons or their representatives. Objective intent may be shown, for example, by circumstances in which the article is, with the knowledge of such persons or their representatives, offered or used for a purpose for which it is neither labeled nor advertised; provided, however, that a firm would not be regarded as intending an unapproved new use for a device approved, cleared, granted marketing authorization, or exempted from premarket notification based solely on that firm's knowledge that such device was being prescribed or used by health care providers for such use. The intended uses of an article may change after it has been introduced into interstate commerce by its manufacturer. If, for example, a packer, distributor, or seller intends an article for different uses than those intended by the person from whom he or she received the article, such packer, distributor, or seller is required to supply adequate labeling in accordance with the new intended uses.",
+            "[86 FR 41401, Aug. 2, 2021]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.4",
+      "versions": [
+        {
+          "id": 10591,
+          "version_date": "2021-09-01",
+          "citation": "21 CFR 801.4 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4f06a485518f58327ff003d0fe3d90950dd07d2be93fa81ddea0f3ee8e959dae",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[86 FR 41401, Aug. 2, 2021]\", \"is_record_baseline\": false, \"issued_on\": \"2021-09-01\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Labeling Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.5",
+      "versions": [
+        {
+          "id": 10592,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.5",
+          "heading": "§ 801.5 Medical devices; adequate directions for use.",
+          "checksum": "sha256:3eb0c90d9f05bcd68e30b11f276f52c633b6c40d80227dbc4dc440c435202c87",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Adequate directions for use means directions under which the layman can use a device safely and for the purposes for which it is intended. Section 801.4 defines intended use. Directions for use may be inadequate because, among other reasons, of omission, in whole or in part, or incorrect specification of:",
+            "(a) Statements of all conditions, purposes, or uses for which such device is intended, including conditions, purposes, or uses for which it is prescribed, recommended, or suggested in its oral, written, printed, or graphic advertising, and conditions, purposes, or uses for which the device is commonly used; except that such statements shall not refer to conditions, uses, or purposes for which the device can be safely used only under the supervision of a practitioner licensed by law and for which it is advertised solely to such practitioner.",
+            "(b) Quantity of dose, including usual quantities for each of the uses for which it is intended and usual quantities for persons of different ages and different physical conditions.",
+            "(c) Frequency of administration or application.",
+            "(d) Duration of administration or application.",
+            "(e) Time of administration or application, in relation to time of meals, time of onset of symptoms, or other time factors.",
+            "(f) Route or method of administration or application.",
+            "(g) Preparation for use, i.e., adjustment of temperature, or other manipulation or process."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.5",
+      "versions": [
+        {
+          "id": 10593,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.5 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:464256513a4960976adcc77ce245484107ed1a754da90d1ebe357ce46388714c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Labeling Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.6",
+      "versions": [
+        {
+          "id": 10594,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.6",
+          "heading": "§ 801.6 Medical devices; misleading statements.",
+          "checksum": "sha256:1b3d3cfade1549c081e19e91994ac51e95a54f7d1b40416b3024c6f158f301fe",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Among representations in the labeling of a device which render such device misbranded is a false or misleading representation with respect to another device or a drug or food or cosmetic."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.6",
+      "versions": [
+        {
+          "id": 10595,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.6 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:464256513a4960976adcc77ce245484107ed1a754da90d1ebe357ce46388714c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Labeling Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.15",
+      "versions": [
+        {
+          "id": 10596,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.15",
+          "heading": "§ 801.15 Medical devices; prominence of required label statements; use of symbols in labeling.",
+          "checksum": "sha256:8718f4fced3759cc8aa2480094c77395e858dec8cac0d31806212c91d6700970",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A word, statement, or other information required by or under authority of the act to appear on the label may lack that prominence and conspicuousness required by section 502(c) of the act by reason, among other reasons, of:",
+            "(1) The failure of such word, statement, or information to appear on the part or panel of the label which is presented or displayed under customary conditions of purchase;",
+            "(2) The failure of such word, statement, or information to appear on two or more parts or panels of the label, each of which has sufficient space therefor, and each of which is so designed as to render it likely to be, under customary conditions of purchase, the part or panel displayed;",
+            "(3) The failure of the label to extend over the area of the container or package available for such extension, so as to provide sufficient label space for the prominent placing of such word, statement, or information;",
+            "(4) Insufficiency of label space for the prominent placing of such word, statement, or information, resulting from the use of label space for any word, statement, design, or device which is not required by or under authority of the act to appear on the label;",
+            "(5) Insufficiency of label space for the placing of such word, statement, or information, resulting from the use of label space to give materially greater conspicuousness to any other word, statement, or information, or to any design or device; or",
+            "(6) Smallness or style of type in which such word, statement, or information appears, insufficient background contrast, obscuring designs or vignettes, or crowding with other written, printed, or graphic matter.",
+            "(b) No exemption depending on insufficiency of label space, as prescribed in regulations promulgated under section 502(b) of the act, shall apply if such insufficiency is caused by:",
+            "(1) The use of label space for any word, statement, design, or device which is not required by or under authority of the act to appear on the label;",
+            "(2) The use of label space to give greater conspicuousness to any word, statement, or other information than is required by section 502(c) of the act; or",
+            "(3) The use of label space for any representation in a foreign language.",
+            "(c)(1)(i) All words, statements, and other information required by or under authority of the act to appear on the label or labeling for a device shall appear thereon in one or more of the following formats:",
+            "(A) The English language;",
+            "(B) In the case of articles distributed solely in Puerto Rico or in a Territory where the predominant language is one other than English, the predominant language may be substituted for English;",
+            "(C) A symbol accompanied by adjacent explanatory English text, or text in the predominant language of the Territory, in the case of articles distributed solely in Puerto Rico or in a Territory where the predominant language is one other than English;",
+            "(D) A symbol not accompanied by adjacent explanatory text that:",
+            "(1) Is contained in a standard that FDA recognizes under its authority in section 514(c) of the act;",
+            "(2) Is used according to the specifications for use of the symbol set forth in FDA's section 514(c) recognition; and",
+            "(3) Is explained in a paper or electronic symbols glossary that is included in the labeling for the device and the labeling on or within the package containing the device bears a prominent and conspicuous statement identifying the location of the symbols glossary that is written in English or, in the case of articles distributed solely in Puerto Rico or in a Territory where the predominant language is one other than English, the predominant language may be used;",
+            "(E) A symbol not accompanied by adjacent explanatory text that:",
+            "(1) Is established in a standard developed by a standards development organization (SDO);",
+            "(2) Is not contained in a standard that is recognized by FDA under its authority in section 514(c) of the act or is contained in a standard that is recognized by FDA but is not used according to the specifications for use of the symbol set forth in FDA's section 514(c) recognition;",
+            "(3) Is determined by the manufacturer to be likely to be read and understood by the ordinary individual under customary conditions of purchase and use in compliance with section 502(c) of the act;",
+            "(4) Is used according to the specifications for use of the symbol set forth in the SDO-developed standard; and",
+            "(5) Is explained in a paper or electronic symbols glossary that is included in the labeling for the device and the labeling on or within the package containing the device bears a prominent and conspicuous statement identifying the location of the symbols glossary that is written in English or, in the case of articles distributed solely in Puerto Rico or in a Territory where the predominant language is one other than English, the predominant language may be used;",
+            "(F) The symbol statement “Rx only” or “℞ only” may be used as provided under § 801.109(b)(1).",
+            "(ii) The use of symbols in device labeling which do not meet the requirements of paragraph (c)(1)(i) of this section renders a device misbranded under section 502(c) of the act.",
+            "(iii) For purposes of paragraph (c)(1)(i) of this section:",
+            "(A) An SDO is an organization that is nationally or internationally recognized and that follows a process for standard development that is transparent, (i.e., open to public scrutiny), where the participation is balanced, where an appeals process is included, where the standard is not in conflict with any statute, regulation, or policy under which FDA operates, and where the standard is national or international in scope.",
+            "(B) The term “symbols glossary” means a compiled listing of:",
+            "(1) Each SDO-established symbol used in the labeling for the device;",
+            "(2) The title and designation number of the SDO-developed standard containing the symbol;",
+            "(3) The title of the symbol and its reference number, if any, in the standard; and",
+            "(4) The meaning or explanatory text for the symbol as provided in the FDA recognition or, if FDA has not recognized the standard or portion of the standard in which the symbol is located or the symbol is not used according to the specifications for use of the symbol set forth in FDA's section 514(c) recognition, the explanatory text as provided in the standard.",
+            "(2) If the label contains any representation in a foreign language, all words, statements, and other information required by or under authority of the act to appear on the label shall appear thereon in the foreign language.",
+            "(3) If the labeling contains any representation in a foreign language, all words, statements, and other information required by or under authority of the act to appear on the label or labeling shall appear on the labeling in the foreign language.",
+            "[41 FR 6896, Feb. 13, 1976, as amended at 81 FR 38930, June 15, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.15",
+      "versions": [
+        {
+          "id": 10597,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.15 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:77abeb43a782f7e61b6a16522b21a66a64d112fd72bb6f38b12882315412cb4d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[41 FR 6896, Feb. 13, 1976, as amended at 81 FR 38930, June 15, 2016]\", \"is_record_baseline\": true, \"issued_on\": \"2020-05-19\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Labeling Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.16",
+      "versions": [
+        {
+          "id": 10598,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.16",
+          "heading": "§ 801.16 Medical devices; Spanish-language version of certain required statements.",
+          "checksum": "sha256:51f66473a2bb2a9544a6cd11ac1126bfd1044a296c60dc4cf630a57575879f0f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "If devices restricted to prescription use only are labeled solely in Spanish for distribution in the Commonwealth of Puerto Rico where Spanish is the predominant language, such labeling is authorized under § 801.15(c)."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.16",
+      "versions": [
+        {
+          "id": 10599,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.16 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:464256513a4960976adcc77ce245484107ed1a754da90d1ebe357ce46388714c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Labeling Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.18",
+      "versions": [
+        {
+          "id": 10600,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.18",
+          "heading": "§ 801.18 Format of dates provided on a medical device label.",
+          "checksum": "sha256:3a08d602553e679f905b4e57d5cba912c39c3d3bf5628f4551ff10bc82c03505",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) In general. Whenever the label of a medical device includes a printed expiration date, date of manufacture, or any other date intended to be brought to the attention of the user of the device, the date must be presented in the following format: The year, using four digits; followed by the month, using two digits; followed by the day, using two digits; each separated by hyphens. For example, January 2, 2014, must be presented as 2014-01-02.",
+            "(b) Exceptions. (1) A combination product that properly bears a National Drug Code (NDC) number is not subject to the requirements of paragraph (a) of this section.",
+            "(2) If the device is an electronic product to which a standard is applicable under subchapter J of this chapter, Radiological Health, the date of manufacture shall be presented as required by § 1010.3(a)(2)(ii) of this chapter.",
+            "[78 FR 58818, Sept. 24, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.18",
+      "versions": [
+        {
+          "id": 10601,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.18 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:692686ff6543356b7daa07c4670292db5e2881f4bb63d31bf79cd3967f18026c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[78 FR 58818, Sept. 24, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Labeling Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.20",
+      "versions": [
+        {
+          "id": 10602,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.20",
+          "heading": "§ 801.20 Label to bear a unique device identifier.",
+          "checksum": "sha256:f5ae5e1cb6a24b2624d4fde13acecaaed2b5eae59fab3a32ba172dbc46b87672",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) In general. (1) The label of every medical device shall bear a unique device identifier (UDI) that meets the requirements of this subpart and part 830 of this chapter.",
+            "(2) Every device package shall bear a UDI that meets the requirements of this subpart and part 830 of this chapter.",
+            "(b) Exceptions. Exceptions to the general rule of paragraph (a) of this section are provided by §§ 801.30, 801.45, and 801.128(f)(2), and § 801.55 provides a means to request an exception or alternative not provided by those provisions.",
+            "[78 FR 58818, Sept. 24, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.20",
+      "versions": [
+        {
+          "id": 10603,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.20 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a47141736dc14ab75e252c59c790bb565ad44760f4344e9c28c577a0bbe1ce33",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[78 FR 58818, Sept. 24, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2020-04-16\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Labeling Requirements for Unique Device Identification\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.30",
+      "versions": [
+        {
+          "id": 10604,
+          "version_date": "2026-02-02",
+          "citation": "21 CFR 801.30",
+          "heading": "§ 801.30 General exceptions from the requirement for the label of a device to bear a unique device identifier.",
+          "checksum": "sha256:a7540935e539437f3a168010c874cd45fbbefee0d86cce88bf8df4a5bbd83dd7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) In general. The following types of devices are excepted from the requirement of § 801.20; a device within one or more of the following exceptions is not required to bear a unique device identifier (UDI):",
+            "(1) A finished device manufactured and labeled prior to the compliance date established by FDA for § 801.20 regarding the device. This exception expires with regard to a particular device 3 years after the compliance date established by FDA for the device.",
+            "(2) A class I device that FDA has by regulation exempted from the good manufacturing practice requirements of part 820 of this chapter, exclusive of any continuing requirement for recordkeeping under § 820.35 of this chapter.",
+            "(3) Individual single-use devices, all of a single version or model, that are distributed together in a single device package, intended to be stored in that device package until removed for use, and which are not intended for individual commercial distribution. This exception is not available for any implantable device. The device package containing these individual devices is not excepted from the requirement of § 801.20, and must bear a UDI.",
+            "(4) A device used solely for research, teaching, or chemical analysis, and not intended for any clinical use.",
+            "(5) A custom device within the meaning of § 812.3(b) of this chapter.",
+            "(6) An investigational device within the meaning of part 812 of this chapter.",
+            "(7) A veterinary medical device not intended for use in the diagnosis of disease or other conditions in man, in the cure, mitigation, treatment, or prevention of disease in man, or intended to affect the structure or any function of the body of man.",
+            "(8) A device intended for export from the United States.",
+            "(9) A device held by the Strategic National Stockpile and granted an exception or alternative under § 801.128(f)(2).",
+            "(10) A device for which FDA has established a performance standard under section 514(b) of the Federal Food, Drug, and Cosmetic Act and has provided therein an exception from the requirement of § 801.20, or for which FDA has recognized all or part of a performance standard under section 514(c) of the Federal Food, Drug, and Cosmetic Act and has included an exception from the requirement of § 801.20 within the scope of that recognition.",
+            "(11) A device packaged within the immediate container of a combination product or convenience kit, provided that the label of the combination product or convenience kit bears a UDI.",
+            "(b) National Drug Code (NDC) Numbers. If a combination product properly bears an NDC number on its label—",
+            "(1) The combination product is not subject to the requirements of § 801.20.",
+            "(2) A device constituent of such a combination product whose components are physically, chemically, or otherwise combined or mixed and produced as a single entity as described by § 3.2(e)(1) of this chapter is not subject to the requirements of § 801.20.",
+            "(3) Each device constituent of such a combination product, other than one described by § 3.2(e)(1) of this chapter, must bear a UDI on its label unless paragraph (a)(11) of this section applies.",
+            "(c) Exception for shipping containers. This rule does not require a UDI to be placed on any shipping container.",
+            "(d) The UDI of a class I device is not required to include a production identifier.",
+            "[78 FR 58818, Sept. 24, 2013, as amended at 90 FR 55979, Dec. 4, 2025]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.30",
+      "versions": [
+        {
+          "id": 10605,
+          "version_date": "2026-02-02",
+          "citation": "21 CFR 801.30 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a378b0c85e504e69cb54f4a4aa5f927c077f3670c41e0dbdd02f77c61f739888",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[78 FR 58818, Sept. 24, 2013, as amended at 90 FR 55979, Dec. 4, 2025]\", \"is_record_baseline\": false, \"issued_on\": \"2026-02-02\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Labeling Requirements for Unique Device Identification\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.35",
+      "versions": [
+        {
+          "id": 10606,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.35",
+          "heading": "§ 801.35 Voluntary labeling of a device with a unique device identifier.",
+          "checksum": "sha256:83b1562064ae39d47449039663453ca77e269c5ebc7d529ba16d20e5fc0a904d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The labeler of a device that is not required to bear a unique device identifier (UDI) may voluntarily comply with § 801.20. If a labeler voluntarily includes a UDI for a device, the labeler may voluntarily provide information concerning the device under subpart E of part 830 of this chapter.",
+            "(b) A device may bear both a Universal Product Code (UPC) and a UDI on its label and packages.",
+            "[78 FR 58818, Sept. 24, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.35",
+      "versions": [
+        {
+          "id": 10607,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.35 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a47141736dc14ab75e252c59c790bb565ad44760f4344e9c28c577a0bbe1ce33",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[78 FR 58818, Sept. 24, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2020-04-16\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Labeling Requirements for Unique Device Identification\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.40",
+      "versions": [
+        {
+          "id": 10608,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.40",
+          "heading": "§ 801.40 Form of a unique device identifier.",
+          "checksum": "sha256:12feb7c9aa737ae05b6b824ad2224703b50d84c60837187b711ffdeb3327128a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Every unique device identifier (UDI) must meet the technical requirements of § 830.20 of this chapter. The UDI must be presented in two forms:",
+            "(1) Easily readable plain-text, and",
+            "(2) Automatic identification and data capture (AIDC) technology.",
+            "(b) The UDI must include a device identifier segment. Whenever a device label includes a lot or batch number, a serial number, a manufacturing date, an expiration date, or for a human cell, tissue, or cellular or tissue-based product (HCT/P) regulated as a device, a distinct identification code as required by § 1271.290(c) of this chapter, the UDI must include a production identifier segment that conveys such information.",
+            "(c) If the AIDC technology is not evident upon visual examination of the label or device package, the label or device package must disclose the presence of AIDC technology.",
+            "(d) A class I device that bears a Universal Product Code (UPC) on its label and device packages is deemed to meet all requirements of subpart B of this part. The UPC will serve as the unique device identifier required by § 801.20.",
+            "[78 FR 58818, Sept. 24, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.40",
+      "versions": [
+        {
+          "id": 10609,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.40 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a47141736dc14ab75e252c59c790bb565ad44760f4344e9c28c577a0bbe1ce33",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[78 FR 58818, Sept. 24, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2020-04-16\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Labeling Requirements for Unique Device Identification\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.45",
+      "versions": [
+        {
+          "id": 10610,
+          "version_date": "2026-02-02",
+          "citation": "21 CFR 801.45",
+          "heading": "§ 801.45 Devices that must be directly marked with a unique device identifier.",
+          "checksum": "sha256:e0fd1af337b53061a30e4788038f97e16175f40283aa9678b103c583fa93c80b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) In general. A device that must bear a unique device identifier (UDI) on its label must also bear a permanent marking providing the UDI on the device itself if the device is intended to be used more than once and intended to be reprocessed before each use.",
+            "(b) UDI for direct marking. The UDI provided through a direct marking on a device may be:",
+            "(1) Identical to the UDI that appears on the label of the device, or",
+            "(2) A different UDI used to distinguish the unpackaged device from any device package containing the device.",
+            "(c) Form of a UDI when provided as a direct marking. When a device must bear a UDI as a direct marking, the UDI may be provided through either or both of the following:",
+            "(1) Easily readable plain-text;",
+            "(2) Automatic identification and data capture (AIDC) technology, or any alternative technology, that will provide the UDI of the device on demand.",
+            "(d) Exceptions. The requirement of paragraph (a) of this section shall not apply to any device that meets any of the following criteria:",
+            "(1) Any type of direct marking would interfere with the safety or effectiveness of the device;",
+            "(2) The device cannot be directly marked because it is not technologically feasible;",
+            "(3) The device is a single-use device and is subjected to additional processing and manufacturing for the purpose of an additional single use.",
+            "(4) The device has been previously marked under paragraph (a) of this section.",
+            "(e) Exception to be noted in design and development files. A labeler that decides to make use of an exception under paragraph (d) of this section must document the basis of that decision in the design and development files required by § 820.10(c) of this chapter.",
+            "[78 FR 58818, Sept. 24, 2013, as amended at 90 FR 55979, Dec. 4, 2025]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.45",
+      "versions": [
+        {
+          "id": 10611,
+          "version_date": "2026-02-02",
+          "citation": "21 CFR 801.45 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a378b0c85e504e69cb54f4a4aa5f927c077f3670c41e0dbdd02f77c61f739888",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[78 FR 58818, Sept. 24, 2013, as amended at 90 FR 55979, Dec. 4, 2025]\", \"is_record_baseline\": false, \"issued_on\": \"2026-02-02\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Labeling Requirements for Unique Device Identification\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.50",
+      "versions": [
+        {
+          "id": 10612,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.50",
+          "heading": "§ 801.50 Labeling requirements for stand-alone software.",
+          "checksum": "sha256:583f34884ff7f5289c1c0fee8cc975f017ea79f5408ff6acd575672435af5e50",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Stand-alone software that is not distributed in packaged form (e.g., when downloaded from a Web site) is deemed to meet the UDI labeling requirements of this subpart if it complies with the requirements of paragraph (b) of this section and conveys the version number in its production identifier.",
+            "(b) Regardless of whether it is or is not distributed in packaged form, stand-alone software regulated as a medical device must provide its unique device identifier through either or both of the following:",
+            "(1) An easily readable plain-text statement displayed whenever the software is started;",
+            "(2) An easily readable plain-text statement displayed through a menu command (e.g., an “About * * *” command).",
+            "(c) Stand-alone software that is distributed in both packaged form and in a form that is not packaged (e.g., when downloaded from a Web site) may be identified with the same device identifier.",
+            "[78 FR 58818, Sept. 24, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.50",
+      "versions": [
+        {
+          "id": 10613,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.50 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a47141736dc14ab75e252c59c790bb565ad44760f4344e9c28c577a0bbe1ce33",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[78 FR 58818, Sept. 24, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2020-04-16\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Labeling Requirements for Unique Device Identification\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.55",
+      "versions": [
+        {
+          "id": 10614,
+          "version_date": "2020-04-02",
+          "citation": "21 CFR 801.55",
+          "heading": "§ 801.55 Request for an exception from or alternative to a unique device identifier requirement.",
+          "checksum": "sha256:bbf21210bf8d3c9e572c987a683fc445131f38416079f83c33c3462f780a6329",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A labeler may submit a request for an exception from or alternative to the requirement of § 801.20 or any other requirement of this subpart for a specified device or a specified type of device. A written request for an exception or alternative must:",
+            "(1) Identify the device or devices that would be subject to the exception or alternative;",
+            "(2) Identify the provisions of this subpart that are the subject of the request for an exception or alternative;",
+            "(3) If requesting an exception, explain why you believe the requirements of this subpart are not technologically feasible;",
+            "(4) If requesting an alternative, describe the alternative and explain why it would provide for more accurate, precise, or rapid device identification than the requirements of this subpart or how the alternative would better ensure the safety or effectiveness of the device that would be subject to the alternative;",
+            "(5) Provide, if known, the number of labelers and the number of devices that would be affected if we grant the requested exception or alternative; and",
+            "(6) Provide other requested information that the Center Director needs to clarify the scope and effects of the requested exception or alternative.",
+            "(b) A written request for an exception or alternative must be submitted by sending it:",
+            "(1) If the device is regulated by the Center for Biologics Evaluation and Research (CBER), by email to: cberudirequests@fda.hhs.gov or by correspondence to: Food and Drug Administration, Center for Biologics Evaluation and Research, Document Control Center, 10903 New Hampshire Ave., Bldg. 71, Rm. G112, Silver Spring, MD 20993.",
+            "(2) In all other cases, by email to: GUDIDSupport@fda.hhs.gov, or by correspondence to: UDI Regulatory Policy Support, Center for Devices and Radiological Health, Food and Drug Administration, 10903 New Hampshire Ave., Bldg. 32, Rm. 3293, Silver Spring, MD 20993-0002.",
+            "(c) The Center Director may grant an exception or alternative, either in response to a request or on his or her own initiative, if the Center Director determines that an exception is appropriate because the requirements of this subpart are not technologically feasible, or that an alternative would provide for more accurate, precise, or rapid device identification than the requirements of this subpart or would better ensure the safety or effectiveness of the device that would be subject to the alternative. If we grant an exception or alternative, we may include any safeguards or conditions deemed appropriate to ensure the adequate identification of the device through its distribution and use. Any labeler may make use of an exception or alternative granted under this section, provided that such use satisfies all safeguards or conditions that are part of the exception or alternative.",
+            "(d) FDA may initiate and grant an exception or alternative if we determine that the exception or alternative is in the best interest of the public health. Any such exception or alternative will remain in effect only so long as there remains a public health need for the exception or alternative.",
+            "(e) The Center Director may rescind an exception or alternative granted under this section if, after providing an opportunity for an informal hearing as defined in section 201(x) of the Federal Food, Drug, and Cosmetic Act and under part 16 of this chapter, the Center Director determines that the exception or alternative no longer satisfies the criteria described in this paragraph (e) or that any safeguard or condition required under this paragraph (e) has not been met.",
+            "[78 FR 58818, Sept. 24, 2013, as amended at 80 FR 18093, Apr. 3, 2015; 81 FR 11428, Mar. 4, 2016; 85 FR 18441, Apr. 2, 2020]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.55",
+      "versions": [
+        {
+          "id": 10615,
+          "version_date": "2020-04-02",
+          "citation": "21 CFR 801.55 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:be44fe07714953ef3cbcd3cd92357ac77763d1d83760b6bb81eaff0af7b7004e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[78 FR 58818, Sept. 24, 2013, as amended at 80 FR 18093, Apr. 3, 2015; 81 FR 11428, Mar. 4, 2016; 85 FR 18441, Apr. 2, 2020]\", \"is_record_baseline\": false, \"issued_on\": \"2020-04-02\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Labeling Requirements for Unique Device Identification\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.57",
+      "versions": [
+        {
+          "id": 10616,
+          "version_date": "2020-04-02",
+          "citation": "21 CFR 801.57",
+          "heading": "§ 801.57 Discontinuation of legacy FDA identification numbers assigned to devices.",
+          "checksum": "sha256:6ac9df54e3bb0d436d545cb2e3dd9b914886ead6e5405cc9c9240b30d32eba83",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) On the date your device must bear a unique device identifier (UDI) on its label, any National Health-Related Item Code (NHRIC) or National Drug Code (NDC) number assigned to that device is rescinded, and you may no longer provide an NHRIC or NDC number on the label of your device or on any device package.",
+            "(b) If your device is not required to bear a UDI on its label, any NHRIC or NDC number assigned to that device is rescinded as of September 24, 2018, and beginning on that date, you may no longer provide an NHRIC or NDC number of the label of your device or on any device package.",
+            "(c) A labeler who has been assigned an FDA labeler code to facilitate use of NHRIC or NDC numbers may continue to use that labeler code under a system for the issuance of UDIs, provided that—",
+            "(1) Such use is consistent with the framework of the issuing agency that operates that system; and",
+            "(2) No later than September 24, 2014, the labeler submits, and obtains FDA approval of, a request for continued use of the assigned labeler code. A request for continued use of an assigned labeler code must be submitted by email to: GUDIDSupport@fda.hhs.gov, or by correspondence to: UDI Regulatory Policy Support, Center for Devices and Radiological Health, Food and Drug Administration, 10903 New Hampshire Ave., Bldg. 32, Rm. 3293, Silver Spring, MD 20993-0002.",
+            "(d) Each request for continued use of an assigned labeler code must provide—",
+            "(1) The name, mailing address, email address, and phone number of the labeler who is currently using the labeler code;",
+            "(2) The owner/operator account identification used by the labeler to submit registration and listing information using FDA's Unified Registration and Listing System (FURLS).",
+            "(3) The FDA labeler code that the labeler wants to continue using.",
+            "[78 FR 58820, Sept. 24, 2013, as amended at 81 FR 11428, Mar. 4, 2016; 85 FR 18441, Apr. 2, 2020]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.57",
+      "versions": [
+        {
+          "id": 10617,
+          "version_date": "2020-04-02",
+          "citation": "21 CFR 801.57 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:48d23ffa977a990dcee543b25f22192464327619183c4953aa278ef3dd76ae4b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[78 FR 58820, Sept. 24, 2013, as amended at 81 FR 11428, Mar. 4, 2016; 85 FR 18441, Apr. 2, 2020]\", \"is_record_baseline\": false, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Labeling Requirements for Unique Device Identification\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.60",
+      "versions": [
+        {
+          "id": 10618,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.60",
+          "heading": "§ 801.60 Principal display panel.",
+          "checksum": "sha256:3385e4dcb889af195c571abf50e57fbe537416b1ee6b517d7be05a78167d1f44",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The term principal display panel, as it applies to over-the-counter devices in package form and as used in this part, means the part of a label that is most likely to be displayed, presented, shown, or examined under customary conditions of display for retail sale. The principal display panel shall be large enough to accommodate all the mandatory label information required to be placed thereon by this part with clarity and conspicuousness and without obscuring designs, vignettes, or crowding. Where packages bear alternate principal display panels, information required to be placed on the principal display panel shall be duplicated on each principal display panel. For the purpose of obtaining uniform type size in declaring the quantity of contents for all packages of substantially the same size, the term area of the principal display panel means the area of the side or surface that bears the principal display panel, which area shall be:",
+            "(a) In the case of a rectangular package where one entire side properly can be considered to be the principal display panel side, the product of the height times the width of that side;",
+            "(b) In the case of a cylindrical or nearly cylindrical container, 40 percent of the product of the height of the container times the circumference; and",
+            "(c) In the case of any other shape of container, 40 percent of the total surface of the container: Provided, however, That where such container presents an obvious “principal display panel” such as the top of a triangular or circular package, the area shall consist of the entire top surface.",
+            "In determining the area of the principal display panel, exclude tops, bottoms, flanges at the tops and bottoms of cans, and shoulders and necks of bottles or jars. In the case of cylindrical or nearly cylindrical containers, information required by this part to appear on the principal display panel shall appear within that 40 percent of the circumference which is most likely to be displayed, presented, shown, or examined under customary conditions of display for retail sale."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.60",
+      "versions": [
+        {
+          "id": 10619,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.60 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a17ca2424ac9240e2d826c7dc6401154493042548bcf611e8f5c9f641ca59635",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling Requirements for Over-the-Counter Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.61",
+      "versions": [
+        {
+          "id": 10620,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.61",
+          "heading": "§ 801.61 Statement of identity.",
+          "checksum": "sha256:64ccc49f544a16d6efa1c7eddc6999db5dabb09810691803fe626977155cbdad",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The principal display panel of an over-the-counter device in package form shall bear as one of its principal features a statement of the identity of the commodity.",
+            "(b) Such statement of identity shall be in terms of the common name of the device followed by an accurate statement of the principal intended action(s) of the device. Such statement shall be placed in direct conjunction with the most prominent display of the name and shall employ terms descriptive of the principal intended action(s). The indications for use shall be included in the directions for use of the device, as required by section 502(f)(1) of the act and by the regulations in this part.",
+            "(c) The statement of identity shall be presented in bold face type on the principal display panel, shall be in a size reasonably related to the most prominent printed matter on such panel, and shall be in lines generally parallel to the base on which the package rests as it is designed to be displayed."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.61",
+      "versions": [
+        {
+          "id": 10621,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.61 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a17ca2424ac9240e2d826c7dc6401154493042548bcf611e8f5c9f641ca59635",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling Requirements for Over-the-Counter Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.62",
+      "versions": [
+        {
+          "id": 10622,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.62",
+          "heading": "§ 801.62 Declaration of net quantity of contents.",
+          "checksum": "sha256:f96894ed748bb1a46a0d64b3d8edd6625a623fc5209428e6e0d57390ae90ace1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The label of an over-the-counter device in package form shall bear a declaration of the net quantity of contents. This shall be expressed in the terms of weight, measure, numerical count, or a combination of numerical count and weight, measure, or size: Provided, That:",
+            "(1) In the case of a firmly established general consumer usage and trade custom of declaring the quantity of a device in terms of linear measure or measure of area, such respective term may be used. Such term shall be augmented when necessary for accuracy of information by a statement of the weight, measure, or size of the individual units or of the entire device.",
+            "(2) If the declaration of contents for a device by numerical count does not give accurate information as to the quantity of the device in the package, it shall be augmented by such statement of weight, measure, or size of the individual units or of the total weight, measure, or size of the device as will give such information; for example, “100 tongue depressors, adult size”, “1 rectal syringe, adult size”, etc. Whenever the Commissioner determines for a specific packaged device that an existing practice of declaring net quantity of contents by weight, measure, numerical count, or a combination of these does not facilitate value comparisions by consumers, he shall by regulation designate the appropriate term or terms to be used for such article.",
+            "(b) Statements of weight of the contents shall be expressed in terms of avoirdupois pound and ounce. A statement of liquid measure of the contents shall be expressed in terms of the U.S. gallon of 231 cubic inches and quart, pint, and fluid-ounce subdivisions thereof, and shall express the volume at 68 °F (20 °C). See also paragraph (p) of this section.",
+            "(c) The declaration may contain common or decimal fractions. A common fraction shall be in terms of halves, quarters, eighths, sixteenths, or thirty-seconds; except that if there exists a firmly established, general consumer usage and trade custom of employing different common fractions in the net quantity declaration of a particular commodity, they may be employed. A common fraction shall be reduced to its lowest terms; a decimal fraction shall not be carried out to more than two places. A statement that includes small fractions of an ounce shall be deemed to permit smaller variations than one which does not include such fractions.",
+            "(d) The declaration shall be located on the principal display panel of the label, and with respect to packages bearing alternate principal panels it shall be duplicated on each principal display panel.",
+            "(e) The declaration shall appear as a distinct item on the principal display panel, shall be separated, by at least a space equal to the height of the lettering used in the declaration, from other printed label information appearing above or below the declaration and, by at least a space equal to twice the width of the letter “N” of the style of type used in the quantity of contents statement, from other printed label information appearing to the left or right of the declaration. It shall not include any term qualifying a unit of weight, measure, or count, such as “giant pint” and “full quart”, that tends to exaggerate. It shall be placed on the principal display panel within the bottom 30 percent of the area of the label panel in lines generally parallel to the base on which the package rests as it is designed to be displayed: Provided, That:",
+            "(1) On packages having a principal display panel of 5 square inches or less the requirement for placement within the bottom 30 percent of the area of the label panel shall not apply when the declaration of net quantity of contents meets the other requirements of this part; and",
+            "(2) In the case of a device that is marketed with both outer and inner retail containers bearing the mandatory label information required by this part and the inner container is not intended to be sold separately, the net quantity of contents placement requirement of this section applicable to such inner container is waived.",
+            "(3) The principal display panel of a device marketed on a display card to which the immediate container is affixed may be considered to be the display panel of the card, and the type size of the net quantity of contents statement is governed by the dimensions of the display card.",
+            "(f) The declaration shall accurately reveal the quantity of device in the package exclusive of wrappers and other material packed therewith.",
+            "(g) The declaration shall appear in conspicuous and easily legible boldface print or type in distinct contrast (by typography, layout, color, embossing, or molding) to other matter on the package; except that a declaration of net quantity blown, embossed, or molded on a glass or plastic surface is permissible when all label information is so formed on the surface. Requirements of conspicuousness and legibility shall include the specifications that:",
+            "(1) The ratio of height to width of the letter shall not exceed a differential of 3 units to 1 unit, i.e., no more than 3 times as high as it is wide.",
+            "(2) Letter heights pertain to upper case or capital letters. When upper and lower case or all lower case letters are used, it is the lower case letter “o” or its equivalent that shall meet the minimum standards.",
+            "(3) When fractions are used, each component numeral shall meet one-half the minimum height standards.",
+            "(h) The declaration shall be in letters and numerals in a type size established in relationship to the area of the principal display panel of the package and shall be uniform for all packages of substantially the same size by complying with the following type specifications:",
+            "(1) Not less than one-sixteenth inch in height on packages the principal display panel of which has an area of 5 square inches or less.",
+            "(2) Not less than one-eighth inch in height on packages the principal display panel of which has an area of more than 5 but not more than 25 square inches.",
+            "(3) Not less than three-sixteenths inch in height on packages the principal display panel of which has an area of more than 25 but not more than 100 square inches.",
+            "(4) Not less than one-fourth inch in height on packages the principal display panel of which has an area of more than 100 square inches, except not less than one-half inch in height if the area is more than 400 square inches.",
+            "Where the declaration is blown, embossed, or molded on a glass or plastic surface rather than by printing, typing, or coloring, the lettering sizes specified in paragraphs (h)(1) through (4) of this section shall be increased by one-sixteenth of an inch.",
+            "(i) On packages containing less than 4 pounds or 1 gallon and labeled in terms of weight or fluid measure:",
+            "(1) The declaration shall be expressed both in ounces, with identification by weight or by liquid measure and, if applicable (1 pound or 1 pint or more) followed in parentheses by a declaration in pounds for weight units, with any remainder in terms of ounces or common or decimal fractions of the pound (see examples set forth in paragraphs (k) (1) and (2) of this section), or in the case of liquid measure, in the largest whole units (quarts, quarts and pints, or pints, as appropriate) with any remainder in terms of fluid ounces or common or decimal fractions of the pint or quart (see examples set forth in paragraphs (k) (3) and (4) of this section). If the net weight of the package is less than 1 ounce avoirdupois or the net fluid measure is less than 1 fluid ounce, the declaration shall be in terms of common or decimal fractions of the respective ounce and not in terms of drams.",
+            "(2) The declaration may appear in more than one line. The term “net weight” shall be used when stating the net quantity of contents in terms of weight. Use of the terms “net” or “net contents” in terms of fluid measure or numerical count is optional. It is sufficient to distinguish avoirdupois ounce from fluid ounce through association of terms; for example, “Net wt. 6 oz” or “6 oz net wt.,” and “6 fl oz” or “net contents 6 fl oz.”",
+            "(j) On packages containing 4 pounds or 1 gallon or more and labeled in terms of weight or fluid measure, the declaration shall be expressed in pounds for weight units with any remainder in terms of ounces or common or decimal fractions of the pound; in the case of fluid measure, it shall be expressed in the largest whole unit, i.e., gallons, followed by common or decimal fractions of a gallon or by the next smaller whole unit or units (quarts or quarts and pints), with any remainder in terms of fluid ounces or common or decimal fractions of the pint or quart; see paragraph (k)(5) of this section.",
+            "(k) Examples: (1) A declaration of 1 1/2 pounds weight shall be expressed as “net wt. 24 oz (1 lb 8 oz),” or “Net wt. 24 oz (1 1/2 lb)” or “Net wt. 24 oz (1.5 lb).”",
+            "(2) A declaration of three-fourths pound avoirdupois weight shall be expressed as “Net wt. 12 oz.”.",
+            "(3) A declaration of 1 quart liquid measure shall be expressed as “Net contents 32 fl oz (1 qt)” or “32 fl oz (1 qt).”",
+            "(4) A declaration of 1 3/4 quarts liquid measure shall be expressed as, “Net contents 56 fl oz (1 qt 1 pt 8 oz)” or “Net contents 56 fl oz (1 qt 1.5 pt),” but not in terms of quart and ounce such as “Net contents 56 fl oz (1 qt 24 oz).”",
+            "(5) A declaration of 2 1/2 gallons liquid measure shall be expressed as “Net contents 2 gal 2 qt”, “Net contents 2.5 gallons,” or “Net contents 2 1/2 gal” but not as “2 gal 4 pt”.",
+            "(l) For quantities, the following abbreviations and none other may be employed. Periods and plural forms are optional:",
+            "gallon gal | liter l",
+            "milliliter ml | cubic centimeter cc",
+            "quart qt | yard yd",
+            "pint pt | feet or foot ft",
+            "ounce oz | inch in",
+            "pound lb | meter m",
+            "grain gr | centimeter cm",
+            "kilogram kg | millimeter mm",
+            "gram g | fluid fl",
+            "milligram mg | square sq",
+            "microgram mcg | weight wt",
+            "(m) On packages labeled in terms of linear measure, the declaration shall be expressed both in terms of inches and, if applicable (1 foot or more), the largest whole units (yards, yards and feet, feet). The declaration in terms of the largest whole units shall be in parentheses following the declaration in terms of inches and any remainder shall be in terms of inches or common or decimal fractions of the foot or yard; if applicable, as in the case of adhesive tape, the initial declaration in linear inches shall be preceded by a statement of the width. Examples of linear measure are “86 inches (2 yd 1 ft 2 in)”, “90 inches (2 1/2 yd)”, “30 inches (2.5 ft)”, “ 3/4 inch by 36 in (1 yd)”, etc.",
+            "(n) On packages labeled in terms of area measure, the declaration shall be expressed both in terms of square inches and, if applicable (1 square foot or more), the largest whole square unit (square yards, square yards and square feet, square feet). The declaration in terms of the largest whole units shall be in parentheses following the declaration in terms of square inches and any remainder shall be in terms of square inches or common or decimal fractions of the square foot or square yard; for example, “158 sq inches (1 sq ft 14 sq in)”.",
+            "(o) Nothing in this section shall prohibit supplemental statements at locations other than the principal display panel(s) describing in nondeceptive terms the net quantity of contents, provided that such supplemental statements of net quantity of contents shall not include any term qualifying a unit of weight, measure, or count that tends to exaggerate the amount of the device contained in the package; for example, “giant pint” and “full quart”. Dual or combination declarations of net quantity of contents as provided for in paragraphs (a) and (i) of this section are not regarded as supplemental net quantity statements and shall be located on the principal display panel.",
+            "(p) A separate statement of net quantity of contents in terms of the metric system of weight or measure is not regarded as a supplemental statement and an accurate statement of the net quantity of contents in terms of the metric system of weight or measure may also appear on the principal display panel or on other panels.",
+            "(q) The declaration of net quantity of contents shall express an accurate statement of the quantity of contents of the package. Reasonable variations caused by loss or gain of moisture during the course of good distribution practice or by unavoidable deviations in good manufacturing practice will be recognized. Variations from stated quantity of contents shall not be unreasonably large."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.62",
+      "versions": [
+        {
+          "id": 10623,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.62 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:878c2279a439cf80689c94db0cbc4434a43e2171611bca20bb7391a9a3d4bca6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2026-10-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling Requirements for Over-the-Counter Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.63",
+      "versions": [
+        {
+          "id": 10624,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.63",
+          "heading": "§ 801.63 Medical devices; warning statements for devices containing or manufactured with chlorofluorocarbons and other class I ozone-depleting substances.",
+          "checksum": "sha256:ac9482bb3a07b59c0ea8743e8256ca6bdba6e94dce5d5271758c724a1ce37b5d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) All over-the-counter devices containing or manufactured with chlorofluorocarbons, halons, carbon tetrachloride, methyl chloride, or any other class I substance designated by the Environmental Protection Agency (EPA) shall carry one of the following warnings:",
+            "(1) The EPA warning statement:",
+            "Warning: Contains [or Manufactured with, if applicable] [insert name of substance], a substance which harms public health and environment by destroying ozone in the upper atmosphere.",
+            "(2) The alternative statement:",
+            "Note: The indented statement below is required by the Federal government's Clean Air Act for all products containing or manufactured with chlorofluorocarbons (CFC's) [or other class I substance, if applicable]: Warning: Contains [or Manufactured with, if applicable] [insert name of substance], a substance which harms public health and environment by destroying ozone in the upper atmosphere. CONSULT WITH YOUR PHYSICIAN, HEALTH PROFESSIONAL, OR SUPPLIER IF YOU HAVE ANY QUESTION ABOUT THE USE OF THIS PRODUCT.",
+            "(b) The warning statement shall be clearly legible and conspicuous on the product, its immediate container, its outer packaging, or other labeling in accordance with the requirements of 40 CFR part 82 and appear with such prominence and conspicuousness as to render it likely to be read and understood by consumers under normal conditions of purchase. This provision does not replace or relieve a person from any requirements imposed under 40 CFR part 82.",
+            "[61 FR 20101, May 3, 1996]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.63",
+      "versions": [
+        {
+          "id": 10625,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.63 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:869d92ffa255734cd622ce302236e440596d9fbaa53f2cc8cbf7ec6405a1e3bb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[61 FR 20101, May 3, 1996]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling Requirements for Over-the-Counter Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.109",
+      "versions": [
+        {
+          "id": 10626,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.109",
+          "heading": "§ 801.109 Prescription devices.",
+          "checksum": "sha256:1e6172c084df37d1121b6b6e6090dab7264c201dde02b792b6bf8c32cf40d805",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A device which, because of any potentiality for harmful effect, or the method of its use, or the collateral measures necessary to its use is not safe except under the supervision of a practitioner licensed by law to direct the use of such device, and hence for which “adequate directions for use” cannot be prepared, shall be exempt from section 502(f)(1) of the act if all the following conditions are met:",
+            "(a) The device is:",
+            "(1)(i) In the possession of a person, or his agents or employees, regularly and lawfully engaged in the manufacture, transportation, storage, or wholesale or retail distribution of such device; or",
+            "(ii) In the possession of a practitioner, such as physicians, dentists, and veterinarians, licensed by law to use or order the use of such device; and",
+            "(2) Is to be sold only to or on the prescription or other order of such practitioner for use in the course of his professional practice.",
+            "(b) The label of the device, other than surgical instruments, bears:",
+            "(1) The symbol statement “Rx only” or “℞ only” or the statement “Caution: Federal law restricts this device to sale by or on the order of a ___”, the blank to be filled with the word “physician”, “dentist”, “veterinarian”, or with the descriptive designation of any other practitioner licensed by the law of the State in which the practitioner practices to use or order the use of the device; and",
+            "(2) The method of its application or use.",
+            "(c) Labeling on or within the package from which the device is to be dispensed bears information for use, including indications, effects, routes, methods, and frequency and duration of administration, and any relevant hazards, contraindications, side effects, and precautions under which practitioners licensed by law to administer the device can use the device safely and for the purpose for which it is intended, including all purposes for which it is advertised or represented: Provided, however, That such information may be omitted from the dispensing package if, but only if, the article is a device for which directions, hazards, warnings, and other information are commonly known to practitioners licensed by law to use the device. Upon written request, stating reasonable grounds therefor, the Commissioner will offer an opinion on a proposal to omit such information from the dispensing package under this proviso.",
+            "(d) Any labeling, as defined in section 201(m) of the act, whether or not it is on or within a package from which the device is to be dispensed, distributed by or on behalf of the manufacturer, packer, or distributor of the device, that furnishes or purports to furnish information for use of the device contains adequate information for such use, including indications, effects, routes, methods, and frequency and duration of administration and any relevant hazards, contraindications, side effects, and precautions, under which practitioners licensed by law to employ the device can use the device safely and for the purposes for which it is intended, including all purposes for which it is advertised or represented. This information will not be required on so-called reminder—piece labeling which calls attention to the name of the device but does not include indications or other use information.",
+            "(e) All labeling, except labels and cartons, bearing information for use of the device also bears the date of the issuance or the date of the latest revision of such labeling.",
+            "[41 FR 6896, Feb. 13, 1976, as amended at 81 FR 38930, June 15, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.109",
+      "versions": [
+        {
+          "id": 10627,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.109 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:0d995389342d20b786749caf402673ce74da1f3b851333e9ce0f69ab2f4a795c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[41 FR 6896, Feb. 13, 1976, as amended at 81 FR 38930, June 15, 2016]\", \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Exemptions From Adequate Directions for Use\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.110",
+      "versions": [
+        {
+          "id": 10628,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.110",
+          "heading": "§ 801.110 Retail exemption for prescription devices.",
+          "checksum": "sha256:8bdcc38a38d0fefd36f0b8ed6e2ffae0d6e4a486f080abac5e1438e1e20618a4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A device subject to § 801.109 shall be exempt at the time of delivery to the ultimate purchaser or user from section 502(f)(1) of the act if it is delivered by a licensed practitioner in the course of his professional practice or upon a prescription or other order lawfully issued in the course of his professional practice, with labeling bearing the name and address of such licensed practitioner and the directions for use and cautionary statements, if any, contained in such order."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.110",
+      "versions": [
+        {
+          "id": 10629,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.110 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:6aaeabf845fac58225609488cfc9231416ae1fed0dd60fbb343d7f5834407d39",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Exemptions From Adequate Directions for Use\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.116",
+      "versions": [
+        {
+          "id": 10630,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.116",
+          "heading": "§ 801.116 Medical devices having commonly known directions.",
+          "checksum": "sha256:b7217bc2cc0717d8c02c74cd9706fa7a4c0007b71782e78057bede406ecfd328",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A device shall be exempt from section 502(f)(1) of the act insofar as adequate directions for common uses thereof are known to the ordinary individual."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.116",
+      "versions": [
+        {
+          "id": 10631,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.116 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:6aaeabf845fac58225609488cfc9231416ae1fed0dd60fbb343d7f5834407d39",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Exemptions From Adequate Directions for Use\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.119",
+      "versions": [
+        {
+          "id": 10632,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.119",
+          "heading": "§ 801.119 In vitro diagnostic products.",
+          "checksum": "sha256:8c28ae471816d25cf66031b99c946d189085785691f9581db48d983ad9f73e8c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A product intended for use in the diagnosis of disease and which is an in vitro diagnostic product as defined in § 809.3(a) of this chapter shall be deemed to be in compliance with the requirements of this part and section 502(f)(1) of the Federal Food, Drug, and Cosmetic Act if it meets the requirements of subpart B of this part and the requirements of § 809.10 of this chapter.",
+            "[78 FR 58820, Sept. 24, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.119",
+      "versions": [
+        {
+          "id": 10633,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.119 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f31889da000182235c4260bdfbc45a9aaa43bc43e316a500c3af5a0bce8a4036",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[78 FR 58820, Sept. 24, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2020-04-16\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Exemptions From Adequate Directions for Use\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.122",
+      "versions": [
+        {
+          "id": 10634,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.122",
+          "heading": "§ 801.122 Medical devices for processing, repacking, or manufacturing.",
+          "checksum": "sha256:77e75fc4df80c8b6b5f7da90dcd49fa98801301c2f8ff431e7254985b3be8bc3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A device intended for processing, repacking, or use in the manufacture of another drug or device shall be exempt from section 502(f)(1) of the act if its label bears the statement “Caution: For manufacturing, processing, or repacking”."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.122",
+      "versions": [
+        {
+          "id": 10635,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.122 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:6aaeabf845fac58225609488cfc9231416ae1fed0dd60fbb343d7f5834407d39",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Exemptions From Adequate Directions for Use\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.125",
+      "versions": [
+        {
+          "id": 10636,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.125",
+          "heading": "§ 801.125 Medical devices for use in teaching, law enforcement, research, and analysis.",
+          "checksum": "sha256:5e9382b470e677b6cc87e1da026d88086555dc917a56fc5b19105422d971575e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A device subject to § 801.109 shall be exempt from section 502(f)(1) of this act if shipped or sold to, or in the possession of, persons regularly and lawfully engaged in instruction in pharmacy, chemistry, or medicine not involving clinical use, or engaged in law enforcement, or in research not involving clinical use, or in chemical analysis, or physical testing, and is to be used only for such instruction, law enforcement, research, analysis, or testing."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.125",
+      "versions": [
+        {
+          "id": 10637,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.125 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:6aaeabf845fac58225609488cfc9231416ae1fed0dd60fbb343d7f5834407d39",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Exemptions From Adequate Directions for Use\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.127",
+      "versions": [
+        {
+          "id": 10638,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.127",
+          "heading": "§ 801.127 Medical devices; expiration of exemptions.",
+          "checksum": "sha256:88a2407098f6a4aea88c58dd7430efe6a5d0da2f61814f576a64e79e93fd0f19",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) If a shipment or delivery, or any part thereof, of a device which is exempt under the regulations in this section is made to a person in whose possession the article is not exempt, or is made for any purpose other than those specified, such exemption shall expire, with respect to such shipment or delivery or part thereof, at the beginning of that shipment or delivery. The causing of an exemption to expire shall be considered an act which results in such device being misbranded unless it is disposed of under circumstances in which it ceases to be a drug or device.",
+            "(b) The exemptions conferred by §§ 801.119, 801.122, and 801.125 shall continue until the devices are used for the purposes for which they are exempted, or until they are relabeled to comply with section 502(f)(1) of the act. If, however, the device is converted, or manufactured into a form limited to prescription dispensing, no exemption shall thereafter apply to the article unless the device is labeled as required by § 801.109."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.127",
+      "versions": [
+        {
+          "id": 10639,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.127 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:6aaeabf845fac58225609488cfc9231416ae1fed0dd60fbb343d7f5834407d39",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Exemptions From Adequate Directions for Use\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.128",
+      "versions": [
+        {
+          "id": 10640,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.128",
+          "heading": "§ 801.128 Exceptions or alternatives to labeling requirements for medical devices held by the Strategic National Stockpile.",
+          "checksum": "sha256:75a16321c6b995c4172ba43782e5dac2ec006a151b34e50368e428340096e3ff",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The appropriate FDA Center Director may grant an exception or alternative to any provision listed in paragraph (f) of this section and not explicitly required by statute, for specified lots, batches, or other units of a medical device, if the Center Director determines that compliance with such labeling requirement could adversely affect the safety, effectiveness, or availability of such devices that are or will be included in the Strategic National Stockpile.",
+            "(b)(1)(i) A Strategic National Stockpile official or any entity that manufactures (including labeling, packing, relabeling, or repackaging), distributes, or stores devices that are or will be included in the Strategic National Stockpile may submit, with written concurrence from a Strategic National Stockpile official, a written request for an exception or alternative described in paragraph (a) of this section to the Center Director.",
+            "(ii) The Center Director may grant an exception or alternative described in paragraph (a) of this section on his or her own initiative.",
+            "(2) A written request for an exception or alternative described in paragraph (a) of this section must:",
+            "(i) Identify the specified lots, batches, or other units of the medical device that would be subject to the exception or alternative;",
+            "(ii) Identify the labeling provision(s) listed in paragraph (f) of this section that are the subject of the exception or alternative request;",
+            "(iii) Explain why compliance with the labeling provision(s) could adversely affect the safety, effectiveness, or availability of the specified lots, batches, or other units of a medical device that are or will be held in the Strategic National Stockpile;",
+            "(iv) Describe any proposed safeguards or conditions that will be implemented so that the labeling of the device includes appropriate information necessary for the safe and effective use of the device, given the anticipated circumstances of use of the device;",
+            "(v) Provide a draft of the proposed labeling of the specified lots, batches, or other units of the medical device subject to the exception or alternative; and",
+            "(vi) Provide any other information requested by the Center Director in support of the request.",
+            "(c) The Center Director must respond in writing to all requests under this section. The Center Director may impose appropriate conditions when granting such an exception or alternative under this section.",
+            "(d) A grant of an exception or alternative under this section will include any safeguards or conditions deemed appropriate by the Center Director so that the labeling of devices subject to the exception or alternative includes the information necessary for the safe and effective use of the device, given the anticipated circumstances of use.",
+            "(e) If the Center Director grants a request for an exception or alternative to the labeling requirements under this section:",
+            "(1) The Center Director may determine that the submission and grant of a written request under this section satisfies the provisions relating to premarket notification submissions under § 807.81(a)(3) of this chapter.",
+            "(2)(i) For a Premarket Approval Application (PMA)-approved device, the submission and grant of a written request under this section satisfies the provisions relating to submission of PMA supplements under § 814.39 of this chapter; however,",
+            "(ii) The grant of the request must be identified in a periodic report under § 814.84 of this chapter.",
+            "(f) The Center Director may grant an exception or alternative under this section to the following provisions of this chapter, to the extent that the requirements in these provisions are not explicitly required by statute:",
+            "(1) § 801.1(d);",
+            "(2) Subpart B of this part and part 830 of this chapter in its entirety;",
+            "(3) § 801.60;",
+            "(4) § 801.61;",
+            "(5) § 801.62;",
+            "(6) § 801.63;",
+            "(7) § 801.109; and",
+            "(8) Part 801, subpart H.",
+            "[72 FR 73601, Dec. 28, 2007, as amended at 78 FR 58820, Sept. 24, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.128",
+      "versions": [
+        {
+          "id": 10641,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.128 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:332de220892fc4dda4a39eb7b30b48642decf1d01916cbdef898b714f73ff0ae",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[72 FR 73601, Dec. 28, 2007, as amended at 78 FR 58820, Sept. 24, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2020-04-16\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Exemptions From Adequate Directions for Use\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.150",
+      "versions": [
+        {
+          "id": 10642,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.150",
+          "heading": "§ 801.150 Medical devices; processing, labeling, or repacking.",
+          "checksum": "sha256:a992f70e23d352138c0110ea36545c553c04a66b986c0455bdf49d37d6003035",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Except as provided by paragraphs (b) and (c) of this section, a shipment or other delivery of a device which is, in accordance with the practice of the trade, to be processed, labeled, or repacked, in substantial quantity at an establishment other than that where originally processed or packed, shall be exempt, during the time of introduction into and movement in interstate commerce and the time of holding in such establishment, from compliance with the labeling and packaging requirements of section 502(b) and (f) of the act if:",
+            "(1) The person who introduced such shipment or delivery into interstate commerce is the operator of the establishment where such device is to be processed, labeled, or repacked; or",
+            "(2) In case such person is not such operator, such shipment or delivery is made to such establishment under a written agreement, signed by and containing the post office addresses of such person and such operator, and containing such specifications for the processing, labeling, or repacking, as the case may be, of such device in such establishment as will insure, if such specifications are followed, that such device will not be adulterated or misbranded within the meaning of the act upon completion of such processing, labeling, or repacking. Such person and such operator shall each keep a copy of such agreement until 2 years after the final shipment or delivery of such device from such establishment, and shall make such copies available for inspection at any reasonable hour to any officer or employee of the Department who requests them.",
+            "(b) An exemption of a shipment or other delivery of a device under paragraph (a)(1) of this section shall, at the beginning of the act of removing such shipment or delivery, or any part thereof, from such establishment, become void ab initio if the device comprising such shipment, delivery, or part is adulterated or misbranded within the meaning of the act when so removed.",
+            "(c) An exemption of a shipment or other delivery of a device under paragraph (a)(2) of this section shall become void ab initio with respect to the person who introduced such shipment or delivery into interstate commerce upon refusal by such person to make available for inspection a copy of the agreement, as required by such paragraph (a)(2).",
+            "(d) An exemption of a shipment or other delivery of a device under paragraph (a)(2) of this section shall expire:",
+            "(1) At the beginning of the act of removing such shipment or delivery, or any part thereof, from such establishment if the device comprising such shipment, delivery, or part is adulterated or misbranded within the meaning of the act when so removed; or",
+            "(2) Upon refusal by the operator of the establishment where such device is to be processed, labeled, or repacked, to make available for inspection a copy of the agreement, as required by such clause.",
+            "(e) As it is a common industry practice to manufacture and/or assemble, package, and fully label a device as sterile at one establishment and then ship such device in interstate commerce to another establishment or to a contract sterilizer for sterilization, the Food and Drug Administration will initiate no regulatory action against the device as misbranded or adulterated when the nonsterile device is labeled sterile, provided all the following conditions are met:",
+            "(1) There is in effect a written agreement which:",
+            "(i) Contains the names and post office addresses of the firms involved and is signed by the person authorizing such shipment and the operator or person in charge of the establishment receiving the devices for sterilization.",
+            "(ii) Provides instructions for maintaining proper records or otherwise accounting for the number of units in each shipment to insure that the number of units shipped is the same as the number received and sterilized.",
+            "(iii) Acknowledges that the device is nonsterile and is being shipped for further processing, and",
+            "(iv) States in detail the sterilization process, the gaseous mixture or other media, the equipment, and the testing method or quality controls to be used by the contract sterilizer to assure that the device will be brought into full compliance with the Federal Food, Drug, and Cosmetic Act.",
+            "(2) Each pallet, carton, or other designated unit is conspicuously marked to show its nonsterile nature when it is introduced into and is moving in interstate commerce, and while it is being held prior to sterilization. Following sterilization, and until such time as it is established that the device is sterile and can be released from quarantine, each pallet, carton, or other designated unit is conspicuously marked to show that it has not been released from quarantine, e.g., “sterilized—awaiting test results” or an equivalent designation."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.150",
+      "versions": [
+        {
+          "id": 10643,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.150 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:ad411eb0363799212336ec693ff97b9757888d74af0004cef1b2fc5362ccb4a5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Other Exemptions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.405",
+      "versions": [
+        {
+          "id": 10644,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.405",
+          "heading": "§ 801.405 Labeling of articles intended for lay use in the repairing and/or refitting of dentures.",
+          "checksum": "sha256:514904f12689fff3668e650117195aeffed37d11a7a0c4b4116608995a99a61a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The American Dental Association and leading dental authorities have advised the Food and Drug Administration of their concern regarding the safety of denture reliners, repair kits, pads, cushions, and other articles marketed and labeled for lay use in the repairing, refitting, or cushioning of ill-fitting, broken, or irritating dentures. It is the opinion of dental authorities and the Food and Drug Administration that to properly repair and properly refit dentures a person must have professional knowledge and specialized technical skill. Laymen cannot be expected to maintain the original vertical dimension of occlusion and the centric relation essential in the proper repairing or refitting of dentures. The continued wearing of improperly repaired or refitted dentures may cause acceleration of bone resorption, soft tissue hyperplasia, and other irreparable damage to the oral cavity. Such articles designed for lay use should be limited to emergency or temporary situations pending the services of a licensed dentist.",
+            "(b) The Food and Drug Administration therefore regards such articles as unsafe and misbranded under the Federal Food, Drug, and Cosmetic Act, unless the labeling:",
+            "(1)(i) Limits directions for use for denture repair kits to emergency repairing pending unavoidable delay in obtaining professional reconstruction of the denture;",
+            "(ii) Limits directions for use for denture reliners, pads, and cushions to temporary refitting pending unavoidable delay in obtaining professional reconstruction of the denture;",
+            "(2) Contains in a conspicuous manner the word “emergency” preceding and modifying each indication-for-use statement for denture repair kits and the word “temporary” preceding and modifying each indication-for-use statement for reliners, pads, and cushions; and",
+            "(3) Includes a conspicuous warning statement to the effect:",
+            "(i) For denture repair kits: “Warning—For emergency repairs only. Long term use of home-repaired dentures may cause faster bone loss, continuing irritation, sores, and tumors. This kit for emergency use only. See Dentist Without Delay.”",
+            "(ii) For denture reliners, pads, and cushions: “Warning—For temporary use only. Longterm use of this product may lead to faster bone loss, continuing irritation, sores, and tumors. For Use Only Until a Dentist Can Be Seen.”",
+            "(c) Adequate directions for use require full information of the temporary and emergency use recommended in order for the layman to understand the limitations of usefulness, the reasons therefor, and the importance of adhering to the warnings. Accordingly, the labeling should contain substantially the following information:",
+            "(1) For denture repair kits: Special training and tools are needed to repair dentures to fit properly. Home-repaired dentures may cause irritation to the gums and discomfort and tiredness while eating. Long term use may lead to more troubles, even permanent changes in bones, teeth, and gums, which may make it impossible to wear dentures in the future. For these reasons, dentures repaired with this kit should be used only in an emergency until a dentist can be seen. Dentures that don't fit properly cause irritation and injury to the gums and faster bone loss, which is permanent. Dentures that don't fit properly cause gum changes that may require surgery for correction. Continuing irritation and injury may lead to cancer in the mouth. You must see your dentist as soon as possible.",
+            "(2) For denture reliners, pads, and cushions: Use of these preparations or devices may temporarily decrease the discomfort; however, their use will not make the denture fit properly. Special training and tools are needed to repair a denture to fit properly. Dentures that do not fit properly cause irritation and injury to the gums and faster bone loss, which is permanent and may require a completely new denture. Changes in the gums caused by dentures that do not fit properly may require surgery for correction. Continuing irritation and injury may lead to cancer in the mouth. You must see your dentist as soon as possible.",
+            "(3) If the denture relining or repairing material forms a permanent bond with the denture, a warning statement to the following effect should be included: “This reliner becomes fixed to the denture and a completely new denture may be required because of its use.”",
+            "(d) Labeling claims exaggerating the usefulness or the safety of the material or failing to disclose all facts relevant to the claims of usefulness will be regarded as false and misleading under sections 201(n) and 502(a) of the Federal Food, Drug, and Cosmetic Act.",
+            "(e) Regulatory action may be initiated with respect to any article found within the jurisdiction of the act contrary to the provisions of this policy statement after 90 days following the date of publication of this section in the Federal Register."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.405",
+      "versions": [
+        {
+          "id": 10645,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.405 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:91238ac005a5d1005b5a5423622c33c77462b5adb62cc0a7fb1d691e8c54c4dc",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"H\", \"subpart_heading\": \"Subpart H—Special Requirements for Specific Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.410",
+      "versions": [
+        {
+          "id": 10646,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.410",
+          "heading": "§ 801.410 Use of impact-resistant lenses in eyeglasses and sunglasses.",
+          "checksum": "sha256:6d06d1e402375bd5f7ea1c8262383b53c58ec31ac464e787273c259b86faa7ab",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Examination of data available on the frequency of eye injuries resulting from the shattering of ordinary crown glass lenses indicates that the use of such lenses constitutes an avoidable hazard to the eye of the wearer.",
+            "(b) The consensus of the ophthalmic community is that the number of eye injuries would be substantially reduced by the use in eyeglasses and sunglasses of impact-resistant lenses.",
+            "(c)(1) To protect the public more adequately from potential eye injury, eyeglasses and sunglasses must be fitted with impact-resistant lenses, except in those cases where the physician or optometrist finds that such lenses will not fulfill the visual requirements of the particular patient, directs in writing the use of other lenses, and gives written notification thereof to the patient.",
+            "(2) The physician or optometrist shall have the option of ordering glass lenses, plastic lenses, or laminated glass lenses made impact resistant by any method; however, all such lenses shall be capable of withstanding the impact test described in paragraph (d)(2) of this section.",
+            "(3) Each finished impact-resistant glass lens for prescription use shall be individually tested for impact resistance and shall be capable of withstanding the impact test described in paragraph (d)(2) of this section. Raised multifocal lenses shall be impact resistant but need not be tested beyond initial design testing. Prism segment multifocal, slab-off prism, lenticular cataract, iseikonic, depressed segment one-piece multifocal, bioconcave, myodisc and minus lenticular, custom laminate and cemented assembly lenses shall be impact resistant but need not be subjected to impact testing. To demonstrate that all other types of impact-resistant lenses, including impact-resistant laminated glass lenses (i.e., lenses other than those described in the three preceding sentences of this paragraph (c)(3)), are capable of withstanding the impact test described in this regulation, the manufacturer of these lenses shall subject to an impact test a statistically significant sampling of lenses from each production batch, and the lenses so tested shall be representative of the finished forms as worn by the wearer, including finished forms that are of minimal lens thickness and have been subjected to any treatment used to impart impact resistance. All nonprescription lenses and plastic prescription lenses tested on the basis of statistical significance shall be tested in uncut-finished or finished form.",
+            "(d)(1) For the purpose of this regulation, the impact test described in paragraph (d)(2) of this section shall be the “referee test,” defined as “one which will be utilized to determine compliance with a regulation.” The referee test provides the Food and Drug Administration with the means of examining a medical device for performance and does not inhibit the manufacturer from using equal or superior test methods. A lens manufacturer shall conduct tests of lenses using the impact test described in paragraph (d)(2) of this section or any equal or superior test. Whatever test is used, the lenses shall be capable of withstanding the impact test described in paragraph (d)(2) of this section if the Food and Drug Administration examines them for performance.",
+            "(2) In the impact test, a 5/8-inch steel ball weighing approximately 0.56 ounce is dropped from a height of 50 inches upon the horizontal upper surface of the lens. The ball shall strike within a 5/8-inch diameter circle located at the geometric center of the lens. The ball may be guided but not restricted in its fall by being dropped through a tube extending to within approximately 4 inches of the lens. To pass the test, the lens must not fracture; for the purpose of this section, a lens will be considered to have fractured if it cracks through its entire thickness, including a laminar layer, if any, and across a complete diameter into two or more separate pieces, or if any lens material visible to the naked eyes becomes detached from the ocular surface. The test shall be conducted with the lens supported by a tube (1-inch inside diameter, 1 1/4-inch outside diameter, and approximately 1-inch high) affixed to a rigid iron or steel base plate. The total weight of the base plate and its rigidly attached fixtures shall be not less than 27 pounds. For lenses of small minimum diameter, a support tube having an outside diameter of less than 1 1/4 inches may be used. The support tube shall be made of rigid acrylic plastic, steel, or other suitable substance and shall have securely bonded on the top edge a 1/8- by 1/8-inch neoprene gasket having a hardness of 40 ±5, as determined by ASTM Method D 1415-88, “Standard Test Method for Rubber Property—International Hardness” a minimum tensile strength of 1,200 pounds, as determined by ASTM Method D 412-98A, “Standard Test Methods for Vulcanized Rubber and Thermoplastic Elastomers—Tension,” and a minimum ultimate elongation of 400 percent, as determined by ASTM Method D 412-68 (Both methods are incorporated by reference and are available from the American Society for Testing Materials, 100 Barr Harbor Dr., West Conshohocken, Philadelphia, PA 19428, or available for inspection at the Center for Devices and Radiological Health's Library, 9200 Corporate Blvd., Rockville, MD 20850, or at the National Archives and Records Administration (NARA). For information on the availability of this material at NARA, call 202-741-6030, or go to: http://www.archives.gov/federal_register/code_of_federal_regulations/ibr_locations.html. The diameter or contour of the lens support may be modified as necessary so that the 1/8- by 1/8-inch neoprene gasket supports the lens at its periphery.",
+            "(e) Copies of invoice(s), shipping document(s), and records of sale or distribution of all impact resistant lenses, including finished eyeglasses and sunglasses, shall be kept and maintained for a period of 3 years; however, the names and addresses of individuals purchasing nonprescription eyeglasses and sunglasses at the retail level need not be kept and maintained by the retailer. The records kept in compliance with this paragraph shall be made available upon request at all reasonable hours by any officer or employee of the Food and Drug Administration or by any other officer or employee acting on behalf of the Secretary of Health and Human Services and such officer or employee shall be permitted to inspect and copy such records, to make such inventories of stock as he deems necessary, and otherwise to check the correctness of such inventories.",
+            "(f) In addition, those persons conducting tests in accordance with paragraph (d) of this section shall maintain the results thereof and a description of the test method and of the test apparatus for a period of 3 years. These records shall be made available upon request at any reasonable hour by any officer or employee acting on behalf of the Secretary of Health and Human Services. The persons conducting tests shall permit the officer or employee to inspect and copy the records, to make such inventories of stock as the officer or employee deems necessary, and otherwise to check the correctness of the inventories.",
+            "(g) For the purpose of this section, the term “manufacturer” includes an importer for resale. Such importer may have the tests required by paragraph (d) of this section conducted in the country of origin but must make the results thereof available, upon request, to the Food and Drug Administration, as soon as practicable.",
+            "(h) All lenses must be impact-resistant except when the physician or optometrist finds that impact-resistant lenses will not fulfill the visual requirements for a particular patient.",
+            "(i) This statement of policy does not apply to contact lenses.",
+            "[41 FR 6896, Feb. 13, 1976, as amended at 44 FR 20678, Apr. 6, 1979; 47 FR 9397, Mar. 5, 1982; 65 FR 3586, Jan. 24, 2000; 65 FR 44436, July 18, 2000; 69 FR 18803, Apr. 9, 2004]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.410",
+      "versions": [
+        {
+          "id": 10647,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.410 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:946d94071fa1253bd79f93362e4148043bf3d98c890967de040070bbeff48c2c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[41 FR 6896, Feb. 13, 1976, as amended at 44 FR 20678, Apr. 6, 1979; 47 FR 9397, Mar. 5, 1982; 65 FR 3586, Jan. 24, 2000; 65 FR 44436, July 18, 2000; 69 FR 18803, Apr. 9, 2004]\", \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"H\", \"subpart_heading\": \"Subpart H—Special Requirements for Specific Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.415",
+      "versions": [
+        {
+          "id": 10648,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.415",
+          "heading": "§ 801.415 Maximum acceptable level of ozone.",
+          "checksum": "sha256:84f93be9c94a669ea4317cb23c0b7a34f6a3ae93d7554d2773a0b4f6b4e1565e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Ozone is a toxic gas with no known useful medical application in specific, adjunctive, or preventive therapy. In order for ozone to be effective as a germicide, it must be present in a concentration far greater than that which can be safely tolerated by man and animals.",
+            "(b) Although undesirable physiological effects on the central nervous system, heart, and vision have been reported, the predominant physiological effect of ozone is primary irritation of the mucous membranes. Inhalation of ozone can cause sufficient irritation to the lungs to result in pulmonary edema. The onset of pulmonary edema is usually delayed for some hours after exposure; thus, symptomatic response is not a reliable warning of exposure to toxic concentrations of ozone. Since olfactory fatigue develops readily, the odor of ozone is not a reliable index of atmospheric ozone concentration.",
+            "(c) A number of devices currently on the market generate ozone by design or as a byproduct. Since exposure to ozone above a certain concentration can be injurious to health, any such device will be considered adulterated and/or misbranded within the meaning of sections 501 and 502 of the act if it is used or intended for use under the following conditions:",
+            "(1) In such a manner that it generates ozone at a level in excess of 0.05 part per million by volume of air circulating through the device or causes an accumulation of ozone in excess of 0.05 part per million by volume of air (when measured under standard conditions at 25 °C (77 °F) and 760 millimeters of mercury) in the atmosphere of enclosed space intended to be occupied by people for extended periods of time, e.g., houses, apartments, hospitals, and offices. This applies to any such device, whether portable or permanent or part of any system, which generates ozone by design or as an inadvertent or incidental product.",
+            "(2) To generate ozone and release it into the atmosphere in hospitals or other establishments occupied by the ill or infirm.",
+            "(3) To generate ozone and release it into the atmosphere and does not indicate in its labeling the maximum acceptable concentration of ozone which may be generated (not to exceed 0.05 part per million by volume of air circulating through the device) as established herein and the smallest area in which such device can be used so as not to produce an ozone accumulation in excess of 0.05 part per million.",
+            "(4) In any medical condition for which there is no proof of safety and effectiveness.",
+            "(5) To generate ozone at a level less than 0.05 part per million by volume of air circulating through the device and it is labeled for use as a germicide or deodorizer.",
+            "(d) This section does not affect the present threshold limit value of 0.10 part per million (0.2 milligram per cubic meter) of ozone exposure for an 8-hour-day exposure of industrial workers as recommended by the American Conference of Governmental Industrial Hygienists.",
+            "(e) The method and apparatus specified in 40 CFR part 50, or any other equally sensitive and accurate method, may be employed in measuring ozone pursuant to this section."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.415",
+      "versions": [
+        {
+          "id": 10649,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.415 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4f0fe3ea330e5e6c9e9810603b797b8db4dcb44c095e8979c848916109348993",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"H\", \"subpart_heading\": \"Subpart H—Special Requirements for Specific Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.417",
+      "versions": [
+        {
+          "id": 10650,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.417",
+          "heading": "§ 801.417 Chlorofluorocarbon propellants.",
+          "checksum": "sha256:6094191f20708b6bf48d0f32c829c9fe5969c96ba8f44ce4993f0bde1fff78fd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The use of chlorofluorocarbon in devices as propellants in self-pressurized containers is generally prohibited except as provided in § 2.125 of this chapter.",
+            "[43 FR 11318, Mar. 17, 1978]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.417",
+      "versions": [
+        {
+          "id": 10651,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.417 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:954b4f778a57bb4c8a2ed46c2a573a2287e9a040a6ac8fa535d6ee82f412f8ce",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 11318, Mar. 17, 1978]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"H\", \"subpart_heading\": \"Subpart H—Special Requirements for Specific Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.422",
+      "versions": [
+        {
+          "id": 10652,
+          "version_date": "2022-10-17",
+          "citation": "21 CFR 801.422",
+          "heading": "§ 801.422 Prescription hearing aid labeling.",
+          "checksum": "sha256:3134bf32109efb294f2f11565e08db0418c3e24e918a7bcaf1b02b9dc78fe15b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Scope. This section specifies the labeling requirements for prescription hearing aids. Any hearing aid that does not satisfy the requirements of § 800.30 of this chapter shall be a prescription device. Unless otherwise specified, the requirements in this section are in addition to other applicable requirements, including but not limited to special controls found in the applicable classification regulation in part 874 of this chapter. This section does not apply to group auditory trainers.",
+            "(b) Definitions for the purposes of this section. This section uses the following definitions:",
+            "Dispenser. A dispenser is any person, as defined in section 201(e) of the Federal Food, Drug, and Cosmetic Act, engaged in the sale of hearing aids to any member of the consuming public or any employee, agent, salesperson, and/or representative of such a person.",
+            "Hearing aid. A hearing aid is any wearable device designed for, offered for the purpose of, or represented as aiding persons with or compensating for, impaired hearing.",
+            "Prescription hearing aid. A prescription hearing aid is a hearing aid that is not an over-the-counter (OTC) hearing aid as defined in § 800.30 of this chapter or a hearing aid that does not satisfy the requirements in § 800.30 of this chapter.",
+            "Rebuilt hearing aid. A prescription hearing aid is “rebuilt” if the manufacturer has inspected and tested the device, made any necessary modifications to ensure it meets applicable regulatory requirements, including the requirements in this section, and adequately reprocessed the device for the next user.",
+            "Sale. Sale includes a lease, rental, or any other purchase or exchange for value.",
+            "Used hearing aid. A hearing aid is “used” if a user has worn it for any period of time. However, a hearing aid shall not be “used” merely because a prospective user wore it as part of a bona fide hearing aid evaluation to determine whether to select that particular hearing aid for that prospective user. A hearing aid evaluation is “bona fide” if it was conducted in the presence of the dispenser or a hearing health professional selected by the dispenser to assist the prospective user in making a determination.",
+            "(c) Labeling. A prescription hearing aid shall bear all of the following labeling:",
+            "(1) Outside package labeling. The outside package of a prescription hearing aid shall bear all of the following:",
+            "(i) Warnings and other important information. All of the following shall appear on the outside package:",
+            "(A) Warning against use in people younger than 18 without prior medical evaluation.",
+            "(B) “Red flag” conditions.",
+            "(C) Note about device trial options.",
+            "(ii) Statement of build condition. If the prescription hearing aid is used or rebuilt, the outside package shall declare that fact. A sticker under and visible through the outer wrapper will suffice to declare such fact.",
+            "(iii) Indication of battery information. The outside package shall indicate the type and number of batteries and whether batteries are included in the package.",
+            "(iv) Indication of control platform. That outside package shall indicate whether a mobile device or other non-included control platform is required. The indication must include the type of platform and how the platform connects to the device.",
+            "(2) Labeling, inside the package. The manufacturer or distributor of a prescription hearing aid shall include a user instructional brochure inside the package and shall make an electronic version available for download without site or customer registration and without requiring purchase of any product or service. The user instructional brochure shall include all of the following:",
+            "(i) The following warnings, which shall appear in the following order and prior to any content except the cover page:",
+            "(A) Warning against use in people younger than 18 without prior medical evaluation.",
+            "(B) “Red flag” conditions, addressed to dispensers.",
+            "(C) Warning to dispensers about very high-output devices.",
+            "(D) Additional warnings. Any additional warnings the manufacturer may include prior to the cautions and notices to users in paragraph (c)(2)(ii) of this section.",
+            "(ii) The following cautions and notices for users, which shall appear prior to any content, except the cover page and the warnings under paragraph (c)(2)(i) of this section:",
+            "(A) Caution about hearing protection.",
+            "(B) Caution about excessive sound output.",
+            "(C) Caution about components lodging in ear.",
+            "(D) Note about user expectations.",
+            "(E) Note about reporting adverse events to FDA.",
+            "(F) Note about hearing loss in people younger than 18 and fitting devices.",
+            "(iii) An illustration(s) of the prescription hearing aid that indicates operating controls, user adjustments, and the battery compartment.",
+            "(iv) Information on the function of all controls intended for user adjustment.",
+            "(v) A description of any accessory that accompanies the prescription hearing aid, including but not limited to wax guards, and accessories for use with a computer, television, or telephone.",
+            "(vi) Specific instructions for all of the following:",
+            "(A) Use of the prescription hearing aid with any accompanying accessories.",
+            "(B) Maintenance and care of the prescription hearing aid, including how a user can clean, disinfect, and replace parts or how to seek replacements, as well as how to store the hearing aid when it will not be used for an extended period of time.",
+            "(C) If the battery is replaceable or rechargeable, how to replace or recharge the battery, including a generic designation of replacement batteries.",
+            "(D) Expected battery life.",
+            "(vii) Identification of any known physiological side effects associated with the use of the prescription hearing aid that may warrant consultation with a physician, referring to an ear-nose-throat doctor when preferable, including if applicable, skin irritation and accelerated accumulation of cerumen (ear wax).",
+            "(viii) The technical specifications required by paragraph (c)(4) of this section unless such specifications appear in separate labeling accompanying the prescription hearing aid.",
+            "(ix) A description of commonly occurring, avoidable events that could adversely affect or damage the prescription hearing aid, including but not limited to, as applicable, ear wax buildup, drops, immersion in water, or exposure to excessive heat.",
+            "(x) If the hearing aid incorporates wireless technology in its programming or use, appropriate warnings, instructions, and information relating to electromagnetic compatibility and wireless technology and human exposure to non-ionizing radiation.",
+            "(xi) Information on how and where to obtain repair service or replacements, including at least one specific address where the user can go or send the prescription hearing aid to obtain such repair service or replacements.",
+            "(xii) If clinical or non-clinical studies were conducted by or for the manufacturer to support the performance of the prescription hearing aid, a summary of all such studies.",
+            "(3) Labeling on the device. The labeling on a prescription hearing aid itself shall bear all of the following clearly and permanently, except as provided in paragraph (c)(3)(iii) of this section:",
+            "(i) The serial number.",
+            "(ii) If the battery is removable, a “+” symbol to indicate the positive terminal for battery insertion unless the battery's physical design prevents inserting the battery in the reversed position.",
+            "(iii) If the prescription hearing aid is used or rebuilt, the manufacturer shall physically attach a removable tag to the hearing aid declaring that fact.",
+            "(4) Technical specifications. You must determine the technical specification values for the prescription hearing aid labeling in accordance with the test procedures of ANSI/ASA S3.22-2014 (R2020), except as provided in paragraph (c)(4)(ix) of this section for latency. Technical specifications and their associated values that are useful in selecting, fitting, and checking the performance of the prescription hearing aid shall appear in the user instructional brochure or in separate labeling that accompanies the device, including all of the following:",
+            "(i) Saturation output curve (Saturation Sound Pressure Level (SSPL) 90 curve).",
+            "(ii) Frequency response curve.",
+            "(iii) Average saturation output (High Frequency (HF)-Average SSPL 90).",
+            "(iv) Average full-on gain (HF-Average full-on gain).",
+            "(v) Reference test gain.",
+            "(vi) Frequency range.",
+            "(vii) Total harmonic distortion.",
+            "(viii) Equivalent input noise.",
+            "(ix) Latency, measured using a method that is accurate and repeatable to within 1.5 ms.",
+            "(x) Battery current drain.",
+            "(xi) Induction coil sensitivity (telephone coil aids only).",
+            "(xii) Input-output curve (only for hearing aids with automatic gain control).",
+            "(xiii) Attack and release times (only for hearing aids with automatic gain control).",
+            "(5) Software device labeling. Prescription hearing aid software that is not distributed with the hearing aid or amplification platform shall meet all of the following labeling requirements. With respect to the information required under paragraphs (c)(1) through (4) of this section, the information must be provided in the software device labeling, as specified in paragraphs (c)(5)(i) through (v) of this section, rather than the locations (e.g., outside package labeling) specified in paragraphs (c)(1) through (4).",
+            "(i) Prior to first use of the software or obtaining payment information for the software, whichever occurs first, the labeling must clearly and prominently present all of the following to the prospective user. For each, the labeling must remain visible until the user dismisses it or proceeds to the next step:",
+            "(A) Compatibility and minimum operating requirements for the software device.",
+            "(B) Disclosures of any fees or payments after first use or initial payment, including but not limited to any fees or payments relating to subscriptions, add-on features, or continued access to features or services. The disclosures must name and briefly describe what each fee or payment covers.",
+            "(C) The information required under paragraphs (c)(1)(i) and (iv) of this section.",
+            "(ii) Prior to first use of the software, the labeling must clearly and prominently present all of the following to the prospective user:",
+            "(A) The information required under paragraph (c)(2)(i)(A) of this section, and it must remain visible until the user acknowledges it.",
+            "(B) The information required under paragraphs (c)(2)(i)(B) through (D) and (c)(2)(ii), (iv), (vii), and (viii) of this section, and the information must remain visible until the user dismisses it or proceeds to the next step.",
+            "(C) All other information required under paragraph (c)(2) of this section, to the extent applicable, and the information must remain visible until the user dismisses it or proceeds to the next step.",
+            "(iii) The software device labeling must include the information required under paragraphs (c)(3)(i) and (c)(4) of this section.",
+            "(iv) All of the software device labeling must be accessible for review after acknowledgment, dismissal, or proceeding to the next step.",
+            "(v) If there are changes to any of the labeling required under paragraph (c)(5) of this section, the labeling with the changed information must be presented to the user until the user dismisses it.",
+            "(6) Misbranding. A prescription hearing aid that is not labeled as required under this section and § 801.109 is misbranded under sections 201(n), 502(a), and/or 502(f) of the Federal Food, Drug, and Cosmetic Act.",
+            "(d) Incorporation by reference. ANSI/ASA S3.22-2014 (R2020), “AMERICAN NATIONAL STANDARD Specification of Hearing Aid Characteristics,” dated June 5, 2020, is incorporated by reference into this section with the approval of the Director of the Office of the Federal Register under 5 U.S.C. 552(a) and 1 CFR part 51. This material is available for inspection at the Food and Drug Administration and at the National Archives and Records Administration (NARA). Contact the Dockets Management Staff, 5630 Fishers Lane, Rm. 1061, Rockville, MD 20852, 240-402-7500. For information on the availability of this material at NARA, email: fr.inspection@nara.gov, or go to: www.archives.gov/federal-register/cfr/ibr-locations.html. The material may be obtained from the Acoustical Society of America (ASA), 1305 Walt Whitman Road, Suite 300, Melville, NY 11747; phone: (631) 390-0215; fax: (631) 923-2875; email: asastds@acousticalsociety.org.",
+            "[87 FR 50755, Aug. 17, 2022]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.422",
+      "versions": [
+        {
+          "id": 10653,
+          "version_date": "2022-10-17",
+          "citation": "21 CFR 801.422 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:13e462f446cc15ae5c834f22016a252063dd15c66e310a3586a405e6ffb25164",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[87 FR 50755, Aug. 17, 2022]\", \"is_record_baseline\": false, \"issued_on\": \"2022-10-17\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"H\", \"subpart_heading\": \"Subpart H—Special Requirements for Specific Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.430",
+      "versions": [
+        {
+          "id": 10654,
+          "version_date": "2018-03-19",
+          "citation": "21 CFR 801.430",
+          "heading": "§ 801.430 User labeling for menstrual tampons.",
+          "checksum": "sha256:2c695a691ccfb58f7e0e661f9ddc93cad11a926e7903be8221bf6d3cbf9de62b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) This section applies to scented or scented deodorized menstrual tampons as identified in § 884.5460 and unscented menstrual tampons as identified in § 884.5470 of this chapter.",
+            "(b) Data show that toxic shock syndrome (TSS), a rare but serious and sometimes fatal disease, is associated with the use of menstrual tampons. To protect the public and to minimize the serious adverse effects of TSS, menstrual tampons shall be labeled as set forth in paragraphs (c), (d), and (e) of this section and tested for absorbency as set forth in paragraph (f) of this section.",
+            "(c) If the information specified in paragraph (d) of this section is to be included as a package insert, the following alert statement shall appear prominently and legibly on the package label:",
+            "Attention: Tampons are associated with Toxic Shock Syndrome (TSS). TSS is a rare but serious disease that may cause death. Read and save the enclosed information.",
+            "(d) The labeling of menstrual tampons shall contain the following consumer information prominently and legibly, in such terms as to render the information likely to be read and understood by the ordinary individual under customary conditions of purchase and use:",
+            "(1)(i) Warning signs of TSS, e.g., sudden fever (usually 102° or more) and vomiting, diarrhea, fainting or near fainting when standing up, dizziness, or a rash that looks like a sunburn;",
+            "(ii) What to do if these or other signs of TSS appear, including the need to remove the tampon at once and seek medical attention immediately;",
+            "(2) The risk of TSS to all women using tampons during their menstrual period, especially the reported higher risks to women under 30 years of age and teenage girls, the estimated incidence of TSS of 1 to 17 per 100,000 menstruating women and girls per year, and the risk of death from contracting TSS;",
+            "(3) The advisability of using tampons with the minimum absorbency needed to control menstrual flow in order to reduce the risk of contracting TSS;",
+            "(4) Avoiding the risk of getting tampon-associated TSS by not using tampons, and reducing the risk of getting TSS by alternating tampon use with sanitary napkin use during menstrual periods; and",
+            "(5) The need to seek medical attention before again using tampons if TSS warning signs have occurred in the past, or if women have any questions about TSS or tampon use.",
+            "(e) The statements required by paragraph (e) of this section shall be prominently and legibly placed on the package label of menstrual tampons in conformance with section 502(c) of the Federal Food, Drug, and Cosmetic Act (the act) (unless the menstrual tampons are exempt under paragraph (g) of this section).",
+            "(1) Menstrual tampon package labels shall bear one of the following absorbency terms representing the absorbency of the production run, lot, or batch as measured by the test described in paragraph (f)(2) of this section;",
+            "Ranges of absorbency in grams 1 | Corresponding term of absorbency",
+            "6 and under | Light absorbency",
+            "6 to 9 | Regular absorbency",
+            "9 to 12 | Super absorbency",
+            "12 to 15 | Super plus absorbency",
+            "15 to 18 | Ultra absorbency",
+            "Above 18 | No term",
+            "1 These ranges are defined, respectively, as follows: Less than or equal to 6 grams (g); greater than 6 g up to and including 9 g; greater than 9 g up to and including 12 g; greater than 12 g up to and including 15 g; greater than 15 g up to and including 18 g; and greater than 18 g.",
+            "(2) The package label shall include an explanation of the ranges of absorbency and a description of how consumers can use a range of absorbency, and its corresponding absorbency term, to make comparisons of absorbency of tampons to allow selection of the tampons with the minimum absorbency needed to control menstrual flow in order to reduce the risk of contracting TSS.",
+            "(f) A manufacturer shall measure the absorbency of individual tampons using the test method specified in paragraph (f)(2) of this section and calculate the mean absorbency of a production run, lot, or batch by rounding to the nearest 0.1 gram.",
+            "(1) A manufacturer shall design and implement a sampling plan that includes collection of probability samples of adequate size to yield consistent tolerance intervals such that the probability is 90 percent that at least 90 percent of the absorbencies of individual tampons within a brand and type are within the range of absorbency stated on the package label.",
+            "(2) In the absorbency test, an unlubricated condom, with tensile strength between 17 Mega Pascals (MPa) and 30 MPa, as measured according to the procedure in the American Society for Testing and Materials (ASTM) D 3492-97, “Standard Specification for Rubber Contraceptives (Male Condoms)” 1 for determining tensile strength, which is incorporated by reference in accordance with 5 U.S.C. 552(a), is attached to the large end of a glass chamber (or a chamber made from hard transparent plastic) with a rubber band (see figure 1) and pushed through the small end of the chamber using a smooth, finished rod. The condom is pulled through until all slack is removed. The tip of the condom is cut off and the remaining end of the condom is stretched over the end of the tube and secured with a rubber band. A preweighed (to the nearest 0.01 gram) tampon is placed within the condom membrane so that the center of gravity of the tampon is at the center of the chamber. An infusion needle (14 gauge) is inserted through the septum created by the condom tip until it contacts the end of the tampon. The outer chamber is filled with water pumped from a temperature-controlled waterbath to maintain the average temperature at 27±1 °C. The water returns to the waterbath as shown in figure 2. Syngyna fluid (10 grams sodium chloride, 0.5 gram Certified Reagent Acid Fushsin, 1,000 milliliters distilled water) is then pumped through the infusion needle at a rate of 50 milliliters per hour. The test shall be terminated when the tampon is saturated and the first drop of fluid exits the apparatus. (The test result shall be discarded if fluid is detected in the folds of the condom before the tampon is saturated). The water is then drained and the tampon is removed and immediately weighed to the nearest 0.01 gram. The absorbency of the tampon is determined by subtracting its dry weight from this value. The condom shall be replaced after 10 tests or at the end of the day during which the condom is used in testing, whichever occurs first.",
+            "1The Director of the Federal Register approves this incorporation by reference in accordance with 5 U.S.C. 552(a) and 1 CFR part 51. You may obtain a copy from the American Society for Testing and Materials International, 100 Barr Harbor Dr., P.O. Box C700, West Conshohocken, PA 19428-2959, 610-832-9578, www.astm.org. You may inspect a copy at the FDA Main Library, 10903 New Hampshire Ave., Bldg. 2, 3d floor, Silver Spring, MD 20993-0002, 301-796-2039, or at the National Archives and Records Administration (NARA). For information on the availability of this material at NARA, call 202-741-2139, or go to: http://www.archives.gov/federal_register/code_of_federal_regulations/ibr_locations.html.",
+            "(3) The Food and Drug Administration may permit the use of an absorbency test method different from the test method specified in this section if each of the following conditions is met:",
+            "(i) The manufacturer presents evidence, in the form of a citizen petition submitted in accordance with the requirements of § 10.30 of this chapter, demonstrating that the alternative test method will yield results that are equivalent to the results yielded by the test method specified in this section; and",
+            "(ii) FDA approves the method and has published notice of its approval of the alternative test method in the Federal Register.",
+            "(g) Any menstrual tampon intended to be dispensed by a vending machine is exempt from the requirements of this section.",
+            "(h) Any menstrual tampon that is not labeled as required by paragraphs (c), (d), and (e) of this section and that is initially introduced or initially delivered for introduction into commerce after March 1, 1990, is misbranded under sections 201(n), 502 (a) and (f) of the act.",
+            "(Information collection requirements contained in paragraphs (e) and (f) were approved by the Office of Management and Budget under control number 0910-0257)",
+            "[47 FR 26989, June 22, 1982, as amended at 54 FR 43771, Oct. 26, 1989; 55 FR 17600, Apr. 26, 1990; 65 FR 3586, Jan. 24, 2000; 65 FR 44436, July 18, 2000; 65 FR 62284, Oct. 18, 2000; 69 FR 18803, Apr. 9, 2004; 69 FR 52171, Aug. 25, 2004; 75 FR 20914, Apr. 22, 2010]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.430",
+      "versions": [
+        {
+          "id": 10655,
+          "version_date": "2018-03-19",
+          "citation": "21 CFR 801.430 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:ecff444fe6ea71161f0cdb0bbc2ab2f484442cc0131217dd1eba7eceb21eade6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[47 FR 26989, June 22, 1982, as amended at 54 FR 43771, Oct. 26, 1989; 55 FR 17600, Apr. 26, 1990; 65 FR 3586, Jan. 24, 2000; 65 FR 44436, July 18, 2000; 65 FR 62284, Oct. 18, 2000; 69 FR 18803, Apr. 9, 2004; 69 FR 52171, Aug. 25, 2004; 75 FR 20914, Apr. 22, 2010]\", \"is_record_baseline\": false, \"issued_on\": \"2026-10-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"H\", \"subpart_heading\": \"Subpart H—Special Requirements for Specific Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.433",
+      "versions": [
+        {
+          "id": 10656,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.433",
+          "heading": "§ 801.433 Warning statements for prescription and restricted device products containing or manufactured with chlorofluorocarbons or other ozone-depleting substances.",
+          "checksum": "sha256:3599da2d68ce58aadda0f95e25dda9e3f939b7f1091f4b004082b521dbabda69",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a)(1) All prescription and restricted device products containing or manufactured with chlorofluorocarbons, halons, carbon tetrachloride, methyl chloride, or any other class I substance designated by the Environmental Protection Agency (EPA) shall, except as provided in paragraph (b) of this section, bear the following warning statement:",
+            "Warning: Contains [or Manufactured with, if applicable] [insert name of substance], a substance which harms public health and environment by destroying ozone in the upper atmosphere.",
+            "(2) The warning statement shall be clearly legible and conspicuous on the product, its immediate container, its outer packaging, or other labeling in accordance with the requirements of 40 CFR part 82 and appear with such prominence and conspicuousness as to render it likely to be read and understood by consumers under normal conditions of purchase.",
+            "(b)(1) For prescription and restricted device products, the following alternative warning statement may be used:",
+            "Note: The indented statement below is required by the Federal government's Clean Air Act for all products containing or manufactured with chlorofluorocarbons (CFC's) [or name of other class I substance, if applicable]: This product contains [or is manufactured with, if applicable] [insert name of substance], a substance which harms the environment by destroying ozone in the upper atmosphere. Your physician has determined that this product is likely to help your personal health. USE THIS PRODUCT AS DIRECTED, UNLESS INSTRUCTED TO DO OTHERWISE BY YOUR PHYSICIAN. If you have any questions about alternatives, consult with your physician.",
+            "(2) The warning statement shall be clearly legible and conspicuous on the product, its immediate container, its outer packaging, or other labeling in accordance with the requirements of 40 CFR part 82 and appear with such prominence and conspicuousness as to render it likely to be read and understood by consumers under normal conditions of purchase.",
+            "(3) If the warning statement in paragraph (b)(1) of this section is used, the following warning statement must be placed on the package labeling intended to be read by the physician (physician package insert) after the “How supplied” section, which describes special handling and storage conditions on the physician labeling:",
+            "Note: The indented statement below is required by the Federal government's Clean Air Act for all products containing or manufactured with chlorofluorocarbons (CFC's) [or name of other class I substance, if applicable]: Warning: Contains [or Manufactured with, if applicable] [insert name of substance], a substance which harms public health and environment by destroying ozone in the upper atmosphere. A notice similar to the above WARNING has been placed in the information for the patient [or patient information leaflet, if applicable] of this product under Environmental Protection Agency (EPA) regulations. The patient's warning states that the patient should consult his or her physician if there are questions about alternatives.",
+            "(c) This section does not replace or relieve a person from any requirements imposed under 40 CFR part 82.",
+            "[61 FR 20101, May 3, 1996]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.433",
+      "versions": [
+        {
+          "id": 10657,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.433 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:34546ac271966b0f32b1b60daef0298393c9b2baf251a0803457595705174214",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[61 FR 20101, May 3, 1996]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"H\", \"subpart_heading\": \"Subpart H—Special Requirements for Specific Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.435",
+      "versions": [
+        {
+          "id": 10658,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.435",
+          "heading": "§ 801.435 User labeling for latex condoms.",
+          "checksum": "sha256:3dfdb6eaca4000f1657e08eff93c34ff51589c90c5d07647be73a052df4f2589",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) This section applies to the subset of condoms as identified in § 884.5300 of this chapter, and condoms with spermicidal lubricant as identified in § 884.5310 of this chapter, which products are formed from latex films.",
+            "(b) Data show that the material integrity of latex condoms degrade over time. To protect the public health and minimize the risk of device failure, latex condoms must bear an expiration date which is supported by testing as described in paragraphs (d) and (h) of this section.",
+            "(c) The expiration date, as demonstrated by testing procedures required by paragraphs (d) and (h) of this section, must be displayed prominently and legibly on the primary packaging (i.e., individual package), and higher levels of packaging (e.g., boxes of condoms), in order to ensure visibility of the expiration date by consumers.",
+            "(d) Except as provided under paragraph (f) of this section, the expiration date must be supported by data demonstrating physical and mechanical integrity of the product after three discrete and representative lots of the product have been subjected to each of the following conditions:",
+            "(1) Storage of unpackaged bulk product for the maximum amount of time the manufacturer allows the product to remain unpackaged, followed by storage of the packaged product at 70 °C (plus or minus 2 °C) for 7 days;",
+            "(2) Storage of unpackaged bulk product for the maximum amount of time the manufacturer allows the product to remain unpackaged, followed by storage of the packaged product at a selected temperature between 40 and 50 °C (plus or minus 2 °C) for 90 days; and",
+            "(3) Storage of unpackaged bulk product for the maximum amount of time the manufacturer allows the product to remain unpackaged, followed by storage of the packaged product at a monitored or controlled temperature between 15 and 30 °C for the lifetime of the product (real time storage).",
+            "(e) If a product fails the physical and mechanical integrity tests commonly used by industry after the completion of the accelerated storage tests described in paragraphs (d)(1) and (d)(2) of this section, the product expiration date must be demonstrated by real time storage conditions described in paragraph (d)(3) of this section. If all of the products tested after storage at temperatures as described in paragraphs (d)(1) and (d)(2) of this section pass the manufacturer's physical and mechanical integrity tests, the manufacturer may label the product with an expiration date of up to 5 years from the date of product packaging. If the extrapolated expiration date under paragraphs (d)(1) and (d)(2) of this section is used, the labeled expiration date must be confirmed by physical and mechanical integrity tests performed at the end of the stated expiration period as described in paragraph (d)(3) of this section. If the data from tests following real time storage described in paragraph (d)(3) of this section fails to confirm the extrapolated expiration date, the manufacturer must, at that time, relabel the product to reflect the actual shelf life.",
+            "(f) Products that already have established shelf life data based upon real time storage and testing and have such storage and testing data available for inspection are not required to confirm such data using accelerated and intermediate aging data described in paragraphs (d)(1) and (d)(2) of this section. If, however, such real time expiration dates were based upon testing of products that were not first left unpackaged for the maximum amount of time as described in paragraph (d)(3) of this section, the real time testing must be confirmed by testing products consistent with the requirements of paragraph (d)(3) of this section. This testing shall be initiated no later than the effective date of this regulation. Until the confirmation testing in accordance with paragraph (d)(3) of this section is completed, the product may remain on the market labeled with the expiration date based upon previous real time testing.",
+            "(g) If a manufacturer uses testing data from one product to support expiration dating on any variation of that product, the manufacturer must document and provide, upon request, an appropriate justification for the application of the testing data to the variation of the tested product.",
+            "(h) If a latex condom contains a spermicide, and the expiration date based on spermicidal stability testing is different from the expiration date based upon latex integrity testing, the product shall bear only the earlier expiration date.",
+            "(i) The time period upon which the expiration date is based shall start with the date of packaging.",
+            "(j) As provided in part 820 of this chapter, all testing data must be retained in each company's files, and shall be made available upon request for inspection by the Food and Drug Administration.",
+            "(k) Any latex condom not labeled with an expiration date as required by paragraph (c) of this section, and initially delivered for introduction into interstate commerce after the effective date of this regulation is misbranded under sections 201(n) and 502(a) and (f) of Federal Food, Drug, and Cosmetic Act (21 U.S.C. 321(n) and 352(a) and (f)).",
+            "[62 FR 50501, Sept. 26, 1997]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.435",
+      "versions": [
+        {
+          "id": 10659,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.435 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:addd5482227c9b6877f8c2fe1763de2ba15814d5e0a31f4270704fa08d5fe7b7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[62 FR 50501, Sept. 26, 1997]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"H\", \"subpart_heading\": \"Subpart H—Special Requirements for Specific Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "801.437",
+      "versions": [
+        {
+          "id": 10660,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.437",
+          "heading": "§ 801.437 User labeling for devices that contain natural rubber.",
+          "checksum": "sha256:64db179fcc10ed246c34d462a2939591f42ef379576f22b3792053611431f780",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Data in the Medical Device Reporting System and the scientific literature indicate that some individuals are at risk of severe anaphylactic reactions to natural latex proteins. This labeling regulation is intended to minimize the risk to individuals sensitive to natural latex proteins and protect the public health.",
+            "(b) This section applies to all devices composed of or containing, or having packaging or components that are composed of, or contain, natural rubber that contacts humans. The term “natural rubber” includes natural rubber latex, dry natural rubber, and synthetic latex or synthetic rubber that contains natural rubber in its formulation.",
+            "(1) The term “natural rubber latex” means rubber that is produced by the natural rubber latex process that involves the use of natural latex in a concentrated colloidal suspension. Products are formed from natural rubber latex by dipping, extruding, or coating.",
+            "(2) The term “dry natural rubber” means rubber that is produced by the dry natural rubber process that involves the use of coagulated natural latex in the form of dried or milled sheets. Products are formed from dry natural rubber by compression molding, extrusion, or by converting the sheets into a solution for dipping.",
+            "(3) The term “contacts humans” means that the natural rubber contained in a device is intended to contact or is likely to contact the user or patient. This includes contact when the device that contains natural rubber is connected to the patient by a liquid path or an enclosed gas path; or the device containing the natural rubber is fully or partially coated with a powder, and such powder may carry natural rubber proteins that may contaminate the environment of the user or patient.",
+            "(c) Devices containing natural rubber shall be labeled as set forth in paragraphs (d) through (h) of this section. Each required labeling statement shall be prominently and legibly displayed in conformance with section 502(c) of the Federal Food, Drug, and Cosmetic Act (the act) (21 U.S.C. 352(c)).",
+            "(d) Devices containing natural rubber latex that contacts humans, as described in paragraph (b) of this section, shall bear the following statement in bold print on the device labeling:",
+            "“Caution: This Product Contains Natural Rubber Latex Which May Cause Allergic Reactions.”",
+            "This statement shall appear on all device labels, and other labeling, and shall appear on the principal display panel of the device packaging, the outside package, container or wrapper, and the immediate device package, container, or wrapper.",
+            "(e) Devices containing dry natural rubber that contacts humans, as described in paragraph (b) of this section, that are not already subject to paragraph (d) of this section, shall bear the following statement in bold print on the device labeling:",
+            "“This Product Contains Dry Natural Rubber.”",
+            "This statement shall appear on all device labels, and other labeling, and shall appear on the principal display panel of the device packaging, the outside package, container or wrapper, and the immediate device package, container, or wrapper.",
+            "(f) Devices that have packaging containing natural rubber latex that contacts humans, as described in paragraph (b) of this section, shall bear the following statement in bold print on the device labeling:",
+            "“Caution: The Packaging of This Product Contains Natural Rubber Latex Which May Cause Allergic Reactions.”",
+            "This statement shall appear on the packaging that contains the natural rubber, and the outside package, container, or wrapper.",
+            "(g) Devices that have packaging containing dry natural rubber that contacts humans, as described in paragraph (b) of this section, shall bear the following statement in bold print on the device labeling:",
+            "“The Packaging of This Product Contains Dry Natural Rubber.”",
+            "This statement shall appear on the packaging that contains the natural rubber, and the outside package, container, or wrapper.",
+            "(h) Devices that contain natural rubber that contacts humans, as described in paragraph (b) of this section, shall not contain the term “hypoallergenic” on their labeling.",
+            "(i) Any affected person may request an exemption or variance from the requirements of this section by submitting a citizen petition in accordance with § 10.30 of this chapter.",
+            "(j) Any device subject to this section that is not labeled in accordance with paragraphs (d) through (h) of this section and that is initially introduced or initially delivered for introduction into interstate commerce after the effective date of this regulation is misbranded under sections 201(n) and 502(a), (c), and (f) of the act (21 U.S.C. 321(n) and 352(a), (c), and (f)).",
+            "Note to § 801.437: Paragraphs (f) and (g) are stayed until June 27, 1999, as those regulations relate to device packaging that uses “cold seal” adhesives.",
+            "[62 FR 51029, Sept. 30, 1997, as amended at 63 FR 46175, Aug. 31, 1998]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:801.437",
+      "versions": [
+        {
+          "id": 10661,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 801.437 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8e4b8f7e8b9cd0779be6fe4167c262069107452d6fc0902285869c4b7ce5bca0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[62 FR 51029, Sept. 30, 1997, as amended at 63 FR 46175, Aug. 31, 1998]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"H\", \"subpart_heading\": \"Subpart H—Special Requirements for Specific Devices\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

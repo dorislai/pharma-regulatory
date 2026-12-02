@@ -1,0 +1,1445 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "58",
+  "records": [
+    {
+      "clause_id": "_part:58",
+      "versions": [
+        {
+          "id": 1854,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR Part 58",
+          "heading": "PART 58—GOOD LABORATORY PRACTICE FOR NONCLINICAL LABORATORY STUDIES",
+          "checksum": "sha256:40e167dd6509fe49028151fe3f7faa24d5613258562e09ef6322708c16d3a543",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 342, 346, 346a, 348, 351, 352, 353, 355, 360, 360b-360f, 360h-360j, 371, 379e, 381; 42 U.S.C. 216, 262, 263b-263n.\", \"heading\": \"PART 58—GOOD LABORATORY PRACTICE FOR NONCLINICAL LABORATORY STUDIES\", \"sections\": [\"58.1\", \"58.3\", \"58.10\", \"58.15\", \"58.29\", \"58.31\", \"58.33\", \"58.35\", \"58.41\", \"58.43\", \"58.45\", \"58.47\", \"58.49\", \"58.51\", \"58.61\", \"58.63\", \"58.81\", \"58.83\", \"58.90\", \"58.105\", \"58.107\", \"58.113\", \"58.120\", \"58.130\", \"58.185\", \"58.190\", \"58.195\", \"58.200\", \"58.202\", \"58.204\", \"58.206\", \"58.210\", \"58.213\", \"58.215\", \"58.217\", \"58.219\"], \"source_note\": \"Source:43 FR 60013, Dec. 22, 1978, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.1",
+      "versions": [
+        {
+          "id": 1782,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.1",
+          "heading": "§ 58.1 Scope.",
+          "checksum": "sha256:54a7757bff00f91793731228cfeb365bafd7f0937e4e0e5d0ccdb62bce33ec86",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) This part prescribes good laboratory practices for conducting nonclinical laboratory studies that support or are intended to support applications for research or marketing permits for products regulated by the Food and Drug Administration, including food and color additives, animal food additives, human and animal drugs, medical devices for human use, biological products, and electronic products. Compliance with this part is intended to assure the quality and integrity of the safety data filed pursuant to sections 406, 408, 409, 502, 503, 505, 506, 510, 512-516, 518-520, 721, and 801 of the Federal Food, Drug, and Cosmetic Act and sections 351 and 354-360F of the Public Health Service Act.",
+            "(b) References in this part to regulatory sections of the Code of Federal Regulations are to chapter I of title 21, unless otherwise noted.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33779, Sept. 4, 1987; 64 FR 399, Jan. 5, 1999]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.1",
+      "versions": [
+        {
+          "id": 1783,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:45842a0531f5a85aa4d8ee1c58ff04ef5073c4338423b18d102e11736bf587ef",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33779, Sept. 4, 1987; 64 FR 399, Jan. 5, 1999]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.3",
+      "versions": [
+        {
+          "id": 1784,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.3",
+          "heading": "§ 58.3 Definitions.",
+          "checksum": "sha256:861df4d57a63f314f883d3c63f9041f799ca5facf76cc555bd7ad15823bd8229",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "As used in this part, the following terms shall have the meanings specified:",
+            "(a) Act means the Federal Food, Drug, and Cosmetic Act, as amended (secs. 201-902, 52 Stat. 1040 et seq., as amended (21 U.S.C. 321-392)).",
+            "(b) Test article means any food additive, color additive, drug, biological product, electronic product, medical device for human use, or any other article subject to regulation under the act or under sections 351 and 354-360F of the Public Health Service Act.",
+            "(c) Control article means any food additive, color additive, drug, biological product, electronic product, medical device for human use, or any article other than a test article, feed, or water that is administered to the test system in the course of a nonclinical laboratory study for the purpose of establishing a basis for comparison with the test article.",
+            "(d) Nonclinical laboratory study means in vivo or in vitro experiments in which test articles are studied prospectively in test systems under laboratory conditions to determine their safety. The term does not include studies utilizing human subjects or clinical studies or field trials in animals. The term does not include basic exploratory studies carried out to determine whether a test article has any potential utility or to determine physical or chemical characteristics of a test article.",
+            "(e) Application for research or marketing permit includes:",
+            "(1) A color additive petition, described in part 71.",
+            "(2) A food additive petition, described in parts 171 and 571.",
+            "(3) Data and information regarding a substance submitted as part of the procedures for establishing that a substance is generally recognized as safe for use, which use results or may reasonably be expected to result, directly or indirectly, in its becoming a component or otherwise affecting the characteristics of any food, described in §§ 170.35 and 570.35.",
+            "(4) Data and information regarding a food additive submitted as part of the procedures regarding food additives permitted to be used on an interim basis pending additional study, described in § 180.1.",
+            "(5) An investigational new drug application, described in part 312 of this chapter.",
+            "(6) A new drug application, described in part 314.",
+            "(7) Data and information regarding an over-the-counter drug for human use, submitted as part of the procedures for classifying such drugs as generally recognized as safe and effective and not misbranded, described in part 330.",
+            "(8) Data and information about a substance submitted as part of the procedures for establishing a tolerance for unavoidable contaminants in food and food-packaging materials, described in parts 109 and 509.",
+            "(9) [Reserved]",
+            "(10) A Notice of Claimed Investigational Exemption for a New Animal Drug, described in part 511.",
+            "(11) A new animal drug application, described in part 514.",
+            "(12) [Reserved]",
+            "(13) An application for a biologics license, described in part 601 of this chapter.",
+            "(14) An application for an investigational device exemption, described in part 812.",
+            "(15) An Application for Premarket Approval of a Medical Device, described in section 515 of the act.",
+            "(16) A Product Development Protocol for a Medical Device, described in section 515 of the act.",
+            "(17) Data and information regarding a medical device submitted as part of the procedures for classifying such devices, described in part 860.",
+            "(18) Data and information regarding a medical device submitted as part of the procedures for establishing, amending, or repealing a performance standard for such devices, described in part 861.",
+            "(19) Data and information regarding an electronic product submitted as part of the procedures for obtaining an exemption from notification of a radiation safety defect or failure of compliance with a radiation safety performance standard, described in subpart D of part 1003.",
+            "(20) Data and information regarding an electronic product submitted as part of the procedures for establishing, amending, or repealing a standard for such product, described in section 358 of the Public Health Service Act.",
+            "(21) Data and information regarding an electronic product submitted as part of the procedures for obtaining a variance from any electronic product performance standard as described in § 1010.4.",
+            "(22) Data and information regarding an electronic product submitted as part of the procedures for granting, amending, or extending an exemption from any electronic product performance standard, as described in § 1010.5.",
+            "(23) A premarket notification for a food contact substance, described in part 170, subpart D, of this chapter.",
+            "(f) Sponsor means:",
+            "(1) A person who initiates and supports, by provision of financial or other resources, a nonclinical laboratory study;",
+            "(2) A person who submits a nonclinical study to the Food and Drug Administration in support of an application for a research or marketing permit; or",
+            "(3) A testing facility, if it both initiates and actually conducts the study.",
+            "(g) Testing facility means a person who actually conducts a nonclinical laboratory study, i.e., actually uses the test article in a test system. Testing facility includes any establishment required to register under section 510 of the act that conducts nonclinical laboratory studies and any consulting laboratory described in section 704 of the act that conducts such studies. Testing facility encompasses only those operational units that are being or have been used to conduct nonclinical laboratory studies.",
+            "(h) Person includes an individual, partnership, corporation, association, scientific or academic establishment, government agency, or organizational unit thereof, and any other legal entity.",
+            "(i) Test system means any animal, plant, microorganism, or subparts thereof to which the test or control article is administered or added for study. Test system also includes appropriate groups or components of the system not treated with the test or control articles.",
+            "(j) Specimen means any material derived from a test system for examination or analysis.",
+            "(k) Raw data means any laboratory worksheets, records, memoranda, notes, or exact copies thereof, that are the result of original observations and activities of a nonclinical laboratory study and are necessary for the reconstruction and evaluation of the report of that study. In the event that exact transcripts of raw data have been prepared (e.g., tapes which have been transcribed verbatim, dated, and verified accurate by signature), the exact copy or exact transcript may be substituted for the original source as raw data. Raw data may include photographs, microfilm or microfiche copies, computer printouts, magnetic media, including dictated observations, and recorded data from automated instruments.",
+            "(l) Quality assurance unit means any person or organizational element, except the study director, designated by testing facility management to perform the duties relating to quality assurance of nonclinical laboratory studies.",
+            "(m) Study director means the individual responsible for the overall conduct of a nonclinical laboratory study.",
+            "(n) Batch means a specific quantity or lot of a test or control article that has been characterized according to § 58.105(a).",
+            "(o) Study initiation date means the date the protocol is signed by the study director.",
+            "(p) Study completion date means the date the final report is signed by the study director.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33779, Sept. 4, 1987; 54 FR 9039, Mar. 3, 1989; 64 FR 56448, Oct. 20, 1999; 67 FR 35729, May 21, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.3",
+      "versions": [
+        {
+          "id": 1785,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:9ef32c44430c839175c20622e54d66efc7cb1554ac91d5369ae98f5b889a262a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33779, Sept. 4, 1987; 54 FR 9039, Mar. 3, 1989; 64 FR 56448, Oct. 20, 1999; 67 FR 35729, May 21, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.10",
+      "versions": [
+        {
+          "id": 1786,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.10",
+          "heading": "§ 58.10 Applicability to studies performed under grants and contracts.",
+          "checksum": "sha256:74dd8cd7d2ce9219af6feee2f38d2632877f4eb8815837eb3d801cb9ae3e8f8f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "When a sponsor conducting a nonclinical laboratory study intended to be submitted to or reviewed by the Food and Drug Administration utilizes the services of a consulting laboratory, contractor, or grantee to perform an analysis or other service, it shall notify the consulting laboratory, contractor, or grantee that the service is part of a nonclinical laboratory study that must be conducted in compliance with the provisions of this part."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.10",
+      "versions": [
+        {
+          "id": 1787,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.10 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.15",
+      "versions": [
+        {
+          "id": 1788,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.15",
+          "heading": "§ 58.15 Inspection of a testing facility.",
+          "checksum": "sha256:5ce55bed91b7c69a5a33a54274bd25233983393f7dcddfd9ecff21b1c9ec352b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A testing facility shall permit an authorized employee of the Food and Drug Administration, at reasonable times and in a reasonable manner, to inspect the facility and to inspect (and in the case of records also to copy) all records and specimens required to be maintained regarding studies within the scope of this part. The records inspection and copying requirements shall not apply to quality assurance unit records of findings and problems, or to actions recommended and taken.",
+            "(b) The Food and Drug Administration will not consider a nonclinical laboratory study in support of an application for a research or marketing permit if the testing facility refuses to permit inspection. The determination that a nonclinical laboratory study will not be considered in support of an application for a research or marketing permit does not, however, relieve the applicant for such a permit of any obligation under any applicable statute or regulation to submit the results of the study to the Food and Drug Administration."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.15",
+      "versions": [
+        {
+          "id": 1789,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.15 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.29",
+      "versions": [
+        {
+          "id": 1790,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.29",
+          "heading": "§ 58.29 Personnel.",
+          "checksum": "sha256:24f13a13aec864e4aa518ea1291ad7f5aac7bf2d61e0fab1fcc2cf6c4a65ef75",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Each individual engaged in the conduct of or responsible for the supervision of a nonclinical laboratory study shall have education, training, and experience, or combination thereof, to enable that individual to perform the assigned functions.",
+            "(b) Each testing facility shall maintain a current summary of training and experience and job description for each individual engaged in or supervising the conduct of a nonclinical laboratory study.",
+            "(c) There shall be a sufficient number of personnel for the timely and proper conduct of the study according to the protocol.",
+            "(d) Personnel shall take necessary personal sanitation and health precautions designed to avoid contamination of test and control articles and test systems.",
+            "(e) Personnel engaged in a nonclinical laboratory study shall wear clothing appropriate for the duties they perform. Such clothing shall be changed as often as necessary to prevent microbiological, radiological, or chemical contamination of test systems and test and control articles.",
+            "(f) Any individual found at any time to have an illness that may adversely affect the quality and integrity of the nonclinical laboratory study shall be excluded from direct contact with test systems, test and control articles and any other operation or function that may adversely affect the study until the condition is corrected. All personnel shall be instructed to report to their immediate supervisors any health or medical conditions that may reasonably be considered to have an adverse effect on a nonclinical laboratory study."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.29",
+      "versions": [
+        {
+          "id": 1791,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.29 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a24b79fea9878d8b2ef16273b13e09916298f02f90a30d784d7c4c378b60d9fa",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Organization and Personnel\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.31",
+      "versions": [
+        {
+          "id": 1792,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.31",
+          "heading": "§ 58.31 Testing facility management.",
+          "checksum": "sha256:cec61d13c599b936900419ec3d5ee47a77c74cc18730e4a57fdde99ae3f4a6e3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "For each nonclinical laboratory study, testing facility management shall:",
+            "(a) Designate a study director as described in § 58.33, before the study is initiated.",
+            "(b) Replace the study director promptly if it becomes necessary to do so during the conduct of a study.",
+            "(c) Assure that there is a quality assurance unit as described in § 58.35.",
+            "(d) Assure that test and control articles or mixtures have been appropriately tested for identity, strength, purity, stability, and uniformity, as applicable.",
+            "(e) Assure that personnel, resources, facilities, equipment, materials, and methodologies are available as scheduled.",
+            "(f) Assure that personnel clearly understand the functions they are to perform.",
+            "(g) Assure that any deviations from these regulations reported by the quality assurance unit are communicated to the study director and corrective actions are taken and documented.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33780, Sept. 4, 1987]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.31",
+      "versions": [
+        {
+          "id": 1793,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.31 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:b42546dc21a97dbf96d2c7c6a4cc3bbae7292a3f9508a1beadb79444b5c84c73",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33780, Sept. 4, 1987]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Organization and Personnel\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.33",
+      "versions": [
+        {
+          "id": 1794,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.33",
+          "heading": "§ 58.33 Study director.",
+          "checksum": "sha256:1c605ba0747ae5be7aca86ac997b15460d6ec7f72779bb88293e2fbbab0bd029",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "For each nonclinical laboratory study, a scientist or other professional of appropriate education, training, and experience, or combination thereof, shall be identified as the study director. The study director has overall responsibility for the technical conduct of the study, as well as for the interpretation, analysis, documentation and reporting of results, and represents the single point of study control. The study director shall assure that:",
+            "(a) The protocol, including any change, is approved as provided by § 58.120 and is followed.",
+            "(b) All experimental data, including observations of unanticipated responses of the test system are accurately recorded and verified.",
+            "(c) Unforeseen circumstances that may affect the quality and integrity of the nonclinical laboratory study are noted when they occur, and corrective action is taken and documented.",
+            "(d) Test systems are as specified in the protocol.",
+            "(e) All applicable good laboratory practice regulations are followed.",
+            "(f) All raw data, documentation, protocols, specimens, and final reports are transferred to the archives during or at the close of the study.",
+            "[43 FR 60013, Dec. 22, 1978; 44 FR 17657, Mar. 23, 1979]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.33",
+      "versions": [
+        {
+          "id": 1795,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.33 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7021be563f7ef682c2c508919fd1b63bf8efb29b4ccaa381297738438f8a96a8",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978; 44 FR 17657, Mar. 23, 1979]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Organization and Personnel\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.35",
+      "versions": [
+        {
+          "id": 1796,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.35",
+          "heading": "§ 58.35 Quality assurance unit.",
+          "checksum": "sha256:d69767bc490ade111c4114f90b4abc7a0ec9b5bf67259e230fdbea377eb71bdc",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A testing facility shall have a quality assurance unit which shall be responsible for monitoring each study to assure management that the facilities, equipment, personnel, methods, practices, records, and controls are in conformance with the regulations in this part. For any given study, the quality assurance unit shall be entirely separate from and independent of the personnel engaged in the direction and conduct of that study.",
+            "(b) The quality assurance unit shall:",
+            "(1) Maintain a copy of a master schedule sheet of all nonclinical laboratory studies conducted at the testing facility indexed by test article and containing the test system, nature of study, date study was initiated, current status of each study, identity of the sponsor, and name of the study director.",
+            "(2) Maintain copies of all protocols pertaining to all nonclinical laboratory studies for which the unit is responsible.",
+            "(3) Inspect each nonclinical laboratory study at intervals adequate to assure the integrity of the study and maintain written and properly signed records of each periodic inspection showing the date of the inspection, the study inspected, the phase or segment of the study inspected, the person performing the inspection, findings and problems, action recommended and taken to resolve existing problems, and any scheduled date for reinspection. Any problems found during the course of an inspection which are likely to affect study integrity shall be brought to the attention of the study director and management immediately.",
+            "(4) Periodically submit to management and the study director written status reports on each study, noting any problems and the corrective actions taken.",
+            "(5) Determine that no deviations from approved protocols or standard operating procedures were made without proper authorization and documentation.",
+            "(6) Review the final study report to assure that such report accurately describes the methods and standard operating procedures, and that the reported results accurately reflect the raw data of the nonclinical laboratory study.",
+            "(7) Prepare and sign a statement to be included with the final study report which shall specify the dates inspections were made and findings reported to management and to the study director.",
+            "(c) The responsibilities and procedures applicable to the quality assurance unit, the records maintained by the quality assurance unit, and the method of indexing such records shall be in writing and shall be maintained. These items including inspection dates, the study inspected, the phase or segment of the study inspected, and the name of the individual performing the inspection shall be made available for inspection to authorized employees of the Food and Drug Administration.",
+            "(d) A designated representative of the Food and Drug Administration shall have access to the written procedures established for the inspection and may request testing facility management to certify that inspections are being implemented, performed, documented, and followed-up in accordance with this paragraph.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33780, Sept. 4, 1987; 67 FR 9585, Mar. 4, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.35",
+      "versions": [
+        {
+          "id": 1797,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.35 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:46e4ea3a95ccd95fff4fdf1f09122a5fa9cbacaad1e5805a3c992ba4aa60f975",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33780, Sept. 4, 1987; 67 FR 9585, Mar. 4, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Organization and Personnel\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.41",
+      "versions": [
+        {
+          "id": 1798,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.41",
+          "heading": "§ 58.41 General.",
+          "checksum": "sha256:be84719edb5c61815d3a46b59791356387e7295bf62bce253a24edbda2f7a975",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Each testing facility shall be of suitable size and construction to facilitate the proper conduct of nonclinical laboratory studies. It shall be designed so that there is a degree of separation that will prevent any function or activity from having an adverse effect on the study.",
+            "[52 FR 33780, Sept. 4, 1987]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.41",
+      "versions": [
+        {
+          "id": 1799,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.41 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:27434e1850005d23fc1c329841f0fc3fc661388f426cf946751fbb31eaa2097f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[52 FR 33780, Sept. 4, 1987]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Facilities\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.43",
+      "versions": [
+        {
+          "id": 1800,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.43",
+          "heading": "§ 58.43 Animal care facilities.",
+          "checksum": "sha256:158ba3a6d6a52e7f766071e4d8ad23de053e34065b7207ce334fde6ea1d7b28c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A testing facility shall have a sufficient number of animal rooms or areas, as needed, to assure proper: (1) Separation of species or test systems, (2) isolation of individual projects, (3) quarantine of animals, and (4) routine or specialized housing of animals.",
+            "(b) A testing facility shall have a number of animal rooms or areas separate from those described in paragraph (a) of this section to ensure isolation of studies being done with test systems or test and control articles known to be biohazardous, including volatile substances, aerosols, radioactive materials, and infectious agents.",
+            "(c) Separate areas shall be provided, as appropriate, for the diagnosis, treatment, and control of laboratory animal diseases. These areas shall provide effective isolation for the housing of animals either known or suspected of being diseased, or of being carriers of disease, from other animals.",
+            "(d) When animals are housed, facilities shall exist for the collection and disposal of all animal waste and refuse or for safe sanitary storage of waste before removal from the testing facility. Disposal facilities shall be so provided and operated as to minimize vermin infestation, odors, disease hazards, and environmental contamination.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33780, Sept. 4, 1987]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.43",
+      "versions": [
+        {
+          "id": 1801,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.43 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4d8eeda6b13113c85fed9a1434ad68b4bfabc5c4eecb9c87be1c4f67173416a3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33780, Sept. 4, 1987]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Facilities\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.45",
+      "versions": [
+        {
+          "id": 1802,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.45",
+          "heading": "§ 58.45 Animal supply facilities.",
+          "checksum": "sha256:2cddd57174cfa9993060c0ec40652943c3236f56146df8af8c84c9322233efef",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "There shall be storage areas, as needed, for feed, bedding, supplies, and equipment. Storage areas for feed and bedding shall be separated from areas housing the test systems and shall be protected against infestation or contamination. Perishable supplies shall be preserved by appropriate means.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33780, Sept. 4, 1987]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.45",
+      "versions": [
+        {
+          "id": 1803,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.45 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4d8eeda6b13113c85fed9a1434ad68b4bfabc5c4eecb9c87be1c4f67173416a3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33780, Sept. 4, 1987]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Facilities\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.47",
+      "versions": [
+        {
+          "id": 1804,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.47",
+          "heading": "§ 58.47 Facilities for handling test and control articles.",
+          "checksum": "sha256:2ec6e015afdb1ee7fd16aa9e868b9ee5f295fe2ba309e671740b33402f8a00b0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) As necessary to prevent contamination or mixups, there shall be separate areas for:",
+            "(1) Receipt and storage of the test and control articles.",
+            "(2) Mixing of the test and control articles with a carrier, e.g., feed.",
+            "(3) Storage of the test and control article mixtures.",
+            "(b) Storage areas for the test and/or control article and test and control mixtures shall be separate from areas housing the test systems and shall be adequate to preserve the identity, strength, purity, and stability of the articles and mixtures."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.47",
+      "versions": [
+        {
+          "id": 1805,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.47 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4859ac71addaf08f09a51dc66359d268c4f3db6b6fbf473ea2c58082004a47ce",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Facilities\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.49",
+      "versions": [
+        {
+          "id": 1806,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.49",
+          "heading": "§ 58.49 Laboratory operation areas.",
+          "checksum": "sha256:8d59cc198aab3dc73059dfb671a3ad04e3b3ed722652fea334e04e4899c14376",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Separate laboratory space shall be provided, as needed, for the performance of the routine and specialized procedures required by nonclinical laboratory studies.",
+            "[52 FR 33780, Sept. 4, 1987]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.49",
+      "versions": [
+        {
+          "id": 1807,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.49 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:27434e1850005d23fc1c329841f0fc3fc661388f426cf946751fbb31eaa2097f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[52 FR 33780, Sept. 4, 1987]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Facilities\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.51",
+      "versions": [
+        {
+          "id": 1808,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.51",
+          "heading": "§ 58.51 Specimen and data storage facilities.",
+          "checksum": "sha256:0851803fae8b7b682a8c883e21bf7949025225113a158085fca4b3d92b91c536",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Space shall be provided for archives, limited to access by authorized personnel only, for the storage and retrieval of all raw data and specimens from completed studies."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.51",
+      "versions": [
+        {
+          "id": 1809,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.51 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4859ac71addaf08f09a51dc66359d268c4f3db6b6fbf473ea2c58082004a47ce",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Facilities\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.61",
+      "versions": [
+        {
+          "id": 1810,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.61",
+          "heading": "§ 58.61 Equipment design.",
+          "checksum": "sha256:4dd47e42a76b3189a1c4ef1f4c27b3012744e4a4c8eadaea614d598c5649d988",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Equipment used in the generation, measurement, or assessment of data and equipment used for facility environmental control shall be of appropriate design and adequate capacity to function according to the protocol and shall be suitably located for operation, inspection, cleaning, and maintenance.",
+            "[52 FR 33780, Sept. 4, 1987]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.61",
+      "versions": [
+        {
+          "id": 1811,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.61 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:906216a5bc3635a0b0cf8938f664e1ea1ae4a06240a6f5f64777709d07815ef5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[52 FR 33780, Sept. 4, 1987]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Equipment\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.63",
+      "versions": [
+        {
+          "id": 1812,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.63",
+          "heading": "§ 58.63 Maintenance and calibration of equipment.",
+          "checksum": "sha256:7ca0394ec3f8411abd39911b972135e7ecf9b35ef6aacedddbb223122e914522",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Equipment shall be adequately inspected, cleaned, and maintained. Equipment used for the generation, measurement, or assessment of data shall be adequately tested, calibrated and/or standardized.",
+            "(b) The written standard operating procedures required under § 58.81(b)(11) shall set forth in sufficient detail the methods, materials, and schedules to be used in the routine inspection, cleaning, maintenance, testing, calibration, and/or standardization of equipment, and shall specify, when appropriate, remedial action to be taken in the event of failure or malfunction of equipment. The written standard operating procedures shall designate the person responsible for the performance of each operation.",
+            "(c) Written records shall be maintained of all inspection, maintenance, testing, calibrating and/or standardizing operations. These records, containing the date of the operation, shall describe whether the maintenance operations were routine and followed the written standard operating procedures. Written records shall be kept of nonroutine repairs performed on equipment as a result of failure and malfunction. Such records shall document the nature of the defect, how and when the defect was discovered, and any remedial action taken in response to the defect.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33780, Sept. 4, 1987; 67 FR 9585, Mar. 4, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.63",
+      "versions": [
+        {
+          "id": 1813,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.63 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:d68791c0733a5a7c0d8cadc8ad3d01f5a990cf8579823f364f2a95c5018aacbc",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33780, Sept. 4, 1987; 67 FR 9585, Mar. 4, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Equipment\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.81",
+      "versions": [
+        {
+          "id": 1814,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.81",
+          "heading": "§ 58.81 Standard operating procedures.",
+          "checksum": "sha256:e0f5b3784b60cd1ccbae13070ed0877007bb87547a9ed7bea1aa343681bc9baa",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A testing facility shall have standard operating procedures in writing setting forth nonclinical laboratory study methods that management is satisfied are adequate to insure the quality and integrity of the data generated in the course of a study. All deviations in a study from standard operating procedures shall be authorized by the study director and shall be documented in the raw data. Significant changes in established standard operating procedures shall be properly authorized in writing by management.",
+            "(b) Standard operating procedures shall be established for, but not limited to, the following:",
+            "(1) Animal room preparation.",
+            "(2) Animal care.",
+            "(3) Receipt, identification, storage, handling, mixing, and method of sampling of the test and control articles.",
+            "(4) Test system observations.",
+            "(5) Laboratory tests.",
+            "(6) Handling of animals found moribund or dead during study.",
+            "(7) Necropsy of animals or postmortem examination of animals.",
+            "(8) Collection and identification of specimens.",
+            "(9) Histopathology.",
+            "(10) Data handling, storage, and retrieval.",
+            "(11) Maintenance and calibration of equipment.",
+            "(12) Transfer, proper placement, and identification of animals.",
+            "(c) Each laboratory area shall have immediately available laboratory manuals and standard operating procedures relative to the laboratory procedures being performed. Published literature may be used as a supplement to standard operating procedures.",
+            "(d) A historical file of standard operating procedures, and all revisions thereof, including the dates of such revisions, shall be maintained.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33780, Sept. 4, 1987]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.81",
+      "versions": [
+        {
+          "id": 1815,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.81 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:2734a4640f474147c4d06900d61afa7d48bd8d49ead7268c595d4fc3dda7f245",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33780, Sept. 4, 1987]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Testing Facilities Operation\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.83",
+      "versions": [
+        {
+          "id": 1816,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.83",
+          "heading": "§ 58.83 Reagents and solutions.",
+          "checksum": "sha256:317c1078ed286a84f41603597da23d902aa61a41415c0c3d19f1b3980f8797c8",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "All reagents and solutions in the laboratory areas shall be labeled to indicate identity, titer or concentration, storage requirements, and expiration date. Deteriorated or outdated reagents and solutions shall not be used."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.83",
+      "versions": [
+        {
+          "id": 1817,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.83 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:281ed7477fcc2bf810189c4e22e33e40f221be7f06c682e1c89720117806f8e0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Testing Facilities Operation\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.90",
+      "versions": [
+        {
+          "id": 1818,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.90",
+          "heading": "§ 58.90 Animal care.",
+          "checksum": "sha256:3b02c3cf384b462d2d25fc29054ee259038a966a75f5c9e6c263db4d408b86e5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) There shall be standard operating procedures for the housing, feeding, handling, and care of animals.",
+            "(b) All newly received animals from outside sources shall be isolated and their health status shall be evaluated in accordance with acceptable veterinary medical practice.",
+            "(c) At the initiation of a nonclinical laboratory study, animals shall be free of any disease or condition that might interfere with the purpose or conduct of the study. If, during the course of the study, the animals contract such a disease or condition, the diseased animals shall be isolated, if necessary. These animals may be treated for disease or signs of disease provided that such treatment does not interfere with the study. The diagnosis, authorizations of treatment, description of treatment, and each date of treatment shall be documented and shall be retained.",
+            "(d) Warm-blooded animals, excluding suckling rodents, used in laboratory procedures that require manipulations and observations over an extended period of time or in studies that require the animals to be removed from and returned to their home cages for any reason (e.g., cage cleaning, treatment, etc.), shall receive appropriate identification. All information needed to specifically identify each animal within an animal-housing unit shall appear on the outside of that unit.",
+            "(e) Animals of different species shall be housed in separate rooms when necessary. Animals of the same species, but used in different studies, should not ordinarily be housed in the same room when inadvertent exposure to control or test articles or animal mixup could affect the outcome of either study. If such mixed housing is necessary, adequate differentiation by space and identification shall be made.",
+            "(f) Animal cages, racks and accessory equipment shall be cleaned and sanitized at appropriate intervals.",
+            "(g) Feed and water used for the animals shall be analyzed periodically to ensure that contaminants known to be capable of interfering with the study and reasonably expected to be present in such feed or water are not present at levels above those specified in the protocol. Documentation of such analyses shall be maintained as raw data.",
+            "(h) Bedding used in animal cages or pens shall not interfere with the purpose or conduct of the study and shall be changed as often as necessary to keep the animals dry and clean.",
+            "(i) If any pest control materials are used, the use shall be documented. Cleaning and pest control materials that interfere with the study shall not be used.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33780, Sept. 4, 1987; 54 FR 15924, Apr. 20, 1989; 56 FR 32088, July 15, 1991; 67 FR 9585, Mar. 4, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.90",
+      "versions": [
+        {
+          "id": 1819,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.90 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e4ca02163deb7b58e69a44dd1909ec5f8fca36a7eec25c3f4ea82a918a5d8069",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33780, Sept. 4, 1987; 54 FR 15924, Apr. 20, 1989; 56 FR 32088, July 15, 1991; 67 FR 9585, Mar. 4, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Testing Facilities Operation\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.105",
+      "versions": [
+        {
+          "id": 1820,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.105",
+          "heading": "§ 58.105 Test and control article characterization.",
+          "checksum": "sha256:2958cc0a2f1c23c5379c9ac8b6f4283b9de524ab8b485f5992f29631ef820a1a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The identity, strength, purity, and composition or other characteristics which will appropriately define the test or control article shall be determined for each batch and shall be documented. Methods of synthesis, fabrication, or derivation of the test and control articles shall be documented by the sponsor or the testing facility. In those cases where marketed products are used as control articles, such products will be characterized by their labeling.",
+            "(b) The stability of each test or control article shall be determined by the testing facility or by the sponsor either: (1) Before study initiation, or (2) concomitantly according to written standard operating procedures, which provide for periodic analysis of each batch.",
+            "(c) Each storage container for a test or control article shall be labeled by name, chemical abstract number or code number, batch number, expiration date, if any, and, where appropriate, storage conditions necessary to maintain the identity, strength, purity, and composition of the test or control article. Storage containers shall be assigned to a particular test article for the duration of the study.",
+            "(d) For studies of more than 4 weeks' duration, reserve samples from each batch of test and control articles shall be retained for the period of time provided by § 58.195.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33781, Sept. 4, 1987; 67 FR 9585, Mar. 4, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.105",
+      "versions": [
+        {
+          "id": 1821,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.105 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:c425f8c8699edec4a5a9fe97dd1f2615c9564a548c01f8495580aae23b4c2f78",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33781, Sept. 4, 1987; 67 FR 9585, Mar. 4, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Test and Control Articles\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.107",
+      "versions": [
+        {
+          "id": 1822,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.107",
+          "heading": "§ 58.107 Test and control article handling.",
+          "checksum": "sha256:5568e4c166b73ab0e8d68400addbec359cc97c4fb3a9f43ea930ef97573b1907",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Procedures shall be established for a system for the handling of the test and control articles to ensure that:",
+            "(a) There is proper storage.",
+            "(b) Distribution is made in a manner designed to preclude the possibility of contamination, deterioration, or damage.",
+            "(c) Proper identification is maintained throughout the distribution process.",
+            "(d) The receipt and distribution of each batch is documented. Such documentation shall include the date and quantity of each batch distributed or returned."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.107",
+      "versions": [
+        {
+          "id": 1823,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.107 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:06f66151ff997ef276ed9f0d7b575988f8799504048ce90bc1b8e811fe22e1e2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Test and Control Articles\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.113",
+      "versions": [
+        {
+          "id": 1824,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.113",
+          "heading": "§ 58.113 Mixtures of articles with carriers.",
+          "checksum": "sha256:120f7bc0cfc98307439bd5ea5286e7a1309e44cc9153fd8ff43de0259b50a69e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) For each test or control article that is mixed with a carrier, tests by appropriate analytical methods shall be conducted:",
+            "(1) To determine the uniformity of the mixture and to determine, periodically, the concentration of the test or control article in the mixture.",
+            "(2) To determine the stability of the test and control articles in the mixture as required by the conditions of the study either:",
+            "(i) Before study initiation, or",
+            "(ii) Concomitantly according to written standard operating procedures which provide for periodic analysis of the test and control articles in the mixture.",
+            "(b) [Reserved]",
+            "(c) Where any of the components of the test or control article carrier mixture has an expiration date, that date shall be clearly shown on the container. If more than one component has an expiration date, the earliest date shall be shown.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 45 FR 24865, Apr. 11, 1980; 52 FR 33781, Sept. 4, 1987]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.113",
+      "versions": [
+        {
+          "id": 1825,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.113 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:1cefbe6eb57c4e4f753614b8c559b137e7697d4d77315c14b4dea9fc2ca438bd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 45 FR 24865, Apr. 11, 1980; 52 FR 33781, Sept. 4, 1987]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Test and Control Articles\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.120",
+      "versions": [
+        {
+          "id": 1826,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.120",
+          "heading": "§ 58.120 Protocol.",
+          "checksum": "sha256:354cc5d441823eb3129f1128f960f45573ca5bf3eab5bb507de26deed0562f5c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Each study shall have an approved written protocol that clearly indicates the objectives and all methods for the conduct of the study. The protocol shall contain, as applicable, the following information:",
+            "(1) A descriptive title and statement of the purpose of the study.",
+            "(2) Identification of the test and control articles by name, chemical abstract number, or code number.",
+            "(3) The name of the sponsor and the name and address of the testing facility at which the study is being conducted.",
+            "(4) The number, body weight range, sex, source of supply, species, strain, substrain, and age of the test system.",
+            "(5) The procedure for identification of the test system.",
+            "(6) A description of the experimental design, including the methods for the control of bias.",
+            "(7) A description and/or identification of the diet used in the study as well as solvents, emulsifiers, and/or other materials used to solubilize or suspend the test or control articles before mixing with the carrier. The description shall include specifications for acceptable levels of contaminants that are reasonably expected to be present in the dietary materials and are known to be capable of interfering with the purpose or conduct of the study if present at levels greater than established by the specifications.",
+            "(8) Each dosage level, expressed in milligrams per kilogram of body weight or other appropriate units, of the test or control article to be administered and the method and frequency of administration.",
+            "(9) The type and frequency of tests, analyses, and measurements to be made.",
+            "(10) The records to be maintained.",
+            "(11) The date of approval of the protocol by the sponsor and the dated signature of the study director.",
+            "(12) A statement of the proposed statistical methods to be used.",
+            "(b) All changes in or revisions of an approved protocol and the reasons therefore shall be documented, signed by the study director, dated, and maintained with the protocol.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33781, Sept. 4, 1987; 67 FR 9585, Mar. 4, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.120",
+      "versions": [
+        {
+          "id": 1827,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.120 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f710d3ca3e6f85d8fbc943b5112eaae3fc7ea77067081a1b8529d56d21429129",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33781, Sept. 4, 1987; 67 FR 9585, Mar. 4, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Protocol for and Conduct of a Nonclinical Laboratory Study\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.130",
+      "versions": [
+        {
+          "id": 1828,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.130",
+          "heading": "§ 58.130 Conduct of a nonclinical laboratory study.",
+          "checksum": "sha256:bfc0d87bc0558720359484121230d046c4bf7ddd6722d7358110a65d37e61d38",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The nonclinical laboratory study shall be conducted in accordance with the protocol.",
+            "(b) The test systems shall be monitored in conformity with the protocol.",
+            "(c) Specimens shall be identified by test system, study, nature, and date of collection. This information shall be located on the specimen container or shall accompany the specimen in a manner that precludes error in the recording and storage of data.",
+            "(d) Records of gross findings for a specimen from postmortem observations should be available to a pathologist when examining that specimen histopathologically.",
+            "(e) All data generated during the conduct of a nonclinical laboratory study, except those that are generated by automated data collection systems, shall be recorded directly, promptly, and legibly in ink. All data entries shall be dated on the date of entry and signed or initialed by the person entering the data. Any change in entries shall be made so as not to obscure the original entry, shall indicate the reason for such change, and shall be dated and signed or identified at the time of the change. In automated data collection systems, the individual responsible for direct data input shall be identified at the time of data input. Any change in automated data entries shall be made so as not to obscure the original entry, shall indicate the reason for change, shall be dated, and the responsible individual shall be identified.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33781, Sept. 4, 1987; 67 FR 9585, Mar. 4, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.130",
+      "versions": [
+        {
+          "id": 1829,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.130 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f710d3ca3e6f85d8fbc943b5112eaae3fc7ea77067081a1b8529d56d21429129",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33781, Sept. 4, 1987; 67 FR 9585, Mar. 4, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Protocol for and Conduct of a Nonclinical Laboratory Study\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.185",
+      "versions": [
+        {
+          "id": 1830,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.185",
+          "heading": "§ 58.185 Reporting of nonclinical laboratory study results.",
+          "checksum": "sha256:084416d850932482046b142870908bf318a8b0876137146feb995191977a53a6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A final report shall be prepared for each nonclinical laboratory study and shall include, but not necessarily be limited to, the following:",
+            "(1) Name and address of the facility performing the study and the dates on which the study was initiated and completed.",
+            "(2) Objectives and procedures stated in the approved protocol, including any changes in the original protocol.",
+            "(3) Statistical methods employed for analyzing the data.",
+            "(4) The test and control articles identified by name, chemical abstracts number or code number, strength, purity, and composition or other appropriate characteristics.",
+            "(5) Stability of the test and control articles under the conditions of administration.",
+            "(6) A description of the methods used.",
+            "(7) A description of the test system used. Where applicable, the final report shall include the number of animals used, sex, body weight range, source of supply, species, strain and substrain, age, and procedure used for identification.",
+            "(8) A description of the dosage, dosage regimen, route of administration, and duration.",
+            "(9) A description of all circumstances that may have affected the quality or integrity of the data.",
+            "(10) The name of the study director, the names of other scientists or professionals, and the names of all supervisory personnel, involved in the study.",
+            "(11) A description of the transformations, calculations, or operations performed on the data, a summary and analysis of the data, and a statement of the conclusions drawn from the analysis.",
+            "(12) The signed and dated reports of each of the individual scientists or other professionals involved in the study.",
+            "(13) The locations where all specimens, raw data, and the final report are to be stored.",
+            "(14) The statement prepared and signed by the quality assurance unit as described in § 58.35(b)(7).",
+            "(b) The final report shall be signed and dated by the study director.",
+            "(c) Corrections or additions to a final report shall be in the form of an amendment by the study director. The amendment shall clearly identify that part of the final report that is being added to or corrected and the reasons for the correction or addition, and shall be signed and dated by the person responsible.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33781, Sept. 4, 1987]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.185",
+      "versions": [
+        {
+          "id": 1831,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.185 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4712371df3097c4e14fbbd12582dcb522897894422b378c6630b8a2db0e8784b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33781, Sept. 4, 1987]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"J\", \"subpart_heading\": \"Subpart J—Records and Reports\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.190",
+      "versions": [
+        {
+          "id": 1832,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.190",
+          "heading": "§ 58.190 Storage and retrieval of records and data.",
+          "checksum": "sha256:5cb868f9e56306155cfcc6c28a86b08802a80aa8d8f6dcfa38761fa0205e2373",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) All raw data, documentation, protocols, final reports, and specimens (except those specimens obtained from mutagenicity tests and wet specimens of blood, urine, feces, and biological fluids) generated as a result of a nonclinical laboratory study shall be retained.",
+            "(b) There shall be archives for orderly storage and expedient retrieval of all raw data, documentation, protocols, specimens, and interim and final reports. Conditions of storage shall minimize deterioration of the documents or specimens in accordance with the requirements for the time period of their retention and the nature of the documents or specimens. A testing facility may contract with commercial archives to provide a repository for all material to be retained. Raw data and specimens may be retained elsewhere provided that the archives have specific reference to those other locations.",
+            "(c) An individual shall be identified as responsible for the archives.",
+            "(d) Only authorized personnel shall enter the archives.",
+            "(e) Material retained or referred to in the archives shall be indexed to permit expedient retrieval.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33781, Sept. 4, 1987; 67 FR 9585, Mar. 4, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.190",
+      "versions": [
+        {
+          "id": 1833,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.190 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e7e9cff19241c2ca1e97665f943c3d45ab2069cd0b1dd2d472b18421c47fb27d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33781, Sept. 4, 1987; 67 FR 9585, Mar. 4, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"J\", \"subpart_heading\": \"Subpart J—Records and Reports\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.195",
+      "versions": [
+        {
+          "id": 1834,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.195",
+          "heading": "§ 58.195 Retention of records.",
+          "checksum": "sha256:0275e700d21376623d1ba2b301cf78d7b7e72efdbc8a7ffc86e7bdd41ea1fe2c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Record retention requirements set forth in this section do not supersede the record retention requirements of any other regulations in this chapter.",
+            "(b) Except as provided in paragraph (c) of this section, documentation records, raw data and specimens pertaining to a nonclinical laboratory study and required to be made by this part shall be retained in the archive(s) for whichever of the following periods is shortest:",
+            "(1) A period of at least 2 years following the date on which an application for a research or marketing permit, in support of which the results of the nonclinical laboratory study were submitted, is approved by the Food and Drug Administration. This requirement does not apply to studies supporting investigational new drug applications (IND's) or applications for investigational device exemptions (IDE's), records of which shall be governed by the provisions of paragraph (b)(2) of this section.",
+            "(2) A period of at least 5 years following the date on which the results of the nonclinical laboratory study are submitted to the Food and Drug Administration in support of an application for a research or marketing permit.",
+            "(3) In other situations (e.g., where the nonclinical laboratory study does not result in the submission of the study in support of an application for a research or marketing permit), a period of at least 2 years following the date on which the study is completed, terminated, or discontinued.",
+            "(c) Wet specimens (except those specimens obtained from mutagenicity tests and wet specimens of blood, urine, feces, and biological fluids), samples of test or control articles, and specially prepared material, which are relatively fragile and differ markedly in stability and quality during storage, shall be retained only as long as the quality of the preparation affords evaluation. In no case shall retention be required for longer periods than those set forth in paragraphs (a) and (b) of this section.",
+            "(d) The master schedule sheet, copies of protocols, and records of quality assurance inspections, as required by § 58.35(c) shall be maintained by the quality assurance unit as an easily accessible system of records for the period of time specified in paragraphs (a) and (b) of this section.",
+            "(e) Summaries of training and experience and job descriptions required to be maintained by § 58.29(b) may be retained along with all other testing facility employment records for the length of time specified in paragraphs (a) and (b) of this section.",
+            "(f) Records and reports of the maintenance and calibration and inspection of equipment, as required by § 58.63(b) and (c), shall be retained for the length of time specified in paragraph (b) of this section.",
+            "(g) Records required by this part may be retained either as original records or as true copies such as photocopies, microfilm, microfiche, or other accurate reproductions of the original records.",
+            "(h) If a facility conducting nonclinical testing goes out of business, all raw data, documentation, and other material specified in this section shall be transferred to the archives of the sponsor of the study. The Food and Drug Administration shall be notified in writing of such a transfer.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33781, Sept. 4, 1987; 54 FR 9039, Mar. 3, 1989]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.195",
+      "versions": [
+        {
+          "id": 1835,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.195 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:bb09ca57db11451a7fe32c4961770af1be89d36eee1976ba6b56e5025476f78c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 52 FR 33781, Sept. 4, 1987; 54 FR 9039, Mar. 3, 1989]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"J\", \"subpart_heading\": \"Subpart J—Records and Reports\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.200",
+      "versions": [
+        {
+          "id": 1836,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.200",
+          "heading": "§ 58.200 Purpose.",
+          "checksum": "sha256:6b2f1c6e1f7493c32ccc56a72df1c36e143dd87005b91bf4bf8c8bee2d8c7743",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The purposes of disqualification are:",
+            "(1) To permit the exclusion from consideration of completed studies that were conducted by a testing facility which has failed to comply with the requirements of the good laboratory practice regulations until it can be adequately demonstrated that such noncompliance did not occur during, or did not affect the validity or acceptability of data generated by, a particular study; and",
+            "(2) To exclude from consideration all studies completed after the date of disqualification until the facility can satisfy the Commissioner that it will conduct studies in compliance with such regulations.",
+            "(b) The determination that a nonclinical laboratory study may not be considered in support of an application for a research or marketing permit does not, however, relieve the applicant for such a permit of any obligation under any other applicable regulation to submit the results of the study to the Food and Drug Administration."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.200",
+      "versions": [
+        {
+          "id": 1837,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.200 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8054d161d3d9035e434d6f9432b7419ceec5f42a5f68806b8f7520937b5d66d1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"K\", \"subpart_heading\": \"Subpart K—Disqualification of Testing Facilities\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.202",
+      "versions": [
+        {
+          "id": 1838,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.202",
+          "heading": "§ 58.202 Grounds for disqualification.",
+          "checksum": "sha256:00a1e1921c0f68a029580c50964600c9e1fbd1a5d89750e0389b3be7ff686f2d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The Commissioner may disqualify a testing facility upon finding all of the following:",
+            "(a) The testing facility failed to comply with one or more of the regulations set forth in this part (or any other regulations regarding such facilities in this chapter);",
+            "(b) The noncompliance adversely affected the validity of the nonclinical laboratory studies; and",
+            "(c) Other lesser regulatory actions (e.g., warnings or rejection of individual studies) have not been or will probably not be adequate to achieve compliance with the good laboratory practice regulations."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.202",
+      "versions": [
+        {
+          "id": 1839,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.202 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8054d161d3d9035e434d6f9432b7419ceec5f42a5f68806b8f7520937b5d66d1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"K\", \"subpart_heading\": \"Subpart K—Disqualification of Testing Facilities\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.204",
+      "versions": [
+        {
+          "id": 1840,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.204",
+          "heading": "§ 58.204 Notice of and opportunity for hearing on proposed disqualification.",
+          "checksum": "sha256:f5ca6d85846869a85cf213f28db4326861dc1548cf1a695c72e53b10473413b2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Whenever the Commissioner has information indicating that grounds exist under § 58.202 which in his opinion justify disqualification of a testing facility, he may issue to the testing facility a written notice proposing that the facility be disqualified.",
+            "(b) A hearing on the disqualification shall be conducted in accordance with the requirements for a regulatory hearing set forth in part 16 of this chapter."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.204",
+      "versions": [
+        {
+          "id": 1841,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.204 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8054d161d3d9035e434d6f9432b7419ceec5f42a5f68806b8f7520937b5d66d1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"K\", \"subpart_heading\": \"Subpart K—Disqualification of Testing Facilities\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.206",
+      "versions": [
+        {
+          "id": 1842,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.206",
+          "heading": "§ 58.206 Final order on disqualification.",
+          "checksum": "sha256:34d1b12c8ba82e403044a1b0aeeb4a96a8fb71048c2b5be168c92be0e24ce5ce",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) If the Commissioner, after the regulatory hearing, or after the time for requesting a hearing expires without a request being made, upon an evaluation of the administrative record of the disqualification proceeding, makes the findings required in § 58.202, he shall issue a final order disqualifying the facility. Such order shall include a statement of the basis for that determination. Upon issuing a final order, the Commissioner shall notify (with a copy of the order) the testing facility of the action.",
+            "(b) If the Commissioner, after a regulatory hearing or after the time for requesting a hearing expires without a request being made, upon an evaluation of the administrative record of the disqualification proceeding, does not make the findings required in § 58.202, he shall issue a final order terminating the disqualification proceeding. Such order shall include a statement of the basis for that determination. Upon issuing a final order the Commissioner shall notify the testing facility and provide a copy of the order."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.206",
+      "versions": [
+        {
+          "id": 1843,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.206 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8054d161d3d9035e434d6f9432b7419ceec5f42a5f68806b8f7520937b5d66d1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"K\", \"subpart_heading\": \"Subpart K—Disqualification of Testing Facilities\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.210",
+      "versions": [
+        {
+          "id": 1844,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.210",
+          "heading": "§ 58.210 Actions upon disqualification.",
+          "checksum": "sha256:dd62dc6d2472918c593907209c7d9cfcb09d6d3f8f45f50408d59500f2249481",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Once a testing facility has been disqualified, each application for a research or marketing permit, whether approved or not, containing or relying upon any nonclinical laboratory study conducted by the disqualified testing facility may be examined to determine whether such study was or would be essential to a decision. If it is determined that a study was or would be essential, the Food and Drug Administration shall also determine whether the study is acceptable, notwithstanding the disqualification of the facility. Any study done by a testing facility before or after disqualification may be presumed to be unacceptable, and the person relying on the study may be required to establish that the study was not affected by the circumstances that led to the disqualification, e.g., by submitting validating information. If the study is then determined to be unacceptable, such data will be eliminated from consideration in support of the application; and such elimination may serve as new information justifying the termination or withdrawal of approval of the application.",
+            "(b) No nonclinical laboratory study begun by a testing facility after the date of the facility's disqualification shall be considered in support of any application for a research or marketing permit, unless the facility has been reinstated under § 58.219. The determination that a study may not be considered in support of an application for a research or marketing permit does not, however, relieve the applicant for such a permit of any obligation under any other applicable regulation to submit the results of the study to the Food and Drug Administration.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 59 FR 13200, Mar. 21, 1994]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.210",
+      "versions": [
+        {
+          "id": 1845,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.210 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:79c614154db1abbaea783613eb4bf56a905bed0c6f925e85fc4e93c2c8c9749c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 59 FR 13200, Mar. 21, 1994]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"K\", \"subpart_heading\": \"Subpart K—Disqualification of Testing Facilities\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.213",
+      "versions": [
+        {
+          "id": 1846,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.213",
+          "heading": "§ 58.213 Public disclosure of information regarding disqualification.",
+          "checksum": "sha256:f3dcd2dcd8db5858b5b2acee737cf479b19999ad029ad8569ab830e5c145585c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Upon issuance of a final order disqualifying a testing facility under § 58.206(a), the Commissioner may notify all or any interested persons. Such notice may be given at the discretion of the Commissioner whenever he believes that such disclosure would further the public interest or would promote compliance with the good laboratory practice regulations set forth in this part. Such notice, if given, shall include a copy of the final order issued under § 58.206(a) and shall state that the disqualification constitutes a determination by the Food and Drug Administration that nonclinical laboratory studies performed by the facility will not be considered by the Food and Drug Administration in support of any application for a research or marketing permit. If such notice is sent to another Federal Government agency, the Food and Drug Administration will recommend that the agency also consider whether or not it should accept nonclinical laboratory studies performed by the testing facility. If such notice is sent to any other person, it shall state that it is given because of the relationship between the testing facility and the person being notified and that the Food and Drug Administration is not advising or recommending that any action be taken by the person notified.",
+            "(b) A determination that a testing facility has been disqualified and the administrative record regarding such determination are disclosable to the public under part 20 of this chapter."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.213",
+      "versions": [
+        {
+          "id": 1847,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.213 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8054d161d3d9035e434d6f9432b7419ceec5f42a5f68806b8f7520937b5d66d1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"K\", \"subpart_heading\": \"Subpart K—Disqualification of Testing Facilities\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.215",
+      "versions": [
+        {
+          "id": 1848,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.215",
+          "heading": "§ 58.215 Alternative or additional actions to disqualification.",
+          "checksum": "sha256:a3eaacd72e471ffe363f40bafb1ae1a8cb4d9aeab09899a0f6bf8a08b5cb6ccd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Disqualification of a testing facility under this subpart is independent of, and neither in lieu of nor a precondition to, other proceedings or actions authorized by the act. The Food and Drug Administration may, at any time, institute against a testing facility and/or against the sponsor of a nonclinical laboratory study that has been submitted to the Food and Drug Administration any appropriate judicial proceedings (civil or criminal) and any other appropriate regulatory action, in addition to or in lieu of, and prior to, simultaneously with, or subsequent to, disqualification. The Food and Drug Administration may also refer the matter to another Federal, State, or local government law enforcement or regulatory agency for such action as that agency deems appropriate.",
+            "(b) The Food and Drug Administration may refuse to consider any particular nonclinical laboratory study in support of an application for a research or marketing permit, if it finds that the study was not conducted in accordance with the good laboratory practice regulations set forth in this part, without disqualifying the testing facility that conducted the study or undertaking other regulatory action."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.215",
+      "versions": [
+        {
+          "id": 1849,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.215 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8054d161d3d9035e434d6f9432b7419ceec5f42a5f68806b8f7520937b5d66d1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"K\", \"subpart_heading\": \"Subpart K—Disqualification of Testing Facilities\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.217",
+      "versions": [
+        {
+          "id": 1850,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.217",
+          "heading": "§ 58.217 Suspension or termination of a testing facility by a sponsor.",
+          "checksum": "sha256:bf7a3199d44e740c17f36b7ceeb82c951e77904729c62d022578bb31d1e9a01e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Termination of a testing facility by a sponsor is independent of, and neither in lieu of nor a precondition to, proceedings or actions authorized by this subpart. If a sponsor terminates or suspends a testing facility from further participation in a nonclinical laboratory study that is being conducted as part of any application for a research or marketing permit that has been submitted to any Center of the Food and Drug Administration (whether approved or not), it shall notify that Center in writing within 15 working days of the action; the notice shall include a statement of the reasons for such action. Suspension or termination of a testing facility by a sponsor does not relieve it of any obligation under any other applicable regulation to submit the results of the study to the Food and Drug Administration.",
+            "[43 FR 60013, Dec. 22, 1978, as amended at 50 FR 8995, Mar. 6, 1985]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.217",
+      "versions": [
+        {
+          "id": 1851,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.217 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:bf16b27deb41e6e6a25debf62658f8689d96f6cca311c1b8c938bcd1d6c5690c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 60013, Dec. 22, 1978, as amended at 50 FR 8995, Mar. 6, 1985]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"K\", \"subpart_heading\": \"Subpart K—Disqualification of Testing Facilities\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "58.219",
+      "versions": [
+        {
+          "id": 1852,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.219",
+          "heading": "§ 58.219 Reinstatement of a disqualified testing facility.",
+          "checksum": "sha256:5d0f506740d34c29e42cb441d8d0cb2939df26f63c64d34e13e9eaa60776d0d6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A testing facility that has been disqualified may be reinstated as an acceptable source of nonclinical laboratory studies to be submitted to the Food and Drug Administration if the Commissioner determines, upon an evaluation of the submission of the testing facility, that the facility can adequately assure that it will conduct future nonclinical laboratory studies in compliance with the good laboratory practice regulations set forth in this part and, if any studies are currently being conducted, that the quality and integrity of such studies have not been seriously compromised. A disqualified testing facility that wishes to be so reinstated shall present in writing to the Commissioner reasons why it believes it should be reinstated and a detailed description of the corrective actions it has taken or intends to take to assure that the acts or omissions which led to its disqualification will not recur. The Commissioner may condition reinstatement upon the testing facility being found in compliance with the good laboratory practice regulations upon an inspection. If a testing facility is reinstated, the Commissioner shall so notify the testing facility and all organizations and persons who were notified, under § 58.213 of the disqualification of the testing facility. A determination that a testing facility has been reinstated is disclosable to the public under part 20 of this chapter."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:58.219",
+      "versions": [
+        {
+          "id": 1853,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 58.219 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8054d161d3d9035e434d6f9432b7419ceec5f42a5f68806b8f7520937b5d66d1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"K\", \"subpart_heading\": \"Subpart K—Disqualification of Testing Facilities\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

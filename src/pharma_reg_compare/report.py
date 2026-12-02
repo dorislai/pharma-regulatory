@@ -189,7 +189,10 @@ def render_markdown(report: dict[str, Any]) -> str:
     if changed:
         lines += ["", "和內建預設不同的設定：", "", "| 項目 | 內建預設 | 這次用的 |", "|---|---|---|"]
         lines += [f"| {_cell(c['item'])} | {_cell(c['default'])} | {_cell(c['value'])} |" for c in changed]
-    lines += ["", "條文檔的指紋（對照專案 `data/` 資料夾在那個時間點的內容）：", ""]
+    total = snapshot.get("file_count")
+    lines += ["", "這次比對讀取並核對過的條文檔與它們的指紋"
+              + (f"（整份快照共 {total} 個條文檔，完整的清單在快照的 `index.json`）" if total else "")
+              + "，對照專案 `data/` 資料夾在那個時間點的內容：", ""]
     lines += [f"- `{name}`：`{digest}`" for name, digest in snapshot["files"].items()]
     lines += ["", f"引述的核對方式：{report['quote_comparison']}", ""]
 

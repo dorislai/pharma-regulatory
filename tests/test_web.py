@@ -482,8 +482,13 @@ def test_every_adjustable_setting_is_listed_with_a_plain_explanation(tmp_path: P
     agencies = {agency["code"]: agency for agency in data["agencies"]}
     fda = agencies["FDA"]["sources"][0]
     assert fda["source_id"] == "us-21cfr" and fda["whole_law_allowed"] is False
-    assert [(o["scope"], o["clauses"]) for o in fda["options"]] == [("11", 10), ("210", 3), ("211", 60)]
-    assert fda["options"][2]["label"].startswith("Part 211：CURRENT GOOD MANUFACTURING PRACTICE")
+    options = {o["scope"]: o for o in fda["options"]}
+    assert len(options) >= 250 and (options["11"]["clauses"], options["210"]["clauses"], options["211"]["clauses"]) == (10, 3, 60)
+    assert options["211"]["label"].startswith("Part 211：CURRENT GOOD MANUFACTURING PRACTICE")
+    # 兩百多個 Part 照 Title 21 的分章分組（設定頁面用它收合）；順序照 Part 編號
+    assert options["211"]["group"] == "SUBCHAPTER C—DRUGS: GENERAL" and options["1308"]["group"].startswith("CHAPTER II—DRUG ENFORCEMENT")
+    assert list(options)[:3] == ["1", "2", "3"] and list(options).index("211") > list(options).index("11")
+    assert data["scope"] == {"sizes": {"FDA": 60, "TFDA": 15}, "max_clauses": None, "large_scope_reminder": 300}
     gmp = next(s for s in agencies["TFDA"]["sources"] if s["source_id"] == "tw-drug-gmp-regulations")
     assert gmp["whole_law_allowed"] is True and sum(o["clauses"] for o in gmp["options"]) == 146
     assert {"第 一 編 總則", "第 二 編 藥品優良製造規範 > 第 一 章 西藥"} <= {o["scope"] for o in gmp["options"]}

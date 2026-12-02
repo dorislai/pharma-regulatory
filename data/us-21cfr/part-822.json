@@ -1,0 +1,1413 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "822",
+  "records": [
+    {
+      "clause_id": "_part:822",
+      "versions": [
+        {
+          "id": 11089,
+          "version_date": "2023-03-21",
+          "citation": "21 CFR Part 822",
+          "heading": "PART 822—POSTMARKET SURVEILLANCE",
+          "checksum": "sha256:06aa88a04aafa564f2e587ac8eaabbf125ad549929762127c9dcb20070c1981d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 331, 352, 360i, 360l, 371, 374.\", \"heading\": \"PART 822—POSTMARKET SURVEILLANCE\", \"sections\": [\"822.1\", \"822.2\", \"822.3\", \"822.4\", \"822.5\", \"822.6\", \"822.7\", \"822.8\", \"822.9\", \"822.10\", \"822.11\", \"822.12\", \"822.13\", \"822.14\", \"822.15\", \"822.16\", \"822.17\", \"822.18\", \"822.19\", \"822.20\", \"822.21\", \"822.22\", \"822.23\", \"822.24\", \"822.25\", \"822.26\", \"822.27\", \"822.28\", \"822.29\", \"822.30\", \"822.31\", \"822.32\", \"822.33\", \"822.34\", \"822.35\", \"822.36\", \"822.37\", \"822.38\"], \"source_note\": \"Source:67 FR 38887, June 6, 2002, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.1",
+      "versions": [
+        {
+          "id": 11013,
+          "version_date": "2023-03-21",
+          "citation": "21 CFR 822.1",
+          "heading": "§ 822.1 What does this part cover?",
+          "checksum": "sha256:6bcfeac2400f292fa1fbc6773bae7e64f83dff638a98dace152c3428737cdb28",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "This part implements section 522 of the Federal Food, Drug, and Cosmetic Act by providing procedures and requirements for postmarket surveillance of class II and class III devices that meet any of the following criteria:",
+            "(a) Failure of the device would be reasonably likely to have serious adverse health consequences;",
+            "(b) The device is intended to be implanted in the human body for more than 1 year;",
+            "(c) The device is intended to be used outside a user facility to support or sustain life. If you fail to comply with requirements that we order under section 522 of the Federal Food, Drug, and Cosmetic Act and this part, your device is considered misbranded under section 502(t)(3) of the Federal Food, Drug, and Cosmetic Act and you are in violation of section 301(q)(1)(C) of the Federal Food, Drug, and Cosmetic Act; or",
+            "(d) The device is expected to have significant use in pediatric populations.",
+            "[67 FR 38887, June 6, 2002, as amended at 88 FR 16880, Mar. 21, 2023]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.1",
+      "versions": [
+        {
+          "id": 11014,
+          "version_date": "2023-03-21",
+          "citation": "21 CFR 822.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:cee57e0d6ff472a4bc24f59dafe39cfda6435f9313c16091c7c8243cc043e4b0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[67 FR 38887, June 6, 2002, as amended at 88 FR 16880, Mar. 21, 2023]\", \"is_record_baseline\": false, \"issued_on\": \"2023-03-21\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.2",
+      "versions": [
+        {
+          "id": 11015,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.2",
+          "heading": "§ 822.2 What is the purpose of this part?",
+          "checksum": "sha256:0f427485ac4cff780bb44be908583953c94fb95031df3cedb0ca2c1a814fcb8d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The purpose of this part is to implement our postmarket surveillance authority to maximize the likelihood that postmarket surveillance plans will result in the collection of useful data. These data can reveal unforeseen adverse events, the actual rate of anticipated adverse events, or other information necessary to protect the public health."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.2",
+      "versions": [
+        {
+          "id": 11016,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.2 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.3",
+      "versions": [
+        {
+          "id": 11017,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.3",
+          "heading": "§ 822.3 How do you define the terms used in this part?",
+          "checksum": "sha256:6964920d7661b02bee910c4a485d9627293beb4e5ee3afd3dab297ad12f3fb54",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Some of the terms we use in this part are specific to postmarket surveillance and reflect the language used in the statute (law). Other terms are more general and reflect our interpretation of the law. This section of the part defines the following terms:",
+            "(a) Act means the Federal Food, Drug, and Cosmetic Act, 21 U.S.C. 301 et seq., as amended.",
+            "(b) Designated person means the individual who conducts or supervises the conduct of your postmarket surveillance. If your postmarket surveillance plan includes a team of investigators, as defined below, the designated person is the responsible leader of that team.",
+            "(c) Device failure means a device does not perform or function as intended, and includes any deviation from the device's performance specifications or intended use.",
+            "(d) General plan guidance means agency guidance that provides information about the requirement to conduct postmarket surveillance, the submission of a plan to us for approval, the content of the submission, and the conduct and reporting requirements of the surveillance.",
+            "(e) Human cell, tissue, or cellular or tissue-based product (HCT/P) regulated as a device means an HCT/P as defined in § 1271.3(d) of this chapter that does not meet the criteria in § 1271.10(a) and that is also regulated as a device.",
+            "(f) Investigator means an individual who collects data or information in support of a postmarket surveillance plan.",
+            "(g) Life-supporting or life-sustaining device used outside a device user facility means that a device is essential to, or yields information essential to, the restoration or continuation of a bodily function important to the continuation of human life and is used outside a hospital, nursing home, ambulatory surgical facility, or diagnostic or outpatient treatment facility. A physician's office is not a device user facility.",
+            "(h) Manufacturer means any person, including any importer, repacker, and/or relabeler, who manufactures, prepares, propagates, compounds, assembles, processes a device, or engages in any of the activities described in § 807.3(d) of this chapter.",
+            "(i) Postmarket surveillance means the active, systematic, scientifically valid collection, analysis, and interpretation of data or other information about a marketed device.",
+            "(j) Prospective surveillance means that the subjects are identified at the beginning of the surveillance and data or other information will be collected from that time forward (as opposed to retrospective surveillance).",
+            "(k) Serious adverse health consequences means any significant adverse experience related to a device, including device-related events that are life-threatening or that involve permanent or long-term injuries or illnesses.",
+            "(l) Specific guidance means guidance that provides information regarding postmarket surveillance for specific types or categories of devices or specific postmarket surveillance issues. This type of guidance may be used to supplement general guidance and may address such topics as the type of surveillance approach that is appropriate for the device and the postmarket surveillance question, sample size, or specific reporting requirements.",
+            "(m) Surveillance question means the issue or issues to be addressed by the postmarket surveillance.",
+            "(n) Unforeseen adverse event means any serious adverse health consequence that either is not addressed in the labeling of the device or occurs at a rate higher than anticipated.",
+            "(o) Unique device identifier (UDI) means an identifier that adequately identifies a device through its distribution and use by meeting the requirements of § 830.20 of this chapter. A UDI is composed of:",
+            "(1) A device identifier—a mandatory, fixed portion of a UDI that identifies the specific version or model of a device and the labeler of that device; and",
+            "(2) A production identifier—a conditional, variable portion of a UDI that identifies one or more of the following when included on the label of the device:",
+            "(i) The lot or batch within which a device was manufactured;",
+            "(ii) The serial number of a specific device;",
+            "(iii) The expiration date of a specific device;",
+            "(iv) The date a specific device was manufactured.",
+            "(v) For an HCT/P regulated as a device, the distinct identification code required by § 1271.290(c) of this chapter.",
+            "[67 FR 38887, June 6, 2002, as amended at 78 FR 58823, Sept. 24, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.3",
+      "versions": [
+        {
+          "id": 11018,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:507ecc7d70583c047be1851bea4e8416eac5d81e265f5d01255db351827da8f2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[67 FR 38887, June 6, 2002, as amended at 78 FR 58823, Sept. 24, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.4",
+      "versions": [
+        {
+          "id": 11019,
+          "version_date": "2023-03-21",
+          "citation": "21 CFR 822.4",
+          "heading": "§ 822.4 Does this part apply to me?",
+          "checksum": "sha256:f94b03588849dc8a2905693fbc3d8248e61336208586166fba2b1941f07e06e7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "If we have ordered you to conduct postmarket surveillance of a medical device under section 522 of the Federal Food, Drug, and Cosmetic Act, this part applies to you. We have the authority to order postmarket surveillance of any class II or class III medical device, including a device reviewed under the licensing provisions of section 351 of the Public Health Service Act, that meets any of the following criteria:",
+            "(a) Failure of the device would be reasonably likely to have serious adverse health consequences;",
+            "(b) The device is intended to be implanted in the human body for more than 1 year;",
+            "(c) The device is intended to be used to support or sustain life and to be used outside a user facility; or",
+            "(d) The device is expected to have significant use in pediatric populations.",
+            "[67 FR 38887, June 6, 2002, as amended at 88 FR 16880, Mar. 21, 2023]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.4",
+      "versions": [
+        {
+          "id": 11020,
+          "version_date": "2023-03-21",
+          "citation": "21 CFR 822.4 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:cee57e0d6ff472a4bc24f59dafe39cfda6435f9313c16091c7c8243cc043e4b0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[67 FR 38887, June 6, 2002, as amended at 88 FR 16880, Mar. 21, 2023]\", \"is_record_baseline\": false, \"issued_on\": \"2023-03-21\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.5",
+      "versions": [
+        {
+          "id": 11021,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.5",
+          "heading": "§ 822.5 How will I know if I must conduct postmarket surveillance?",
+          "checksum": "sha256:d6f6a8001fe65cc2d22b6bf713a2bd6d367c9ec79bd6994582a085a60337c660",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "We will send you a letter (the postmarket surveillance order) notifying you of the requirement to conduct postmarket surveillance. Before we send the order, or as part of the order, we may require that you submit information about your device that will allow us better to define the scope of a surveillance order. We will specify the device(s) subject to the surveillance order and the reason that we are requiring postmarket surveillance of the device under section 522 of the act. We will also provide you with any general or specific guidance that is available to help you develop your plan for conducting postmarket surveillance."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.5",
+      "versions": [
+        {
+          "id": 11022,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.5 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:ee1051665297da32bf76cdee60f32a9b89097526ba961004cfb2b8280af56aa5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Notification\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.6",
+      "versions": [
+        {
+          "id": 11023,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.6",
+          "heading": "§ 822.6 When will you notify me that I am required to conduct postmarket surveillance?",
+          "checksum": "sha256:f617672802956663a7cca3e6b0e88bc14bfa01831c88ef780e06608e80425f37",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "We will notify you as soon as we have determined that postmarket surveillance of your device is necessary, based on the identification of a surveillance question. This may occur during the review of a marketing application for your device, as your device goes to market, or after your device has been marketed for a period of time."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.6",
+      "versions": [
+        {
+          "id": 11024,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.6 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:ee1051665297da32bf76cdee60f32a9b89097526ba961004cfb2b8280af56aa5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Notification\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.7",
+      "versions": [
+        {
+          "id": 11025,
+          "version_date": "2023-03-21",
+          "citation": "21 CFR 822.7",
+          "heading": "§ 822.7 What should I do if I do not agree that postmarket surveillance is appropriate?",
+          "checksum": "sha256:ea6c1d9cca15c728ce20272c6a58fba991b00fed6434851921ba88c4118382b4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) If you do not agree with our decision to order postmarket surveillance for a particular device, you may request review of our decision by:",
+            "(1) Requesting a meeting with the Director of the Office that issued the order for postmarket surveillance;",
+            "(2) Seeking internal review of the order under § 10.75 of this chapter;",
+            "(3) Requesting an informal hearing under part 16 of this chapter; or",
+            "(4) Requesting review by the Medical Devices Dispute Resolution Panel of the Medical Devices Advisory Committee.",
+            "(b) You may obtain guidance documents that discuss these mechanisms from the Center for Devices and Radiological Health's (CDRH's) Web site (http://www.fda.gov/AboutFDA/CentersOffices/OfficeofMedicalProductsandTobacco/CDRH/CDRHOmbudsman/default.htm.).",
+            "[67 FR 38887, June 6, 2002, as amended at 72 FR 17399, Apr. 9, 2007; 78 FR 18233, Mar. 26, 2013; 85 FR 18843, Apr. 2, 2020; 88 FR 16880, Mar. 21, 2023]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.7",
+      "versions": [
+        {
+          "id": 11026,
+          "version_date": "2023-03-21",
+          "citation": "21 CFR 822.7 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:9ab4c65bdbe881f4f92be0746699bcf2d23411a1677f98f269b6e447ba17f0b1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[67 FR 38887, June 6, 2002, as amended at 72 FR 17399, Apr. 9, 2007; 78 FR 18233, Mar. 26, 2013; 85 FR 18843, Apr. 2, 2020; 88 FR 16880, Mar. 21, 2023]\", \"is_record_baseline\": false, \"issued_on\": \"2023-03-21\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Notification\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.8",
+      "versions": [
+        {
+          "id": 11027,
+          "version_date": "2022-03-29",
+          "citation": "21 CFR 822.8",
+          "heading": "§ 822.8 When, where, and how must I submit my postmarket surveillance plan?",
+          "checksum": "sha256:51efc69f6d016be76a8d0b3053d97953fb3c92fd350cee4aa05d0b544a4ddbca",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "You must submit your plan to conduct postmarket surveillance within 30 days of the date you receive the postmarket surveillance order. For devices regulated by the Center for Biologics Evaluation and Research, send your submission to the Food and Drug Administration, Center for Biologics Evaluation and Research, Document Control Center, 10903 New Hampshire Ave., Bldg. 71, Rm. G112, Silver Spring, MD 20993-0002. For devices regulated by the Center for Drug Evaluation and Research, send your submission to the Central Document Room, Center for Drug Evaluation and Research, Food and Drug Administration, 5901-B, Ammendale Rd., Beltsville, MD 20705-1266. For devices regulated by the Center for Devices and Radiological Health, send your submission to the Document Mail Center, 10903 New Hampshire Ave., Bldg. 66, Rm. G609, Silver Spring, MD 20993-0002. When we receive your original submission, we will send you an acknowledgment letter identifying the unique document number assigned to your submission. You must use this number in any correspondence related to this submission.",
+            "[87 FR 17950, Mar. 29, 2022]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.8",
+      "versions": [
+        {
+          "id": 11028,
+          "version_date": "2022-03-29",
+          "citation": "21 CFR 822.8 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:0a87476c9976b8cc162783f1903d0d9da91fd38b7651c231b2509fa95363a977",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[87 FR 17950, Mar. 29, 2022]\", \"is_record_baseline\": false, \"issued_on\": \"2022-03-29\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Postmarket Surveillance Plan\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.9",
+      "versions": [
+        {
+          "id": 11029,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.9",
+          "heading": "§ 822.9 What must I include in my submission?",
+          "checksum": "sha256:f103d7581625321016e6f874d8749c13b19ac548935403788af6216ce22f9527",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Your submission must include the following:",
+            "(a) Organizational/administrative information:",
+            "(1) Your name and address;",
+            "(2) Generic and trade names of your device;",
+            "(3) Name and address of the contact person for the submission;",
+            "(4) Premarket application/submission number and device identifiers for your device;",
+            "(5) Table of contents identifying the page numbers for each section of the submission;",
+            "(6) Description of the device (this may be incorporated by reference to the appropriate premarket application/submission);",
+            "(7) Product codes and a list of all relevant model numbers; and",
+            "(8) Indications for use and claims for the device;",
+            "(b) Postmarket surveillance plan;",
+            "(c) Designated person information;",
+            "(1) Name, address, and telephone number; and",
+            "(2) Experience and qualifications.",
+            "[67 FR 38887, June 6, 2002, as amended at 78 FR 58823, Sept. 24, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.9",
+      "versions": [
+        {
+          "id": 11030,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.9 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:1e82a140b27f99c05a740294eca6545b15cfc50603d40b81854cd4e19200a80d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[67 FR 38887, June 6, 2002, as amended at 78 FR 58823, Sept. 24, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2020-04-16\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Postmarket Surveillance Plan\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.10",
+      "versions": [
+        {
+          "id": 11031,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.10",
+          "heading": "§ 822.10 What must I include in my surveillance plan?",
+          "checksum": "sha256:3c4ee617532dfa572e07f61a23739a35ec1e866daf4bf7cf6c3d3b8990428b06",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Your surveillance plan must include a discussion of:",
+            "(a) The plan objective(s) addressing the surveillance question(s) identified in our order;",
+            "(b) The subject of the study, e.g., patients, the device, animals;",
+            "(c) The variables and endpoints that will be used to answer the surveillance question, e.g., clinical parameters or outcomes;",
+            "(d) The surveillance approach or methodology to be used;",
+            "(e) Sample size and units of observation;",
+            "(f) The investigator agreement, if applicable;",
+            "(g) Sources of data, e.g., hospital records;",
+            "(h) The data collection plan and forms;",
+            "(i) The consent document, if applicable;",
+            "(j) Institutional Review Board information, if applicable;",
+            "(k) The patient followup plan, if applicable;",
+            "(l) The procedures for monitoring conduct and progress of the surveillance;",
+            "(m) An estimate of the duration of surveillance;",
+            "(n) All data analyses and statistical tests planned;",
+            "(o) The content and timing of reports."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.10",
+      "versions": [
+        {
+          "id": 11032,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.10 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8436a26c0025b882d1f6ec17ec55ed3189f1956ac52a8ebf4b2fc7e2655e318e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Postmarket Surveillance Plan\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.11",
+      "versions": [
+        {
+          "id": 11033,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.11",
+          "heading": "§ 822.11 What should I consider when designing my plan to conduct postmarket surveillance?",
+          "checksum": "sha256:9a278d499dd90177f3866fa7d8220d8d30b32169d64759d63197c9deaaf4835d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "You must design your surveillance to address the postmarket surveillance question identified in the order you received. You should consider what, if any, patient protection measures should be incorporated into your plan. You should also consider the function, operating characteristics, and intended use of your device when designing a surveillance approach."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.11",
+      "versions": [
+        {
+          "id": 11034,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.11 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8436a26c0025b882d1f6ec17ec55ed3189f1956ac52a8ebf4b2fc7e2655e318e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Postmarket Surveillance Plan\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.12",
+      "versions": [
+        {
+          "id": 11035,
+          "version_date": "2022-03-29",
+          "citation": "21 CFR 822.12",
+          "heading": "§ 822.12 Do you have any information that will help me prepare my submission or design my postmarket surveillance plan?",
+          "checksum": "sha256:498a276e0413e7544a4ebb6dd5f4f29686e64343d82a57aff8f062a32522ea7b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Guidance documents that discuss our current thinking on preparing a postmarket surveillance submission and designing a postmarket surveillance plan are available on the Center for Devices and Radiological Health's website, the Food and Drug Administration main website, and from the Food and Drug Administration, Center for Devices and Radiological Health, Office of Policy, Guidance and Policy Development, Center for Devices and Radiological Health, Food and Drug Administration, 10903 New Hampshire Ave., Bldg. 66, Rm. 5431, Silver Spring, MD 20993-0002. They do not establish legally enforceable rights or responsibilities and do not legally bind you or FDA. You may choose to use an approach other than the one set forth in a guidance document, as long as your alternative approach complies with the relevant statutes (laws) and regulations. If you wish, we will meet with you to discuss whether an alternative approach you are considering will satisfy the requirements of the act and regulations.",
+            "[75 FR 20915, Apr. 22, 2010, as amended at 87 FR 17950, Mar. 29, 2022]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.12",
+      "versions": [
+        {
+          "id": 11036,
+          "version_date": "2022-03-29",
+          "citation": "21 CFR 822.12 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e8564807341a5c706329eccb8173de933303b7c023d3ca65acde20849d3f321b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[75 FR 20915, Apr. 22, 2010, as amended at 87 FR 17950, Mar. 29, 2022]\", \"is_record_baseline\": false, \"issued_on\": \"2022-03-29\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Postmarket Surveillance Plan\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.13",
+      "versions": [
+        {
+          "id": 11037,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.13",
+          "heading": "§ 822.13 [Reserved]",
+          "checksum": "sha256:e2cce09eb99c3dd51668297eebdf2ad687680f4c9ed374f0b6ff066ba9bcc2bc",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.13",
+      "versions": [
+        {
+          "id": 11038,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.13 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8436a26c0025b882d1f6ec17ec55ed3189f1956ac52a8ebf4b2fc7e2655e318e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Postmarket Surveillance Plan\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.14",
+      "versions": [
+        {
+          "id": 11039,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.14",
+          "heading": "§ 822.14 May I reference information previously submitted instead of submitting it again?",
+          "checksum": "sha256:93a6ebed087a7838b3646f7c550017bfa2da71905a66bfb1c0a111a7dca7d91f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Yes, you may reference information that you have submitted in premarket submissions as well as other postmarket surveillance submissions. You must specify the information to be incorporated and the document number and pages where the information is located."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.14",
+      "versions": [
+        {
+          "id": 11040,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.14 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8436a26c0025b882d1f6ec17ec55ed3189f1956ac52a8ebf4b2fc7e2655e318e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Postmarket Surveillance Plan\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.15",
+      "versions": [
+        {
+          "id": 11041,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.15",
+          "heading": "§ 822.15 How long must I conduct postmarket surveillance of my device?",
+          "checksum": "sha256:5a06d398a9f89c35014f90442b2446a464dcf31f8394c6826172ff3ec8b4d14f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The length of postmarket surveillance will depend on the postmarket surveillance question identified in our order. We may order prospective surveillance for a period up to 36 months; longer periods require your agreement. If we believe that a prospective period of greater than 36 months is necessary to address the surveillance question, and you do not agree, we will use the Medical Devices Dispute Resolution Panel to resolve the matter. You may obtain guidance regarding dispute resolution procedures from the Center for Devices and Radiological Health's (CDRH') Web site (http://www.fda.gov/AboutFDA/CentersOffices/OfficeofMedicalProductsandTobacco/CDRH/CDRHOmbudsman/default.htm.). The 36-month period refers to the surveillance period, not the length of time from the issuance of the order.",
+            "[72 FR 17400, Apr. 9, 2007, as amended at 78 FR 18233, Mar. 26, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.15",
+      "versions": [
+        {
+          "id": 11042,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.15 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a2c8828f102982f862ccbc9899864a302d1b0b32307e6ab02aeca65dcf3eeac1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[72 FR 17400, Apr. 9, 2007, as amended at 78 FR 18233, Mar. 26, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Postmarket Surveillance Plan\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.16",
+      "versions": [
+        {
+          "id": 11043,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.16",
+          "heading": "§ 822.16 What will you consider in the review of my submission?",
+          "checksum": "sha256:ba0825a6e11ccd3c4951c897d404168347b59faa3aa5e8a62b2e20bef80c9448",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "First, we will determine that the submission is administratively complete. Then, in accordance with the law, we must determine whether the designated person has appropriate qualifications and experience to conduct the surveillance and whether the surveillance plan will result in the collection of useful data that will answer the surveillance question."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.16",
+      "versions": [
+        {
+          "id": 11044,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.16 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:05b5b236af89db302f552133679394980e6ad4a3396afef3299a7284786003ae",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—FDA Review and Action\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.17",
+      "versions": [
+        {
+          "id": 11045,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.17",
+          "heading": "§ 822.17 How long will your review of my submission take?",
+          "checksum": "sha256:47448c5dc587ea1d49a0ef8714d83baa3cfa7db3dc22547299886fcbd0ea85ee",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "We will review your submission within 60 days of receipt."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.17",
+      "versions": [
+        {
+          "id": 11046,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.17 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:05b5b236af89db302f552133679394980e6ad4a3396afef3299a7284786003ae",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—FDA Review and Action\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.18",
+      "versions": [
+        {
+          "id": 11047,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.18",
+          "heading": "§ 822.18 How will I be notified of your decision?",
+          "checksum": "sha256:beeb7eefb6201b4b25f8da92357421ce8c31882b341ca63ba5924d5ffae95182",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "We will send you a letter notifying you of our decision and identifying any action you must take."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.18",
+      "versions": [
+        {
+          "id": 11048,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.18 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:05b5b236af89db302f552133679394980e6ad4a3396afef3299a7284786003ae",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—FDA Review and Action\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.19",
+      "versions": [
+        {
+          "id": 11049,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.19",
+          "heading": "§ 822.19 What kinds of decisions may you make?",
+          "checksum": "sha256:848ee4d9536ae9ea16b0497e37bf10ee727b04186cc639eac2e47df5f17fc135",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "If your plan: | Then we will send you: | And you must:",
+            "(a) Should result in the collection of useful data that will address the postmarket surveillance question | An approval order, identifying any specific requirements related to your postmarket surveillance | Conduct postmarket surveillance of your device in accordance with the approved plan",
+            "(b) Should result in the collection of useful data that will address the postmarket surveillance question after specific revisions are made or specific information is provided | An approvable letter identifying the specific revisions or information that must be submitted before your plan can be approved | Revise your postmarket surveillance submission to address the concerns in the approvable letter and submit it to us within the specified timeframe. We will determine the timeframe case-by-case, based on the types of revisions or information that you must submit",
+            "(c) Does not meet the requirements specified in this part | A letter disapproving your plan and identifying the reasons for disapproval | Revise your postmarket surveillance submission and submit it to us within the specified timeframe. We will determine the timeframe case-by-case, based on the types of revisions or information that you must submit",
+            "(d) Is not likely to result in the collection of useful data that will address the postmarket surveillance question | A letter disapproving your plan and identifying the reasons for disapproval | Revise your postmarket surveillance submission and submit it to us within the specified timeframe. We will determine the timeframe case-by-case, based on the types of revisions or information that you must submit"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.19",
+      "versions": [
+        {
+          "id": 11050,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.19 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:60b7df520acb6a798a4a3ddda3fbfe11e9f5b61caa2308758de848417e895ba8",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2026-10-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—FDA Review and Action\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.20",
+      "versions": [
+        {
+          "id": 11051,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.20",
+          "heading": "§ 822.20 What are the consequences if I fail to submit a postmarket surveillance plan, my plan is disapproved and I fail to submit a new plan, or I fail to conduct surveillance in accordance with my approved plan?",
+          "checksum": "sha256:1a26964d60fb151c77506491f1e7eea8df74b6513d166cf374fc57976166dae4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The failure to have an approved postmarket surveillance plan or failure to conduct postmarket surveillance in accordance with the approved plan constitutes failure to comply with section 522 of the act. Your failure would be a prohibited act under section 301(q)(1)(C) of the act, and your device would be misbranded under section 502(t)(3) of the act. We have the authority to initiate actions against products that are adulterated or misbranded, and against persons who commit prohibited acts. Adulterated or misbranded devices can be seized. Persons who commit prohibited acts can be enjoined from committing such acts, required to pay civil money penalties, or prosecuted."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.20",
+      "versions": [
+        {
+          "id": 11052,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.20 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:05b5b236af89db302f552133679394980e6ad4a3396afef3299a7284786003ae",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—FDA Review and Action\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.21",
+      "versions": [
+        {
+          "id": 11053,
+          "version_date": "2022-03-29",
+          "citation": "21 CFR 822.21",
+          "heading": "§ 822.21 What must I do if I want to make changes to my postmarket surveillance plan after you have approved it?",
+          "checksum": "sha256:48c64b7920418f269805a8a26543db3eb74cc969496cbde5e2c1df0d3b5dfd15",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "You must receive our approval in writing before making changes in your plan that will affect the nature or validity of the data collected in accordance with the plan. To obtain our approval, you must submit the request to make the proposed change and revised postmarket surveillance plan to the applicable address listed in § 822.8. You may reference information already submitted in accordance with § 822.14. In your cover letter, you must identify your submission as a supplement and cite the unique document number that we assigned in our acknowledgment letter for your original submission, specifically identify the changes to the plan, and identify the reasons and justification for making the changes. You must report changes in your plan that will not affect the nature or validity of the data collected in accordance with the plan in the next interim report required by your approval order.",
+            "[87 FR 17950, Mar. 29, 2022]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.21",
+      "versions": [
+        {
+          "id": 11054,
+          "version_date": "2022-03-29",
+          "citation": "21 CFR 822.21 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:cdceb878f90b69d773d17bc322ed989cc92a44bdd26ef4249e1fc95064db90e4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[87 FR 17950, Mar. 29, 2022]\", \"is_record_baseline\": false, \"issued_on\": \"2022-03-29\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—FDA Review and Action\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.22",
+      "versions": [
+        {
+          "id": 11055,
+          "version_date": "2020-04-02",
+          "citation": "21 CFR 822.22",
+          "heading": "§ 822.22 What recourse do I have if I do not agree with your decision?",
+          "checksum": "sha256:84e0fe173348e5183e7c425fb5cc373204319974f7f562b60e10d98237bfa8a7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) If you disagree with us about the content of your plan or if we disapprove your plan, or if you believe there is a less burdensome approach that will answer the surveillance question, you may request review of our decision by:",
+            "(1) Requesting a meeting with the individual who issued the order for postmarket surveillance;",
+            "(2) Seeking internal review of the order under § 10.75 of this chapter;",
+            "(3) Requesting an informal hearing under part 16 of this chapter; or",
+            "(4) Requesting review by the Medical Devices Dispute Resolution Panel of the Medical Devices Advisory Committee.",
+            "(b) You may obtain guidance documents that discuss these mechanisms from the Center for Devices and Radiological Health's (CDRH's) Web site.",
+            "[67 FR 38887, June 6, 2002, as amended at 72 FR 17400, Apr. 9, 2007; 85 FR 18443, Apr. 2, 2020]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.22",
+      "versions": [
+        {
+          "id": 11056,
+          "version_date": "2020-04-02",
+          "citation": "21 CFR 822.22 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:902fee76403ae0c73c968141c095c0f68bfe982eb99115f759929b1294f6dbb2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[67 FR 38887, June 6, 2002, as amended at 72 FR 17400, Apr. 9, 2007; 85 FR 18443, Apr. 2, 2020]\", \"is_record_baseline\": false, \"issued_on\": \"2020-04-02\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—FDA Review and Action\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.23",
+      "versions": [
+        {
+          "id": 11057,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.23",
+          "heading": "§ 822.23 Is the information in my submission considered confidential?",
+          "checksum": "sha256:bb6c0febbdb210d61290a2fd82becb6611274536408dac827dc2d205a6626a8a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "We consider the content of your submission confidential until we have approved your postmarket surveillance plan. After we have approved your plan, the contents of the original submission and any amendments, supplements, or reports may be disclosed in accordance with the Freedom of Information Act. We will continue to protect trade secret and confidential commercial information after your plan is approved. We will not disclose information identifying individual patients. You may wish to indicate in your submission which information you consider trade secret or confidential commercial."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.23",
+      "versions": [
+        {
+          "id": 11058,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.23 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:05b5b236af89db302f552133679394980e6ad4a3396afef3299a7284786003ae",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—FDA Review and Action\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.24",
+      "versions": [
+        {
+          "id": 11059,
+          "version_date": "2023-03-21",
+          "citation": "21 CFR 822.24",
+          "heading": "§ 822.24 What are my responsibilities once I am notified that I am required to conduct postmarket surveillance?",
+          "checksum": "sha256:42de75b45726f970102edb9d79906650305deb1b0029d2baec8c5bea135762d9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "You must submit your plan to conduct postmarket surveillance to us within 30 days from receipt of the order (letter) notifying you that you are required to conduct postmarket surveillance of a device. The manufacturer shall commence surveillance not later than 15 months after the day the order was issued.",
+            "[88 FR 16880, Mar. 21, 2023]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.24",
+      "versions": [
+        {
+          "id": 11060,
+          "version_date": "2023-03-21",
+          "citation": "21 CFR 822.24 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:6d9f01b0ce6c567457bc83187c9f6586188f969a62dfbcfd48589ff6565a7329",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[88 FR 16880, Mar. 21, 2023]\", \"is_record_baseline\": false, \"issued_on\": \"2023-03-21\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Responsibilities of Manufacturers\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.25",
+      "versions": [
+        {
+          "id": 11061,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.25",
+          "heading": "§ 822.25 What are my responsibilities after my postmarket surveillance plan has been approved?",
+          "checksum": "sha256:557172a9ad6f2e189aa00ef99601941461c206a6411674dc30ab53075ff6f704",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "After we have approved your plan, you must conduct the postmarket surveillance of your device in accordance with your approved plan. This means that you must ensure that:",
+            "(a) Postmarket surveillance is initiated in a timely manner;",
+            "(b) The surveillance is conducted with due diligence;",
+            "(c) The data identified in the plan is collected;",
+            "(d) Any reports required as part of your approved plan are submitted to us in a timely manner; and",
+            "(e) Any information that we request prior to your submission of a report or in response to our review of a report is provided in a timely manner."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.25",
+      "versions": [
+        {
+          "id": 11062,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.25 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a6b4067283303115917c556429faeeb452221f44ea4d2be33c840184fb54e306",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Responsibilities of Manufacturers\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.26",
+      "versions": [
+        {
+          "id": 11063,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.26",
+          "heading": "§ 822.26 If my company changes ownership, what must I do?",
+          "checksum": "sha256:2e67f87f34dbd50823865f18a96562c83d469483915398df2343902d5d048c98",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "You must notify us within 30 days of any change in ownership of your company. Your notification should identify any changes to the name or address of the company, the contact person, or the designated person (as defined in § 822.3(b)). Your obligation to conduct postmarket surveillance will generally transfer to the new owner, unless you and the new owner have both agreed that you will continue to conduct the surveillance. If you will continue to conduct the postmarket surveillance, you still must notify us of the change in ownership."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.26",
+      "versions": [
+        {
+          "id": 11064,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.26 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a6b4067283303115917c556429faeeb452221f44ea4d2be33c840184fb54e306",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Responsibilities of Manufacturers\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.27",
+      "versions": [
+        {
+          "id": 11065,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.27",
+          "heading": "§ 822.27 If I go out of business, what must I do?",
+          "checksum": "sha256:b3f4b0fa1f956faa73205a4f6a29e4c97b6527d707146e5853919fe584025357",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "You must notify us within 30 days of the date of your decision to close your business. You should provide the expected date of closure and discuss your plans to complete or terminate postmarket surveillance of your device. You must also identify who will retain the records related to the surveillance (described in subpart G of this part) and where the records will be kept."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.27",
+      "versions": [
+        {
+          "id": 11066,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.27 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a6b4067283303115917c556429faeeb452221f44ea4d2be33c840184fb54e306",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Responsibilities of Manufacturers\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.28",
+      "versions": [
+        {
+          "id": 11067,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.28",
+          "heading": "§ 822.28 If I stop marketing the device subject to postmarket surveillance, what must I do?",
+          "checksum": "sha256:005b400b25e889213ba6a9dcae3f477d95037cd5eceb9d37841ea914fe131857",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "You must continue to conduct postmarket surveillance in accordance with your approved plan even if you no longer market the device. You may request that we allow you to terminate postmarket surveillance or modify your postmarket surveillance because you no longer market the device. We will make these decisions on a case-by-case basis, and you must continue to conduct the postmarket surveillance unless we notify you that you may stop your surveillance study."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.28",
+      "versions": [
+        {
+          "id": 11068,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.28 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a6b4067283303115917c556429faeeb452221f44ea4d2be33c840184fb54e306",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Responsibilities of Manufacturers\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.29",
+      "versions": [
+        {
+          "id": 11069,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.29",
+          "heading": "§ 822.29 May I request a waiver of a specific requirement of this part?",
+          "checksum": "sha256:a185cef745e3fc9b1045dceaad30e0fd1d621bbe6d196d183e3d10099ee6dc13",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "You may request that we waive any specific requirement of this part. You may submit your request, with supporting documentation, separately or as a part of your postmarket surveillance submission to the address in § 822.8."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.29",
+      "versions": [
+        {
+          "id": 11070,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.29 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:c68a660493428ac3579bae3ef0e497b5c00e684db1ea27b4f7fce07f93023b59",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Waivers and Exemptions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.30",
+      "versions": [
+        {
+          "id": 11071,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.30",
+          "heading": "§ 822.30 May I request exemption from the requirement to conduct postmarket surveillance?",
+          "checksum": "sha256:16bf7ef32038fa8d2d5972ad4ba6817b5cc753a65dea709c953fff44c0896d01",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "You may request exemption from the requirement to conduct postmarket surveillance for your device or any specific model of that device at any time. You must comply with the requirements of this part unless and until we grant an exemption for your device. Your request for exemption must explain why you believe we should exempt the device or model from postmarket surveillance. You should demonstrate why the surveillance question does not apply to your device or does not need to be answered for the device for which you are requesting exemption. Alternatively, you may provide information that answers the surveillance question for your device, with supporting documentation, to the address in § 822.8."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.30",
+      "versions": [
+        {
+          "id": 11072,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.30 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:c68a660493428ac3579bae3ef0e497b5c00e684db1ea27b4f7fce07f93023b59",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Waivers and Exemptions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.31",
+      "versions": [
+        {
+          "id": 11073,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.31",
+          "heading": "§ 822.31 What records am I required to keep?",
+          "checksum": "sha256:d5ab20ed267a1a512b9af28f51e1da2e98ac11734a3607716fcf716b70cbf7e6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "You must keep copies of:",
+            "(a) All correspondence with your investigators or FDA, including required reports;",
+            "(b) Signed agreements from each of your investigators, if your surveillance plan uses investigators, stating the commitment to conduct the surveillance in accordance with the approved plan, any applicable FDA regulations, and any conditions of approval for your plan, such as reporting requirements;",
+            "(c) Your approved postmarket surveillance plan, with documentation of the date and reason for any deviation from the plan;",
+            "(d) All data collected and analyses conducted in support of your postmarket surveillance plan; and",
+            "(e) Any other records that we require to be maintained by regulation or by order, such as copies of signed consent documents, evidence of Institutional Review Board review and approval, etc."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.31",
+      "versions": [
+        {
+          "id": 11074,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.31 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:fe684256eb6270ef717ad1a2ded6ed3f2524b6098bd7f8bccdbb252f81dc6ca4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Records and Reports\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.32",
+      "versions": [
+        {
+          "id": 11075,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.32",
+          "heading": "§ 822.32 What records are the investigators in my surveillance plan required to keep?",
+          "checksum": "sha256:dd5014d0327a544bc0671d03490edea95a8ed098fbeeb5063f2ad611f0e32159",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Your investigator must keep copies of:",
+            "(a) All correspondence between investigators, FDA, the manufacturer, and the designated person, including required reports.",
+            "(b) The approved postmarket surveillance plan, with documentation of the date and reason for any deviation from the plan.",
+            "(c) All data collected and analyses conducted at that site for postmarket surveillance.",
+            "(d) Any other records that we require to be maintained by regulation or by order."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.32",
+      "versions": [
+        {
+          "id": 11076,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.32 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:fe684256eb6270ef717ad1a2ded6ed3f2524b6098bd7f8bccdbb252f81dc6ca4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Records and Reports\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.33",
+      "versions": [
+        {
+          "id": 11077,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.33",
+          "heading": "§ 822.33 How long must we keep the records?",
+          "checksum": "sha256:088c2aca30d3c46d83834bd95e3bb71a87a27dc60a7c28ed97de405baeae9e08",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "You, the designated person, and your investigators must keep all records for a period of 2 years after we have accepted your final report, unless we specify otherwise."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.33",
+      "versions": [
+        {
+          "id": 11078,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.33 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:fe684256eb6270ef717ad1a2ded6ed3f2524b6098bd7f8bccdbb252f81dc6ca4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Records and Reports\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.34",
+      "versions": [
+        {
+          "id": 11079,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.34",
+          "heading": "§ 822.34 What must I do with the records if the sponsor of the plan or an investigator in the plan changes?",
+          "checksum": "sha256:8a3c9a6ce18ea0a82dff37d6e7707096c746923c70326d4d648638f007cd9343",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "If the sponsor of the plan or an investigator in the plan changes, you must ensure that all records related to the postmarket surveillance have been transferred to the new sponsor or investigator and notify us within 10 working days of the effective date of the change. You must provide the name, address, and telephone number of the new sponsor or investigator, certify that all records have been transferred, and provide the date of transfer."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.34",
+      "versions": [
+        {
+          "id": 11080,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.34 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:fe684256eb6270ef717ad1a2ded6ed3f2524b6098bd7f8bccdbb252f81dc6ca4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Records and Reports\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.35",
+      "versions": [
+        {
+          "id": 11081,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.35",
+          "heading": "§ 822.35 Can you inspect my manufacturing site or other sites involved in my postmarket surveillance plan?",
+          "checksum": "sha256:726e92f41e0ac1431a52e28a4d48958295b5d620234d82acbe3ea46abf380aa1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "We can review your postmarket surveillance programs during regularly scheduled inspections, inspections initiated to investigate recalls or other similar actions, and inspections initiated specifically to review your postmarket surveillance plan. We may also inspect any other person or site involved in your postmarket surveillance, such as investigators or contractors. Any person authorized to grant access to a facility must permit authorized FDA employees to enter and inspect any facility where the device is held or where records regarding postmarket surveillance are held."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.35",
+      "versions": [
+        {
+          "id": 11082,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.35 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:fe684256eb6270ef717ad1a2ded6ed3f2524b6098bd7f8bccdbb252f81dc6ca4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Records and Reports\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.36",
+      "versions": [
+        {
+          "id": 11083,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.36",
+          "heading": "§ 822.36 Can you inspect and copy the records related to my postmarket surveillance plan?",
+          "checksum": "sha256:54635d1a559162e346b15e7dd545d1827f7f76f784be9ad4a42d74d6c20b0923",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "We may, at a reasonable time and in a reasonable manner, inspect and copy any records pertaining to the conduct of postmarket surveillance that are required to be kept by this regulation. You must be able to produce records and information required by this regulation that are in the possession of others under contract with you to conduct the postmarket surveillance. Those who have signed agreements or are under contract with you must also produce the records and information upon our request. This information must be produced within 72 hours of the initiation of the inspection. We generally will redact information pertaining to individual subjects prior to copying those records, unless there are extenuating circumstances."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.36",
+      "versions": [
+        {
+          "id": 11084,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.36 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:fe684256eb6270ef717ad1a2ded6ed3f2524b6098bd7f8bccdbb252f81dc6ca4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Records and Reports\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.37",
+      "versions": [
+        {
+          "id": 11085,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.37",
+          "heading": "§ 822.37 Under what circumstances would you inspect records identifying subjects?",
+          "checksum": "sha256:10c179de45c1ef262ea284da656f7719acc8361a0ab89ee007f91fc5c9e17d75",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "We can inspect and copy records identifying subjects under the same circumstances that we can inspect any records relating to postmarket surveillance. We are likely to be interested in such records if we have reason to believe that required reports have not been submitted, or are incomplete, inaccurate, false, or misleading."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.37",
+      "versions": [
+        {
+          "id": 11086,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.37 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:fe684256eb6270ef717ad1a2ded6ed3f2524b6098bd7f8bccdbb252f81dc6ca4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Records and Reports\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "822.38",
+      "versions": [
+        {
+          "id": 11087,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.38",
+          "heading": "§ 822.38 What reports must I submit to you?",
+          "checksum": "sha256:36f22a1c53293113b2df827593b7ea03d2aeb0046a38c947a2ec9e9a34c13493",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "You must submit interim and final reports as specified in your approved postmarket surveillance plan. In addition, we may ask you to submit additional information when we believe that the information is necessary for the protection of the public health and implementation of the act. We will also state the reason or purpose for the request and how we will use the information."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:822.38",
+      "versions": [
+        {
+          "id": 11088,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 822.38 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:fe684256eb6270ef717ad1a2ded6ed3f2524b6098bd7f8bccdbb252f81dc6ca4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Records and Reports\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

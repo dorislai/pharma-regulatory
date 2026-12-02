@@ -14,6 +14,7 @@ from pathlib import Path
 import pytest
 
 from conftest import (
+    real_registry,
     ACT,
     DOWN,
     GMP,
@@ -41,11 +42,11 @@ pytestmark = pytest.mark.usefixtures("small_scope", "clock")
 
 
 def clause_bytes(folder: Path) -> dict[str, bytes]:
-    """資料夾裡全部條文檔的內容（不含 status.json）。"""
+    """資料夾裡全部條文檔的內容（不含 status.json 與 index.json）。"""
     return {
         path.relative_to(folder).as_posix(): path.read_bytes()
         for path in sorted(folder.rglob("*.json"))
-        if path.name != snapshot.STATUS_FILE
+        if path.name not in snapshot.NOT_CLAUSE_FILES
     }
 
 
@@ -547,7 +548,7 @@ def test_the_daily_job_day_by_day(
     codes, message, summary = run_day(tmp_path, monkeypatch, clock, 4, http)
     assert codes == [0, 0, 0] and message.startswith("data: sync 2026-12-04 — 1 new clause version\n")
     assert "- changed: 21 CFR 210.1 (us-21cfr): 2025-12-18 " in message and " -> 2026-11-19 " in message
-    assert "https://www.ecfr.gov/on/2026-11-19/title-21/section-210.1" in message
+    assert "https://www.ecfr.gov/on/2026-11-20/title-21/section-210.1" in message
     assert "變更：210.1（2025-12-18 → 2026-11-19）" in summary
     assert "**有變更：21 CFR 1 條出現新版本。**" in summary
     rows = snapshot.read_clause_files(data)
@@ -736,22 +737,48 @@ def test_gitignore_does_not_hide_the_snapshot():
 
 
 def test_the_committed_snapshot_passes_every_integrity_check(monkeypatch: pytest.MonkeyPatch):
-    """專案裡那份真的快照：每一筆的指紋都對，檔案的寫法和程式寫出來的完全一樣。"""
-    monkeypatch.undo()  # 用真正的登錄內容（上面把 21 CFR 的預設範圍縮小了）
+    """專案裡那份真的快照：每一筆的指紋都對，檔案的寫法和程式寫出來的完全一樣，索引和條文檔對得起來。
+
+    這裡不寫死條數（每日同步會讓數字變動），只檢查對得起來，以及收錄的規模沒有離譜地縮水。
+    """
+    real_registry()  # 用真正的登錄內容（這個檔案的測試預設把登錄縮成最早的三個法源）
     data = ROOT / "data"
     rows = snapshot.read_clause_files(data)
     assert rows, "data/ 裡應該要有快照"
     status = json.loads((data / "status.json").read_text(encoding="utf-8"))
     assert status["format"] == snapshot.STATUS_FORMAT
-    assert set(registry.SOURCES) <= set(status["sources"])
-    files = {path.relative_to(data).as_posix() for path in data.rglob("*.json")} - {"status.json"}
+    assert list(status["sources"])[:len(registry.SOURCES)] == list(registry.SOURCES) and len(registry.SOURCES) == 17
+    files = set(snapshot.clause_file_paths(data))
+    assert files == {path.relative_to(data).as_posix() for path in data.rglob("*.json")} - {"status.json", "index.json"}
     assert files == {f for entry in status["sources"].values() for f in entry["stored"]["files"]}
     for source_id, entry in status["sources"].items():
         own = [r for r in rows if r["source_id"] == source_id and not r["clause_id"].startswith("_")]
-        assert entry["stored"]["clause_versions"] == len(own)
-    for source in registry.SOURCES.values():  # 登錄的預設範圍都收進來了
-        for scope in source.sync_scopes:
-            assert snapshot.file_for(source.id, f"{scope}.1" if scope else "1") in files
+        assert entry["stored"]["clause_versions"] == len(own) and own, source_id  # 每一個登錄的法源都真的收了條文
+
+    # 索引：和「從條文檔重新算一次」的結果逐位元組相同（所以它記的每個指紋、每個條數都是真的）
+    contents = {path: (data / path).read_bytes() for path in files}
+    assert (data / "index.json").read_bytes() == snapshot._render(snapshot.index_document(rows, contents))
+    index = snapshot.read_index(data)
+    assert set(index["files"]) == files and list(index["sources"]) == list(registry.SOURCES)
+
+    # 21 CFR：整個 Title。每個 Part 一個檔，另有一個記分章的 title.json；預設會用到的三個 Part 一定在
+    us = index["sources"]["us-21cfr"]
+    parts = [option["scope"] for option in us["options"]]
+    assert len(parts) >= 250 and us["clauses"] >= 8000 and {"11", "210", "211", "312", "314", "600", "1308"} <= set(parts)
+    assert {f"us-21cfr/part-{part}.json" for part in parts} | {"us-21cfr/title.json"} == {
+        path for path in files if path.startswith("us-21cfr/")
+    }
+    assert all(option["group"] for option in us["options"])  # 每個 Part 都知道自己在哪一個分章
+    assert len({option["group"] for option in us["options"]}) >= 12
+    # 台灣：16 部各一個檔，每一部都有可以選的範圍
+    for source in registry.SOURCES.values():
+        if source.provider == "twlaw":
+            assert f"{source.id}.json" in files and index["sources"][source.id]["clauses"] >= 5, source.id
+            assert index["sources"][source.id]["version_date"]
+    # 實際要求寫在附表裡的那一部：附表的清單有記下來（內容沒有收錄）
+    gdp = index["sources"]["tw-western-pharmaceuticals-gdp-regulations"]
+    assert len(gdp["attachments"]) >= 1 and all(item["name"] and item["url"].startswith("https://law.moj.gov.tw/")
+                                                 for item in gdp["attachments"])
 
 
 def test_the_committed_snapshot_holds_only_public_material():

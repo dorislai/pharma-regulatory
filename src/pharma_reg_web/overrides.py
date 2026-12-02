@@ -27,6 +27,10 @@ from pharma_reg_mcp.registry import SOURCES
 
 DEFAULT_OVERRIDE_FILE = "pipeline.local.toml"
 
+# 勾選的範圍超過這麼多條，設定頁面就提醒「會跑很久；用真的模型還會很貴」。只是提醒，不擋。
+# 預設的範圍是 75 條；21 CFR 最大的一個 Part 有三百多條。
+LARGE_SCOPE_REMINDER = 300
+
 _HEADER = (
     "# 這個檔案是測試頁面的「設定」存下來的，內容會蓋過內建的預設設定。\n"
     "# 它只存在這台電腦上，不進版本庫。刪掉它（或在頁面上按「恢復預設」）就回到內建預設。\n"
@@ -222,6 +226,15 @@ class SettingsStore:
 # ════════════════════════════════════════════════════════════
 
 
+def scope_sizes(settings: Settings, corpus: Corpus | None) -> dict[str, int | None]:
+    """照這份設定，對照每個機構各會取出幾條條文（只看快照的索引，不讀條文檔）。算不出來的是 None。"""
+    sizes: dict[str, int | None] = {}
+    for code, agency in settings.agencies.items():
+        counts = [corpus.clause_count(scoped.source_id, scoped.scopes) if corpus else None for scoped in agency.sources]
+        sizes[code] = None if any(count is None for count in counts) else sum(counts)
+    return sizes
+
+
 def describe(store: SettingsStore, corpus: Corpus | None) -> dict[str, Any]:
     """（本機模式）設定頁面需要的全部資料：目前生效的是覆寫檔還是內建預設，以及每一項的說明。"""
     default = load_settings()
@@ -235,11 +248,14 @@ def describe(store: SettingsStore, corpus: Corpus | None) -> dict[str, Any]:
 
 
 def describe_settings(current: Settings, default: Settings, corpus: Corpus | None, *, using: str,
-                      problem: str | None = None, override_file: str | None = None) -> dict[str, Any]:
+                      problem: str | None = None, override_file: str | None = None,
+                      max_clauses: int | None = None) -> dict[str, Any]:
     """設定頁面需要的全部資料：目前生效的值、內建預設、每一項的說明、鎖住的步驟、可以勾選的範圍。
 
     using 說明目前生效的是哪一份：default 內建預設、override 本機的覆寫檔、browser 訪客存在瀏覽器裡的那一份、
     broken 存下來的那一份有問題（這時 current 是內建預設）。
+    max_clauses 是一次比對最多幾條條文（線上示範網站才有；本機是 None，只提醒不擋）。
+    可以勾選的範圍來自快照的索引，不會為了列清單把條文讀進來。
     """
     fields = []
     for field in FIELDS:
@@ -263,6 +279,10 @@ def describe_settings(current: Settings, default: Settings, corpus: Corpus | Non
                 {
                     "source_id": source.id, "name": source.name, "coverage_note": source.coverage_note,
                     "whole_law_allowed": source.provider != "ecfr",  # 台灣法規可以用 "*" 代表整部
+                    # 附件（表格、附表）沒有收錄：有的話設定頁面會寫明，免得人以為附件也比對了
+                    "attachments_not_included": [item["name"] for item in corpus.attachments(source.id)] if corpus else [],
+                    # 整部法規現行共幾條（快照裡沒有這部法規就是 None）。沒有分章的法規只能整部勾選，條數看這裡
+                    "clauses": corpus.clause_count(source.id, ("*",)) if corpus else None,
                     "options": corpus.available_scopes(source.id) if corpus else [],
                 }
                 for source in SOURCES.values() if source.authority == code
@@ -283,4 +303,7 @@ def describe_settings(current: Settings, default: Settings, corpus: Corpus | Non
         "agencies": agencies,
         "locked": [{"key": key, "label": LOCKED_LABELS[key], "why": why} for key, why in LOCKED_STEPS.items()],
         "snapshot_available": corpus is not None,
+        # 範圍的大小：對照每個機構各幾條、上限（沒有就是 None）、超過幾條要提醒
+        "scope": {"sizes": scope_sizes(current, corpus), "max_clauses": max_clauses,
+                  "large_scope_reminder": LARGE_SCOPE_REMINDER},
     }

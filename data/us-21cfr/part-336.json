@@ -1,0 +1,221 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "336",
+  "records": [
+    {
+      "clause_id": "_part:336",
+      "versions": [
+        {
+          "id": 6842,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR Part 336",
+          "heading": "PART 336—ANTIEMETIC DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "checksum": "sha256:e4c2cfaa09fbeb5dd38ec0221e74e8a87e599847edac07d2bf61d8f64515260a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 321, 351, 352, 353, 355, 360, 371.\", \"heading\": \"PART 336—ANTIEMETIC DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE\", \"sections\": [\"336.1\", \"336.3\", \"336.10\", \"336.50\", \"336.80\"], \"source_note\": \"Source:52 FR 15892, Apr. 30, 1987, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "336.1",
+      "versions": [
+        {
+          "id": 6832,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 336.1",
+          "heading": "§ 336.1 Scope.",
+          "checksum": "sha256:c06c97c92f21a837dba17a34fdfa7b62e5567fbaa1c27d679e3e3f25d3c6ab99",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) An over-the-counter antiemetic drug product in a form suitable for oral administration is generally recognized as safe and effective and is not misbranded if it meets each of the conditions in this part and each of the general conditions established in § 330.1.",
+            "(b) References in this part to regulatory sections of the Code of Federal Regulations are to chapter I of title 21 unless otherwise noted."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:336.1",
+      "versions": [
+        {
+          "id": 6833,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 336.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "336.3",
+      "versions": [
+        {
+          "id": 6834,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 336.3",
+          "heading": "§ 336.3 Definition.",
+          "checksum": "sha256:d3a24f1c5cda92384d89c61b74bf383e1763bbf734df67a0312b7da73cec6520",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "As used in this part:",
+            "Antiemetic. An agent that prevents or treats nausea and vomiting."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:336.3",
+      "versions": [
+        {
+          "id": 6835,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 336.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "336.10",
+      "versions": [
+        {
+          "id": 6836,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 336.10",
+          "heading": "§ 336.10 Antiemetic active ingredients.",
+          "checksum": "sha256:2aee5bbed9cb0b1e96387efbfc3ba64a7cb2a14b6047a7c86790290b219c617f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The active ingredient of the product consists of any of the following when used within the dosage limits established for each ingredient in § 336.50(d):",
+            "(a) Cyclizine hydrochloride.",
+            "(b) Dimenhydrinate.",
+            "(c) Diphenhydramine hydrochloride.",
+            "(d) Meclizine hydrochloride."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:336.10",
+      "versions": [
+        {
+          "id": 6837,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 336.10 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:374972d04ed0dd87e262848875343ac0c7f6db74cb1a2ab0587c71b0abb4bfe7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Active Ingredients\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "336.50",
+      "versions": [
+        {
+          "id": 6838,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 336.50",
+          "heading": "§ 336.50 Labeling of antiemetic drug products.",
+          "checksum": "sha256:e9f09395b6b12bfd484a0655b6f5298bf7f28565cc37f8e0f8cb15599c539944",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Statement of identity. The labeling of the product contains the established name of the drug, if any, and identifies the product as an “antiemetic.”",
+            "(b) Indications. The labeling of the product states the following under the heading “Indications,” “For the prevention and treatment of the nausea, vomiting, or dizziness associated with motion sickness.” Other truthful and nonmisleading statements, describing only the indications for use that have been established and listed in this paragraph (b), may also be used, as provided in § 330.1(c)(2), subject to the provisions of section 502 of the act relating to misbranding and the prohibition in section 301(d) of the act against the introduction or delivery for introduction into interstate commerce of unapproved new drugs in violation of section 505(a) of the act.",
+            "(c) Warnings. The labeling of the product contains the following warnings under the heading “Warnings:”",
+            "(1) For products containing any ingredient identified in § 336.10—(i) When labeled for use in adults and for those products that can be and are labeled for use in children under 12 years of age. “Do not take this product, unless directed by a doctor, if you have a breathing problem such as emphysema or chronic bronchitis, or if you have glaucoma or difficulty in urination due to enlargement of the prostate gland.”",
+            "(ii) For those products that can be and are labeled only for children under 12 years of age. “Do not give this product to children who have a breathing problem such as chronic bronchitis or who have glaucoma, without first consulting the child's doctor.”",
+            "(2) For products containing cyclizine hydrochloride identified in § 336.10(a). “Do not give to children under 6 years of age unless directed by a doctor.”",
+            "(3) For products containing dimenhydrinate identified in § 336.10(b). “Do not give to children under 2 years of age unless directed by a doctor.”",
+            "(4) For products containing diphenhydramine hydrochloride identified in § 336.10(c). “Do not give to children under 6 years of age unless directed by a doctor.”",
+            "(5) For products containing meclizine hydrochloride identified in § 336.10(d). “Do not give to children under 12 years of age unless directed by a doctor.”",
+            "(6) For products containing cyclizine hydrochloride identified in § 336.10(a) or meclizine hydrochloride identified in § 330.10(d). “May cause drowsiness; alcohol, sedatives, and tranquilizers may increase the drowsiness effect. Avoid alcoholic beverages while taking this product. Do not take this product if you are taking sedatives or tranquilizers, without first consulting your doctor. Use caution when driving a motor vehicle or operating machinery.”",
+            "(7) For products containing dimenhydrinate identified in § 336.10(b) or diphenhydramine hydrochloride identified in § 336.10(c). “May cause marked drowsiness; alcohol, sedatives, and tranquilizers may increase the drowsiness effect. Avoid alcoholic beverages while taking this product. Do not take this product if you are taking sedatives or tranquilizers, without first consulting your doctor. Use caution when driving a motor vehicle or operating machinery.”",
+            "(8) For products containing diphenhydramine hydrochloride identified in § 336.10(c). “Do not use [bullet] 1 with any other product containing diphenhydramine, including one used on skin”.",
+            "1 See § 201.66(b)(4) of this chapter for definition of bullet symbol.",
+            "(d) Directions. The labeling of the product contains the following information under the heading “Directions”:",
+            "(1) For products containing cyclizine hydrochloride identified in § 336.10(a). Adults and children 12 years of age and over: Oral dosage is 50 milligrams every 4 to 6 hours, not to exceed 200 milligrams in 24 hours, or as directed by a doctor. Children 6 to under 12 years of age: Oral dosage is 25 milligrams every 6 to 8 hours, not to exceed 75 milligrams in 24 hours, or as directed by a doctor.",
+            "(2) For products containing dimenhydrinate identified in § 336.10(b). Adults and children 12 years of age and over: Oral dosage is 50 to 100 milligrams every 4 to 6 hours, not to exceed 400 milligrams in 24 hours, or as directed by a doctor. Children 6 to under 12 years of age: Oral dosage is 25 to 50 milligrams every 6 to 8 hours, not to exceed 150 milligrams in 24 hours, or as directed by a doctor. Children 2 to under 6 years of age: Oral dosage is 12.5 to 25 milligrams every 6 to 8 hours, not to exceed 75 milligrams in 24 hours, or as directed by a doctor.",
+            "(3) For products containing diphenhydramine hydrochloride identified in § 336.10(c). Adults and children 12 years of age and over: Oral dosage is 25 to 50 milligrams every 4 to 6 hours, not to exceed 300 milligrams in 24 hours, or as directed by a doctor. Children 6 to under 12 years of age: Oral dosage is 12.5 to 25 milligrams every 4 to 6 hours, not to exceed 150 milligrams in 24 hours, or as directed by a doctor.",
+            "(4) For products containing meclizine hydrochloride identified in § 336.10(d). Adults and children 12 years of age and over: Oral dosage is 25 to 50 milligrams once daily, or as directed by a doctor.",
+            "(e) The word “physician” may be substituted for the word “doctor” in any of the labeling statements in this section.",
+            "[52 FR 15892, Apr. 30, 1987, as amended at 53 FR 35809, Sept. 15, 1988; 59 FR 16982, Apr. 11, 1994; 67 FR 72559, Dec. 6, 2003]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:336.50",
+      "versions": [
+        {
+          "id": 6839,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 336.50 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:83836b2a8e394b4f16b78be8a07f947c67f15e548b2a6fc4139259eb96cc87a9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[52 FR 15892, Apr. 30, 1987, as amended at 53 FR 35809, Sept. 15, 1988; 59 FR 16982, Apr. 11, 1994; 67 FR 72559, Dec. 6, 2003]\", \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "336.80",
+      "versions": [
+        {
+          "id": 6840,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 336.80",
+          "heading": "§ 336.80 Professional labeling.",
+          "checksum": "sha256:43726a9ec55db91583c78f72f4aaed9cb8db6c7259aa89e26c9436be3137be6c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The labeling provided to health professionals (but not to the general public) may contain the following additional indications.",
+            "(a) For products containing cyclizine hydrochloride, dimenhydrinate, and diphenhydramine hydrochloride identified in § 336.10 (a), (b), and (c). “For the treatment of vertigo of motion sickness.”",
+            "(b) For products containing meclizine hydrochloride identified in § 336.10(d). “For the treatment of vertigo.”"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:336.80",
+      "versions": [
+        {
+          "id": 6841,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 336.80 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8e1529ff7289d7cebf5294789ad64223184a0cbc4dec4e7eda6810f6601941dd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

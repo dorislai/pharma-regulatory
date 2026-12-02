@@ -1,0 +1,1033 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "1305",
+  "records": [
+    {
+      "clause_id": "_part:1305",
+      "versions": [
+        {
+          "id": 16685,
+          "version_date": "2026-11-25",
+          "citation": "21 CFR Part 1305",
+          "heading": "PART 1305—ORDERS FOR SCHEDULE I AND II CONTROLLED SUBSTANCES",
+          "checksum": "sha256:6ac2ff58c161f5ab05ac275ea7a09a17141705b65e3373d61903ddb987b07c40",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 821, 828, 871(b), unless otherwise noted.\", \"heading\": \"PART 1305—ORDERS FOR SCHEDULE I AND II CONTROLLED SUBSTANCES\", \"sections\": [\"1305.01\", \"1305.02\", \"1305.03\", \"1305.04\", \"1305.05\", \"1305.06\", \"1305.07\", \"1305.11\", \"1305.12\", \"1305.13\", \"1305.14\", \"1305.15\", \"1305.16\", \"1305.17\", \"1305.18\", \"1305.19\", \"1305.20\", \"1305.21\", \"1305.22\", \"1305.23\", \"1305.24\", \"1305.25\", \"1305.26\", \"1305.27\", \"1305.28\", \"1305.29\"], \"source_note\": \"Source:70 FR 16911, Apr. 1, 2005, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.01",
+      "versions": [
+        {
+          "id": 16633,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.01",
+          "heading": "§ 1305.01 Scope of part 1305.",
+          "checksum": "sha256:c32ed345b56cfbca4a793f5b9439a03416c21aee08b76889c703b4bba95ca6ce",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Procedures governing the issuance, use, and preservation of orders for Schedule I and II controlled substances are set forth generally by section 308 of the Act (21 U.S.C. 828) and specifically by the sections of this part."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.01",
+      "versions": [
+        {
+          "id": 16634,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.01 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:c88119c6c8a26831777777cbd2826e2b1e108e93c08ca953188da79c5aaf9004",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Requirements\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.02",
+      "versions": [
+        {
+          "id": 16635,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.02",
+          "heading": "§ 1305.02 Definitions.",
+          "checksum": "sha256:bd9e7f7069fb20293d662e7931dcefb8bbd457d8b1b0403c9db9e2c282fa3542",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Any term contained in this part shall have the definition set forth in the Act or part 1300 of this chapter."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.02",
+      "versions": [
+        {
+          "id": 16636,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.02 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:c88119c6c8a26831777777cbd2826e2b1e108e93c08ca953188da79c5aaf9004",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Requirements\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.03",
+      "versions": [
+        {
+          "id": 16637,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.03",
+          "heading": "§ 1305.03 Distributions requiring a Form 222 or a digitally signed electronic order.",
+          "checksum": "sha256:d22bcc43c58942d4921250e6eff029c38fa3bbff4a6eb3c1118185de044c41dc",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Either a DEA Form 222 or its electronic equivalent as set forth in subpart C of this part and Part 1311 of this chapter is required for each distribution of a Schedule I or II controlled substance except for the following:",
+            "(a) Distributions to persons exempted from registration under Part 1301 of this chapter.",
+            "(b) Exports from the United States that conform with the requirements of the Act.",
+            "(c) Deliveries to a registered analytical laboratory or its agent approved by DEA.",
+            "(d) Delivery from a central fill pharmacy, as defined in § 1300.01 of this chapter, to a retail pharmacy.",
+            "(e) Deliveries to an authorized DEA registrant by an ultimate user, a long-term care facility on behalf of an ultimate user who resides or has resided at that facility, or a person authorized to dispose of the ultimate user decedent's property.",
+            "(f) Distributions to reverse distributors and distributors by collectors and law enforcement pursuant to § 1317.55 of this chapter.",
+            "(g) Deliveries of controlled substances from ultimate users for the purpose of recalls pursuant to § 1317.85 of this chapter.",
+            "[70 FR 16911, Apr. 1, 2005, as amended at 77 FR 4235, Jan. 27, 2012; 79 FR 53564, Sept. 9, 2014]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.03",
+      "versions": [
+        {
+          "id": 16638,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.03 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:75ea05bf5cf2e379470e7029ed3eb51994579513290bc45129bdb1aeabb1e5b5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[70 FR 16911, Apr. 1, 2005, as amended at 77 FR 4235, Jan. 27, 2012; 79 FR 53564, Sept. 9, 2014]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Requirements\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.04",
+      "versions": [
+        {
+          "id": 16639,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.04",
+          "heading": "§ 1305.04 Persons entitled to order Schedule I and II controlled substances.",
+          "checksum": "sha256:a7693a05277f4f2ebf465cfef8bb362b2c99cb04f99de52f04c596a0e6ec762e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Only persons who are registered with DEA under section 303 of the Act (21 U.S.C. 823) to handle Schedule I or II controlled substances, and persons who are registered with DEA under section 1008 of the Act (21 U.S.C. 958) to export these substances may obtain and use DEA Form 222 (order forms) or issue electronic orders for these substances. Persons not registered to handle Schedule I or II controlled substances and persons registered only to import controlled substances are not entitled to obtain Form 222 or issue electronic orders for these substances.",
+            "(b) An order for Schedule I or II controlled substances may be executed only on behalf of the registrant named on the order and only if his or her registration for the substances being purchased has not expired or been revoked or suspended."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.04",
+      "versions": [
+        {
+          "id": 16640,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.04 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:c88119c6c8a26831777777cbd2826e2b1e108e93c08ca953188da79c5aaf9004",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Requirements\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.05",
+      "versions": [
+        {
+          "id": 16641,
+          "version_date": "2026-06-09",
+          "citation": "21 CFR 1305.05",
+          "heading": "§ 1305.05 Power of attorney.",
+          "checksum": "sha256:2508727723e75fe1be367bd1edf079ab76f3e147998d819799953a983283cdaf",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A registrant may authorize one or more individuals, whether or not located at his or her registered location, to issue orders for Schedule I and II controlled substances on the registrant's behalf by executing a power of attorney for each such individual, if the power of attorney is retained in the files, with executed Forms 222 where applicable, for the same period as any order bearing the signature of the attorney. The power of attorney must be available for inspection together with other order records.",
+            "(b) A registrant may revoke any power of attorney at any time by executing a notice of revocation.",
+            "(c) The power of attorney and notice of revocation must be similar to the following format:",
+            "Power of Attorney for DEA Forms 222 and Electronic Orders",
+            "(Name of registrant)",
+            "(Address of registrant)",
+            "(DEA registration number)",
+            "I, ____________ (name of person granting power), the undersigned (the registrant, if an individual; a partner of the registrant, if a partnership; or an officer of the registrant, if a corporation, corporate division, association, trust or other entity), have made, constituted, and appointed, and by these presents, do make, constitute, and appoint _____ (name of attorney-in-fact), my true and lawful attorney for me in my name, place, and stead, to execute applications for Forms 222 and to sign orders for schedule I and II controlled substances, whether these orders be on Form 222 or electronic, in accordance with 21 U.S.C. 828 and Part 1305 of Title 21 of the Code of Federal Regulations. I hereby ratify and confirm all that said attorney must lawfully do or cause to be done by virtue hereof.",
+            "(Signature of person granting power)",
+            "I, ____________ (name of attorney-in-fact), hereby affirm that I am the person named herein as attorney-in-fact and that the signature affixed hereto is my signature.",
+            "(signature of attorney-in-fact)",
+            "Witnesses:",
+            "1. ________________",
+            "2. ________________",
+            "Signed and dated on the ________ day of ________, (year), at ________________.",
+            "Notice of Revocation",
+            "The foregoing power of attorney is hereby revoked by the undersigned (the registrant, if an individual; a partner of the registrant, if a partnership; or an officer of the registrant, if a corporation, corporate division, association, trust or other entity). Written notice of this revocation has been given to the attorney-in-fact ____________ this same day.",
+            "(Signature of person revoking power)",
+            "Witnesses:",
+            "1. ________",
+            "2. ________",
+            "Signed and dated on the ________ day of ________, (year), at ________________.",
+            "(d) A power of attorney must be executed by:",
+            "(1) The registrant, if an individual; a partner of the registrant, if a partnership; or an officer of the registrant, if a corporation, corporate division, association, trust or other entity;",
+            "(2) The person to whom the power of attorney is being granted; and",
+            "(3) Two witnesses.",
+            "(e) A power of attorney must be revoked by:",
+            "(1) The registrant, if an individual; a partner of the registrant, if a partnership; or an officer of the registrant, if a corporation, corporate division, association, trust or other entity; and",
+            "(2) Two witnesses.",
+            "(f) A power of attorney executed under this section may be signed electronically, by any or all of the persons required to sign.",
+            "[70 FR 16911, Apr. 1, 2005, as amended at 84 FR 51374, Sept. 30, 2019; 91 FR 13499, Mar. 20, 2026]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.05",
+      "versions": [
+        {
+          "id": 16642,
+          "version_date": "2026-06-09",
+          "citation": "21 CFR 1305.05 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:de0f21e4e6583aaa11b9e23e0131a9e65d3e35318593a75f8e0918b71b093206",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[70 FR 16911, Apr. 1, 2005, as amended at 84 FR 51374, Sept. 30, 2019; 91 FR 13499, Mar. 20, 2026]\", \"is_record_baseline\": false, \"issued_on\": \"2026-06-09\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Requirements\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.06",
+      "versions": [
+        {
+          "id": 16643,
+          "version_date": "2026-11-25",
+          "citation": "21 CFR 1305.06",
+          "heading": "§ 1305.06 Persons entitled to fill orders for Schedule I and II controlled substances.",
+          "checksum": "sha256:4067088c320fb1a3856fc217a84266eb2b325dc701403d48fe5529699d42f98a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "An order for Schedule I and II controlled substances, whether on a DEA Form 222 or an electronic order, may be filled only by a person registered with DEA as a manufacturer or distributor of controlled substances listed in Schedule I or II pursuant to section 303 of the Act (21 U.S.C. 823) or as an importer of such substances pursuant to section 1008 of the Act (21 U.S.C. 958), except for the following:",
+            "(a) A person registered with DEA to dispense the substances, or to export the substances, if he/she is discontinuing business or if his/her registration is expiring without reregistration, may dispose of any Schedule I or II controlled substances in his/her possession with a DEA Form 222 or an electronic order in accordance with § 1301.52 of this chapter.",
+            "(b) A purchaser who has obtained any Schedule I or II controlled substance by either a DEA Form 222 or an electronic order may return the substance to the supplier of the substance with either a DEA Form 222 or an electronic order from the supplier.",
+            "(c) A person registered to dispense Schedule II substances may distribute the substances to another dispenser with either a DEA Form 222 or an electronic order only in the circumstances described in § 1307.11 of this chapter.",
+            "(d) A person registered or authorized to conduct chemical analysis or research with controlled substances may distribute a Schedule I or II controlled substance to another person registered or authorized to conduct chemical analysis, instructional activities, or research with the substances with either a DEA Form 222 or an electronic order, if the distribution is for the purpose of furthering the chemical analysis, instructional activities, or research.",
+            "(e) A person registered as a compounder of narcotic substances for use at off-site locations in conjunction with an opioid treatment program at the compounding location, who is authorized to handle Schedule II narcotics, is authorized to fill either a DEA Form 222 or an electronic order for distribution of narcotic drugs to off-site opioid treatment programs only.",
+            "[70 FR 16911, Apr. 1, 2005, as amended at 91 FR 76155, Nov. 25, 2026]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.06",
+      "versions": [
+        {
+          "id": 16644,
+          "version_date": "2026-11-25",
+          "citation": "21 CFR 1305.06 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3d93c723d6e2c7ca5814a2303b219fa0af4d37eb8436ebc28828467253d635a6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[70 FR 16911, Apr. 1, 2005, as amended at 91 FR 76155, Nov. 25, 2026]\", \"is_record_baseline\": false, \"issued_on\": \"2026-11-25\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Requirements\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.07",
+      "versions": [
+        {
+          "id": 16645,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.07",
+          "heading": "§ 1305.07 Special procedure for filling certain orders.",
+          "checksum": "sha256:7770c5edc6c107512c7e23824acbc8c95e94145d29d7cfb0fecb48a05abd1275",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A supplier of thiafentanil, carfentanil, etorphine hydrochloride, or diprenorphine, if he or she determines that the purchaser is a veterinarian engaged in zoo and exotic animal practice, wildlife management programs, or research, and is authorized by the Administrator to handle these substances, may fill the order in accordance with the procedures set forth in § 1305.17 except that:",
+            "(a) A DEA Form 222 or an electronic order for thiafentanil, carfentanil, etorphine hydrochloride, and diprenorphine must contain only these substances in reasonable quantities.",
+            "(b) The substances must be shipped, under secure conditions using substantial packaging material with no markings on the outside that would indicate the content, only to the purchaser's registered location.",
+            "[70 FR 16911, Apr. 1, 2005, as amended at 81 FR 58839, Aug. 26, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.07",
+      "versions": [
+        {
+          "id": 16646,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.07 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:634f678343b42827a2cf4477a93c864d5961b51560241ca930f4e50a37ec6909",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[70 FR 16911, Apr. 1, 2005, as amended at 81 FR 58839, Aug. 26, 2016]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Requirements\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.11",
+      "versions": [
+        {
+          "id": 16647,
+          "version_date": "2019-10-30",
+          "citation": "21 CFR 1305.11",
+          "heading": "§ 1305.11 Procedure for obtaining DEA Forms 222.",
+          "checksum": "sha256:59c1dbd5ffa58906b2cdcf42e63dd258bd3c2bb16af05cbae9854f29ff683e1c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) DEA Forms 222 are issued in mailing envelopes containing a predetermined number of forms based on the business activity of the registrant, each form consisting of one single-sheet. A limit, which is based on the business activity of the registrant, will be imposed on the number of DEA Forms 222 that will be furnished upon a requisition for order forms unless additional forms are specifically requested and a reasonable need for such additional forms is shown.",
+            "(b) Any person with an active registration that is authorized to order schedule I and II controlled substances is entitled to obtain a DEA Form 222, which will be supplied at any time after the DEA registration is granted. Any person holding a registration authorizing the person to obtain a DEA Form 222 may requisition the forms through a DEA secured network connection or by contacting any Division Office or the Registration Section of the Administration through the customer service center.",
+            "(c) Each requisition must show the name, address, and registration number of the registrant and the number of DEA Forms 222 desired.",
+            "(d) DEA Forms 222 will have an order form number and be issued with the name, address and registration number of the registrant, the authorized activity, and schedules of the registrant. This information cannot be altered or changed by the registrant; the registrant must report any errors to the local Division Office or the Registration Section of the Administration to modify the registration.",
+            "[84 FR 51374, Sept. 30, 2019]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.11",
+      "versions": [
+        {
+          "id": 16648,
+          "version_date": "2019-10-30",
+          "citation": "21 CFR 1305.11 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:47dc58c0c33c7f40fd7d7eff72c5e422f4bb45f8385d7c033a2e2e8fd4c2e667",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[84 FR 51374, Sept. 30, 2019]\", \"is_record_baseline\": false, \"issued_on\": \"2019-10-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—DEA Form 222\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.12",
+      "versions": [
+        {
+          "id": 16649,
+          "version_date": "2026-03-20",
+          "citation": "21 CFR 1305.12",
+          "heading": "§ 1305.12 Procedure for executing DEA Forms 222.",
+          "checksum": "sha256:b3e8772b4f8591f77e7c78b5d21ad7e35a38aa1f9ec22d5e7d5b254125bae1b1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A purchaser must prepare and execute a DEA Form 222 by use of a typewriter, computer printer, pen, or indelible pencil.",
+            "(b) Only one item may be entered on each numbered line. An item must consist of one or more commercial or bulk containers of the same finished or bulk form and quantity of the same substance. The number of lines completed must be noted on that form at the bottom of the form, in the space provided. DEA Forms 222 for carfentanil, etorphine hydrochloride, and diprenorphine must contain only these substances.",
+            "(c) The name and address of the supplier from whom the controlled substances are being ordered must be entered on the form. Only one supplier may be listed on any form. The supplier's DEA registration number may be entered by the purchaser or the supplier.",
+            "(d) Each DEA Form 222 must be signed and dated by the registrant, if an individual; a partner of the registrant, if a partnership; or an officer of the registrant, if a corporation, corporate division, association, trust or other entity; or a person granted power of attorney to sign a DEA Form 222 under § 1305.05. The name of the purchaser, if different from the individual signing DEA Form 222, must also be inserted in the signature space.",
+            "(e) Unexecuted DEA Forms 222 may be kept and may be executed at a location other than the registered location printed on the form, provided that all unexecuted forms are delivered promptly to the registered location upon an inspection of the location by any officer authorized to make inspections, or to enforce, any Federal, State, or local law regarding controlled substances.",
+            "[70 FR 16911, Apr. 1, 2005, as amended at 84 FR 51374, Sept. 30, 2019; 86 FR 38232, July 20, 2021; 91 FR 13500, Mar. 20, 2026]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.12",
+      "versions": [
+        {
+          "id": 16650,
+          "version_date": "2026-03-20",
+          "citation": "21 CFR 1305.12 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7dd3a0058074f41f4c8518619ab83182e27b86d6736c7a1d186fd19698adc043",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[70 FR 16911, Apr. 1, 2005, as amended at 84 FR 51374, Sept. 30, 2019; 86 FR 38232, July 20, 2021; 91 FR 13500, Mar. 20, 2026]\", \"is_record_baseline\": false, \"issued_on\": \"2026-03-20\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—DEA Form 222\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.13",
+      "versions": [
+        {
+          "id": 16651,
+          "version_date": "2021-10-18",
+          "citation": "21 CFR 1305.13",
+          "heading": "§ 1305.13 Procedure for filling DEA Forms 222.",
+          "checksum": "sha256:df5010e7d1b0ee51811ca72282309b8bb553b57211926340d7cde4b1bedc9234",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A purchaser must make a copy of the original DEA Form 222 for its records and then submit the original to the supplier. The copy retained by the purchaser may be in paper or electronic form.",
+            "(b) A supplier may fill the order, if possible and if the supplier desires to do so, and must record on the original DEA Form 222 its DEA registration number (if not previously entered by the purchaser) and the number of commercial or bulk containers furnished on each item and the date on which containers are shipped to the purchaser. If an order cannot be filled in its entirety, it may be filled in part and the balance supplied by additional shipments within 60 days following the date of the DEA Form 222. No DEA Form 222 is valid more than 60 days after its execution by the purchaser, except as specified in paragraph (f) of this section.",
+            "(c) The controlled substances must be shipped only to the purchaser and the location printed by the Administration on the DEA Form 222, except as specified in paragraph (f) of this section.",
+            "(d) The supplier must retain the original DEA Form 222 for the supplier's files in accordance with § 1305.17(c). Any supplier who is not required to report acquisition/disposition transactions to the Automation of Reports and Consolidated Orders System (ARCOS) under § 1304.33(c) (such as a practitioner) must make and submit a copy of the original DEA Form 222 to DEA, either by mail to the Registration Section, or by email to DEA.Orderforms@usdoj.gov. The copy must be forwarded at the close of the month during which the order is filled. If an order is filled by partial shipments, the copy must be forwarded at the close of the month during which the final shipment is made or the 60-day validity period expires.",
+            "(e) The purchaser must record on its copy of the DEA Form 222 the number of commercial or bulk containers furnished on each item and the dates on which the containers are received by the purchaser.",
+            "(f) DEA Forms 222 submitted by registered procurement officers of the Defense Supply Center of the Defense Logistics Agency for delivery to armed services establishments within the United States may be shipped to locations other than the location printed on the DEA Form 222, and in partial shipments at different times not to exceed six months from the date of the order, as designated by the procurement officer when submitting the order.",
+            "[70 FR 16911, Apr. 1, 2005, as amended at 84 FR 51374, Sept. 30, 2019; 86 FR 38232, July 20, 2021]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.13",
+      "versions": [
+        {
+          "id": 16652,
+          "version_date": "2021-10-18",
+          "citation": "21 CFR 1305.13 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:c57499f16e085ecc4d534f1aefc55cc430a1bb543037719ad6508c30c3d575ea",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[70 FR 16911, Apr. 1, 2005, as amended at 84 FR 51374, Sept. 30, 2019; 86 FR 38232, July 20, 2021]\", \"is_record_baseline\": false, \"issued_on\": \"2021-10-18\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—DEA Form 222\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.14",
+      "versions": [
+        {
+          "id": 16653,
+          "version_date": "2019-10-30",
+          "citation": "21 CFR 1305.14",
+          "heading": "§ 1305.14 Procedure for endorsing DEA Forms 222.",
+          "checksum": "sha256:f23d472697dcc361cef57b79869d4516155388ebf5f9664f72e73f042e78c789",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A DEA Form 222, made out to any supplier who cannot fill all or a part of the order within the time limitation set forth in § 1305.13, may be endorsed to another supplier for filling. The endorsement must be made only by the supplier to whom the DEA Form 222 was first made, must state (in the spaces provided in Part 3 on the original DEA Form 222) the DEA number of the second supplier, and must be signed and dated by a person authorized to obtain and execute DEA Forms 222 on behalf of the first supplier. The first supplier may not fill any part of an order on an endorsed form. The second supplier may fill the order, if possible and if the supplier desires to do so, in accordance with § 1305.13(b), (c), and (d), including shipping all substances directly to the purchaser.",
+            "(b) Distributions made on endorsed DEA Forms 222 must be reported by the second supplier in the same manner as all other distributions.",
+            "[70 FR 16911, Apr. 1, 2005, as amended at 84 FR 51375, Sept. 30, 2019]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.14",
+      "versions": [
+        {
+          "id": 16654,
+          "version_date": "2019-10-30",
+          "citation": "21 CFR 1305.14 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:124458d98ddc40d01aed7beae48f30a5259feb54e3fe05780c30107a87b15f5a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[70 FR 16911, Apr. 1, 2005, as amended at 84 FR 51375, Sept. 30, 2019]\", \"is_record_baseline\": false, \"issued_on\": \"2019-10-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—DEA Form 222\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.15",
+      "versions": [
+        {
+          "id": 16655,
+          "version_date": "2019-10-30",
+          "citation": "21 CFR 1305.15",
+          "heading": "§ 1305.15 Unaccepted and defective DEA Forms 222.",
+          "checksum": "sha256:7fd195d735f9c0e552d9759abf9740e5083bfd3305b45b6747ac60ea4741673c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A DEA Form 222 must not be filled if either of the following apply:",
+            "(1) The order is not complete, legible, or properly prepared, executed, or endorsed.",
+            "(2) The order shows any alteration, erasure, or change of any description.",
+            "(b) If a DEA Form 222 cannot be filled for any reason under this section, the supplier must return the original DEA Form 222 to the purchaser with a statement as to the reason (e.g., illegible or altered).",
+            "(c) A supplier may for any reason refuse to accept any order and if a supplier refuses to accept the order, a statement that the order is not accepted is sufficient for purposes of this paragraph.",
+            "(d) When a purchaser receives an unaccepted order, the original DEA Form 222 and the statement must be retained in the files of the purchaser in accordance with § 1305.17. A defective DEA Form 222 may not be corrected; it must be replaced by a new DEA Form 222 for the order to be filled.",
+            "[70 FR 16911, Apr. 1, 2005, as amended at 84 FR 51375, Sept. 30, 2019]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.15",
+      "versions": [
+        {
+          "id": 16656,
+          "version_date": "2019-10-30",
+          "citation": "21 CFR 1305.15 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:124458d98ddc40d01aed7beae48f30a5259feb54e3fe05780c30107a87b15f5a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[70 FR 16911, Apr. 1, 2005, as amended at 84 FR 51375, Sept. 30, 2019]\", \"is_record_baseline\": false, \"issued_on\": \"2019-10-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—DEA Form 222\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.16",
+      "versions": [
+        {
+          "id": 16657,
+          "version_date": "2019-10-30",
+          "citation": "21 CFR 1305.16",
+          "heading": "§ 1305.16 Lost and stolen DEA Forms 222.",
+          "checksum": "sha256:eb109a9de0220165b220dae34cb100a8c598058b388f8eb7444d2e7dcc5769ca",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) If a purchaser ascertains that an unfilled DEA Form 222 has been lost, the purchaser must execute another and attach a statement containing the order form number and date of the lost form, and stating that the goods covered by the first DEA Form 222 were not received through loss of that DEA Form 222. A copy of the second form and a copy of the statement must be retained with a copy of the DEA Form 222 first executed. A copy of the statement must be attached to a copy of the second DEA Form 222 sent to the supplier. If the first DEA Form 222 is subsequently received by the supplier to whom it was directed, the supplier must mark upon the face “Not accepted” and return the original DEA Form 222 to the purchaser, who must attach it to the statement.",
+            "(b) Whenever any used or unused DEA Forms 222 are stolen or lost (other than in the course of transmission) by any purchaser or supplier, the purchaser or supplier must immediately upon discovery of the theft or loss, report the theft or loss to the Special Agent in Charge of the Drug Enforcement Administration in the Divisional Office responsible for the area in which the registrant is located, stating the serial number of each form stolen or lost.",
+            "(c) If the theft or loss includes any original DEA Forms 222 received from purchasers and the supplier is unable to state the serial numbers of the DEA Forms 222, the supplier must report the date or approximate date of receipt and the names and addresses of the purchasers.",
+            "(d) If any DEA Forms 222 are lost or stolen, and the purchaser is unable to state the order form numbers of the DEA Forms 222, the purchaser must report, in lieu of numbers of the forms, the date or approximate date of issuance.",
+            "(e) If any unused DEA Form 222 reported stolen or lost is subsequently recovered or found, the Special Agent in Charge of the Drug Enforcement Administration in the Divisional Office responsible for the area in which the registrant is located must immediately be notified.",
+            "[70 FR 16911, Apr. 1, 2005, as amended at 84 FR 51375, Sept. 30, 2019]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.16",
+      "versions": [
+        {
+          "id": 16658,
+          "version_date": "2019-10-30",
+          "citation": "21 CFR 1305.16 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:124458d98ddc40d01aed7beae48f30a5259feb54e3fe05780c30107a87b15f5a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[70 FR 16911, Apr. 1, 2005, as amended at 84 FR 51375, Sept. 30, 2019]\", \"is_record_baseline\": false, \"issued_on\": \"2019-10-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—DEA Form 222\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.17",
+      "versions": [
+        {
+          "id": 16659,
+          "version_date": "2019-10-30",
+          "citation": "21 CFR 1305.17",
+          "heading": "§ 1305.17 Preservation of DEA Forms 222.",
+          "checksum": "sha256:e87c5ee23b79b376f782f9986e2170d5726bbce5b0bbaf92d685c116a5b3fcf2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The purchaser must retain a copy of each executed DEA Form 222 and all copies of unaccepted or defective forms with each statement attached.",
+            "(b) The supplier must retain the original of each DEA Form 222 that it has filled.",
+            "(c) DEA Forms 222 must be maintained separately from all other records of the registrant. DEA Forms 222 are required to be kept available for inspection for a period of two years. If a purchaser has several registered locations, the purchaser must retain a copy of the executed DEA Form 222 and any attached statements or other related documents (not including unexecuted DEA Forms 222, which may be kept elsewhere under § 1305.12(e)), at the registered location printed on the DEA Form 222.",
+            "(d) The supplier of thiafentanil, carfentanil, etorphine hydrochloride, and diprenorphine must maintain DEA Forms 222 for these substances separately from all other DEA Forms 222 and records required to be maintained by the registrant.",
+            "(e) Electronic copies of DEA Forms 222 will be deemed to be maintained separately from all other records of the registrant, for the purposes of this section, if such copies are readily retrievable separately from all other records. Electronic copies of DEA Forms 222 may be stored on a system at a location different from the registered location, provided such copies are readily retrievable at the registered location.",
+            "[70 FR 16911, Apr. 1, 2005, as amended at 81 FR 58839, Aug. 26, 2016; 84 FR 51375, Sept. 30, 2019]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.17",
+      "versions": [
+        {
+          "id": 16660,
+          "version_date": "2019-10-30",
+          "citation": "21 CFR 1305.17 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:bcdc778d6af6c2eba87d625d3ad61c03194fe3bcc28bfce14dd6d77474291665",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[70 FR 16911, Apr. 1, 2005, as amended at 81 FR 58839, Aug. 26, 2016; 84 FR 51375, Sept. 30, 2019]\", \"is_record_baseline\": false, \"issued_on\": \"2019-10-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—DEA Form 222\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.18",
+      "versions": [
+        {
+          "id": 16661,
+          "version_date": "2019-10-30",
+          "citation": "21 CFR 1305.18",
+          "heading": "§ 1305.18 Return of unused DEA Forms 222.",
+          "checksum": "sha256:f706699879a0a2adf25d49a54fda2b89dd5b3ab1a4e73a94a8ef10b511ac28c5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "If the registration of any purchaser terminates (because the purchaser dies, ceases legal existence, discontinues business or professional practice, or changes the name or address as shown on the purchaser's registration) or is suspended or revoked under § 1301.36 of this chapter for all Schedule I and II controlled substances for which the purchaser is registered, the purchaser must return all unused DEA Forms 222 to the Registration Section.",
+            "[84 FR 51375, Sept. 30, 2019]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.18",
+      "versions": [
+        {
+          "id": 16662,
+          "version_date": "2019-10-30",
+          "citation": "21 CFR 1305.18 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:88d3ff1f02d750a189334ebcb611768c769947de0c09ee7026b16f35c59ec6d0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[84 FR 51375, Sept. 30, 2019]\", \"is_record_baseline\": false, \"issued_on\": \"2019-10-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—DEA Form 222\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.19",
+      "versions": [
+        {
+          "id": 16663,
+          "version_date": "2019-10-30",
+          "citation": "21 CFR 1305.19",
+          "heading": "§ 1305.19 Cancellation and voiding of DEA Forms 222.",
+          "checksum": "sha256:d1f0846bc18ba5d49d68974106fb4b7ef68bae75fed209a48e32b8a7d2118d0b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A purchaser may cancel part or all of an order on a DEA Form 222 by notifying the supplier in writing of the cancellation. The supplier must indicate the cancellation on the original DEA Form 222 sent by the purchaser by drawing a line through the canceled items and printing “canceled” in the space provided for the number of items shipped.",
+            "(b) A supplier may void part or all of an order on a DEA Form 222 by notifying the purchaser in writing of the voiding. The supplier must indicate the voiding in the manner prescribed for cancellation in paragraph (a) of this section.",
+            "[70 FR 16911, Apr. 1, 2005, as amended at 84 FR 51375, Sept. 30, 2019]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.19",
+      "versions": [
+        {
+          "id": 16664,
+          "version_date": "2019-10-30",
+          "citation": "21 CFR 1305.19 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:124458d98ddc40d01aed7beae48f30a5259feb54e3fe05780c30107a87b15f5a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[70 FR 16911, Apr. 1, 2005, as amended at 84 FR 51375, Sept. 30, 2019]\", \"is_record_baseline\": false, \"issued_on\": \"2019-10-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—DEA Form 222\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.20",
+      "versions": [
+        {
+          "id": 16665,
+          "version_date": "2026-03-20",
+          "citation": "21 CFR 1305.20",
+          "heading": "§ 1305.20 [Reserved]",
+          "checksum": "sha256:68156c10285af76d1c0abb4dd411fbd50c946a54b8796c2dbe80052054fbf2b1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.20",
+      "versions": [
+        {
+          "id": 16666,
+          "version_date": "2026-03-20",
+          "citation": "21 CFR 1305.20 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:bfb0f4cb2cb98c546d6be4c9785bf42cfd2b91e467e56811b28b326062c9c5dc",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": false, \"issued_on\": \"2026-03-20\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—DEA Form 222\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.21",
+      "versions": [
+        {
+          "id": 16667,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.21",
+          "heading": "§ 1305.21 Requirements for electronic orders.",
+          "checksum": "sha256:50c328f2752736d835c5ac81d71b0d9fb3b88640b0c777ce4bc50c2f68270732",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) To be valid, the purchaser must sign an electronic order for a Schedule I or II controlled substance with a digital signature issued to the purchaser, or the purchaser's agent, by DEA as provided in part 1311 of this chapter.",
+            "(b) The following data fields must be included on an electronic order for Schedule I and II controlled substances:",
+            "(1) A unique number the purchaser assigns to track the order. The number must be in the following 9-character format: the last two digits of the year, X, and six characters as selected by the purchaser.",
+            "(2) The purchaser's DEA registration number.",
+            "(3) The name of the supplier.",
+            "(4) The complete address of the supplier (may be completed by either the purchaser or the supplier).",
+            "(5) The supplier's DEA registration number (may be completed by either the purchaser or the supplier).",
+            "(6) The date the order is signed.",
+            "(7) The name (including strength where appropriate) of the controlled substance product or the National Drug Code (NDC) number (the NDC number may be completed by either the purchaser or the supplier).",
+            "(8) The quantity in a single package or container.",
+            "(9) The number of packages or containers of each item ordered.",
+            "(c) An electronic order may include controlled substances that are not in schedules I and II and non-controlled substances."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.21",
+      "versions": [
+        {
+          "id": 16668,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.21 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5d681064ce173b731ce6007fdb407aab6fa5b4b9627239143f0a8390177c52b6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Electronic Orders\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.22",
+      "versions": [
+        {
+          "id": 16669,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.22",
+          "heading": "§ 1305.22 Procedure for filling electronic orders.",
+          "checksum": "sha256:652ff1c9731593484e1760027819b95567163d59cbedc14bbff3abad45e43572",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A purchaser must submit the order to a specific supplier. The supplier may initially process the order (e.g., entry of the order into the computer system, billing functions, inventory identification, etc.) centrally at any location, regardless of the location's registration with DEA. Following centralized processing, the supplier may distribute the order to one or more registered locations maintained by the supplier for filling. The registrant must maintain control of the processing of the order at all times.",
+            "(b) A supplier may fill the order for a Schedule I or II controlled substance, if possible and if the supplier desires to do so and is authorized to do so under § 1305.06.",
+            "(c) A supplier must do the following before filling the order:",
+            "(1) Verify the integrity of the signature and the order by using software that complies with Part 1311 of this chapter to validate the order.",
+            "(2) Verify that the digital certificate has not expired.",
+            "(3) Check the validity of the certificate holder's certificate by checking the Certificate Revocation List. The supplier may cache the Certificate Revocation List until it expires.",
+            "(4) Verify the registrant's eligibility to order the controlled substances by checking the certificate extension data.",
+            "(d) The supplier must retain an electronic record of every order, and, linked to each order, a record of the number of commercial or bulk containers furnished on each item and the date on which the supplier shipped the containers to the purchaser. The linked record must also include any data on the original order that the supplier completes. Software used to handle digitally signed orders must comply with part 1311 of this chapter.",
+            "(e) If an order cannot be filled in its entirety, a supplier may fill it in part and supply the balance by additional shipments within 60 days following the date of the order. No order is valid more than 60 days after its execution by the purchaser, except as specified in paragraph (h) of this section.",
+            "(f) A supplier must ship the controlled substances to the registered location associated with the digital certificate used to sign the order, except as specified in paragraph (h) of this section.",
+            "(g) When a purchaser receives a shipment, the purchaser must create a record of the quantity of each item received and the date received. The record must be electronically linked to the original order and archived.",
+            "(h) Registered procurement officers of the Defense Supply Center of the Defense Logistics Agency may order controlled substances for delivery to armed services establishments within the United States. These orders may be shipped to locations other than the registered location, and in partial shipments at different times not to exceed six months from the date of the order, as designated by the procurement officer when submitting the order."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.22",
+      "versions": [
+        {
+          "id": 16670,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.22 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5d681064ce173b731ce6007fdb407aab6fa5b4b9627239143f0a8390177c52b6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Electronic Orders\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.23",
+      "versions": [
+        {
+          "id": 16671,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.23",
+          "heading": "§ 1305.23 Endorsing electronic orders.",
+          "checksum": "sha256:df490fe198035d0724e8ed2c67de0f68edc4d0fe8c7dc139dc4f078072f0bfd7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A supplier may not endorse an electronic order to another supplier to fill."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.23",
+      "versions": [
+        {
+          "id": 16672,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.23 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5d681064ce173b731ce6007fdb407aab6fa5b4b9627239143f0a8390177c52b6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Electronic Orders\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.24",
+      "versions": [
+        {
+          "id": 16673,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.24",
+          "heading": "§ 1305.24 Central processing of orders.",
+          "checksum": "sha256:ba508ad71a1baad1025e55a0c9a5c2439368b0a5154fb3f4f58d52b1d9b09934",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A supplier that has one or more registered locations and maintains a central processing computer system in which orders are stored may have one or more of the supplier's registered locations fill an electronic order if the supplier does the following:",
+            "(1) Assigns each item on the order to a specific registered location for filling.",
+            "(2) Creates a record linked to the central file noting both which items a location filled and the location identity.",
+            "(3) Ensures that no item is filled by more than one location.",
+            "(4) Maintains the original order with all linked records on the central computer system.",
+            "(b) A company that has central processing of orders must assign responsibility for filling parts of orders only to registered locations that the company owns and operates."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.24",
+      "versions": [
+        {
+          "id": 16674,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.24 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5d681064ce173b731ce6007fdb407aab6fa5b4b9627239143f0a8390177c52b6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Electronic Orders\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.25",
+      "versions": [
+        {
+          "id": 16675,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.25",
+          "heading": "§ 1305.25 Unaccepted and defective electronic orders.",
+          "checksum": "sha256:5ed60361c9b35b869d0e30eaa15029a8130176a50d3cb6013e482e328d3019ef",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) No electronic order may be filled if:",
+            "(1) The required data fields have not been completed.",
+            "(2) The order is not signed using a digital certificate issued by DEA.",
+            "(3) The digital certificate used had expired or had been revoked prior to signature.",
+            "(4) The purchaser's public key will not validate the digital signature.",
+            "(5) The validation of the order shows that the order is invalid for any reason.",
+            "(b) If an order cannot be filled for any reason under this section, the supplier must notify the purchaser and provide a statement as to the reason (e.g., improperly prepared or altered). A supplier may, for any reason, refuse to accept any order, and if a supplier refuses to accept the order, a statement that the order is not accepted is sufficient for purposes of this paragraph.",
+            "(c) When a purchaser receives an unaccepted electronic order from the supplier, the purchaser must electronically link the statement of nonacceptance to the original order. The original order and the statement must be retained in accordance with § 1305.27.",
+            "(d) Neither a purchaser nor a supplier may correct a defective order; the purchaser must issue a new order for the order to be filled."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.25",
+      "versions": [
+        {
+          "id": 16676,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.25 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5d681064ce173b731ce6007fdb407aab6fa5b4b9627239143f0a8390177c52b6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Electronic Orders\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.26",
+      "versions": [
+        {
+          "id": 16677,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.26",
+          "heading": "§ 1305.26 Lost electronic orders.",
+          "checksum": "sha256:3643ce58f5507a8740f676e95c62c2e2c2e8e5dd375e0c8b9c1c1611832d1d17",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) If a purchaser determines that an unfilled electronic order has been lost before or after receipt, the purchaser must provide, to the supplier, a signed statement containing the unique tracking number and date of the lost order and stating that the goods covered by the first order were not received through loss of that order.",
+            "(b) If the purchaser executes an order to replace the lost order, the purchaser must electronically link an electronic record of the second order and a copy of the statement with the record of the first order and retain them.",
+            "(c) If the supplier to whom the order was directed subsequently receives the first order, the supplier must indicate that it is “Not Accepted” and return it to the purchaser. The purchaser must link the returned order to the record of that order and the statement."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.26",
+      "versions": [
+        {
+          "id": 16678,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.26 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5d681064ce173b731ce6007fdb407aab6fa5b4b9627239143f0a8390177c52b6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Electronic Orders\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.27",
+      "versions": [
+        {
+          "id": 16679,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.27",
+          "heading": "§ 1305.27 Preservation of electronic orders.",
+          "checksum": "sha256:73d7daec200feea34191522c816a4e75239a309d5bc3211384719d7562b590cf",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A purchaser must, for each order filled, retain the original signed order and all linked records for that order for two years. The purchaser must also retain all copies of each unaccepted or defective order and each linked statement.",
+            "(b) A supplier must retain each original order filled and the linked records for two years.",
+            "(c) If electronic order records are maintained on a central server, the records must be readily retrievable at the registered location."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.27",
+      "versions": [
+        {
+          "id": 16680,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.27 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5d681064ce173b731ce6007fdb407aab6fa5b4b9627239143f0a8390177c52b6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Electronic Orders\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.28",
+      "versions": [
+        {
+          "id": 16681,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.28",
+          "heading": "§ 1305.28 Canceling and voiding electronic orders.",
+          "checksum": "sha256:1bd680ebe06a52a5fb203d260f483667b48f2fd664c58abcfebe4dbdc755bc2a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A supplier may void all or part of an electronic order by notifying the purchaser of the voiding. If the entire order is voided, the supplier must make an electronic copy of the order, indicate on the copy “Void,” and return it to the purchaser. The supplier is not required to retain a record of orders that are not filled.",
+            "(b) The purchaser must retain an electronic copy of the voided order.",
+            "(c) To partially void an order, the supplier must indicate in the linked record that nothing was shipped for each item voided."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.28",
+      "versions": [
+        {
+          "id": 16682,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.28 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5d681064ce173b731ce6007fdb407aab6fa5b4b9627239143f0a8390177c52b6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Electronic Orders\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1305.29",
+      "versions": [
+        {
+          "id": 16683,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.29",
+          "heading": "§ 1305.29 Reporting to DEA.",
+          "checksum": "sha256:8957b4638c5f7db592a8d0119682845d351406efb68d4f0ebbd3fabb39fef429",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A supplier must, for each electronic order filled, forward either a copy of the electronic order or an electronic report of the order in a format that DEA specifies to DEA within two business days."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1305.29",
+      "versions": [
+        {
+          "id": 16684,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1305.29 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5d681064ce173b731ce6007fdb407aab6fa5b4b9627239143f0a8390177c52b6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Electronic Orders\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

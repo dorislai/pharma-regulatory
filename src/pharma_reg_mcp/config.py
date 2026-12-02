@@ -6,11 +6,18 @@ import os
 from pathlib import Path
 
 # 向官方網站發出請求時的自我介紹。只寫工具名稱，不放任何個人或單位資訊。
-USER_AGENT = "pharma-reg-mcp/0.2 (public regulation lookup prototype)"
+USER_AGENT = "pharma-reg-mcp (public regulation lookup)"
 
 # 一般查詢最多等 25 秒（逾時會自動重試）；下載整包法規檔（數十 MB）最多等 180 秒。
 HTTP_TIMEOUT_SECONDS = 25.0
 BULK_TIMEOUT_SECONDS = 180.0
+
+# 對同一個網站，兩次請求之間至少隔這麼久（秒）。整批同步一天會發出幾十個請求，不能連著打。
+MIN_SECONDS_BETWEEN_REQUESTS = 0.4
+# 來源說「太頻繁」或暫時忙碌時（HTTP 429、5xx）最多再試幾次；每次等待的時間加倍，
+# 來源有說要等多久（Retry-After）就照它說的，但最多等這麼久（秒）。
+HTTP_RETRIES = 3
+MAX_RETRY_WAIT_SECONDS = 60.0
 
 # 台灣法規：查條文或搜尋時，如果 10 分鐘內才向官網確認過修正日期，就不重複確認
 # （回傳裡會如實寫出上次確認的時間）。check_updates 不受此限，永遠即時查。

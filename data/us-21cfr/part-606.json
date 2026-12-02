@@ -1,0 +1,911 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "606",
+  "records": [
+    {
+      "clause_id": "_part:606",
+      "versions": [
+        {
+          "id": 10163,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR Part 606",
+          "heading": "PART 606—CURRENT GOOD MANUFACTURING PRACTICE FOR BLOOD AND BLOOD COMPONENTS",
+          "checksum": "sha256:22d457c3e6351f91d6a44d68813066ce28346e3df73bf8e1dc6f1d76db57ad2f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 321, 331, 351, 352, 355, 360, 360j, 371, 374; 42 U.S.C. 216, 262, 263a, 264.\", \"heading\": \"PART 606—CURRENT GOOD MANUFACTURING PRACTICE FOR BLOOD AND BLOOD COMPONENTS\", \"sections\": [\"606.3\", \"606.20\", \"606.40\", \"606.60\", \"606.65\", \"606.100\", \"606.110\", \"606.120\", \"606.121\", \"606.122\", \"606.140\", \"606.145\", \"606.151\", \"606.160\", \"606.165\", \"606.170\", \"606.171\"], \"source_note\": \"Source:40 FR 53532, Nov. 18, 1975, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.3",
+      "versions": [
+        {
+          "id": 10129,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.3",
+          "heading": "§ 606.3 Definitions.",
+          "checksum": "sha256:4b74a86fd96d3eeeab3c807029c39d839ffb0095ad8d89a1f34230f1dce75ffd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "As used in this part:",
+            "(a) Blood means a product that is a fluid containing dissolved and suspended elements which was collected from the vascular system of a human.",
+            "(b) Unit means the volume of blood or one of its components in a suitable volume of anticoagulant obtained from a single collection of blood from one donor.",
+            "(c) Blood component means a product containing a part of human blood separated by physical or mechanical means.",
+            "(d) Plasma for further manufacturing means that liquid portion of blood separated and used as material to prepare another product.",
+            "(e) Plasmapheresis means the procedure in which blood is removed from the donor, the plasma is separated from the formed elements and at least the red blood cells are returned to the donor.",
+            "(f) Plateletpheresis means the procedure in which blood is removed from a donor, a platelet concentrate is separated, and the remaining formed elements are returned to the donor along with a portion of the residual plasma.",
+            "(g) Leukapheresis means the procedure in which blood is removed from the donor, a leukocyte concentrate is separated, and the remaining formed elements and residual plasma are returned to the donor.",
+            "(h) Facilities means any area used for the collection, processing, compatibility testing, storage or distribution of blood and blood components.",
+            "(i) Processing means any procedure employed after collection, and before or after compatibility testing of blood, and includes the identification of a unit of donor blood, the preparation of components from such unit of donor blood, serological testing, labeling and associated recordkeeping.",
+            "(j) Compatibility testing means the procedures performed to establish the matching of a donor's blood or blood components with that of a potential recipient.",
+            "(k) Distributed means:",
+            "(1) The blood or blood components have left the control of the licensed manufacturer, unlicensed registered blood establishment, or transfusion service; or",
+            "(2) The licensed manufacturer has provided Source Plasma or any other blood component for use in the manufacture of a licensed biological product.",
+            "(l) Control means having responsibility for maintaining the continued safety, purity, and potency of the product and for compliance with applicable product and establishment standards, and for compliance with current good manufacturing practices.",
+            "[40 FR 53532, Nov. 18, 1975, as amended at 64 FR 45370, Aug. 19, 1999; 65 FR 66635, Nov. 7, 2000; 66 FR 1835, Jan. 10, 2001; 66 FR 40889, Aug. 6, 2001; 72 FR 45886, Aug. 16, 2007; 80 FR 29894, May 22, 2015]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.3",
+      "versions": [
+        {
+          "id": 10130,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:1e5783ca876f6f8db7f784fca813b48598464263607908cfc644046c009794d2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[40 FR 53532, Nov. 18, 1975, as amended at 64 FR 45370, Aug. 19, 1999; 65 FR 66635, Nov. 7, 2000; 66 FR 1835, Jan. 10, 2001; 66 FR 40889, Aug. 6, 2001; 72 FR 45886, Aug. 16, 2007; 80 FR 29894, May 22, 2015]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.20",
+      "versions": [
+        {
+          "id": 10131,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.20",
+          "heading": "§ 606.20 Personnel.",
+          "checksum": "sha256:03fb1882e4a170efa1d30d9fd0dba81a941b5f6fb05744e01ca4d5a8e50f5a40",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) [Reserved]",
+            "(b) The personnel responsible for the collection, processing, compatibility testing, storage or distribution of blood or blood components shall be adequate in number, educational background, training and experience, including professional training as necessary, or combination thereof, to assure competent performance of their assigned functions, and to ensure that the final product has the safety, purity, potency, identity and effectiveness it purports or is represented to possess. All personnel shall have capabilities commensurate with their assigned functions, a thorough understanding of the procedures or control operations they perform, the necessary training or experience, and adequate information concerning the application of pertinent provisions of this part to their respective functions.",
+            "(c) Persons whose presence can adversely affect the safety and purity of the products shall be excluded from areas where the collection, processing, compatibility testing, storage or distribution of blood or blood components is conducted.",
+            "[40 FR 53532, Nov. 18, 1975, as amended at 49 FR 23833, June 8, 1984; 55 FR 11014, Mar. 26, 1990; 62 FR 53538, Oct. 15, 1997]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.20",
+      "versions": [
+        {
+          "id": 10132,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.20 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:321ad50d7673907b793a7dbe3eae76f5856e8e3cb2222d5eef77e96bb83420d2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[40 FR 53532, Nov. 18, 1975, as amended at 49 FR 23833, June 8, 1984; 55 FR 11014, Mar. 26, 1990; 62 FR 53538, Oct. 15, 1997]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Organization and Personnel\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.40",
+      "versions": [
+        {
+          "id": 10133,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.40",
+          "heading": "§ 606.40 Facilities.",
+          "checksum": "sha256:79b53073f0b09556ab00c878f0cdcae1213561ba5d10d62ba2bd9b2c88eab322",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Facilities shall be maintained in a clean and orderly manner, and shall be of suitable size, construction and location to facilitate adequate cleaning, maintenance and proper operations. The facilities shall:",
+            "(a) Provide adequate space for the following when applicable:",
+            "(1) Private and accurate examinations of individuals to determine their eligibility as blood donors.",
+            "(2) The withdrawal of blood from donors with minimal risk of contamination, or exposure to activities and equipment unrelated to blood collection.",
+            "(3) The storage of blood or blood components pending completion of tests.",
+            "(4) The quarantine storage of blood or blood components in a designated location pending repetition of those tests that initially gave questionable serological results.",
+            "(5) The storage of finished products prior to distribution.",
+            "(6) The quarantine storage, handling and disposition of products and reagents not suitable for use.",
+            "(7) The orderly collection, processing, compatibility testing, storage and distribution of blood and blood components to prevent contamination.",
+            "(8) The adequate and proper performance of all steps in plasmapheresis, plateletpheresis and leukapheresis procedures.",
+            "(9) The orderly conduction of all packaging, labeling and other finishing operations.",
+            "(b) Provide adequate lighting, ventilation and screening of open windows and doors.",
+            "(c) Provide adequate, clean, and convenient handwashing facilities for personnel, and adequate, clean, and convenient toilet facilities for donors and personnel. Drains shall be of adequate size and, where connected directly to a sewer, shall be equipped with traps to prevent back-siphonage.",
+            "(d) Provide for safe and sanitary disposal for the following:",
+            "(1) Trash and items used during the collection, processing and compatibility testing of blood and blood components.",
+            "(2) Blood and blood components not suitable for use or distribution.",
+            "[40 FR 53532, Nov. 18, 1975, as amended at 80 FR 29895, May 22, 2015]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.40",
+      "versions": [
+        {
+          "id": 10134,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.40 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:d55efad4dedbc775255f01506f2af84d2a57c98aa7f3ecd5b20777d6b01b1d45",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[40 FR 53532, Nov. 18, 1975, as amended at 80 FR 29895, May 22, 2015]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Plant and Facilities\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.60",
+      "versions": [
+        {
+          "id": 10135,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.60",
+          "heading": "§ 606.60 Equipment.",
+          "checksum": "sha256:6937c639a0152640d5d0f073df2d2008be5c8d17b96eab210e74b9356db5adcd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Equipment used in the collection, processing, compatibility testing, storage and distribution of blood and blood components shall be maintained in a clean and orderly manner and located so as to facilitate cleaning and maintenance. The equipment shall be observed, standardized and calibrated on a regularly scheduled basis as prescribed in the Standard Operating Procedures Manual and shall perform in the manner for which it was designed so as to assure compliance with the official requirements prescribed in this chapter for blood and blood products.",
+            "(b) Equipment that shall be observed, standardized and calibrated with at least the following frequency, include but are not limited to:",
+            "Equipment | Performance check | Frequency | Frequency of calibration",
+            "Temperature recorder | Compare against thermometer | Daily | As necessary.",
+            "Refrigerated centrifuge | Observe speed and temperature | Each day of use | Do.",
+            "Hematocrit centrifuge |  |  | Standardize before initial use, after repairs or adjustments, and annually. Timer every 3 mo.",
+            "General lab centrifuge |  |  | Tachometer every 6 mo.",
+            "Automated blood-typing machine | Observe controls for correct results | Each day of use | ",
+            "Hemoglobinometer | Standardize against cyanmethemoglobin standard | ......do | ",
+            "Refractometer | Standardize against distilled water | ......do | ",
+            "Blood container scale | Standardize against container of known weight | ......do | As necessary.",
+            "Water bath | Observe temperature | ......do | Do.",
+            "Rh view box | ......do | ......do | Do.",
+            "Autoclave | ......do | Each time of use | Do.",
+            "Serologic rotators | Observe controls for correct results | Each day of use | Speed as necessary.",
+            "Laboratory thermometers |  |  | Before initial use.",
+            "Electronic thermometers |  |  | Monthly.",
+            "Vacuum blood agitator | Observe weight of the first container of blood filled for correct results | Each day of use | Standardize with container of known mass or volume before initial use, and after repairs or adjustments.",
+            "(c) Equipment employed in the sterilization of materials used in blood collection or for disposition of contaminated products shall be designed, maintained and utilized to ensure the destruction of contaminating microorganisms. The effectiveness of the sterilization procedure shall be no less than that achieved by an attained temperature of 121.5 °C (251 °F) maintained for 20 minutes by saturated steam or by an attained temperature of 170 °C (338 °F) maintained for 2 hours with dry heat.",
+            "[40 FR 53532, Nov. 18, 1975; 40 FR 55849, Dec. 2, 1975, as amended at 45 FR 9261, Feb. 12, 1980; 57 FR 11263, Apr. 2, 1992; 57 FR 12862, Apr. 13, 1992]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.60",
+      "versions": [
+        {
+          "id": 10136,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.60 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:70ad6ca6b2dc88ad923d8fdda182f1eee16046960069354e26934e60cfe17b19",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[40 FR 53532, Nov. 18, 1975; 40 FR 55849, Dec. 2, 1975, as amended at 45 FR 9261, Feb. 12, 1980; 57 FR 11263, Apr. 2, 1992; 57 FR 12862, Apr. 13, 1992]\", \"is_record_baseline\": true, \"issued_on\": \"2024-06-03\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Equipment\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.65",
+      "versions": [
+        {
+          "id": 10137,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.65",
+          "heading": "§ 606.65 Supplies and reagents.",
+          "checksum": "sha256:fc828b17f303923f013f14a5666ee6d69428c4a3bc9dfe701a9dc2e82a79599e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "All supplies and reagents used in the collection, processing, compatibility testing, storage and distribution of blood and blood components shall be stored in a safe, sanitary and orderly manner.",
+            "(a) All surfaces coming in contact with blood and blood components intended for transfusion shall be sterile, pyrogen-free, and shall not interact with the product in such a manner as to have an adverse effect upon the safety, purity, potency or effectiveness of the product. All final containers and closures for blood and blood components not intended for transfusion shall be clean and free of surface solids and other contaminants.",
+            "(b) Each blood collecting container and its satellite container(s), if any, shall be examined visually for damage or evidence of contamination prior to its use and immediately after filling. Such examination shall include inspection for breakage of seals, when indicated, and abnormal discoloration. Where any defect is observed, the container shall not be used, or, if detected after filling, shall be properly discarded.",
+            "(c) Representative samples of each lot of the following reagents or solutions shall be tested on a regularly scheduled basis by methods described in the Standard Operating Procedures Manual to determine their capacity to perform as required:",
+            "Reagent or solution | Frequency of testing",
+            "Anti-human globulin | Each day of use.",
+            "Blood grouping reagents | Do.",
+            "Lectins | Do.",
+            "Antibody screening and reverse grouping cells | Do.",
+            "Hepatitis test reagents | Each run.",
+            "Syphilis serology reagents | Do.",
+            "Enzymes | Each day of use.",
+            "(d) Supplies and reagents that do not bear an expiration date shall be stored in such a manner that the oldest is used first.",
+            "(e) Supplies and reagents shall be used in a manner consistent with instructions provided by the manufacturer.",
+            "(f) Items that are required to be sterile and come into contact with blood should be disposable whenever possible.",
+            "[40 FR 53532, Nov. 18, 1975, as amended at 59 FR 23636, May 6, 1994]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.65",
+      "versions": [
+        {
+          "id": 10138,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.65 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:74ab82d99b123101a58d3149462f05ded118b1be8634b53ec2e51ef211b24c1f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[40 FR 53532, Nov. 18, 1975, as amended at 59 FR 23636, May 6, 1994]\", \"is_record_baseline\": true, \"issued_on\": \"2024-06-03\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Equipment\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.100",
+      "versions": [
+        {
+          "id": 10139,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.100",
+          "heading": "§ 606.100 Standard operating procedures.",
+          "checksum": "sha256:965ab0023eeef1c66ad3ab4eb87175b0a1eb6bad31b12ea6ba7e3fb3536ac632",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) In all instances, except clinical investigations, standard operating procedures shall comply with published additional standards in part 640 of this chapter for the products being processed; except that, references in part 640 relating to licenses, licensed establishments and submission of material or data to or approval by the Director, Center for Biologics Evaluation and Research, are not applicable to establishments not subject to licensure under section 351 of the Public Health Service Act.",
+            "(b) Establishments must establish, maintain, and follow written standard operating procedures for all steps in the collection, processing, compatibility testing, storage, and distribution of blood and blood components for allogeneic transfusion, autologous transfusion, and further manufacturing purposes; for all steps in the investigation of product deviations related to § 606.171; and for all steps in recordkeeping related to current good manufacturing practice and other applicable requirements and standards. Such procedures must be available to the personnel for use in the areas where the procedures are performed. The written standard operating procedures must include, but are not limited to, descriptions of the following, when applicable:",
+            "(1) Criteria used to determine donor eligibility, including acceptable medical history criteria.",
+            "(2) Methods of performing donor qualifying tests and measurements, including minimum and maximum values for a test or procedure when a factor in determining acceptability.",
+            "(3) Solutions and methods used to prepare the site of phlebotomy to give maximum assurance of a sterile container of blood.",
+            "(4) Method of accurately relating the product(s) to the donor.",
+            "(5) Blood collection procedure, including in-process precautions taken to measure accurately the quantity of blood removed from the donor.",
+            "(6) Methods of component preparation, including any time restrictions for specific steps in processing.",
+            "(7) All tests and repeat tests performed on blood and blood components during manufacturing.",
+            "(8) Pretransfusion testing, where applicable, including precautions to be taken to identify accurately the recipient blood samples and crossmatched donor units.",
+            "(9) Procedures for investigating adverse donor and recipient reactions.",
+            "(10) Storage temperatures and methods of controlling storage temperatures for all blood products and reagents as prescribed in §§ 600.15 and 610.53 of this chapter.",
+            "(11) Length of expiration dates, if any, assigned for all final products as prescribed in § 610.53 of this chapter.",
+            "(12) Criteria for determining whether returned blood is suitable for reissue.",
+            "(13) Procedures used for relating a unit of blood or blood component from the donor to its final disposition.",
+            "(14) Quality control procedures for supplies and reagents employed in blood collection, processing and pretransfusion testing.",
+            "(15) Schedules and procedures for equipment maintenance and calibration.",
+            "(16) Labeling procedures, including safeguards to avoid labeling mixups.",
+            "(17) Procedures of plasmapheresis, plateletpheresis, and leukapheresis, if performed, including precautions to be taken to ensure reinfusion of a donor's own cells.",
+            "(18) Procedures for preparing recovered plasma, if performed, including details of separation, pooling, labeling, storage, and distribution.",
+            "(19) Procedures under §§ 610.46 and 610.47 of this chapter:",
+            "(i) To identify previously donated blood and blood components from a donor who later tests reactive for evidence of human immunodeficiency virus (HIV) infection or hepatitis C virus (HCV) infection when tested under § 610.40 of this chapter, or when a blood establishment is made aware of other reliable test results or information indicating evidence of HIV or HCV infection;",
+            "(ii) To quarantine in-date blood and blood components previously donated by such a donor that are intended for use in another person or further manufacture into injectable products, except pooled components intended solely for further manufacturing into products that are manufactured using validated viral clearance procedures;",
+            "(iii) To notify consignees to quarantine in-date blood and blood components previously donated by such a donor intended for use in another person or for further manufacture into injectable products, except pooled components intended solely for further manufacturing into products that are manufactured using validated viral clearance procedures;",
+            "(iv) To determine the suitability for release, destruction, or relabeling of quarantined in-date blood and blood components;",
+            "(v) To notify consignees of the results of the HIV or HCV testing performed on the donors of such blood and blood components;",
+            "(vi) To notify the transfusion recipient, the recipient's physician of record, or the recipient's legal representative that the recipient received blood or blood components at increased risk of transmitting HIV or HCV, respectively.",
+            "(20) Procedures for donor deferral as prescribed in § 610.41 of this chapter.",
+            "(21) Procedures for donor notification and notification of the referring physician of an autologous donor, including procedures for the appropriate followup if the initial attempt at notification fails, as prescribed in § 630.40 of this chapter.",
+            "(22) Procedures to control the risks of bacterial contamination of platelets, including all steps required under § 606.145.",
+            "(c) All records pertinent to the lot or unit maintained pursuant to these regulations shall be reviewed before the release or distribution of a lot or unit of final product. The review or portions of the review may be performed at appropriate periods during or after blood collecting, processing, compatibility testing and storing. A thorough investigation, including the conclusions and followup, of any unexplained discrepancy or the failure of a lot or unit to meet any of its specifications shall be made and recorded.",
+            "(d) In addition to the requirements of this subpart and in conformity with this section, any facility may utilize current standard operating procedures such as the manuals of the organizations, as long as such specific procedures are consistent with, and at least as stringent as, the requirements contained in this part.",
+            "(1) American Association of Blood Banks.",
+            "(2) American National Red Cross.",
+            "(3) Other organizations or individual blood banks, subject to approval by the Director, Center for Biologics Evaluation and Research.",
+            "[40 FR 53532, Nov. 18, 1975, as amended at 49 FR 23833, June 8, 1984; 55 FR 11013, Mar. 26, 1990; 61 FR 47422, Sept. 9, 1996; 64 FR 45370, Aug. 19, 1999; 66 FR 31176, June 11, 2001; 72 FR 48798, Aug. 24, 2007; 80 FR 80651, Dec. 28, 2015; 80 FR 29895, May 22, 2015]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.100",
+      "versions": [
+        {
+          "id": 10140,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.100 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:71bc869e3d222de059582d73a548757a8f23ed738da904f2d6d6cfae31bb72d9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[40 FR 53532, Nov. 18, 1975, as amended at 49 FR 23833, June 8, 1984; 55 FR 11013, Mar. 26, 1990; 61 FR 47422, Sept. 9, 1996; 64 FR 45370, Aug. 19, 1999; 66 FR 31176, June 11, 2001; 72 FR 48798, Aug. 24, 2007; 80 FR 80651, Dec. 28, 2015; 80 FR 29895, May 22, 2015]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Production and Process Controls\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.110",
+      "versions": [
+        {
+          "id": 10141,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.110",
+          "heading": "§ 606.110 Plateletpheresis, leukapheresis, and plasmapheresis.",
+          "checksum": "sha256:ef126983d1041e505c6ca46582a9f8ff2df4b143513700234ce6296092031d4b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The use of plateletpheresis and leukapheresis procedures to obtain a product for a specific recipient may be at variance with the additional standards for specific products prescribed in this part provided that: (1) A physician has determined that the recipient must be transfused with the leukocytes or platelets from a specific donor, and (2) the procedure is performed under the supervision of a responsible physician who is aware of the health status of the donor, and the physician has determined and documented that the donor's health permits plateletpheresis or leukapheresis.",
+            "(b) Plasmapheresis of donors who do not meet the donor requirements of §§ 630.10, 630.15, 640.64 and 640.65 of this chapter for the collection of plasma containing rare antibodies shall be permitted only with the prior approval of the Director, Center for Biologics Evaluation and Research.",
+            "[40 FR 53532, Nov. 18, 1975, as amended at 49 FR 23833, June 8, 1984; 55 FR 11013, Mar. 26, 1990; 80 FR 29895, May 22, 2015]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.110",
+      "versions": [
+        {
+          "id": 10142,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.110 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:485e7f72841af8fa42ae9c8039ac807207c1fcf610b137573067f54e27c66e96",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[40 FR 53532, Nov. 18, 1975, as amended at 49 FR 23833, June 8, 1984; 55 FR 11013, Mar. 26, 1990; 80 FR 29895, May 22, 2015]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Production and Process Controls\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.120",
+      "versions": [
+        {
+          "id": 10143,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.120",
+          "heading": "§ 606.120 Labeling, general requirements.",
+          "checksum": "sha256:de3d3674649ff818389a047d7d21719a933b91fd0acb38bced65e435a6fe4e24",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Labeling operations shall be separated physically or spatially from other operations in a manner adequate to prevent mixups.",
+            "(b) The labeling operation shall include the following labeling controls:",
+            "(1) Labels shall be held upon receipt, pending review and proofing against an approved final copy, to ensure accuracy regarding identity, content, and conformity with the approved copy.",
+            "(2) Each type of label representing different products shall be stored and maintained in a manner to prevent mixups, and stocks of obsolete labels shall be destroyed.",
+            "(3) All necessary checks in labeling procedures shall be utilized to prevent errors in translating test results to container labels.",
+            "(c) All labeling shall be clear and legible.",
+            "[50 FR 35469, Aug. 30, 1985]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.120",
+      "versions": [
+        {
+          "id": 10144,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.120 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:eb52f7386f8aabaa877063b8265fcb19cb4c03481fdd06b99ce24f68bed3ff2c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[50 FR 35469, Aug. 30, 1985]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Additional Labeling Standards for Blood and Blood Components\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.121",
+      "versions": [
+        {
+          "id": 10145,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.121",
+          "heading": "§ 606.121 Container label.",
+          "checksum": "sha256:eb6b344032c352efd0a29a8ea5db5815dd77375e6aa80ce0df1ae5be1f828513",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The container label requirements are designed to facilitate the use of a uniform container label for blood and blood components intended for use in transfusion or further manufacture by all blood establishments.",
+            "(b) The label provided by the collecting facility and the initial processing facility must not be removed, altered, or obscured, except that the label may be altered to indicate the proper name of the product, with any appropriate modifiers and attributes, and other information required to identify accurately the contents of a container after blood components considered finished products have been prepared.",
+            "(c) The container label must include the following information, as well as other specialized information as required in this section for specific products:",
+            "(1) The proper name of the product in a prominent position, with any appropriate modifiers and attributes.",
+            "(2) The name, address, unique facility identifier, and, if a licensed product, the license number of each manufacturer; except the container label for blood and blood components for further manufacture is not required to include a unique facility identifier.",
+            "(3) The donor or lot number relating the unit to the donor. If pooled, all donor numbers, all donation numbers, or a pool number that is traceable to each individual unit comprising the pool.",
+            "(4)(i) The expiration date, including the day, month, and year, and, if the dating period for the product is 72 hours or less, including any product prepared in a system that might compromise sterility, the hour of expiration.",
+            "(ii) If Source Plasma intended for manufacturing into noninjectable products is pooled, the expiration date for the pool is determined from the collection date of the oldest unit in the pool, and the pooling records must show the collection date for each unit in the pool.",
+            "(5) For Whole Blood, Plasma, Platelets, and partial units of Red Blood Cells, the volume of the product, accurate to within ±10 percent; or optionally for Platelets, the volume or volume range within reasonable limits.",
+            "(6) Where applicable, the name and volume of source material.",
+            "(7) The recommended storage temperature (in degrees Celsius).",
+            "(8) If the product is intended for transfusion, the statements:",
+            "(i) “Rx only.”",
+            "(ii) “See circular of information for indications, contraindications, cautions, and methods of infusion.”",
+            "(iii) “Properly identify intended recipient.”",
+            "(iv) “This product may transmit infectious agents.”",
+            "(v) The appropriate donor classification statement, i.e., “paid donor” or “volunteer donor,” in no less prominence than the proper name of the product.",
+            "(A) A paid donor is a person who receives monetary payment for a blood donation.",
+            "(B) A volunteer donor is a person who does not receive monetary payment for a blood donation.",
+            "(C) Benefits, such as time off from work, membership in blood assurance programs, and cancellation of nonreplacement fees that are not readily convertible to cash, do not constitute monetary payment within the meaning of this paragraph.",
+            "(9) If the product is intended for transfusion or as is otherwise appropriate, the ABO group and Rh type of the donor must be designated conspicuously. For Cryoprecipitated Antihemophiliac Factor (AHF), the Rh type may be omitted. The Rh type must be designated as follows:",
+            "(i) If the test using Anti-D Blood Grouping Reagent is positive, the product must be labeled: “Rh positive.”",
+            "(ii) If the test using Anti-D Blood Grouping Reagent is negative, but the test for weak D (formerly Du) is positive, the product must be labeled: “Rh positive.”",
+            "(iii) If the test using Anti-D Blood Grouping Reagent is negative and the test for weak D (formerly Du) is negative, the product must be labeled: “Rh negative.”",
+            "(10) If the product is not intended for transfusion, a statement as applicable: “Caution: For Manufacturing Use Only,” or “Caution: For Use in Manufacturing Noninjectable Products Only,” or other cautionary statement as approved by the Director, Center for Biologics Evaluation and Research (CBER).",
+            "(11) If the product is intended for further manufacturing use, a statement listing the results of all the tests for relevant transfusion-transmitted infections required under § 610.40 of this chapter for which the donation has been tested and found negative; except that the container label for Source Plasma is not required to list the negative results of serological syphilis testing under § 640.65(b) of this chapter.",
+            "(12) The blood and blood components must be labeled in accordance with § 610.40 of this chapter, when the donation is tested and demonstrates evidence of infection due to a relevant transfusion-transmitted infection(s).",
+            "(13) The container label of blood or blood components intended for transfusion must bear encoded information in a format that is machine-readable and approved for use by the Director, CBER.",
+            "(i) Who is subject to this machine-readable requirement? All blood establishments that manufacture, process, repack, or relabel blood or blood components intended for transfusion and regulated under the Federal Food, Drug, and Cosmetic Act or the Public Health Service Act.",
+            "(ii) What blood products are subject to this machine-readable requirement? All blood and blood components intended for transfusion are subject to the machine-readable information label requirement in this section.",
+            "(iii) What information must be machine-readable? Each label must have machine-readable information that contains, at a minimum:",
+            "(A) A unique facility identifier;",
+            "(B) Lot number relating to the donor;",
+            "(C) Product code; and",
+            "(D) ABO and Rh of the donor, except as described in paragraphs (c)(9) and (i)(5) of this section.",
+            "(iv) How must the machine-readable information appear? The machine-readable information must:",
+            "(A) Be unique to the blood or blood component;",
+            "(B) Be surrounded by sufficient blank space so that the machine-readable information can be scanned correctly; and",
+            "(C) Remain intact under normal conditions of use.",
+            "(v) Where does the machine-readable information go? The machine-readable information must appear on the label of any blood or blood component which is or can be transfused to a patient or from which the blood or blood component can be taken and transfused to a patient.",
+            "(d) Unless otherwise approved by the Director, CBER, the container label for blood and blood components intended for transfusion must be white and print must be solid black, with the following additional exceptions:",
+            "(1) The ABO and Rh blood groups must be printed as follows:",
+            "(i) Rh positive: Use black print on white background and use solid black or other solid color for ABO.",
+            "(ii) Rh negative: Use white print on black background for Rh and use black outline on a white background for ABO.",
+            "(2) The proper name of the product, with any appropriate modifiers and attributes, the donor classification statement, and the statement “properly identify intended recipient” may be printed in solid red or in solid black.",
+            "(3) The following color scheme may be used for differentiating ABO Blood groups:",
+            "Blood group | Color of label",
+            "O | Blue",
+            "A | Yellow",
+            "B | Pink",
+            "AB | White",
+            "(4) Special labels, such as those described in paragraphs (h) and (i) of this section, may be color-coded.",
+            "(e) Container label requirements for particular products or groups of products.",
+            "(1) Whole Blood labels must include:",
+            "(i) The name of the applicable anticoagulant approved for use by the Director, CBER.",
+            "(ii) The volume of anticoagulant.",
+            "(iii) If tests for unexpected antibodies are positive, blood intended for transfusion must be labeled: “Contains (name of antibody).”",
+            "(2) Except for frozen, deglycerolized, or washed Red Blood Cell products, Red Blood Cell labels must include:",
+            "(i) The type of anticoagulant, and if applicable, the volume of Whole Blood and type of additive solution, with which the product was prepared.",
+            "(ii) If tests for unexpected antibodies are positive and the product is intended for transfusion, the statement: “Contains (name of antibody).”",
+            "(3) If tests for unexpected antibodies are positive, Plasma intended for transfusion must be labeled: “Contains (name of antibody).”",
+            "(4) Recovered plasma labels must include:",
+            "(i) In lieu of an expiration date, the date of collection of the oldest material in the container.",
+            "(ii) For recovered plasma not meeting the requirements for manufacture into licensable products, the statement: “Not for Use in Products Subject to License Under Section 351 of the Public Health Service Act.”",
+            "(iii) The type of anticoagulant with which the product was prepared.",
+            "(5) Source Plasma labels must include the following information:",
+            "(i) The cautionary statement, as specified in paragraph (c)(10) of this section, must follow the proper name with any appropriate modifiers and attributes and be of similar prominence as the proper name.",
+            "(ii) The statement “Store at −20 °C or colder,” provided, that where plasma is intended for manufacturing into noninjectable products, this statement may be replaced by a statement of the temperature appropriate for manufacture of the final product to be prepared from the plasma.",
+            "(iii) The total volume or weight of plasma and total quantity and type of anticoagulant used.",
+            "(iv) When plasma collected from a donor is reactive for a serologic test for syphilis, a statement that the plasma is reactive and must be used only for the manufacturing of positive control reagents for the serologic test for syphilis.",
+            "(v) Source Plasma diverted for Source Plasma Salvaged must be relabeled “Source Plasma Salvaged” as prescribed in § 640.76 of this chapter. Immediately following the proper name of the product, with any appropriate modifiers and attributes, the labeling must prominently state as applicable, “STORAGE TEMPERATURE EXCEEDED −20 °C” or “SHIPPING TEMPERATURE EXCEEDED −5 °C.”",
+            "(vi) A statement as to whether the plasma was collected from normal donors, or from donors in specific collection programs approved by the Director, CBER. In the case of specific collection programs, the label must state the defining characteristics of the plasma. In the case of immunized donors, the label must state the immunizing antigen.",
+            "(f) Blood and blood components determined to be unsuitable for transfusion must be prominently labeled “NOT FOR TRANSFUSION,” and the label must state the reason the unit is considered unsuitable. The provision does not apply to blood and blood components intended solely for further manufacture.",
+            "(g) [Reserved]",
+            "(h) The following additional information must appear on the label for blood and blood components shipped in an emergency prior to completion of required tests, in accordance with § 610.40(g) of this chapter:",
+            "(1) The statement: “FOR EMERGENCY USE ONLY BY __ .”",
+            "(2) Results of any tests prescribed under §§ 610.40 and 640.5(b) or (c) of this chapter completed before shipment.",
+            "(3) Indication of any tests prescribed under §§ 610.40 and 640.5(b) or (c) of this chapter not completed before shipment.",
+            "(i) The following additional information must appear on the label for blood and blood components intended for autologous transfusion:",
+            "(1) Information adequately identifying the patient, e.g., name, date of birth, hospital, and identification number.",
+            "(2) Date of donation.",
+            "(3) The statement: “AUTOLOGOUS DONOR.”",
+            "(4) The ABO and Rh blood group and type, except as provided in paragraph (c)(9) of this section.",
+            "(5) Each container of blood and blood component intended for autologous use and obtained from a donor who fails to meet any of the donor eligibility requirements under § 630.10 of this chapter or who is reactive to or positive for one or more tests for evidence of infection due to relevant transfusion-transmitted infections under § 610.40 of this chapter must be prominently and permanently labeled “FOR AUTOLOGOUS USE ONLY” and as otherwise required under § 610.40 of this chapter. Such units also may have the ABO and Rh blood group and type on the label.",
+            "(6) Units of blood and blood components originally intended for autologous use, except those labeled as prescribed under paragraph (i)(5) of this section, may be issued for allogeneic transfusion provided the container label complies with all applicable provisions of paragraphs (b) through (e) of this section. In such case, the special label required under paragraphs (i)(1), (i)(2), and (i)(3) of this section must be removed or otherwise obscured.",
+            "(j) A tie-tag attached to the container may be used for providing the information required by paragraphs (e)(1)(iii), (e)(2)(ii), and (e)(3), (h), or (i)(1), (i)(2), and (i)(3) of this section.",
+            "[77 FR 16, Jan. 3, 2012, as amended at 80 FR 29895, May 22, 2015]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.121",
+      "versions": [
+        {
+          "id": 10146,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.121 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:edfd6b1374902519c77c8a6dff62a54a3509748ec664874eb0909c66d2cf97d4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[77 FR 16, Jan. 3, 2012, as amended at 80 FR 29895, May 22, 2015]\", \"is_record_baseline\": true, \"issued_on\": \"2024-06-03\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Additional Labeling Standards for Blood and Blood Components\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.122",
+      "versions": [
+        {
+          "id": 10147,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.122",
+          "heading": "§ 606.122 Circular of information.",
+          "checksum": "sha256:5b233c4111eefb42424489e2d24fcdcc6bbec1a5b8e8b68e17442e65423b5efb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A circular of information must be available for distribution if the product is intended for transfusion. The circular of information must provide adequate directions for use, including the following information:",
+            "(a) Instructions to mix the product before use.",
+            "(b) Instructions to use a filter in the administration equipment.",
+            "(c) The statement “Do Not Add Medications” or an explanation concerning allowable additives.",
+            "(d) A description of the product, its source, and preparation, including the name and proportion of the anticoagulant used in collecting the Whole Blood from each product is prepared.",
+            "(e) A statement that the product was prepared from blood that was found negative when tested for relevant transfusion-transmitted infections, as required under § 610.40 of this chapter (include each test that was performed).",
+            "(f) The statement: “Warning: The risk of transmitting infectious agents is present. Careful donor selection and available laboratory tests do not eliminate the hazard.”",
+            "(g) The names of cryoprotective agents and other additives that may still be present in the product.",
+            "(h) The names and results of all tests performed when necessary for safe and effective use.",
+            "(i) The use of the product, indications, contradications, side effects and hazards, dosage and administration recommendations.",
+            "(j) [Reserved]",
+            "(k) For Red Blood Cells, the circular of information must contain:",
+            "(1) Instructions to administer a suitable plasma volume expander if Red Blood Cells are substituted when Whole Blood is the indicated product.",
+            "(2) A warning not to add Lactated Ringer's Injection U.S.P. solution to Red Blood Cell products.",
+            "(l) For Platelets, the circular of information must contain:",
+            "(1) The approximate volume of plasma from which a sample unit of Platelets is prepared.",
+            "(2) Instructions to begin administration as soon as possible, but not more than 4 hours after entering the container.",
+            "(m) For Plasma, the circular of information must contain:",
+            "(1) A warning against further processing of the frozen product if there is evidence of breakage or thawing.",
+            "(2) Instructions to thaw the frozen product at a temperature appropriate for the product.",
+            "(3) When applicable, instructions to begin administration of the product within a specified time after thawing.",
+            "(4) Instructions to administer to ABO-group-compatible recipients.",
+            "(5) A statement that this product has the same risk of transmitting infectious agents as Whole Blood; other plasma volume expanders without this risk are available for treating hypovolemia.",
+            "(n) For Cryoprecipitated AHF, the circular of information must contain:",
+            "(1) A statement that the average potency is 80 or more International Units of antihemophilic factor.",
+            "(2) The statement: “Usually contains at least 150 milligrams of fibrinogen”; or, alternatively, the average fibrinogen level determined by assay of representative units.",
+            "(3) A warning against further processing of the product if there is evidence of breakage or thawing.",
+            "(4) Instructions to thaw the product for no more than 15 minutes at a temperature of between 30 and 37 °C.",
+            "(5) Instructions to store at room temperature after thawing and to begin administration as soon as possible but no more than 4 hours after entering the container or after pooling and within 6 hours after thawing.",
+            "(6) A statement that 0.9 percent Sodium Chloride Injection U.S.P. is the preferred diluent.",
+            "(7) Adequate instructions for pooling to ensure complete removal of all concentrated material from each container.",
+            "(8) The statement: “Good patient management requires monitoring treatment responses to Cryoprecipitated AHF transfusions with periodic plasma factor VIII or fibrinogen assays in hemophilia A and hypofibrinogenemic recipients, respectively.”",
+            "[50 FR 35470, Aug. 30, 1985, as amended at 53 FR 116, Jan. 5, 1988; 64 FR 45371, Aug. 19, 1999; 77 FR 18, Jan. 3, 2012; 80 FR 29895, May 22, 2015]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.122",
+      "versions": [
+        {
+          "id": 10148,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.122 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a592241535ee5f45df48ca4dd3cad7b6e5b0eefcaf816391a7179671cb0aec8b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[50 FR 35470, Aug. 30, 1985, as amended at 53 FR 116, Jan. 5, 1988; 64 FR 45371, Aug. 19, 1999; 77 FR 18, Jan. 3, 2012; 80 FR 29895, May 22, 2015]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Additional Labeling Standards for Blood and Blood Components\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.140",
+      "versions": [
+        {
+          "id": 10149,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.140",
+          "heading": "§ 606.140 Laboratory controls.",
+          "checksum": "sha256:e46a00546ee26baa4daf942c8786c458e657971bce4d6f552b29de7a959dac42",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Laboratory control procedures shall include:",
+            "(a) The establishment of scientifically sound and appropriate specifications, standards and test procedures to assure that blood and blood components are safe, pure, potent and effective.",
+            "(b) Adequate provisions for monitoring the reliability, accuracy, precision and performance of laboratory test procedures and instruments.",
+            "(c) Adequate identification and handling of all test samples so that they are accurately related to the specific unit of product being tested, or to its donor, or to the specific recipient, where applicable."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.140",
+      "versions": [
+        {
+          "id": 10150,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.140 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f2eb745403dc61e56b98e5f044c903775fe0b60d713880e242e39c8be158c2a6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"H\", \"subpart_heading\": \"Subpart H—Laboratory Controls\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.145",
+      "versions": [
+        {
+          "id": 10151,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.145",
+          "heading": "§ 606.145 Control of bacterial contamination of platelets.",
+          "checksum": "sha256:f5dc72071c07ef31e2c73d5061fc4a66a0c1048a711490130ef11cd8fe24ea2b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Blood collection establishments and transfusion services must assure that the risk of bacterial contamination of platelets is adequately controlled using FDA approved or cleared devices or other adequate and appropriate methods found acceptable for this purpose by FDA.",
+            "(b) In the event that a blood collection establishment identifies platelets as bacterially contaminated, that establishment must not release for transfusion the product or any other component prepared from the same collection, and must take appropriate steps to identify the organism.",
+            "(c) In the event that a transfusion service identifies platelets as bacterially contaminated, the transfusion service must not release the product and must notify the blood collection establishment that provided the platelets. The transfusion service must take appropriate steps to identify the organism; these steps may include contracting with the collection establishment or a laboratory to identify the organism. The transfusion service must further notify the blood collection establishment either by providing information about the species of the contaminating organism when the transfusion service has been able to identify it, or by advising the blood collection establishment when the transfusion service has determined that the species cannot be identified.",
+            "(d) In the event that a contaminating organism is identified under paragraph (b) or (c) of this section, the collection establishment's responsible physician, as defined in § 630.3(i) of this chapter, must determine whether the contaminating organism is likely to be associated with a bacterial infection that is endogenous to the bloodstream of the donor, in accordance with a standard operating procedure developed under § 606.100(b)(22). This determination may not be further delegated.",
+            "[80 FR 29895, May 22, 2015]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.145",
+      "versions": [
+        {
+          "id": 10152,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.145 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:2df2ffa70298d0072174d5fc3d4373f96a1bd7a19898a0f66a3f7585270c35f0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[80 FR 29895, May 22, 2015]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"H\", \"subpart_heading\": \"Subpart H—Laboratory Controls\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.151",
+      "versions": [
+        {
+          "id": 10153,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.151",
+          "heading": "§ 606.151 Compatibility testing.",
+          "checksum": "sha256:49c936802efc19320c916cf41aee5b919e5b2aeb82d4ce75becae324426eab03",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Standard operating procedures for compatibility testing shall include the following:",
+            "(a) A method of collecting and identifying the blood samples of recipients to ensure positive identification.",
+            "(b) The use of fresh recipient serum or plasma samples less than 3 days old for all pretransfusion testing if the recipient has been pregnant or transfused within the previous 3 months.",
+            "(c) Procedures to demonstrate incompatibility between the donor's cell type and the recipient's serum or plasma type.",
+            "(d) A provision that, if the unit of donor's blood has not been screened by a method that will demonstrate agglutinating, coating and hemolytic antibodies, the recipient's cells shall be tested with the donor's serum (minor crossmatch) by a method that will so demonstrate.",
+            "(e) Procedures to expedite transfusion in life-threatening emergencies. Records of all such incidents shall be maintained, including complete documentation justifying the emergency action, which shall be signed by a physician.",
+            "[40 FR 53532, Nov. 18, 1975, as amended at 64 FR 45371, Aug. 19, 1999; 66 FR 1835, Jan. 10, 2001; 66 FR 40889, Aug. 6, 2001]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.151",
+      "versions": [
+        {
+          "id": 10154,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.151 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:01b9d5f96c48686ecaed9137f63c99ea565f2283549e15a90eff6e45d4d2c52f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[40 FR 53532, Nov. 18, 1975, as amended at 64 FR 45371, Aug. 19, 1999; 66 FR 1835, Jan. 10, 2001; 66 FR 40889, Aug. 6, 2001]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"H\", \"subpart_heading\": \"Subpart H—Laboratory Controls\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.160",
+      "versions": [
+        {
+          "id": 10155,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.160",
+          "heading": "§ 606.160 Records.",
+          "checksum": "sha256:e8a98253037ed0edbce9b0d61fba485d6010b35bbd091bf23c8b21d0758a1b78",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a)(1) Records shall be maintained concurrently with the performance of each significant step in the collection, processing, compatibility testing, storage and distribution of each unit of blood and blood components so that all steps can be clearly traced. All records shall be legible and indelible, and shall identify the person performing the work, include dates of the various entries, show test results as well as the interpretation of the results, show the expiration date assigned to specific products, and be as detailed as necessary to provide a complete history of the work performed.",
+            "(2) Appropriate records shall be available from which to determine lot numbers of supplies and reagents used for specific lots or units of the final product.",
+            "(b) Records shall be maintained that include, but are not limited to, the following when applicable:",
+            "(1) Donor records:",
+            "(i) Donor selection, including medical interview and examination and where applicable, informed consent.",
+            "(ii) Permanent and temporary deferrals for health reasons including reason(s) for deferral.",
+            "(iii) Donor adverse reaction complaints and reports, including results of all investigations and followup.",
+            "(iv) Therapeutic bleedings, including signed requests from attending physicians, the donor's disease and disposition of units.",
+            "(v) Immunization, including informed consent, identification of the antigen, dosage and route of administration.",
+            "(vi) Blood collection, including identification of the phlebotomist.",
+            "(vii) Records to relate the donor with the unit number of each previous donation from that donor.",
+            "(viii) Records concerning the following activities performed under §§ 610.46 and 610.47 of this chapter: Quarantine; consignee notification; testing; notification of a transfusion recipient, the recipient's physician of record, or the recipient's legal representative; and disposition.",
+            "(ix) The donor's postal address provided at the time of donation where the donor may be contacted within 8 weeks after donation.",
+            "(x) Records of notification of donors deferred or determined not to be eligible for donation, including appropriate followup if the initial attempt at notification fails, performed under § 630.40 of this chapter.",
+            "(xi) Records of notification of the referring physician of a deferred autologous donor, including appropriate followup if the initial attempt at notification fails, performed under § 630.40 of this chapter.",
+            "(2) Processing records:",
+            "(i) Blood processing, including results and interpretation of all tests and retests.",
+            "(ii) Component preparation, including all relevant dates and times.",
+            "(iii) Separation and pooling of recovered plasma.",
+            "(iv) Centrifugation and pooling of source plasma.",
+            "(v) Labeling, including initials of the person(s) performing the procedure.",
+            "(3) Storage and distribution records:",
+            "(i) Distribution and disposition, as appropriate, of blood and blood products.",
+            "(ii) Visual inspection of whole blood and red blood cells during storage and immediately before distribution.",
+            "(iii) Storage temperature, including initialed temperature recorder charts.",
+            "(iv) Reissue, including records of proper temperature maintenance.",
+            "(v) Emergency release of blood, including signature of requesting physician obtained before or after release.",
+            "(4) Compatibility test records:",
+            "(i) Results of all compatibility tests, including crossmatching, testing of patient samples, antibody screening and identification.",
+            "(ii) Results of confirmatory testing.",
+            "(5) Quality control records:",
+            "(i) Calibration and standardization of equipment.",
+            "(ii) Performance checks of equipment and reagents.",
+            "(iii) Periodic check on sterile technique.",
+            "(iv) Periodic tests of capacity of shipping containers to maintain proper temperature in transit.",
+            "(v) Proficiency test results.",
+            "(6) Transfusion reaction reports and complaints, including records of investigations and followup.",
+            "(7) General records:",
+            "(i) Sterilization of supplies and reagents prepared within the facility, including date, time interval, temperature and mode.",
+            "(ii) Responsible personnel.",
+            "(iii) Biological product deviations.",
+            "(iv) Maintenance records for equipment and general physical plant.",
+            "(v) Supplies and reagents, including name of manufacturer or supplier, lot numbers, expiration date and date of receipt.",
+            "(vi) Disposition of rejected supplies and reagents used in the collection, processing and compatibility testing of blood and blood components.",
+            "(c) A donor number shall be assigned to each accepted donor, which relates the unit of blood collected to that donor, to his medical record, to any component or blood product from that donor's unit of blood, and to all records describing the history and ultimate disposition of these products.",
+            "(d) Records shall be retained for such interval beyond the expiration date for the blood or blood component as necessary to facilitate the reporting of any unfavorable clinical reactions. You must retain individual product records no less than 10 years after the records of processing are completed or 6 months after the latest expiration date for the individual product, whichever is the later date. When there is no expiration date, records shall be retained indefinitely.",
+            "(e) Records of deferred donors. (1) Establishments must maintain at each location a record of all donors found to be ineligible or deferred at that location so that blood and blood components from an ineligible donor are not collected and/or released while the donor is ineligible or deferred; and",
+            "(2) Establishments must maintain at all locations operating under the same license or under common management a cumulative record of donors deferred from donation under § 610.41 of this chapter because their donation tested reactive under § 610.40(a)(1) of this chapter for evidence of infection due to HIV, HBV, or HCV. In addition, establishments other than Source Plasma establishments must include in this cumulative record donors deferred from donation under § 610.41 of this chapter because their donation tested reactive under § 610.40(a)(2) of this chapter for evidence of infection due to HTLV or Chagas disease.",
+            "(3) The cumulative record described in paragraph (e)(2) of this section must be updated at least monthly to add donors newly deferred under § 610.41 of this chapter due to reactive tests for evidence of infection due to HIV, HBV, or HCV, and, if applicable, HTLV or Chagas disease.",
+            "(4) Establishments must revise the cumulative record described in paragraph (e)(2) of this section to remove donors who have been requalified under § 610.41(b) of this chapter.",
+            "[40 FR 53532, Nov. 18, 1975, as amended at 61 FR 47422, Sept. 9, 1996; 64 FR 45371, Aug. 19, 1999; 65 FR 66635, Nov. 7, 2000; 66 FR 31176, June 11, 2001; 72 FR 48798, Aug. 24, 2007; 80 FR 80651, Dec. 28, 2015; 80 FR 29895, May 22, 2015]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.160",
+      "versions": [
+        {
+          "id": 10156,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.160 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:96ef971c2c4643d1aa502fa0df44bdc15587a8117186ed895847a6df6834f372",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[40 FR 53532, Nov. 18, 1975, as amended at 61 FR 47422, Sept. 9, 1996; 64 FR 45371, Aug. 19, 1999; 65 FR 66635, Nov. 7, 2000; 66 FR 31176, June 11, 2001; 72 FR 48798, Aug. 24, 2007; 80 FR 80651, Dec. 28, 2015; 80 FR 29895, May 22, 2015]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"I\", \"subpart_heading\": \"Subpart I—Records and Reports\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.165",
+      "versions": [
+        {
+          "id": 10157,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.165",
+          "heading": "§ 606.165 Distribution and receipt; procedures and records.",
+          "checksum": "sha256:24cf83ef7c8b587895eb420f0df826d46beb7b272f6139c95045f9b2d430af3f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Distribution and receipt procedures shall include a system by which the distribution or receipt of each unit can be readily determined to facilitate its recall, if necessary.",
+            "(b) Distribution records shall contain information to readily facilitate the identification of the name and address of the consignee, the date and quantity delivered, the lot number of the unit(s), the date of expiration or the date of collection, whichever is applicable, or for crossmatched blood and blood components, the name of the recipient.",
+            "(c) Receipt records shall contain the name and address of the collecting facility, date received, donor or lot number assigned by the collecting facility and the date of expiration or the date of collection, whichever is applicable."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.165",
+      "versions": [
+        {
+          "id": 10158,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.165 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7d0707085722591878ceedb6e7ac260dc39c73259df2aeb03afd6fa0af8447fe",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"I\", \"subpart_heading\": \"Subpart I—Records and Reports\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.170",
+      "versions": [
+        {
+          "id": 10159,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.170",
+          "heading": "§ 606.170 Adverse reaction file.",
+          "checksum": "sha256:485841060dfb899237963ef1fad543a9257e533b23c99684456555ade7993677",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Records shall be maintained of any reports of complaints of adverse reactions regarding each unit of blood or blood product arising as a result of blood collection or transfusion. A thorough investigation of each reported adverse reaction shall be made. A written report of the investigation of adverse reactions, including conclusions and followup, shall be prepared and maintained as part of the record for that lot or unit of final product by the collecting or transfusing facility. When it is determined that the product was at fault in causing a transfusion reaction, copies of all such written reports shall be forwarded to and maintained by the manufacturer or collecting facility.",
+            "(b) When a complication of blood collection or transfusion is confirmed to be fatal, the Director, Office of Compliance and Biologics Quality, CBER, must be notified by telephone, facsimile, express mail, or electronically transmitted mail as soon as possible. A written report of the investigation must be submitted to the Director, Office of Compliance and Biologics Quality, CBER, by mail, facsimile, or electronically transmitted mail (for mailing address, see § 600.2(a) of this chapter), within 7 days after the fatality by the collecting facility in the event of a donor reaction, or by the facility that performed the compatibility tests in the event of a transfusion reaction.",
+            "[40 FR 53532, Nov. 18, 1975, as amended at 49 FR 23833, June 8, 1984; 50 FR 35471, Aug. 30, 1985; 55 FR 11014, Mar. 26, 1990; 64 FR 45371, Aug. 19, 1999; 67 FR 9586, Mar. 4, 2002; 77 FR 18, Jan. 3, 2012; 80 FR 18092, Apr. 3, 2015]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.170",
+      "versions": [
+        {
+          "id": 10160,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.170 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:762e16becdc9dac572614c9bce0e51173a0ddfa838e7a8770ea77e4b3d7d3be3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[40 FR 53532, Nov. 18, 1975, as amended at 49 FR 23833, June 8, 1984; 50 FR 35471, Aug. 30, 1985; 55 FR 11014, Mar. 26, 1990; 64 FR 45371, Aug. 19, 1999; 67 FR 9586, Mar. 4, 2002; 77 FR 18, Jan. 3, 2012; 80 FR 18092, Apr. 3, 2015]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"I\", \"subpart_heading\": \"Subpart I—Records and Reports\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "606.171",
+      "versions": [
+        {
+          "id": 10161,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.171",
+          "heading": "§ 606.171 Reporting of product deviations by licensed manufacturers, unlicensed registered blood establishments, and transfusion services.",
+          "checksum": "sha256:b78631a743cf9ec9dd9059dc7d706a464179ed6b16329938e4993ecefee5b0fb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Who must report under this section? You, a licensed manufacturer of blood and blood components, including Source Plasma; an unlicensed registered blood establishment; or a transfusion service who had control over the product when the deviation occurred, must report under this section. If you arrange for another person to perform a manufacturing, holding, or distribution step, while the product is in your control, that step is performed under your control. You must establish, maintain, and follow a procedure for receiving information from that person on all deviations, complaints, and adverse events concerning the affected product.",
+            "(b) What do I report under this section? You must report any event, and information relevant to the event, associated with the manufacturing, to include testing, processing, packing, labeling, or storage, or with the holding or distribution, of both licensed and unlicensed blood or blood components, including Source Plasma, if that event meets all the following criteria:",
+            "(1) Either:",
+            "(i) Represents a deviation from current good manufacturing practice, applicable regulations, applicable standards, or established specifications that may affect the safety, purity, or potency of that product; or",
+            "(ii) Represents an unexpected or unforeseeable event that may affect the safety, purity, or potency of that product; and",
+            "(2) Occurs in your facility or another facility under contract with you; and",
+            "(3) Involves distributed blood or blood components.",
+            "(c) When do I report under this section? You should report a biological product deviation as soon as possible but you must report at a date not to exceed 45-calendar days from the date you, your agent, or another person who performs a manufacturing, holding, or distribution step under your control, acquire information reasonably suggesting that a reportable event has occurred.",
+            "(d) How do I report under this section? You must report on Form FDA-3486.",
+            "(e) Where do I report under this section? You must send the completed Form FDA 3486 to the Center for Biologics Evaluation and Research (CBER), either in paper or electronic format.",
+            "(1) If you make a paper filing, send the completed form to the CBER Document Control Center (see mailing address in § 600.2(a) of this chapter), and identify on the envelope that a BPDR (biological product deviation report) is enclosed; or",
+            "(2) If you make an electronic filing, send the completed Form FDA3486 electronically using CBER's electronic Web-based application.",
+            "(f) How does this regulation affect other FDA regulations? This part supplements and does not supersede other provisions of the regulations in this chapter. All biological product deviations, whether or not they are required to be reported under this section, should be investigated in accordance with the applicable provisions of parts 211, 606, and 820 of this chapter.",
+            "[65 FR 66635, Nov. 7, 2000, as amended at 70 FR 14984, Mar. 24, 2005; 80 FR 18092, Apr. 3, 2015]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:606.171",
+      "versions": [
+        {
+          "id": 10162,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 606.171 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:d05bfb80d1ccaa884a468a2f9baa00ff4ebe93de4dc5e2bfa5c2e7eea1203d43",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[65 FR 66635, Nov. 7, 2000, as amended at 70 FR 14984, Mar. 24, 2005; 80 FR 18092, Apr. 3, 2015]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"I\", \"subpart_heading\": \"Subpart I—Records and Reports\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -57,6 +57,7 @@ def test_a_new_version_is_listed_with_both_dates_checksums_and_links(tmp_path: P
         "source_id": US,
         "source": "21 CFR",
         "clause_id": "210.1",
+        "scope": "210",  # 屬於哪個 Part：關心清單靠它決定要不要通知
         "citation": "21 CFR 210.1",
         "heading": new["heading"],
         "kind": "changed",
@@ -65,8 +66,10 @@ def test_a_new_version_is_listed_with_both_dates_checksums_and_links(tmp_path: P
         "new_version_date": "2026-11-19",
         "new_checksum": new["checksum"],
         "source_url": new["source_url"],
-        "web_url": "https://www.ecfr.gov/on/2026-11-19/title-21/section-210.1",
+        # 連結的日期是「抓這段原文時的基準日」（那一天的頁面一定有這一條），不是版本日期
+        "web_url": "https://www.ecfr.gov/on/2026-11-20/title-21/section-210.1",
     }]
+    assert "/full/2026-11-20/" in new["source_url"]
     assert old["checksum"] != new["checksum"] and new["source_url"].startswith("https://www.ecfr.gov/api/")
     us = changes["sources"][US]
     assert (us["changed"], us["added"], us["removed"], us["redated"]) == (1, 0, 0, 0)
@@ -91,7 +94,9 @@ def test_a_removed_clause_is_listed_and_its_past_versions_stay(tmp_path: Path):
     assert entry["kind"] == "removed" and entry["citation"] == "21 CFR 210.2"
     assert entry["old_version_date"] == gone["version_date"] and entry["old_checksum"] == gone["checksum"]
     assert entry["new_version_date"] is None and entry["new_checksum"] is None
-    assert entry["web_url"].endswith(f"/on/{gone['version_date']}/title-21/section-210.2")  # 連到它還在的那一天
+    # 連到它還在的那一天：當初抓到它的那個基準日（版本日期可能早於 eCFR 網站能回查的最早日期，連結會打不開）
+    assert gone["version_date"] == "2025-12-18" and "/full/2026-11-20/" in gone["source_url"]
+    assert entry["web_url"].endswith("/on/2026-11-20/title-21/section-210.2")
     assert changes["summary"] == "有變更：21 CFR 1 條被移除。"
     assert store.get_version(US, "210.2")["checksum"] == gone["checksum"]  # 過去的版本還在
 
@@ -220,7 +225,7 @@ def test_the_list_is_available_from_the_command_line(
     assert "## 變更清單" in table and "**有變更：21 CFR 1 條出現新版本。**" in table
     row = next(line for line in table.splitlines() if line.startswith("| 出現新版本 | 21 CFR 210.1 |"))
     assert "2025-12-18<br>`" in row and "2026-11-19<br>`" in row
-    assert "[連結](https://www.ecfr.gov/on/2026-11-19/title-21/section-210.1)" in row
+    assert "[連結](https://www.ecfr.gov/on/2026-11-20/title-21/section-210.1)" in row
 
     assert cli.main(["--export", str(data), "--json"]) == 0  # 完整的 JSON 輸出裡也有同一份清單
     assert json.loads(capsys.readouterr().out)["changes"]["verdict"] == "no_changes"

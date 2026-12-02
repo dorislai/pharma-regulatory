@@ -1,0 +1,70 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "1105",
+  "records": [
+    {
+      "clause_id": "_part:1105",
+      "versions": [
+        {
+          "id": 15928,
+          "version_date": "2017-06-07",
+          "citation": "21 CFR Part 1105",
+          "heading": "PART 1105—GENERAL",
+          "checksum": "sha256:fff23044f15f1736da3fc16d054f1287eacf9ba27dfef5ff59d5cccfaa03143f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 371(a), 387e, 387j, and 387k.\", \"heading\": \"PART 1105—GENERAL\", \"sections\": [\"1105.10\"], \"source_note\": \"Source:81 FR 95869, Dec. 29, 2016, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1105.10",
+      "versions": [
+        {
+          "id": 15926,
+          "version_date": "2017-06-07",
+          "citation": "21 CFR 1105.10",
+          "heading": "§ 1105.10 Refusal to accept a premarket submission.",
+          "checksum": "sha256:ae1cbd124728a8de653adebb3f9694d8c1eaf33f2f6ea2ced25b2ad08f92450d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) FDA will refuse to accept for review, as soon as practicable, a premarket tobacco product application, modified risk tobacco product application, substantial equivalence application, or exemption request or subsequent abbreviated report for the following reasons, if applicable:",
+            "(1) The submission does not pertain to a tobacco product as defined in 21 U.S.C. 321(rr).",
+            "(2) The submission is not in English or does not contain complete English translations of any information submitted within.",
+            "(3) If submitted in an electronic format, the submission is in a format that FDA cannot process, read, review, and archive.",
+            "(4) The submission does not contain contact information, including the applicant's name and address.",
+            "(5) The submission is from a foreign applicant and does not identify an authorized U.S. agent, including the agent's name and address, for the submission.",
+            "(6) The submission does not contain a required FDA form(s).",
+            "(7) The submission does not contain the following product-identifying information: The manufacturer of the tobacco product; the product name, including the brand and subbrand; the product category and subcategory; package type and package quantity; and characterizing flavor.",
+            "(8) The type of submission is not specified.",
+            "(9) The submission does not contain a signature of a responsible official, authorized to represent the applicant, who either resides in or has a place of business in the United States.",
+            "(10) For premarket tobacco applications, modified risk tobacco product applications, substantial equivalence applications, and exemption requests only: The submission does not include a valid claim of categorical exclusion in accordance with part 25 of this chapter, or an environmental assessment.",
+            "(b) If FDA finds that none of the reasons in paragraph (a) of this section exists for refusing to accept a premarket submission, FDA may accept the submission for processing and further review. FDA will send to the submitter an acknowledgement letter stating the submission has been accepted for processing and further review and will provide the premarket submission tracking number.",
+            "(c) If FDA finds that any of the reasons in paragraph (a) of this section exist for refusing to accept the submission, FDA will notify the submitter in writing of the reason(s) and that the submission has not been accepted, unless insufficient contact information was provided."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1105.10",
+      "versions": [
+        {
+          "id": 15927,
+          "version_date": "2017-06-07",
+          "citation": "21 CFR 1105.10 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:da6c1a1ed9ddb22a977f503a9d0406be4e0b2d12f4cc579e4023bdeb586b6926",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": false, \"issued_on\": \"2017-06-15\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Submission Requirements\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

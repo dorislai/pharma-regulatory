@@ -1,0 +1,182 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "898",
+  "records": [
+    {
+      "clause_id": "_part:898",
+      "versions": [
+        {
+          "id": 15724,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR Part 898",
+          "heading": "PART 898—PERFORMANCE STANDARD FOR ELECTRODE LEAD WIRES AND PATIENT CABLES",
+          "checksum": "sha256:f62a449f25f4f9a7325ba213660608b25999a28b8782973d8ce4bb272c5d37c8",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 351, 352, 360c, 360d, 360gg-360ss, 371, 374; 42 U.S.C. 262, 264.\", \"heading\": \"PART 898—PERFORMANCE STANDARD FOR ELECTRODE LEAD WIRES AND PATIENT CABLES\", \"sections\": [\"898.11\", \"898.12\", \"898.13\", \"898.14\"], \"source_note\": \"Source:62 FR 25497, May 9, 1997, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "898.11",
+      "versions": [
+        {
+          "id": 15716,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 898.11",
+          "heading": "§ 898.11 Applicability.",
+          "checksum": "sha256:fc154e35a34960019f12bb1918de560ac02cca1399ecb410a389d46519d2140f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Electrode lead wires and patient cables intended for use with a medical device shall be subject to the performance standard set forth in § 898.12."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:898.11",
+      "versions": [
+        {
+          "id": 15717,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 898.11 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "898.12",
+      "versions": [
+        {
+          "id": 15718,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 898.12",
+          "heading": "§ 898.12 Performance standard.",
+          "checksum": "sha256:6686ce1a967ed45d98a5c660ee3845b3f4f6818804049719431a25f9e257c779",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Any connector in a cable or electrode lead wire having a conductive connection to a patient shall be constructed in such a manner as to comply with subclause 56.3(c) of the following standard:",
+            "International Electrotechnical Commission (IEC) 601-1: Medical Electrical Equipment 601-1 (1988) Part 1: General requirements for safety Amendment No. 1 (1991) Amendment No. 2 (1995).",
+            "(b) Compliance with the standard shall be determined by inspection and by applying the test requirements and test methods of subclause 56.3(c) of the standard set forth in paragraph (a) of this section."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:898.12",
+      "versions": [
+        {
+          "id": 15719,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 898.12 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "898.13",
+      "versions": [
+        {
+          "id": 15720,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 898.13",
+          "heading": "§ 898.13 Compliance dates.",
+          "checksum": "sha256:985b230c70fb107a913ba295f3c6cacf88926c6471c049c3a6bb9151f5e4680f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The dates for compliance with the standard set forth in § 898.12(a) shall be as follows:",
+            "(a) For electrode lead wires and patient cables used with, or intended for use with, the following devices, the date for which compliance is required is May 11, 1998:",
+            "Listing of Devices for Which Compliance is Required EffectiveMay 11, 1998",
+            "Phase | Product code | 21 CFR section | Class | Device name",
+            "1 | 73 BZQ | 868.2375 | II | Monitor, Breathing Frequency.",
+            "1 | 73 FLS | 868.2375 | II | Monitor (Apnea Detector), Ventilatory Effort.",
+            "1 | 74 DPS | 870.2340 | II | Electrocardiograph.",
+            "1 | 74 DRG | 870.2910 | II | Transmitters and Receivers, Physiological Signal, Radio Frequency.",
+            "1 | 74 DRT | 870.2300 | II | Monitor, Cardiac (including Cardiotachometer and Rate Alarm).",
+            "1 | 74 DRX | 870.2360 | II | Electrode, Electrocardiograph.",
+            "1 | 74 DSA | 870.2900 | II | Cable, Transducer and Electrode, Patient (including Connector).",
+            "1 | 74 DSH | 870.2800 | II | Recorder, Magnetic Tape, Medical.",
+            "1 | 74 DSI | 870.1025 | III | Detector and Alarm, Arrhythmia.",
+            "1 | 74 DXH | 870.2920 | II | Transmitters and Receivers, Electrocardiograph, Telephone.",
+            "(b) For electrode lead wires and patient cables used with, or intended for use with, any other device, the date for which compliance is required is May 9, 2000."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:898.13",
+      "versions": [
+        {
+          "id": 15721,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 898.13 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:b21e7fa14e79e430ac0a60e3cce6957b2bc77d0bbc61cf726495d61e4c2e5981",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2026-10-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "898.14",
+      "versions": [
+        {
+          "id": 15722,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 898.14",
+          "heading": "§ 898.14 Exemptions and variances.",
+          "checksum": "sha256:9f21e913a3e4cee233447ee1a68eab66d96c58a72bccf7231f1c2f07935e31f3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A request for an exemption or variance shall be submitted in the form of a petition under § 10.30 of this chapter and shall comply with the requirements set out therein. The petition shall also contain the following:",
+            "(1) The name of the device, the class in which the device has been classified, and representative labeling showing the intended uses(s) of the device;",
+            "(2) The reasons why compliance with the performance standard is unnecessary or unfeasible;",
+            "(3) A complete description of alternative steps that are available, or that the petitioner has already taken, to ensure that a patient will not be inadvertently connected to hazardous voltages via an unprotected patient cable or electrode lead wire for intended use with the device; and",
+            "(4) Other information justifying the exemption or variance.",
+            "(b) An exemption or variance is not effective until the agency approves the request under § 10.30(e)(2)(i) of this chapter.",
+            "Effective Date Note:At 62 FR 25477, May 9, 1997, § 898.14 was stayed pending Office of Management and Budget approval of information collection and recordkeeping requirements."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:898.14",
+      "versions": [
+        {
+          "id": 15723,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 898.14 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

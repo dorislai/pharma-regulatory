@@ -1,0 +1,456 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "821",
+  "records": [
+    {
+      "clause_id": "_part:821",
+      "versions": [
+        {
+          "id": 11012,
+          "version_date": "2021-04-01",
+          "citation": "21 CFR Part 821",
+          "heading": "PART 821—MEDICAL DEVICE TRACKING REQUIREMENTS",
+          "checksum": "sha256:770688bc2f786a172999cc4d6cb9eaa00e348d7afc167c31a847dacc7cd08d85",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 331, 351, 352, 360, 360e, 360h, 360i, 371, 374.\", \"heading\": \"PART 821—MEDICAL DEVICE TRACKING REQUIREMENTS\", \"sections\": [\"821.1\", \"821.2\", \"821.3\", \"821.4\", \"821.20\", \"821.25\", \"821.30\", \"821.50\", \"821.55\", \"821.60\"], \"source_note\": \"Source:58 FR 43447, Aug. 16, 1993, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "821.1",
+      "versions": [
+        {
+          "id": 10992,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.1",
+          "heading": "§ 821.1 Scope.",
+          "checksum": "sha256:4752cfdd5921d531c0c587729afca217815c339af74c5ec9334aac8d7c1ed2a5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The regulations in this part implement section 519(e) of the Federal Food, Drug, and Cosmetic Act (the act), which provides that the Food and Drug Administration may require a manufacturer to adopt a method of tracking a class II or class III device, if the device meets one of the following three criteria and FDA issues an order to the manufacturer: the failure of the device would be reasonably likely to have serious adverse health consequences; or the device is intended to be implanted in the human body for more than 1 year; or the device is a life-sustaining or life-supporting device used outside a device user facility. A device that meets one of these criteria and is the subject of an FDA order must comply with this part and is referred to, in this part, as a “tracked device.”",
+            "(b) These regulations are intended to ensure that tracked devices can be traced from the device manufacturing facility to the person for whom the device is indicated, that is, the patient. Effective tracking of devices from the manufacturing facility, through the distributor network (including distributors, retailers, rental firms and other commercial enterprises, device user facilities, and licensed practitioners) and, ultimately, to the patient is necessary for the effectiveness of remedies prescribed by the act, such as patient notification (section 518(a) of the act) or device recall (section 518(e) of the act). Although these regulations do not preclude a manufacturer from involving outside organizations in that manufacturer's device tracking effort, the legal responsibility for complying with this part rests with manufacturers who are subject to tracking orders, and that responsibility cannot be altered, modified, or in any way abrogated by contracts or other agreements.",
+            "(c) The primary burden for ensuring that the tracking system works rests upon the manufacturer. A manufacturer or any other person, including a distributor, final distributor, or multiple distributor, who distributes a device subject to tracking, who fails to comply with any applicable requirement of section 519(e) of the act or of this part, or any person who causes such failure, misbrands the device within the meaning of section 502(t)(2) of the act and commits a prohibited act within the meaning of sections 301(e) and 301(q)(1)(B) of the act.",
+            "(d) Any person subject to this part who permanently discontinues doing business is required to notify FDA at the time the person notifies any government agency, court, or supplier, and provide FDA with a complete set of its tracking records and information. However, if a person ceases distribution of a tracked device but continues to do other business, that person continues to be responsible for compliance with this part unless another person, affirmatively and in writing, assumes responsibility for continuing the tracking of devices previously distributed under this part. Further, if a person subject to this part goes out of business completely, but other persons acquire the right to manufacture or distribute tracked devices, those other persons are deemed to be responsible for continuing the tracking responsibility of the previous person under this part.",
+            "[58 FR 43447, Aug. 16, 1993, as amended at 67 FR 5951, Feb. 8, 2002; 73 FR 34860, June 19, 2008]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:821.1",
+      "versions": [
+        {
+          "id": 10993,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:ff1a3e1487e9dd762035ee0a460e8587c22954aa63f470238631d65c9e7b2b57",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[58 FR 43447, Aug. 16, 1993, as amended at 67 FR 5951, Feb. 8, 2002; 73 FR 34860, June 19, 2008]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "821.2",
+      "versions": [
+        {
+          "id": 10994,
+          "version_date": "2021-04-01",
+          "citation": "21 CFR 821.2",
+          "heading": "§ 821.2 Exemptions and variances.",
+          "checksum": "sha256:c40792ebe97c21965977d4423e81b568aab7c35dab78a6d36aea9280de3df4ad",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A manufacturer, importer, or distributor may seek an exemption or variance from one or more requirements of this part.",
+            "(b) A request for an exemption or variance shall be submitted in the form of a petition under § 10.30 of this chapter and shall comply with the requirements set out therein, except that a response shall be issued in 90 days. The Director or Deputy Directors, CDRH, or the Director or Principal Deputy Director of the Office of Product Evaluation and Quality, CDRH, shall issue responses to requests under this section. The petition shall also contain the following:",
+            "(1) The name of the device and device class and representative labeling showing the intended use(s) of the device;",
+            "(2) The reasons that compliance with the tracking requirements of this part is unnecessary;",
+            "(3) A complete description of alternative steps that are available, or that the petitioner has already taken, to ensure that an effective tracking system is in place; and",
+            "(4) Other information justifying the exemption or variance.",
+            "(c) An exemption or variance is not effective until the Director or Deputy Directors, CDRH, or the Director or Principal Deputy Director of the Office of Product Evaluation and Quality, CDRH, approves the request under § 10.30(e)(2)(i) of this chapter.",
+            "[58 FR 43447, Aug. 16, 1993, as amended at 59 FR 31138, June 17, 1994; 67 FR 5951, Feb. 8, 2002; 72 FR 17399, Apr. 9, 2007; 85 FR 18443, Apr. 2, 2020; 86 FR 17065, Apr. 1, 2021]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:821.2",
+      "versions": [
+        {
+          "id": 10995,
+          "version_date": "2021-04-01",
+          "citation": "21 CFR 821.2 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7f5524a13146c7b43676c24e41d12574bf90d47e63ee0c986538ffec220e0679",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[58 FR 43447, Aug. 16, 1993, as amended at 59 FR 31138, June 17, 1994; 67 FR 5951, Feb. 8, 2002; 72 FR 17399, Apr. 9, 2007; 85 FR 18443, Apr. 2, 2020; 86 FR 17065, Apr. 1, 2021]\", \"is_record_baseline\": false, \"issued_on\": \"2021-04-01\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "821.3",
+      "versions": [
+        {
+          "id": 10996,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.3",
+          "heading": "§ 821.3 Definitions.",
+          "checksum": "sha256:02fdb9af989307bc9f904cb4f62c52178ad641f92f1308a37f920fc3bbcb8f67",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The following definitions and terms apply to this part:",
+            "(a) Act means the Federal Food, Drug, and Cosmetic Act, 21 U.S.C. 321 et seq., as amended.",
+            "(b) Importer means the initial distributor of an imported device who is subject to a tracking order. “Importer” does not include anyone who only furthers the marketing, e.g., brokers, jobbers, or warehousers.",
+            "(c) Manufacturer means any person, including any importer, repacker and/or relabeler, who manufactures, prepares, propagates, compounds, assembles, or processes a device or engages in any of the activities described in § 807.3(d) of this chapter.",
+            "(d) Device failure means the failure of a device to perform or function as intended, including any deviations from the device's performance specifications or intended use.",
+            "(e) Serious adverse health consequences means any significant adverse experience related to a device, including device-related events which are life-threatening or which involve permanent or long-term injuries or illnesses.",
+            "(f) Device intended to be implanted in the human body for more than 1 year means a device that is intended to be placed into a surgically or naturally formed cavity of the human body for more than 1 year to continuously assist, restore, or replace the function of an organ system or structure of the human body throughout the useful life of the device. The term does not include a device that is intended and used only for temporary purposes or that is intended for explantation in 1 year or less.",
+            "(g) Life-supporting or life-sustaining device used outside a device user facility means a device which is essential, or yields information that is essential, to the restoration or continuation of a bodily function important to the continuation of human life that is intended for use outside a hospital, nursing home, ambulatory surgical facility, or diagnostic or outpatient treatment facility. Physicians' offices are not device user facilities and, therefore, devices used therein are subject to tracking if they otherwise satisfy the statutory and regulatory criteria.",
+            "(h) Distributor means any person who furthers the distribution of a device from the original place of manufacture to the person who makes delivery or sale to the ultimate user, i.e., the final or multiple distributor, but who does not repackage or otherwise change the container, wrapper, or labeling of the device or device package.",
+            "(i) Final distributor means any person who distributes a tracked device intended for use by a single patient over the useful life of the device to the patient. This term includes, but is not limited to, licensed practitioners, retail pharmacies, hospitals, and other types of device user facilities.",
+            "(j) Distributes means any distribution of a tracked device, including the charitable distribution of a tracked device. This term does not include the distribution of a device under an effective investigational device exemption in accordance with section 520(g) of the act and part 812 of this chapter or the distribution of a device for teaching, law enforcement, research, or analysis as specified in § 801.125 of this chapter.",
+            "(k) Multiple distributor means any device user facility, rental company, or any other entity that distributes a life-sustaining or life-supporting device intended for use by more than one patient over the useful life of the device.",
+            "(l) Licensed practitioner means a physician, dentist, or other health care practitioner licensed by the law of the State in which he or she practices to use or order the use of the tracked device.",
+            "(m) Any term defined in section 201 of the act shall have the same definition in this part.",
+            "(n) Human cell, tissue, or cellular or tissue-based product (HCT/P) regulated as a device means an HCT/P as defined in § 1271.3(d) of this chapter that does not meet the criteria in § 1271.10(a) and that is also regulated as a device.",
+            "(o) Unique device identifier (UDI) means an identifier that adequately identifies a device through its distribution and use by meeting the requirements of § 830.20 of this chapter. A unique device identifier is composed of:",
+            "(1) A device identifier—a mandatory, fixed portion of a UDI that identifies the specific version or model of a device and the labeler of that device; and",
+            "(2) A production identifier—a conditional, variable portion of a UDI that identifies one or more of the following when included on the label of the device:",
+            "(i) The lot or batch within which a device was manufactured;",
+            "(ii) The serial number of a specific device;",
+            "(iii) The expiration date of a specific device;",
+            "(iv) The date a specific device was manufactured.",
+            "(v) For an HCT/P regulated as a device, the distinct identification code required by § 1271.290(c) of this chapter.",
+            "[58 FR 43447, Aug. 16, 1993, as amended at 67 FR 5951, Feb. 8, 2002; 78 FR 58822, Sept. 24, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:821.3",
+      "versions": [
+        {
+          "id": 10997,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:b1997462cf533ab1b10543df89a976dddf9e1ea7796f10185239a7bf15a0c51b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[58 FR 43447, Aug. 16, 1993, as amended at 67 FR 5951, Feb. 8, 2002; 78 FR 58822, Sept. 24, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "821.4",
+      "versions": [
+        {
+          "id": 10998,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.4",
+          "heading": "§ 821.4 Imported devices.",
+          "checksum": "sha256:fd4d5ddc8768010bc55038e83545bf5680fbef8b9c360ec9ce5545f870e8434a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "For purposes of this part, the importer of a tracked device shall be considered the manufacturer and shall be required to comply with all requirements of this part applicable to manufacturers. Importers must keep all information required under this part in the United States."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:821.4",
+      "versions": [
+        {
+          "id": 10999,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.4 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "821.20",
+      "versions": [
+        {
+          "id": 11000,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.20",
+          "heading": "§ 821.20 Devices subject to tracking.",
+          "checksum": "sha256:c85d8c98b6d8f1df4084d3010bb6e8b87e5d4d78592a0d3b720d87ca344ff691",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A manufacturer of any class II or class III device that fits within one of the three criteria within § 821.1(a) must track that device in accordance with this part, if FDA issues a tracking order to that manufacturer.",
+            "(b) When responding to premarket notification submissions and premarket approval applications, FDA will notify the sponsor by issuing an order that states that FDA believes the device meets the criteria of section 519(e)(1) of the act and, by virtue of the order, the sponsor must track the device.",
+            "[67 FR 5951, Feb. 8, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:821.20",
+      "versions": [
+        {
+          "id": 11001,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.20 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a437c23f67ae1d404b65367c4dc6fed5e826e1aaebaf676781b5cdda2ab59ec2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[67 FR 5951, Feb. 8, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2018-12-05\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Tracking Requirements\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "821.25",
+      "versions": [
+        {
+          "id": 11002,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.25",
+          "heading": "§ 821.25 Device tracking system and content requirements: manufacturer requirements.",
+          "checksum": "sha256:b5771302fa27e5db54f2b074390352cd277ff8b4b28011ae369a80e9f0d6c0e5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A manufacturer of a tracked device shall adopt a method of tracking for each such type of device that it distributes that enables a manufacturer to provide FDA with the following information in writing for each tracked device distributed:",
+            "(1) Except as required by order under section 518(e) of the act, within 3 working days of a request from FDA, prior to the distribution of a tracked device to a patient, the name, address, and telephone number of the distributor, multiple distributor, or final distributor holding the device for distribution and the location of the device;",
+            "(2) Within 10 working days of a request from FDA for tracked devices that are intended for use by a single patient over the life of the device, after distribution to or implantation in a patient:",
+            "(i) The unique device identifier (UDI), lot number, batch number, model number, or serial number of the device or other identifier necessary to provide for effective tracking of the devices;",
+            "(ii) The date the device was shipped by the manufacturer;",
+            "(iii) The name, address, telephone number, and social security number (if available) of the patient receiving the device, unless not released by the patient under § 821.55(a);",
+            "(iv) The date the device was provided to the patient;",
+            "(v) The name, mailing address, and telephone number of the prescribing physician;",
+            "(vi) The name, mailing address, and telephone number of the physician regularly following the patient if different than the prescribing physician; and",
+            "(vii) If applicable, the date the device was explanted and the name, mailing address, and telephone number of the explanting physician; the date of the patient's death; or the date the device was returned to the manufacturer, permanently retired from use, or otherwise permanently disposed of.",
+            "(3) Except as required by order under section 518(e) of the act, within 10 working days of a request from FDA for tracked devices that are intended for use by more than one patient, after the distribution of the device to the multiple distributor:",
+            "(i) The unique device identifier (UDI), lot number, batch number, model number, or serial number of the device or other identifier necessary to provide for effective tracking of the devices;",
+            "(ii) The date the device was shipped by the manufacturer;",
+            "(iii) The name, address, and telephone number of the multiple distributor;",
+            "(iv) The name, address, telephone number, and social security number (if available) of the patient using the device, unless not released by the patient under § 821.55(a);",
+            "(v) The location of the device;",
+            "(vi) The date the device was provided for use by the patient;",
+            "(vii) The name, address, and telephone number of the prescribing physician; and",
+            "(viii) If and when applicable, the date the device was returned to the manufacturer, permanently retired from use, or otherwise permanently disposed of.",
+            "(b) A manufacturer of a tracked device shall keep current records in accordance with its standard operating procedure of the information identified in paragraphs (a)(1), (a)(2) and (a)(3)(i) through (a)(3)(iii) of this section on each tracked device released for distribution for as long as such device is in use or in distribution for use.",
+            "(c) A manufacturer of a tracked device shall establish a written standard operating procedure for the collection, maintenance, and auditing of the data specified in paragraphs (a) and (b) of this section. A manufacturer shall make this standard operating procedure available to FDA upon request. A manufacturer shall incorporate the following into the standard operating procedure:",
+            "(1) Data collection and recording procedures, which shall include a procedure for recording when data which is required under this part is missing and could not be collected and the reason why such required data is missing and could not be collected;",
+            "(2) A method for recording all modifications or changes to the tracking system or to the data collected and maintained under the tracking system, reasons for any modification or change, and dates of any modification or change. Modification and changes included under this requirement include modifications to the data (including termination of tracking), the data format, the recording system, and the file maintenance procedures system; and",
+            "(3) A quality assurance program that includes an audit procedure to be run for each device product subject to tracking, at not less than 6-month intervals for the first 3 years of distribution and at least once a year thereafter. This audit procedure shall provide for statistically relevant sampling of the data collected to ensure the accuracy of data and performance testing of the functioning of the tracking system.",
+            "(d) When a manufacturer becomes aware that a distributor, final distributor, or multiple distributor has not collected, maintained, or furnished any record or information required by this part, the manufacturer shall notify the FDA district office responsible for the area in which the distributor, final distributor, or multiple distributor is located of the failure of such persons to comply with the requirements of this part. Manufacturers shall have taken reasonable steps to obtain compliance by the distributor, multiple distributor, or final distributor in question before notifying FDA.",
+            "(e) A manufacturer may petition for an exemption or variance from one or more requirements of this part according to the procedures in § 821.2 of this chapter.",
+            "[58 FR 43447, Aug. 16, 1993, as amended at 67 FR 5951, Feb. 8, 2002; 78 FR 58822, Sept. 24, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:821.25",
+      "versions": [
+        {
+          "id": 11003,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.25 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:837b9814c2757911400618181f4b72e279feb6112dbe958a5ae258a747e54080",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[58 FR 43447, Aug. 16, 1993, as amended at 67 FR 5951, Feb. 8, 2002; 78 FR 58822, Sept. 24, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Tracking Requirements\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "821.30",
+      "versions": [
+        {
+          "id": 11004,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.30",
+          "heading": "§ 821.30 Tracking obligations of persons other than device manufacturers: distributor requirements.",
+          "checksum": "sha256:8f1366b1c7e7fb7a643af364c01c93f9e11a1a9e432177f1f7edb5aff1ea4c57",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A distributor, final distributor, or multiple distributor of any tracked device shall, upon purchasing or otherwise acquiring any interest in such a device, promptly provide the manufacturer tracking the device with the following information:",
+            "(1) The name and address of the distributor, final distributor or multiple distributor;",
+            "(2) The unique device identifier (UDI), lot number, batch number, model number, or serial number of the device or other identifier used by the manufacturer to track the device;",
+            "(3) The date the device was received;",
+            "(4) The person from whom the device was received;",
+            "(5) If and when applicable, the date the device was explanted, the date of the patient's death, or the date the device was returned to the distributor, permanently retired from use, or otherwise permanently disposed of.",
+            "(b) A final distributor, upon sale or other distribution of a tracked device for use in or by the patient, shall promptly provide the manufacturer tracking the device with the following information:",
+            "(1) The name and address of the final distributor,",
+            "(2) The unique device identifier (UDI), lot number, batch number, model number, or serial number of the device or other identifier used by the manufacturer to track the device;",
+            "(3) The name, address, telephone number, and social security number (if available) of the patient receiving the device, unless not released by the patient under § 821.55(a);",
+            "(4) The date the device was provided to the patient or for use in the patient;",
+            "(5) The name, mailing address, and telephone number of the prescribing physician;",
+            "(6) The name, mailing address, and telephone number of the physician regularly following the patient if different than the prescribing physician; and",
+            "(7) When applicable, the date the device was explanted and the name, mailing address, and telephone number of the explanting physician, the date of the patient's death, or the date the device was returned to the manufacturer, permanently retired from use, or otherwise permanently disposed of.",
+            "(c)(1) A multiple distributor shall keep written records of the following each time such device is distributed for use by a patient:",
+            "(i) The unique device identifier (UDI), lot number, batch number, model number, or serial number of the device or other identifier used by the manufacturer to track the device;",
+            "(ii) The name, address, telephone number, and social security number (if available) of the patient using the device;",
+            "(iii) The location of the device, unless not released by the patient under § 821.55(a);",
+            "(iv) The date the device was provided for use by the patient;",
+            "(v) The name, address, and telephone number of the prescribing physician;",
+            "(vi) The name, address, and telephone number of the physician regularly following the patient if different than the prescribing physician; and",
+            "(vii) When applicable, the date the device was permanently retired from use or otherwise permanently disposed of.",
+            "(2) Except as required by order under section 518(e) of the act, any person who is a multiple distributor subject to the recordkeeping requirement of paragraph (c)(1) of this section shall, within 5 working days of a request from the manufacturer or within 10 working days of a request from FDA for the information identified in paragraph (c)(1) of this section, provide such information to the manufacturer or FDA.",
+            "(d) A distributor, final distributor, or multiple distributor shall make any records required to be kept under this part available to the manufacturer of the tracked device for audit upon written request by an authorized representative of the manufacturer.",
+            "(e) A distributor, final distributor, or multiple distributor may petition for an exemption or variance from one or more requirements of this part according to the procedures in § 821.2.",
+            "[58 FR 43447, Aug. 16, 1993, as amended at 67 FR 5951, Feb. 8, 2002; 78 FR 58822, Sept. 24, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:821.30",
+      "versions": [
+        {
+          "id": 11005,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.30 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e943ca57de81b7c72b867741dda7fdcff3b2cb48277c10611cc16fe7827986c6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[58 FR 43447, Aug. 16, 1993, as amended at 67 FR 5951, Feb. 8, 2002; 78 FR 58822, Sept. 24, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Additional Requirements and Responsibilities\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "821.50",
+      "versions": [
+        {
+          "id": 11006,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.50",
+          "heading": "§ 821.50 Availability.",
+          "checksum": "sha256:21661f5c829825e0e60be915f146ca7c1c8142ab6f15b4b0813ef2293886f935",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Manufacturers, distributors, multiple distributors, and final distributors shall, upon the presentation by an FDA representative of official credentials and the issuance of Form FDA 482 at the initiation of an inspection of an establishment or person under section 704 of the act, make each record and all information required to be collected and maintained under this part and all records and information related to the events and persons identified in such records available to FDA personnel.",
+            "(b) Records and information referenced in paragraph (a) of this section shall be available to FDA personnel for purposes of reviewing, copying, or any other use related to the enforcement of the act and this part. Records required to be kept by this part shall be kept in a centralized point for each manufacturer or distributor within the United States.",
+            "[58 FR 43447, Aug. 16, 1993, as amended at 65 FR 43690, July 14, 2000]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:821.50",
+      "versions": [
+        {
+          "id": 11007,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.50 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3c0c977374b6add297ba7d78ec4cad78851405446ff1638d32f08f622d636fad",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[58 FR 43447, Aug. 16, 1993, as amended at 65 FR 43690, July 14, 2000]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Records and Inspections\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "821.55",
+      "versions": [
+        {
+          "id": 11008,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.55",
+          "heading": "§ 821.55 Confidentiality.",
+          "checksum": "sha256:9a2e592194deb41445b2ab9b5c909df97c6f627e597d4060db0477721fe6a5ed",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Any patient receiving a device subject to tracking requirements under this part may refuse to release, or refuse permission to release, the patient's name, address, telephone number, and social security number, or other identifying information for the purpose of tracking.",
+            "(b) Records and other information submitted to FDA under this part shall be protected from public disclosure to the extent permitted under part 20 of this chapter, and in accordance with § 20.63 of this chapter, information contained in such records that would identify patient or research subjects shall not be available for public disclosure except as provided in those parts.",
+            "(c) Patient names or other identifiers may be disclosed to a manufacturer or other person subject to this part or to a physician when the health or safety of the patient requires that such persons have access to the information. Such notification will be pursuant to agreement that the record or information will not be further disclosed except as the health aspects of the patient requires. Such notification does not constitute public disclosure and will not trigger the availability of the same information to the public generally.",
+            "[58 FR 43447, Aug. 16, 1993, as amended at 67 FR 5951, Feb. 8, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:821.55",
+      "versions": [
+        {
+          "id": 11009,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.55 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:0993c24d249068c339c523548f90c57ffa4dcfd53c66a2b8fca9fbe5c78b42a2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[58 FR 43447, Aug. 16, 1993, as amended at 67 FR 5951, Feb. 8, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Records and Inspections\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "821.60",
+      "versions": [
+        {
+          "id": 11010,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.60",
+          "heading": "§ 821.60 Retention of records.",
+          "checksum": "sha256:5da4e3e0adec798be1f236483f2cefb677070c8b7a6b5f2345f8e86ff0957ea2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Persons required to maintain records under this part shall maintain such records for the useful life of each tracked device they manufacture or distribute. The useful life of a device is the time a device is in use or in distribution for use. For example, a record may be retired if the person maintaining the record becomes aware of the fact that the device is no longer in use, has been explanted, returned to the manufacturer, or the patient has died."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:821.60",
+      "versions": [
+        {
+          "id": 11011,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 821.60 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:b9ba74aab65055aa8566560a88bdcbcded7afab436fd13f1faaf5f519922e260",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Records and Inspections\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,6 @@
 from __future__ import annotations
 
 import asyncio
-import dataclasses
 import re
 from pathlib import Path
 
@@ -24,7 +23,7 @@ from conftest import (
     ecfr_versions,
     fixture_bytes,
 )
-from pharma_reg_mcp import cli, registry, server
+from pharma_reg_mcp import cli, server
 from pharma_reg_mcp.http import SourceUnavailable
 from pharma_reg_mcp.service import RegulationService
 from pharma_reg_mcp.store import Store
@@ -38,13 +37,6 @@ UNIQUE_SIGNATURE = (
     "Each electronic signature shall be unique to one individual and shall not be reused by, "
     "or reassigned to, anyone else."
 )
-
-
-@pytest.fixture
-def small_scope(monkeypatch: pytest.MonkeyPatch) -> None:
-    """測試時把 21 CFR 的預設同步範圍縮成 Part 210 與 Part 11（有真實樣本的兩個）。"""
-    source = registry.SOURCES[US]
-    monkeypatch.setitem(registry.SOURCES, US, dataclasses.replace(source, sync_scopes=("210", "11")))
 
 
 def full_text_downloads(http: FakeHttp) -> int:

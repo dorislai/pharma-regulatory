@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import re
 from datetime import datetime, timezone
@@ -276,8 +277,33 @@ def test_a_damaged_or_missing_snapshot_is_refused(snapshot_dir: Path, tmp_path: 
     with pytest.raises(CorpusError, match="找不到法規快照"):
         Corpus(tmp_path / "nowhere")
     path = snapshot_dir / "us-21cfr" / "part-11.json"
+    original = path.read_bytes()
     path.write_text(path.read_text(encoding="utf-8").replace("shall be unique", "may be shared"), encoding="utf-8")
+    # 打開快照時只讀索引；被改過的條文檔在「要用到它」的那一刻被擋下來，沒用到它的比對不受影響
+    settings = compare_settings()
+    corpus = Corpus(snapshot_dir)
+    assert len(corpus.clauses_for(settings.agencies["TFDA"])) > 0
+    with pytest.raises(CorpusError, match="沒有通過完整性檢查.*和索引（index.json）記的指紋不一樣"):
+        corpus.clauses_for(settings.agencies["FDA"])
+    # 就算有人連索引裡的指紋一起改掉，逐筆的內容指紋還是對不起來
+    index_file = snapshot_dir / "index.json"
+    index = json.loads(index_file.read_text(encoding="utf-8"))
+    genuine = index["files"]["us-21cfr/part-11.json"]["sha256"]
+    index["files"]["us-21cfr/part-11.json"]["sha256"] = "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+    index_file.write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(CorpusError, match="內容和記錄的指紋（checksum）不符"):
+        Corpus(snapshot_dir).clauses_for(settings.agencies["FDA"])
+    # 沒有索引的資料夾：退回整份讀進來核對，一打開就擋
+    index_file.unlink()
     with pytest.raises(CorpusError, match="沒有通過完整性檢查"):
+        Corpus(snapshot_dir)
+    # 索引和資料夾裡的檔案對不起來（多了或少了條文檔）也是一打開就擋
+    path.write_bytes(original)
+    index["files"]["us-21cfr/part-11.json"]["sha256"] = genuine
+    index_file.write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    assert Corpus(snapshot_dir).fingerprint.startswith("sha256:")
+    (snapshot_dir / "us-21cfr" / "part-999.json").write_bytes(original)
+    with pytest.raises(CorpusError, match="索引（index.json）和資料夾裡的條文檔對不起來；索引裡沒有：us-21cfr/part-999.json"):
         Corpus(snapshot_dir)
 
 

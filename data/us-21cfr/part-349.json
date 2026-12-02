@@ -1,0 +1,740 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "349",
+  "records": [
+    {
+      "clause_id": "_part:349",
+      "versions": [
+        {
+          "id": 7013,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR Part 349",
+          "heading": "PART 349—OPHTHALMIC DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "checksum": "sha256:6975063c7996e2428ba7994ad5074bd574a046c28e88949b78c2bb73729ee555",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 321, 351, 352, 353, 355, 360, 371.\", \"heading\": \"PART 349—OPHTHALMIC DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE\", \"sections\": [\"349.1\", \"349.3\", \"349.10\", \"349.12\", \"349.14\", \"349.16\", \"349.18\", \"349.20\", \"349.30\", \"349.50\", \"349.55\", \"349.60\", \"349.65\", \"349.70\", \"349.75\", \"349.78\", \"349.79\", \"349.80\"], \"source_note\": \"Source:53 FR 7090, Mar. 4, 1988, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.1",
+      "versions": [
+        {
+          "id": 6977,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.1",
+          "heading": "§ 349.1 Scope.",
+          "checksum": "sha256:69931679191cc4d05c0f55fb35698a6153613cf930be920b8dc68a56281aa43a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) An over-the-counter ophthalmic drug product in a form suitable for topical administration is generally recognized as safe and effective and is not misbranded if it meets each of the conditions in this part and each of the general conditions established in § 330.1.",
+            "(b) References in this part to regulatory sections of the Code of Federal Regulations are to chapter I of title 21 unless otherwise noted."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.1",
+      "versions": [
+        {
+          "id": 6978,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.3",
+      "versions": [
+        {
+          "id": 6979,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.3",
+          "heading": "§ 349.3 Definitions.",
+          "checksum": "sha256:c2668b522e9506e0b9b992368fba7afc52979d7c973d6cbe43f060b1d0ffe8d1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "As used in this part:",
+            "(a) Ophthalmic drug product. A drug product, which should be sterile in accordance with § 200.50, to be applied to the eyelid or instilled in the eye.",
+            "(b) Astringent. A locally acting pharmacologic agent which, by precipitating protein, helps to clear mucus from the outer surface of the eye.",
+            "(c) Buffering agent. A substance which stabilizes the pH of solutions against changes produced by introduction of acids or bases from such sources as drugs, body fluids, tears, etc.",
+            "(d) Demulcent. An agent, usually a water-soluble polymer, which is applied topically to the eye to protect and lubricate mucous membrane surfaces and relieve dryness and irritation.",
+            "(e) Emollient. An agent, usually a fat or oil, which is applied locally to eyelids to protect or soften tissues and to prevent drying and cracking.",
+            "(f) Eyewash, eye lotion, irrigating solution. A sterile aqueous solution intended for washing, bathing, or flushing the eye.",
+            "(g) Hypertonicity agent. An agent which exerts an osmotic gradient greater than that present in body tissues and fluids, so that water is drawn from the body tissues and fluids across semipermeable membranes. Applied topically to the eye, a hypertonicity agent creates an osmotic gradient which draws water out of the cornea.",
+            "(h) Isotonicity. A state or quality in which the osmotic pressure in two fluids is equal.",
+            "(i) Vasoconstrictor. A pharmacologic agent which, when applied topically to the mucous membranes of the eye, causes transient constriction of conjunctival blood vessels."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.3",
+      "versions": [
+        {
+          "id": 6980,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.10",
+      "versions": [
+        {
+          "id": 6981,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.10",
+          "heading": "§ 349.10 Ophthalmic astringent.",
+          "checksum": "sha256:09628ee5a1e96f95c840ab1c133fd7172ed623937e2efc292198a39a72349054",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The active ingredient and its concentration in the product is as follows: Zinc sulfate, 0.25 percent."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.10",
+      "versions": [
+        {
+          "id": 6982,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.10 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:374972d04ed0dd87e262848875343ac0c7f6db74cb1a2ab0587c71b0abb4bfe7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Active Ingredients\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.12",
+      "versions": [
+        {
+          "id": 6983,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.12",
+          "heading": "§ 349.12 Ophthalmic demulcents.",
+          "checksum": "sha256:bc9c407c1e190d60e6832c7f4e9786a8b1ec9efb853d1ee7fd7fa19daf8e0acb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The active ingredients of the product consist of any of the following, within the established concentrations for each ingredient:",
+            "(a) Cellulose derivatives:",
+            "(1) Carboxymethylcellulose sodium, 0.2 to 2.5 percent.",
+            "(2) Hydroxyethyl cellulose, 0.2 to 2.5 percent.",
+            "(3) Hypromellose, 0.2 to 2.5 percent.",
+            "(4) Methylcellulose, 0.2 to 2.5 percent.",
+            "(b) Dextran 70, 0.1 percent when used with another polymeric demulcent agent in this section.",
+            "(c) Gelatin, 0.01 percent.",
+            "(d) Polyols, liquid:",
+            "(1) Glycerin, 0.2 to 1 percent.",
+            "(2) Polyethylene glycol 300, 0.2 to 1 percent.",
+            "(3) Polyethylene glycol 400, 0.2 to 1 percent.",
+            "(4) Polysorbate 80, 0.2 to 1 percent.",
+            "(5) Propylene glycol, 0.2 to 1 percent.",
+            "(e) Polyvinyl alcohol, 0.1 to 4 percent.",
+            "(f) Povidone, 0.1 to 2 percent.",
+            "[53 FR 7090, Mar. 4, 1988, as amended at 68 FR 32982, June 3, 2003]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.12",
+      "versions": [
+        {
+          "id": 6984,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.12 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:cd1bf21402b6a7ef732362490c5769584e2e23a6e995e6f93f66637602f7a733",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[53 FR 7090, Mar. 4, 1988, as amended at 68 FR 32982, June 3, 2003]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Active Ingredients\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.14",
+      "versions": [
+        {
+          "id": 6985,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.14",
+          "heading": "§ 349.14 Ophthalmic emollients.",
+          "checksum": "sha256:3d318d7047b9428ecbe5ec32eab9f1249c662234d300b30ddb3c653dde78bc4e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The active ingredients of the product consist of any of the following:",
+            "(a) Lanolin preparations:",
+            "(1) Anhydrous lanolin, 1 to 10 percent in combination with one or more oleaginous emollient agents included in the monograph.",
+            "(2) Lanolin, 1 to 10 percent in combination with one or more oleaginous emollient agents included in the monograph.",
+            "(b) Oleaginous ingredients:",
+            "(1) Light mineral oil, up to 50 percent in combination with one or more other emollient agents included in the monograph.",
+            "(2) Mineral oil, up to 50 percent in combination with one or more other emollient agents included in the monograph.",
+            "(3) Paraffin, up to 5 percent in combination with one or more other emollient agents included in the monograph.",
+            "(4) Petrolatum, up to 100 percent.",
+            "(5) White ointment, up to 100 percent.",
+            "(6) White petrolatum, up to 100 percent.",
+            "(7) White wax, up to 5 percent in combination with one or more other emollient agents included in the monograph.",
+            "(8) Yellow wax, up to 5 percent in combination with one or more other emollient agents included in the monograph."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.14",
+      "versions": [
+        {
+          "id": 6986,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.14 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:374972d04ed0dd87e262848875343ac0c7f6db74cb1a2ab0587c71b0abb4bfe7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Active Ingredients\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.16",
+      "versions": [
+        {
+          "id": 6987,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.16",
+          "heading": "§ 349.16 Ophthalmic hypertonicity agent.",
+          "checksum": "sha256:61011c3b8053044a974694a6c53d79a2e324fd655aacd9ee5302ca2efd78becc",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The active ingredient and its concentration in the product is as follows: Sodium chloride, 2 to 5 percent."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.16",
+      "versions": [
+        {
+          "id": 6988,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.16 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:374972d04ed0dd87e262848875343ac0c7f6db74cb1a2ab0587c71b0abb4bfe7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Active Ingredients\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.18",
+      "versions": [
+        {
+          "id": 6989,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.18",
+          "heading": "§ 349.18 Ophthalmic vasoconstrictors.",
+          "checksum": "sha256:25f0db73f32e2baae899b2343529c626c9e5a7ac4be0349234205bf6dc1403b7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The active ingredient of the product consists of one of the following, within the established concentration for each ingredient:",
+            "(a) Ephedrine hydrochloride, 0.123 percent.",
+            "(b) Naphazoline hydrochloride, 0.01 to 0.03 percent.",
+            "(c) Phenylephrine hydrochloride, 0.08 to 0.2 percent.",
+            "(d) Tetrahydrozoline hydrochloride, 0.01 to 0.05 percent."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.18",
+      "versions": [
+        {
+          "id": 6990,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.18 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:374972d04ed0dd87e262848875343ac0c7f6db74cb1a2ab0587c71b0abb4bfe7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Active Ingredients\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.20",
+      "versions": [
+        {
+          "id": 6991,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.20",
+          "heading": "§ 349.20 Eyewashes.",
+          "checksum": "sha256:5e9a322c18852e53b6f433568a7c9ccbb1d639462c1ea382df5089ffa718822d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The active ingredient of the product is purified water. The product also contains suitable tonicity agents to establish isotonicity with tears, suitable agents for establishing pH and buffering to achieve the same pH as tears, and a suitable preservative agent.",
+            "[68 FR 7921, Feb. 19, 2003]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.20",
+      "versions": [
+        {
+          "id": 6992,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.20 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5b7291d7f503091738f899a432bdd4655b83debb9e342c3869020b3f7aba2276",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[68 FR 7921, Feb. 19, 2003]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Active Ingredients\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.30",
+      "versions": [
+        {
+          "id": 6993,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.30",
+          "heading": "§ 349.30 Permitted combinations of active ingredients.",
+          "checksum": "sha256:967270302e4cd0b45ecd499db0ea15bed9ef7ed423e67fcf3e839703f041af8b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The following combinations are permitted provided each active ingredient is present within the established concentration, and the product is labeled in accordance with § 349.79.",
+            "(a) Any single ophthalmic astringent active ingredient identified in § 349.10 may be combined with any single ophthalmic vasoconstrictor active ingredient identified in § 349.18.",
+            "(b) Any two or three ophthalmic demulcent active ingredients identified in § 349.12 may be combined.",
+            "(c) Any single ophthalmic demulcent active ingredient identified in § 349.12 or any ophthalmic demulcent combination identified in paragraph (b) of this section may be combined with any single ophthalmic vasoconstrictor identified in § 349.18.",
+            "(d) Any single ophthalmic astringent active ingredient identified in § 349.10 may be combined with any single ophthalmic vasoconstrictor active ingredient identified in § 349.18 and any single ophthalmic demulcent identified in § 349.12 or ophthalmic demulcent combination identified in paragraph (b) of this section.",
+            "(e) Any two or more emollient active ingredients identified in § 349.14 may be combined as necessary to give the product proper consistency for application to the eye."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.30",
+      "versions": [
+        {
+          "id": 6994,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.30 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:374972d04ed0dd87e262848875343ac0c7f6db74cb1a2ab0587c71b0abb4bfe7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Active Ingredients\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.50",
+      "versions": [
+        {
+          "id": 6995,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.50",
+          "heading": "§ 349.50 Labeling of ophthalmic drug products.",
+          "checksum": "sha256:adcef2d01f46ced95087320d8111a6c30df32d0f99f3fd0962a35186766daabf",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The word “physician” may be substituted for the word “doctor” in any of the labeling statements in this part.",
+            "(b) Where applicable, indications in this part applicable to each ingredient in the product may be combined to eliminate duplicative words or phrases so that the resulting information is clear and understandable. Other truthful and nonmisleading statements, describing only the indications for use that have been established and listed in this part, may also be used, as provided in § 330.1(c)(2), subject to the provisions of section 502 of the act relating to misbranding and the prohibition in section 301(d) of the act against the introduction or delivery for introduction into interstate commerce of unapproved new drugs in violation of section 505(a) of the act.",
+            "(c) The labeling of the product contains the following warnings, under the heading “Warnings”:",
+            "(1) For ophthalmic drug products packaged in multi-use containers. “To avoid contamination, do not touch tip of container to any surface. Replace cap after using.”",
+            "(2) For ophthalmic drug products packaged in single-use containers. “To avoid contamination, do not touch tip of container to any surface. Do not reuse. Once opened, discard.”",
+            "(3) For ophthalmic drug products containing mercury compounds used as a preservative. “This product contains (name and quantity of mercury-containing ingredient) as a preservative. Do not use this product if you are sensitive to” (select one of the following: “mercury” or “(insert name of mercury-containing ingredient) or any other ingredient containing mercury).”"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.50",
+      "versions": [
+        {
+          "id": 6996,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.50 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8e1529ff7289d7cebf5294789ad64223184a0cbc4dec4e7eda6810f6601941dd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.55",
+      "versions": [
+        {
+          "id": 6997,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.55",
+          "heading": "§ 349.55 Labeling of ophthalmic astringent drug products.",
+          "checksum": "sha256:1daed508c77b43b6e49560cb6d773e79e99496ba88289d0426f17e626d0775a2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Statement of identity. The labeling of the product contains the established name of the drug, if any, and identifies the product as an “astringent” (select one of the following: “eye” or “ophthalmic”) “(insert dosage form, e.g., drops).”",
+            "(b) Indications. The labeling of the product states, under the heading “Indications,” the following phrase: “For the temporary relief of discomfort from minor eye irritations.”",
+            "(c) Warnings. In addition to the warnings in § 349.50, the labeling of the product contains the following warnings under the heading “Warnings” for products containing any ingredient identified in § 349.10:",
+            "(1) “If you experience eye pain, changes in vision, continued redness or irritation of the eye, or if the condition worsens or persists for more than 72 hours, discontinue use and consult a doctor.”",
+            "(2) “If solution changes color or becomes cloudy, do not use.”",
+            "(d) Directions. The labeling of the product contains the following information under the heading “Directions”: Instill 1 to 2 drops in the affected eye(s) up to four times daily."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.55",
+      "versions": [
+        {
+          "id": 6998,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.55 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8e1529ff7289d7cebf5294789ad64223184a0cbc4dec4e7eda6810f6601941dd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.60",
+      "versions": [
+        {
+          "id": 6999,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.60",
+          "heading": "§ 349.60 Labeling of ophthalmic demulcent drug products.",
+          "checksum": "sha256:6643b987f15c75f72262acd4ad485d904d986a9cb3a606bc3ed0a231895ba871",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Statement of identity. The labeling of the product contains the established name of the drug(s), if any, and identifies the product as a “lubricant” or “demulcent (lubricant)” (select one of the following: “eye” or “ophthalmic”) “(insert dosage form, e.g., drops).”",
+            "(b) Indications. The labeling of the product states, under the heading “Indications,” one or more of the following phrases:",
+            "(1) “For the temporary relief of burning and irritation due to dryness of the eye.”",
+            "(2) “For the temporary relief of discomfort due to minor irritations of the eye or to exposure to wind or sun.”",
+            "(3) “For use as a protectant against further irritation or to relieve dryness of the eye.”",
+            "(4) “For use as a lubricant to prevent further irritation or to relieve dryness of the eye.”",
+            "(c) Warnings. In addition to the warnings in § 349.50, the labeling of the product contains the following warnings under the heading “Warnings” for products containing any ingredient identified in § 349.12:",
+            "(1) “If you experience eye pain, changes in vision, continued redness or irritation of the eye, or if the condition worsens or persists for more than 72 hours, discontinue use and consult a doctor.”",
+            "(2) “If solution changes color or becomes cloudy, do not use.”",
+            "(d) Directions. The labeling of the product contains the following information under the heading “Directions”: Instill 1 or 2 drops in the affected eye(s) as needed."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.60",
+      "versions": [
+        {
+          "id": 7000,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.60 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8e1529ff7289d7cebf5294789ad64223184a0cbc4dec4e7eda6810f6601941dd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.65",
+      "versions": [
+        {
+          "id": 7001,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.65",
+          "heading": "§ 349.65 Labeling of ophthalmic emollient drug products.",
+          "checksum": "sha256:377638576b447232327de617889e0abb01d68e199dccc6ace3f38810c95e7726",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Statement of identity. The labeling of the product contains the established name of the drug(s), if any, and identifies the product as a “lubricant” or “emollient (lubricant)” (select one of the following: “eye” or “ophthalmic”) “(insert dosage form, e.g., ointment).”",
+            "(b) Indications. The labeling of the product states, under the heading “Indications,” one or more of the following phrases:",
+            "(1) “For the temporary relief of burning and irritation due to dryness of the eye.”",
+            "(2) “For the temporary relief of discomfort due to minor irritations of the eye or to exposure to wind or sun.”",
+            "(3) “For use as a protectant against further irritation or to relieve dryness of the eye.”",
+            "(4) “For use as a lubricant to prevent further irritation or to relieve dryness of the eye.”",
+            "(c) Warnings. In addition to the warnings in § 349.50, the labeling of the product contains the following warnings under the heading “Warnings” for products containing any ingredient identified in § 349.14: “If you experience eye pain, changes in vision, continued redness or irritation of the eye, or if the condition worsens or persists for more than 72 hours, discontinue use and consult a doctor.”",
+            "(d) Directions. The labeling of the product contains the following information under the heading “Directions”: Pull down the lower lid of the affected eye and apply a small amount (one-fourth inch) of ointment to the inside of the eyelid."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.65",
+      "versions": [
+        {
+          "id": 7002,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.65 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8e1529ff7289d7cebf5294789ad64223184a0cbc4dec4e7eda6810f6601941dd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.70",
+      "versions": [
+        {
+          "id": 7003,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.70",
+          "heading": "§ 349.70 Labeling of ophthalmic hypertonicity drug products.",
+          "checksum": "sha256:2bb6eb2ae210928d386d11cb8e2e7e024f754e7ef54a71f089b4bc15ac138777",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Statement of identity. The labeling of the product contains the established name of the drug, if any, and identifies the product as a “hypertonicity” (select one of the following: “eye” or “ophthalmic”) “(insert dosage form, e.g., drops).”",
+            "(b) Indications. The labeling of the product states, under the heading “Indications,” the following phrase: “For the temporary relief of corneal edema.”",
+            "(c) Warnings. In addition to the warnings in § 349.50, the labeling of the product contains the following warnings under the heading “Warnings” for products containing any ingredient identified in § 349.16:",
+            "(1) “Do not use this product except under the advice and supervision of a doctor. If you experience eye pain, changes in vision, continued redness or irritation of the eye, or if the condition worsens or persists, consult a doctor.”",
+            "(2) “This product may cause temporary burning and irritation on being instilled into the eye.”",
+            "(3) “If solution changes color or becomes cloudy, do not use.”",
+            "(d) Directions. The labeling of the product contains the following information under the heading “Directions”: Instill 1 or 2 drops in the affected eye(s) every 3 or 4 hours, or as directed by a doctor."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.70",
+      "versions": [
+        {
+          "id": 7004,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.70 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8e1529ff7289d7cebf5294789ad64223184a0cbc4dec4e7eda6810f6601941dd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.75",
+      "versions": [
+        {
+          "id": 7005,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.75",
+          "heading": "§ 349.75 Labeling of ophthalmic vasoconstrictor drug products.",
+          "checksum": "sha256:6cdc92d3424bb8aca022af5ad3595b31c71186d857f94801ebb8ad3fd167d047",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Statement of identity. The labeling of the product contains the established name of the drug(s), if any, and identifies the product as a “redness reliever” or “vasoconstrictor (redness reliever)” (select one of the following: “eye” or “ophthalmic”) “(insert dosage form, e.g., drops).”",
+            "(b) Indications. The labeling of the product states, under the heading “Indications,” the following phrase: “Relieves redness of the eye due to minor eye irritations.”",
+            "(c) Warnings. In addition to the warnings in § 349.50, the labeling of the product contains the following warnings under the heading “Warnings” for products containing any ingredient identified in § 349.18:",
+            "(1) “If you experience eye pain, changes in vision, continued redness or irritation of the eye, or if the condition worsens or persists for more than 72 hours, discontinue use and consult a doctor.”",
+            "(2) “Ask a doctor before use if you have [in bold type] narrow angle glaucoma.”",
+            "(3) “Overuse of this product may produce increased redness of the eye.”",
+            "(4) “If solution changes color or becomes cloudy, do not use.”",
+            "(5) “When using this product [in bold type] pupils may become enlarged temporarily.”",
+            "(d) Directions. The labeling of the product contains the following information under the heading “Directions”: Instill 1 to 2 drops in the affected eye(s) up to four times daily.",
+            "[53 FR 7090, Mar. 4, 1988, as amended at 65 FR 38428, June 21, 2000]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.75",
+      "versions": [
+        {
+          "id": 7006,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.75 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:422749c74088168c294280d3d4b835e1f0e4ff91f0fc176cb22d3c26fe4f4c1e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[53 FR 7090, Mar. 4, 1988, as amended at 65 FR 38428, June 21, 2000]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.78",
+      "versions": [
+        {
+          "id": 7007,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.78",
+          "heading": "§ 349.78 Labeling of eyewash drug products.",
+          "checksum": "sha256:313ea3061b412d2b1b6d3d359a91fe554769b26388fa1440116d6366bc65f479",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Statement of identity. The labeling of the product identifies the product with one or more of the following terms: “eyewash,” “eye irrigation,” or “eye irrigating solution.”",
+            "(b) Indications. The labeling of the product states, under the heading “Indications,” one of the following phrases:",
+            "(1) “For” (select one of the following: “flushing,” “irrigating,” “cleansing,” “washing,” or “bathing”) “the eye to remove” (select one or more of the following: “loose foreign material,” “air pollutants (smog or pollen),” or “chlorinated water”).",
+            "(2) “For” (select one of the following: “flushing,” “irrigating,” “cleansing,” “washing,” or “bathing”) “the eye to help relieve” (select one or more of the following: “irritation,” “discomfort,” “burning,” “stinging,” “smarting,” or “itching”) “by removing” (select one or more of the following: “loose foreign material,” “air pollutants (smog or pollen),” or “chlorinated water”).",
+            "(c) Warnings. In addition to the warnings in § 349.50, the labeling of the product contains the following warnings under the heading “Warnings” for all eyewash products:",
+            "(1) “If you experience eye pain, changes in vision, continued redness or irritation of the eye, or if the condition worsens or persists, consult a doctor.”",
+            "(2) “Obtain immediate medical treatment for all open wounds in or near the eyes.”",
+            "(3) “If solution changes color or becomes cloudy, do not use.”",
+            "(d) Directions. The labeling of the product contains the following information under the heading “Directions”:",
+            "(1) For eyewash products intended for use with an eyecup. Rinse cup with clean water immediately before each use. Avoid contamination of rim and inside surfaces of cup. Fill cup half full and apply the cup to the affected eye, pressing tightly to prevent the escape of the liquid, and tilt the head backward. Open eyelids wide and rotate eyeball to ensure thorough bathing with the wash or lotion. Rinse cup with clean water after each use.",
+            "(2) For eyewash products intended for use with a nozzle applicator. Flush the affected eye as needed, controlling the rate of flow of solution by pressure on the bottle.",
+            "[53 FR 7090, Mar. 4, 1988, as amended at 68 FR 7921, Feb. 19, 2003]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.78",
+      "versions": [
+        {
+          "id": 7008,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.78 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f7cf5581867469dc1b08b0fbc1c3d20f3e38997b226c87c6c06696afde50dc3e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[53 FR 7090, Mar. 4, 1988, as amended at 68 FR 7921, Feb. 19, 2003]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.79",
+      "versions": [
+        {
+          "id": 7009,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.79",
+          "heading": "§ 349.79 Labeling of permitted combinations of active ingredients.",
+          "checksum": "sha256:84982138663c1f8c252bbda1f2272c613dc2c395fd3d645aa7352113e5da840f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Statements of identity, indications, warnings, and directions for use, respectively, applicable to each ingredient in the product may be combined to eliminate duplicative words or phrases so that the resulting information is clear and understandable.",
+            "(a) Statement of identity. For a combination drug product that has an established name, the labeling of the product states the established name of the combination drug product, followed by the statement of identity for each ingredient in the combination, as established in the statement of identity sections of this part. For a combination drug product that does not have an established name, the labeling of the product states the statement of identity for each ingredient in the combination, as established in the statement of identity sections of this part.",
+            "(b) Indications. The labeling of the product states, under the heading “Indications,” the indication(s) for each ingredient in the combination, as established in the indications sections of this part.",
+            "(c) Warnings. The labeling of the product states, under the heading “Warnings,” the warning(s) for each ingredient in the combination, as established in the warnings sections of this part.",
+            "(d) Directions. The labeling of the product states, under the heading “Directions,” directions that conform to the directions established for each ingredient in the directions sections of this part. When the time intervals or age limitations for administration of the individual ingredients differ, the directions for the combination product may not exceed any maximum dosage limits established for the individual ingredients in the applicable OTC drug monograph."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.79",
+      "versions": [
+        {
+          "id": 7010,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.79 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8e1529ff7289d7cebf5294789ad64223184a0cbc4dec4e7eda6810f6601941dd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "349.80",
+      "versions": [
+        {
+          "id": 7011,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.80",
+          "heading": "§ 349.80 Professional labeling.",
+          "checksum": "sha256:156f46cb5e593285b17056ef4417991bd4f58d114a1b030104bbf43154704752",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The labeling of any OTC ophthalmic demulcent drug product provided to health professionals (but not to the general public) may contain instructions for the use of these products in professional eye examinations (i.e., gonioscopy, electroretinography)."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:349.80",
+      "versions": [
+        {
+          "id": 7012,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 349.80 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8e1529ff7289d7cebf5294789ad64223184a0cbc4dec4e7eda6810f6601941dd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

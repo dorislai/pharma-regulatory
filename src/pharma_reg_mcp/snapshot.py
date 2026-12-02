@@ -3,11 +3,13 @@
 為什麼需要：本機資料庫是一個 SQLite 檔，不適合放進版本庫，也沒辦法放在唯讀的執行環境裡。
 快照是同一份資料的文字版，可以跟著專案一起保存，每次變動在版本紀錄裡都看得到。
 
-快照資料夾裡有兩種檔案：
-1. 條文檔      每個法源＋範圍一個 JSON 檔（21 CFR 一個 Part 一個檔；台灣法規一部一個檔），
-               收錄資料庫裡每一筆條文版本的全部欄位。
+快照資料夾裡有三種檔案：
+1. 條文檔      每個法源＋範圍一個 JSON 檔（21 CFR 一個 Part 一個檔，另有一個 title.json 記整個 Title 的分章；
+               台灣法規一部一個檔），收錄資料庫裡每一筆條文版本的全部欄位。
 2. status.json 每個法源最近一次檢查的時間與結果、最近一次成功的檢查、最近一次偵測到來源改版的檢查，
                以及（沒有成功確認時）是從哪一次檢查開始的。
+3. index.json  索引：每個條文檔的指紋與大小、每個法源有哪些範圍可以選、各有幾條。它是從條文檔算出來的，
+               用途是讓「只需要其中幾個檔案」的程式（比對流程、設定頁面）不必把兩百多個檔案全部讀一遍。
 
 匯出時另外會算出一份「變更清單」：和資料夾裡原有的快照相比，這次有哪些條文出現新版本。
 
@@ -20,16 +22,17 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
 from collections import defaultdict
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from .guard import SUSPICIOUS_MARK
-from .library import META_PREFIX, PART_PREFIX
+from .library import META_PREFIX, PART_PREFIX, TITLE_STRUCTURE_ID
 from .registry import SOURCES
 from .sources import ecfr, twlaw
 from .store import Store, checksum_of
@@ -37,7 +40,11 @@ from .store import Store, checksum_of
 CLAUSES_FORMAT = "pharma-reg-mcp/clauses/1"
 STATUS_FORMAT = "pharma-reg-mcp/status/1"
 CHANGES_FORMAT = "pharma-reg-mcp/changes/1"
+INDEX_FORMAT = "pharma-reg-mcp/index/1"
 STATUS_FILE = "status.json"
+INDEX_FILE = "index.json"
+NOT_CLAUSE_FILES = (STATUS_FILE, INDEX_FILE)  # 資料夾裡不是條文檔的兩個檔案
+TITLE_FILE = "title.json"  # （21 CFR）整個 Title 層級的紀錄放這個檔
 
 # 條文檔裡每一筆版本的欄位與順序（資料庫 clause_versions 的全部欄位；
 # source_id 與 clause_id 寫在外層，content 拆成一行一個元素的 content_lines）。
@@ -71,6 +78,8 @@ def file_for(source_id: str, clause_id: str) -> str:
         raise SnapshotError(f"法源代號「{source_id}」不能當作檔名。")
     source = SOURCES.get(source_id)
     if source is not None and source.provider == "ecfr":
+        if clause_id.startswith("_title:"):
+            return f"{source_id}/{TITLE_FILE}"  # 整個 Title 層級的紀錄（分章）
         return f"{source_id}/part-{_ecfr_part(clause_id) or 'other'}.json"  # 21 CFR：一個 Part 一個檔
     return f"{source_id}.json"  # 其他法源：整部法規一個檔
 
@@ -126,7 +135,8 @@ def render_clause_files(rows: list[dict[str, Any]]) -> dict[str, bytes]:
     for path in sorted(grouped):
         source_id = owner[path]
         source = SOURCES.get(source_id)
-        scope = _ecfr_part(next(iter(grouped[path]))) if source and source.provider == "ecfr" else None
+        ecfr_part_file = bool(source and source.provider == "ecfr" and not path.endswith("/" + TITLE_FILE))
+        scope = _ecfr_part(next(iter(grouped[path]))) if ecfr_part_file else None
         records = []
         for clause_id in sorted(grouped[path], key=_record_order):
             versions = sorted(grouped[path][clause_id], key=lambda row: (row["version_date"], row["id"]))
@@ -156,7 +166,7 @@ def read_clause_files(folder: Path) -> list[dict[str, Any]]:
     if folder.is_dir():
         for path in sorted(folder.rglob("*.json")):
             relative = path.relative_to(folder).as_posix()
-            if relative != STATUS_FILE:
+            if relative not in NOT_CLAUSE_FILES:
                 rows.extend(_read_clause_file(path, relative))
     seen_ids: dict[int, dict[str, Any]] = {}
     seen_keys: set[tuple[str, str, str, str]] = set()
@@ -172,8 +182,41 @@ def read_clause_files(folder: Path) -> list[dict[str, Any]]:
     return sorted(rows, key=lambda row: row["id"])
 
 
-def _read_clause_file(path: Path, relative: str) -> list[dict[str, Any]]:
-    raw = path.read_bytes().replace(b"\r\n", b"\n")  # 換行寫法不影響內容（JSON 字串裡不會有真的換行）
+def clause_file_paths(folder: Path) -> list[str]:
+    """資料夾裡有哪些條文檔（相對路徑，固定的順序）。只看檔名，不讀內容。"""
+    if not folder.is_dir():
+        return []
+    paths = []
+    for directory, _, names in os.walk(folder):  # 比逐一比對檔名樣式快得多；每一次比對都會列一次
+        inside = Path(directory).relative_to(folder).as_posix()
+        paths += [name if inside == "." else f"{inside}/{name}" for name in names if name.endswith(".json")]
+    return sorted((path for path in paths if path not in NOT_CLAUSE_FILES), key=_file_order)
+
+
+def _file_order(path: str) -> tuple[str, ...]:
+    """條文檔的固定順序（照資料夾一層一層比）。快照的指紋是照這個順序算的，不可以改。"""
+    return PurePosixPath(path).parts
+
+
+def digest_of(raw: bytes) -> str:
+    """一個條文檔的指紋。換行寫法不影響結果。"""
+    return "sha256:" + hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+
+
+def read_clause_file(folder: Path, relative: str, expected_digest: str | None = None) -> list[dict[str, Any]]:
+    """只讀一個條文檔，逐筆驗證後回傳。expected_digest 是索引記的指紋；給了就先核對檔案沒有被換過。"""
+    path = folder / relative
+    try:
+        raw = path.read_bytes()
+    except OSError as exc:
+        raise SnapshotError(f"{relative}：讀不到這個條文檔（{exc.strerror or exc}）。") from exc
+    if expected_digest is not None and digest_of(raw) != expected_digest:
+        raise SnapshotError(f"{relative}：檔案的內容和索引（{INDEX_FILE}）記的指紋不一樣，快照可能被改過或沒有匯出完整。")
+    return _read_clause_file(path, relative, raw)
+
+
+def _read_clause_file(path: Path, relative: str, raw: bytes | None = None) -> list[dict[str, Any]]:
+    raw = (path.read_bytes() if raw is None else raw).replace(b"\r\n", b"\n")  # 換行寫法不影響內容（JSON 字串裡不會有真的換行）
     try:
         document = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, ValueError) as exc:
@@ -352,6 +395,124 @@ def _check_row(source_id: str, role: str, item: Any) -> dict[str, Any]:
 
 
 # ════════════════════════════════════════════════════════════
+# index.json：每個條文檔的指紋，以及每個法源有哪些範圍可以選
+# ════════════════════════════════════════════════════════════
+
+
+def fingerprint_of(digests: dict[str, str]) -> str:
+    """整份快照的指紋：把每個條文檔的路徑與指紋照固定順序排成一份清單，再算一次。"""
+    listing = "\n".join(f"{path} {digests[path]}" for path in sorted(digests, key=_file_order))
+    return "sha256:" + hashlib.sha256(listing.encode("utf-8")).hexdigest()
+
+
+def _has_text(row: dict[str, Any]) -> bool:
+    """這一條有沒有內文。21 CFR 裡標示為保留、或只有標題的條文沒有內文，沒有東西可以比對。"""
+    return bool(row["content"].strip())
+
+
+def index_document(rows: list[dict[str, Any]], contents: dict[str, bytes]) -> dict[str, Any]:
+    """從條文紀錄與寫出來的條文檔，算出索引。contents 是 {相對路徑: 檔案內容}。
+
+    索引完全由條文檔決定：同樣的條文檔，算出來的索引逐位元組相同。
+    """
+    per_file: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    per_source: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        per_file[file_for(row["source_id"], row["clause_id"])].append(row)
+        per_source[row["source_id"]].append(row)
+    digests = {path: digest_of(raw) for path, raw in contents.items()}
+    files = {
+        path: {
+            "sha256": digests[path],
+            "bytes": len(contents[path]),
+            "source_id": per_file[path][0]["source_id"] if per_file[path] else None,
+            "clauses": len({row["clause_id"] for row in per_file[path] if _is_clause(row)}),
+            "records": len(per_file[path]),
+        }
+        for path in sorted(contents, key=_file_order)
+    }
+    order = list(SOURCES) + sorted(set(per_source) - set(SOURCES))
+    sources = {source_id: _source_index(source_id, per_source[source_id]) for source_id in order if per_source[source_id]}
+    return {"format": INDEX_FORMAT, "fingerprint": fingerprint_of(digests), "files": files, "sources": sources}
+
+
+def _source_index(source_id: str, own: list[dict[str, Any]]) -> dict[str, Any]:
+    """一個法源在索引裡的那一段：現行有幾條、有哪些範圍可以選、（台灣）有哪些附件沒有收錄。"""
+    source = SOURCES.get(source_id)
+    by_id: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in own:
+        by_id[row["clause_id"]].append(row)
+    if source is not None and source.provider == "ecfr":
+        structure: dict[str, dict[str, Any]] = {}
+        if TITLE_STRUCTURE_ID in by_id:
+            lines = _newest(by_id[TITLE_STRUCTURE_ID])["content"].split("\n")
+            structure = {item["part"]: item for item in map(json.loads, lines)}
+        options = []
+        parts = [clause_id[len(PART_PREFIX):] for clause_id in by_id if clause_id.startswith(PART_PREFIX)]
+        for part in sorted(parts, key=lambda number: _natural(number)):
+            try:
+                toc = json.loads(_newest(by_id[PART_PREFIX + part])["content"])
+                sections = list(toc["sections"])
+            except (ValueError, KeyError, TypeError):
+                continue  # 目錄讀不懂：這個 Part 不列進可以選的範圍（取條文時會另外報錯）
+            current = [_newest(by_id[section]) for section in sections if section in by_id]
+            # 來源的標題長得像「PART 211—CURRENT GOOD…」：前面的編號已經另外寫了，只留後面的名稱
+            title = re.sub(rf"^PART {part}\s*[—–-]\s*", "", toc.get("heading") or "", flags=re.IGNORECASE)
+            place = structure.get(part, {})
+            options.append({
+                "scope": part,
+                "label": f"Part {part}：{title}" if title else f"Part {part}",
+                "clauses": len(current),  # 現行條文數（含沒有內文的）
+                "without_text": sum(1 for row in current if not _has_text(row)),  # 其中標示為保留、或只有標題的
+                "group": place.get("subchapter_heading") or place.get("chapter_heading") or "",
+                "file": file_for(source_id, PART_PREFIX + part),
+                # 來源有、但沒有收錄的：附錄的標題、有圖的條文（{條號: 幾張}）
+                "appendices_not_included": toc.get("appendices_not_included") or [],
+                "images_not_included": toc.get("images_not_included") or {},
+            })
+        return {"clauses": sum(option["clauses"] for option in options), "version_date": None,
+                "options": options, "attachments": []}
+    articles = [row for row in own if _is_clause(row)]
+    latest = max((row["version_date"] for row in articles), default="")
+    counts: dict[str, int] = {}
+    for row in sorted((row for row in articles if row["version_date"] == latest), key=lambda row: row["id"]):
+        chapter = " > ".join(row["heading"].split(" > ")[:2])  # 取到「編 > 章」；只有章的法規就是章
+        counts[chapter] = counts.get(chapter, 0) + 1
+    attachments = []
+    listed = [row for row in by_id.get("_attachments", []) if row["version_date"] == latest]
+    if listed:
+        for line in _newest(listed)["content"].split("\n"):
+            name, _, url = line.partition("\t")
+            attachments.append({"name": name, "url": url})
+    return {
+        "clauses": sum(counts.values()),
+        "version_date": latest or None,
+        "options": [{"scope": chapter, "label": chapter, "clauses": count, "without_text": 0,
+                     "group": "", "file": f"{source_id}.json",
+                     "appendices_not_included": [], "images_not_included": {}}
+                    for chapter, count in counts.items() if chapter],
+        "attachments": attachments,
+    }
+
+
+def read_index(folder: Path) -> dict[str, Any] | None:
+    """讀快照的索引。沒有這個檔就回傳 None；有但讀不懂，丟出 SnapshotError。"""
+    path = folder / INDEX_FILE
+    if not path.is_file():
+        return None
+    try:
+        document = json.loads(path.read_bytes().decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise SnapshotError(f"{INDEX_FILE}：不是合法的 UTF-8 JSON（{exc}）。") from exc
+    if (
+        not isinstance(document, dict) or document.get("format") != INDEX_FORMAT
+        or not isinstance(document.get("files"), dict) or not isinstance(document.get("sources"), dict)
+    ):
+        raise SnapshotError(f"{INDEX_FILE}：不是這個版本認得的索引（format 應為 {INDEX_FORMAT}）。")
+    return document
+
+
+# ════════════════════════════════════════════════════════════
 # 變更清單：和原有的快照相比，這次有哪些條文出現新版本
 # ════════════════════════════════════════════════════════════
 
@@ -386,8 +547,25 @@ def _web_url(row: dict[str, Any]) -> str | None:
     if source is None:
         return None
     if source.provider == "ecfr":
-        return ecfr.web_url(row["clause_id"], row["version_date"]) if row["version_date"] else None
+        # 日期用「抓這段原文時的基準日」（寫在來源網址裡）：那一天的頁面一定有這一條。
+        # 不用版本日期：版本紀錄的起算版本（例如 2016-11-29）比 eCFR 網站能回查的最早日期還早，連結會打不開。
+        fetched_as_of = re.search(r"/full/(\d{4}-\d{2}-\d{2})/", row["source_url"])
+        date = fetched_as_of.group(1) if fetched_as_of else row["version_date"]
+        if not date:
+            return None
+        if ecfr.normalize_section(row["clause_id"]) != row["clause_id"]:
+            # 條號是一段範圍（保留的條文會寫成 112.48-112.49）：沒有單獨的頁面，連到所屬的 Part
+            return f"{ecfr.BASE_URL}/on/{date}/title-{ecfr.TITLE}/part-{_ecfr_part(row['clause_id'])}"
+        return ecfr.web_url(row["clause_id"], date)
     return twlaw.article_url(source.pcode, row["clause_id"])
+
+
+def scope_of(source_id: str, clause_id: str) -> str:
+    """這一條屬於法源的哪個範圍：21 CFR 是 Part 編號；整部法規就是一個範圍的法源是空字串。"""
+    source = SOURCES.get(source_id)
+    if source is not None and source.provider == "ecfr":
+        return _ecfr_part(clause_id) or ""
+    return ""
 
 
 def _tables_of_contents(rows: list[dict[str, Any]]) -> dict[str, set[str]]:
@@ -456,6 +634,7 @@ def change_list(
             "source_id": row["source_id"],
             "source": short_name(row["source_id"]),
             "clause_id": row["clause_id"],
+            "scope": scope_of(row["source_id"], row["clause_id"]),
             "citation": row["citation"],
             "heading": row["heading"],
             "kind": kind,
@@ -570,8 +749,10 @@ def export_snapshot(store: Store, folder: Path | str) -> dict[str, Any]:
     _require_only_growth(previous, rows, target)
 
     files = render_clause_files(rows)
+    index = _render(index_document(rows, files))
     files[STATUS_FILE] = _render(status_document(store, rows, sorted(files)))
     written = {path: _write(target / path, data) for path, data in files.items()}
+    index_written = _write(target / INDEX_FILE, index)
 
     known = {_key(row) for row in previous}
     added = [row for row in rows if _key(row) not in known]
@@ -599,6 +780,7 @@ def export_snapshot(store: Store, folder: Path | str) -> dict[str, Any]:
             }
             for path, data in files.items()
         ],
+        "index": {"path": INDEX_FILE, "bytes": len(index), "written": index_written},
         "versions_total": len(rows),
         "previous_versions": len(previous),
         "new_clause_versions": new_clause_versions,
@@ -607,10 +789,13 @@ def export_snapshot(store: Store, folder: Path | str) -> dict[str, Any]:
         "unreachable_sources": [s for s, result in results.items() if result == _RESULT_DOWN],
         "suspicious_sources": [s for s, result in results.items() if result == _RESULT_FLAGGED],
         "never_checked_sources": [s for s, result in results.items() if result == "never_checked"],
+        "never_checked_with_records": sorted(
+            {row["source_id"] for row in rows} & {s for s, result in results.items() if result == "never_checked"}
+        ),
         "checked_on": changes["checked_on"],
         "changes": changes,
         "message": (
-            f"已匯出 {len(rows)} 筆紀錄到 {folder}（{len(files) - 1} 個條文檔＋{STATUS_FILE}）："
+            f"已匯出 {len(rows)} 筆紀錄到 {folder}（{len(files) - 1} 個條文檔＋{STATUS_FILE}、{INDEX_FILE}）："
             f"比原有的快照多 {new_clause_versions} 筆條文版本、{len(added) - new_clause_versions} 筆附屬紀錄；"
             f"實際改寫了 {sum(written.values())} 個檔案。原有的 {len(previous)} 筆紀錄都原封不動還在。"
         ),

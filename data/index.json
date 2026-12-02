@@ -1,0 +1,5563 @@
+{
+  "format": "pharma-reg-mcp/index/1",
+  "fingerprint": "sha256:2bea12c0055b145321bfca7b596c75ceeae7ebbc2648ae14ad5384c3a8ed46da",
+  "files": {
+    "tw-bioavailability-bioequivalence-regulations.json": {
+      "sha256": "sha256:db6d2f1d10afac1fc4ee8c0985aa8b848f58320f3215eba8fa934c1249cd09a0",
+      "bytes": 35475,
+      "source_id": "tw-bioavailability-bioequivalence-regulations",
+      "clauses": 26,
+      "records": 28
+    },
+    "tw-controlled-drugs-act-enforcement-rules.json": {
+      "sha256": "sha256:00b51095a08888354e48d18c227d979b54d992e1a7b485e480725c266aa73419",
+      "bytes": 37270,
+      "source_id": "tw-controlled-drugs-act-enforcement-rules",
+      "clauses": 31,
+      "records": 32
+    },
+    "tw-controlled-drugs-act.json": {
+      "sha256": "sha256:d89b8cf7f57c10673897656f4e60d25b40da6180109060bff59c91ad4c786d8d",
+      "bytes": 44290,
+      "source_id": "tw-controlled-drugs-act",
+      "clauses": 46,
+      "records": 48
+    },
+    "tw-drug-gmp-regulations.json": {
+      "sha256": "sha256:d6af4a7618bc7417bd136d2a6a1cd77a6d74eadeecf9e17af2b26f8527ba7008",
+      "bytes": 154051,
+      "source_id": "tw-drug-gmp-regulations",
+      "clauses": 146,
+      "records": 147
+    },
+    "tw-drug-injury-relief-act.json": {
+      "sha256": "sha256:35c3319da3256f0e45fecdb46f06cda774ac8644f308db47fc602e600474065c",
+      "bytes": 24594,
+      "source_id": "tw-drug-injury-relief-act",
+      "clauses": 28,
+      "records": 30
+    },
+    "tw-drug-injury-relief-review-regulations.json": {
+      "sha256": "sha256:39c8f8906de8f3894d179f8045ee7f87b9b929e8ca07944bdd9883168e9362da",
+      "bytes": 18026,
+      "source_id": "tw-drug-injury-relief-review-regulations",
+      "clauses": 20,
+      "records": 21
+    },
+    "tw-drug-manufacturer-inspection-regulations.json": {
+      "sha256": "sha256:7fe2a786e6843edf610d1ee4171b93352a17fe740b1ff057d9628166d929ce2d",
+      "bytes": 22838,
+      "source_id": "tw-drug-manufacturer-inspection-regulations",
+      "clauses": 19,
+      "records": 20
+    },
+    "tw-drug-registration-review-regulations.json": {
+      "sha256": "sha256:398e3c72449590258b4c990d1cb7b8f66637b0fa8be98fb940ccb53b215ddac8",
+      "bytes": 217168,
+      "source_id": "tw-drug-registration-review-regulations",
+      "clauses": 134,
+      "records": 137
+    },
+    "tw-good-clinical-practice-regulations.json": {
+      "sha256": "sha256:f36840b1620b5c3ca4c4e2baf1f937bf470ab917f1db2c8202f31d53faf53cdb",
+      "bytes": 111062,
+      "source_id": "tw-good-clinical-practice-regulations",
+      "clauses": 123,
+      "records": 124
+    },
+    "tw-pharmaceutical-affairs-act-enforcement-rules.json": {
+      "sha256": "sha256:56ec1d0e1ac5d46facb4c12de776cbd233969d7a66fce59a34ac16ee21589304",
+      "bytes": 44281,
+      "source_id": "tw-pharmaceutical-affairs-act-enforcement-rules",
+      "clauses": 56,
+      "records": 57
+    },
+    "tw-pharmaceutical-affairs-act.json": {
+      "sha256": "sha256:d73f2a42c8616040388c61ec2980a012624ddda0731822e1ca3c0728109715e8",
+      "bytes": 143747,
+      "source_id": "tw-pharmaceutical-affairs-act",
+      "clauses": 149,
+      "records": 151
+    },
+    "tw-regenerative-products-donor-eligibility-regulations.json": {
+      "sha256": "sha256:e1bdd56a1357f4e8b64c510a144a56df686b0e05231875e9bbf88368ed870a79",
+      "bytes": 13688,
+      "source_id": "tw-regenerative-products-donor-eligibility-regulations",
+      "clauses": 13,
+      "records": 16
+    },
+    "tw-regenerative-products-registration-regulations.json": {
+      "sha256": "sha256:f45de255a48e44820ab12f7645d3e3dbcd84517c30b7594c82838c7a14d013be",
+      "bytes": 13355,
+      "source_id": "tw-regenerative-products-registration-regulations",
+      "clauses": 13,
+      "records": 16
+    },
+    "tw-regenerative-products-safety-surveillance-regulations.json": {
+      "sha256": "sha256:cfaa69d4d79e7cead2b379c0a7efbeec6f872a87e9082ae4a2f777348ddde8ce",
+      "bytes": 16501,
+      "source_id": "tw-regenerative-products-safety-surveillance-regulations",
+      "clauses": 15,
+      "records": 18
+    },
+    "tw-regenerative-products-traceability-regulations.json": {
+      "sha256": "sha256:3d23b2d17ddaed00feb78ec28cc9c71763601d07457a49c68085dae6dd0ee116",
+      "bytes": 9148,
+      "source_id": "tw-regenerative-products-traceability-regulations",
+      "clauses": 8,
+      "records": 10
+    },
+    "tw-western-pharmaceuticals-gdp-regulations.json": {
+      "sha256": "sha256:9823a7b0dbcdce577dc417c18db07557ec117eeaa196e4151f494ef0420bcf53",
+      "bytes": 9472,
+      "source_id": "tw-western-pharmaceuticals-gdp-regulations",
+      "clauses": 12,
+      "records": 14
+    },
+    "us-21cfr/part-1.json": {
+      "sha256": "sha256:c42a1f342b1be62c9f36e280a9be069819c271e2c17f237d7264f0be0fa0a9c8",
+      "bytes": 993653,
+      "source_id": "us-21cfr",
+      "clauses": 251,
+      "records": 503
+    },
+    "us-21cfr/part-10.json": {
+      "sha256": "sha256:c3714267a1947bc6f46fe3e3a0213b98670b4ec36c12865b2fa96874f3e58277",
+      "bytes": 195647,
+      "source_id": "us-21cfr",
+      "clauses": 31,
+      "records": 63
+    },
+    "us-21cfr/part-100.json": {
+      "sha256": "sha256:b90aba1a50364faea659f1ae0d8149d97dc00c12b9d7a0aff06c9510593ff73d",
+      "bytes": 27268,
+      "source_id": "us-21cfr",
+      "clauses": 4,
+      "records": 9
+    },
+    "us-21cfr/part-1000.json": {
+      "sha256": "sha256:137fd35ba9bce890748fc779b4d78df87f802d7f073087d63e30d2c99e1b2b8d",
+      "bytes": 12839,
+      "source_id": "us-21cfr",
+      "clauses": 3,
+      "records": 7
+    },
+    "us-21cfr/part-1002.json": {
+      "sha256": "sha256:d0a76790e06531b8f29585cd9bae8ae4d57ee06a82d0c8c04b03a30064b26f04",
+      "bytes": 53307,
+      "source_id": "us-21cfr",
+      "clauses": 17,
+      "records": 35
+    },
+    "us-21cfr/part-1003.json": {
+      "sha256": "sha256:c99b6a6f84fde00bd3ed04731b7d05b1ef06f7ad704b3ba051c0ec41c9b8ba41",
+      "bytes": 27213,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-1004.json": {
+      "sha256": "sha256:88c577d0f12a10c4886593477681de52254fe0952d3f6fffd0b6ca86b3e5da27",
+      "bytes": 15365,
+      "source_id": "us-21cfr",
+      "clauses": 5,
+      "records": 11
+    },
+    "us-21cfr/part-1005.json": {
+      "sha256": "sha256:c5f2e24b8c9acfa2b3d1f7d8792fb7a0334cca767eeeffb99fb123da3276b0ea",
+      "bytes": 29476,
+      "source_id": "us-21cfr",
+      "clauses": 11,
+      "records": 23
+    },
+    "us-21cfr/part-101.json": {
+      "sha256": "sha256:05b42aff5b38783dc57f910d75299392a829dd6b81ea9e7d519a04161e19b731",
+      "bytes": 799392,
+      "source_id": "us-21cfr",
+      "clauses": 50,
+      "records": 101
+    },
+    "us-21cfr/part-1010.json": {
+      "sha256": "sha256:42672135c0d53c814090ea30ca9235cb9cb1e7c8fa7ed11f4a86adc61bdb2fe4",
+      "bytes": 36589,
+      "source_id": "us-21cfr",
+      "clauses": 7,
+      "records": 15
+    },
+    "us-21cfr/part-102.json": {
+      "sha256": "sha256:f7c6dc4e233e797963df88ffd7b98fe622c640f48ff894aced4a14c20a04ef34",
+      "bytes": 56459,
+      "source_id": "us-21cfr",
+      "clauses": 18,
+      "records": 37
+    },
+    "us-21cfr/part-1020.json": {
+      "sha256": "sha256:88ec0f6dd12315452a67ba834406b6caee7bc0dde77b5d534a3eb6f05861cb2f",
+      "bytes": 146261,
+      "source_id": "us-21cfr",
+      "clauses": 7,
+      "records": 15
+    },
+    "us-21cfr/part-1030.json": {
+      "sha256": "sha256:c74d04d4978908a9b03ac0948484a79a37efbc1164d20c0b816006d7633474f9",
+      "bytes": 17168,
+      "source_id": "us-21cfr",
+      "clauses": 1,
+      "records": 3
+    },
+    "us-21cfr/part-104.json": {
+      "sha256": "sha256:eea1f3f6c45a9b2d0aa7126f823a67879fba418719f10c02ab9480564208e944",
+      "bytes": 20509,
+      "source_id": "us-21cfr",
+      "clauses": 3,
+      "records": 7
+    },
+    "us-21cfr/part-1040.json": {
+      "sha256": "sha256:5f704f8d2c7b297ba0ecbca7e957ef98eb6127576a6686cb3cfaa1d53bc39ce1",
+      "bytes": 75191,
+      "source_id": "us-21cfr",
+      "clauses": 4,
+      "records": 9
+    },
+    "us-21cfr/part-105.json": {
+      "sha256": "sha256:a131a195882c3dac6716df93441b6ce022094c52c0ebea093777cf3a76cfe443",
+      "bytes": 13705,
+      "source_id": "us-21cfr",
+      "clauses": 4,
+      "records": 9
+    },
+    "us-21cfr/part-106.json": {
+      "sha256": "sha256:ff4c2f81ed6f2a7a9551ccdd7b5332b745357a94ac88384fec5595063b8081e6",
+      "bytes": 149538,
+      "source_id": "us-21cfr",
+      "clauses": 27,
+      "records": 55
+    },
+    "us-21cfr/part-107.json": {
+      "sha256": "sha256:46ab54d2e0220da98220114ba9dd9e89f7b9b06c82a7d127f634d3bb70837272",
+      "bytes": 59460,
+      "source_id": "us-21cfr",
+      "clauses": 16,
+      "records": 33
+    },
+    "us-21cfr/part-108.json": {
+      "sha256": "sha256:ec5fc19dd5323e28db77f3e496f126d0b692c50605a5709440fbf94ca08ff180",
+      "bytes": 53529,
+      "source_id": "us-21cfr",
+      "clauses": 9,
+      "records": 19
+    },
+    "us-21cfr/part-109.json": {
+      "sha256": "sha256:1da42a8fd259c5534c039284fbcacfdac354890dc3f0091ff412518412177f00",
+      "bytes": 34371,
+      "source_id": "us-21cfr",
+      "clauses": 7,
+      "records": 15
+    },
+    "us-21cfr/part-11.json": {
+      "sha256": "sha256:7acf80d6ef8961f957bc3c54f3843e19c3b53a3f1de0069f7110b0fbd37af859",
+      "bytes": 31436,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-110.json": {
+      "sha256": "sha256:5fcfb1eed4186b8fa28c7ae1a107fcc55d7e370739d6ae38a23f4653e386a1b9",
+      "bytes": 55439,
+      "source_id": "us-21cfr",
+      "clauses": 11,
+      "records": 23
+    },
+    "us-21cfr/part-1100.json": {
+      "sha256": "sha256:6ad54deec297467d3e9e47628ba24494d616cdcddf9b858e673c2b4a1a48b6b5",
+      "bytes": 19164,
+      "source_id": "us-21cfr",
+      "clauses": 7,
+      "records": 15
+    },
+    "us-21cfr/part-1105.json": {
+      "sha256": "sha256:e3ca90e44b24fc71a50d5676543a6a0669844f333a2ad5bf134df4b04905ce1f",
+      "bytes": 4791,
+      "source_id": "us-21cfr",
+      "clauses": 1,
+      "records": 3
+    },
+    "us-21cfr/part-1107.json": {
+      "sha256": "sha256:3c6f0f057d0941becee76b6020c21486ec4722a24c1d86632897f373c3b69092",
+      "bytes": 162448,
+      "source_id": "us-21cfr",
+      "clauses": 19,
+      "records": 39
+    },
+    "us-21cfr/part-111.json": {
+      "sha256": "sha256:e5cd88a1828f142890f59fc407d18fffefd7361d8eeb9a4f9d9cbc98a626f962",
+      "bytes": 222052,
+      "source_id": "us-21cfr",
+      "clauses": 84,
+      "records": 169
+    },
+    "us-21cfr/part-1114.json": {
+      "sha256": "sha256:b2aad769ffd2cb236140ad1bf60ad6912996209a9e3d4eda41339329361b4950",
+      "bytes": 197003,
+      "source_id": "us-21cfr",
+      "clauses": 21,
+      "records": 43
+    },
+    "us-21cfr/part-112.json": {
+      "sha256": "sha256:39c3b6c6867cbdaaeffe1e8e37baa0aa026e7219f06fdff1ff03f242caa290a5",
+      "bytes": 284380,
+      "source_id": "us-21cfr",
+      "clauses": 102,
+      "records": 205
+    },
+    "us-21cfr/part-113.json": {
+      "sha256": "sha256:3b7a3e378ccad5bde8b90a2314db29e788f2aad0c643ac4573131ea70ea37b56",
+      "bytes": 134669,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-114.json": {
+      "sha256": "sha256:9274f90ff5aaa2309a53e878573909a89ac2949a2ef6e15481575a1224cd2c01",
+      "bytes": 36926,
+      "source_id": "us-21cfr",
+      "clauses": 8,
+      "records": 17
+    },
+    "us-21cfr/part-1140.json": {
+      "sha256": "sha256:b07fa241c23a6e69835c096a599e029fa4e25d242baf23d7b7e029551a809198",
+      "bytes": 36853,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-1141.json": {
+      "sha256": "sha256:2f42b168f46a158b6fe227ff9045677ab5a6439375891460c3c2ca7afdc26569",
+      "bytes": 21701,
+      "source_id": "us-21cfr",
+      "clauses": 5,
+      "records": 11
+    },
+    "us-21cfr/part-1143.json": {
+      "sha256": "sha256:c999b617216b202d0f6d98f9b1cc862e692f12e048942afd509b12f712097a97",
+      "bytes": 29749,
+      "source_id": "us-21cfr",
+      "clauses": 7,
+      "records": 15
+    },
+    "us-21cfr/part-115.json": {
+      "sha256": "sha256:3dd0ff96566c2afc7b074007c40576369d0f35b88a60c39b8c711ebdc2e9f407",
+      "bytes": 15872,
+      "source_id": "us-21cfr",
+      "clauses": 1,
+      "records": 3
+    },
+    "us-21cfr/part-1150.json": {
+      "sha256": "sha256:5703d6d17501978066162d459beadfe9bac628934d3912acf23b51cdb13c7be6",
+      "bytes": 26687,
+      "source_id": "us-21cfr",
+      "clauses": 9,
+      "records": 19
+    },
+    "us-21cfr/part-117.json": {
+      "sha256": "sha256:431c04c519d92d0fc4860d60293d1651973e6e8068371f562c5c2b0a2cef7cd5",
+      "bytes": 246740,
+      "source_id": "us-21cfr",
+      "clauses": 61,
+      "records": 123
+    },
+    "us-21cfr/part-118.json": {
+      "sha256": "sha256:d83d23827d5d7ff1df3958419644631b4353658b7d8e336ab5a7189f6e7345de",
+      "bytes": 58905,
+      "source_id": "us-21cfr",
+      "clauses": 11,
+      "records": 23
+    },
+    "us-21cfr/part-119.json": {
+      "sha256": "sha256:382fb8f24551c99defcce45af8f622f8c3bb446524f39e330de6d5d84c513de1",
+      "bytes": 2697,
+      "source_id": "us-21cfr",
+      "clauses": 1,
+      "records": 3
+    },
+    "us-21cfr/part-12.json": {
+      "sha256": "sha256:9ecc5d1c5c50bfb7e2a6d1c2be790fd1a9fbccea247a6a7166cdd1d60871f0e5",
+      "bytes": 128945,
+      "source_id": "us-21cfr",
+      "clauses": 45,
+      "records": 91
+    },
+    "us-21cfr/part-120.json": {
+      "sha256": "sha256:0f1dadf9081d2d686c2cf6084dd8f3a18ef1f4ff04920fe813a62c486c5fc97f",
+      "bytes": 59551,
+      "source_id": "us-21cfr",
+      "clauses": 15,
+      "records": 31
+    },
+    "us-21cfr/part-121.json": {
+      "sha256": "sha256:7d36d18be43c56222499b79bda609abfe68ae92324bd3da3ca33b485613efc46",
+      "bytes": 55451,
+      "source_id": "us-21cfr",
+      "clauses": 20,
+      "records": 41
+    },
+    "us-21cfr/part-1210.json": {
+      "sha256": "sha256:ced5e1ce2ca5fbc6ff3fdf1f5aba4b63d3ab85df96f3b572d594c860aecadd33",
+      "bytes": 43104,
+      "source_id": "us-21cfr",
+      "clauses": 23,
+      "records": 47
+    },
+    "us-21cfr/part-123.json": {
+      "sha256": "sha256:4bb66a3d84f39f82855756d7cebe11820e6b9f7cfa74351357a2849f6f9f37f8",
+      "bytes": 50946,
+      "source_id": "us-21cfr",
+      "clauses": 13,
+      "records": 27
+    },
+    "us-21cfr/part-1230.json": {
+      "sha256": "sha256:651ea299a340f552ea1055c900883086c60dcbb54758460b04f437316b611af6",
+      "bytes": 59758,
+      "source_id": "us-21cfr",
+      "clauses": 29,
+      "records": 59
+    },
+    "us-21cfr/part-1240.json": {
+      "sha256": "sha256:44786c07234d757aea4b8fccb8c77fb2281a467637b6f0a82e3fdd53817bc07d",
+      "bytes": 41966,
+      "source_id": "us-21cfr",
+      "clauses": 15,
+      "records": 31
+    },
+    "us-21cfr/part-1250.json": {
+      "sha256": "sha256:bedce26803f38bc9bc5fb32968305a4798fa2e90393d051a593633a5fc4059ed",
+      "bytes": 104236,
+      "source_id": "us-21cfr",
+      "clauses": 48,
+      "records": 97
+    },
+    "us-21cfr/part-1271.json": {
+      "sha256": "sha256:c00ec911fc9c269689c1aee6fe0508c4b93617c8acfeeffa46809ef887cb800f",
+      "bytes": 175415,
+      "source_id": "us-21cfr",
+      "clauses": 49,
+      "records": 99
+    },
+    "us-21cfr/part-129.json": {
+      "sha256": "sha256:cd07d0e84dcadb70d2552e063ce54309d85589da1997e397ee618de9769f03a3",
+      "bytes": 30572,
+      "source_id": "us-21cfr",
+      "clauses": 7,
+      "records": 15
+    },
+    "us-21cfr/part-13.json": {
+      "sha256": "sha256:869ac6ef25feaa88c8cc4261e911393818e24888ba854e3b18e64d8c06a06295",
+      "bytes": 31950,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-130.json": {
+      "sha256": "sha256:ed70b811fa5e4cae2ada755cca1b551414b27d47bca733560a6f101942db8db5",
+      "bytes": 48043,
+      "source_id": "us-21cfr",
+      "clauses": 11,
+      "records": 23
+    },
+    "us-21cfr/part-1300.json": {
+      "sha256": "sha256:66fbfcc7862b7f75a0926f9a472ef8f8086406c8a8c7d2811a5bffd36bc24642",
+      "bytes": 92924,
+      "source_id": "us-21cfr",
+      "clauses": 6,
+      "records": 13
+    },
+    "us-21cfr/part-1301.json": {
+      "sha256": "sha256:1182962c21f56bc13a6ffb803f19d139409d15c2ceb1f827b11868b5ab7ad505",
+      "bytes": 226775,
+      "source_id": "us-21cfr",
+      "clauses": 49,
+      "records": 99
+    },
+    "us-21cfr/part-1302.json": {
+      "sha256": "sha256:2555469dcba5bf9cd13692f3bd0897a923b1a332ca4267b0ac51de20e19fb18f",
+      "bytes": 18237,
+      "source_id": "us-21cfr",
+      "clauses": 8,
+      "records": 17
+    },
+    "us-21cfr/part-1303.json": {
+      "sha256": "sha256:78c546fb9b1df8b63986257d809ce85625f03f5128586a97f42b0fd96b709d10",
+      "bytes": 84972,
+      "source_id": "us-21cfr",
+      "clauses": 25,
+      "records": 51
+    },
+    "us-21cfr/part-1304.json": {
+      "sha256": "sha256:fff7d88d15f9ee3356d91777345ac60b22e64d85037ab618b757752ed01ab1a1",
+      "bytes": 122928,
+      "source_id": "us-21cfr",
+      "clauses": 21,
+      "records": 43
+    },
+    "us-21cfr/part-1305.json": {
+      "sha256": "sha256:7e84cee41ea588a4fd78106d10e7298cc5a1f5ba5eec0639cfa76f8e91e6134e",
+      "bytes": 67534,
+      "source_id": "us-21cfr",
+      "clauses": 26,
+      "records": 53
+    },
+    "us-21cfr/part-1306.json": {
+      "sha256": "sha256:886e8ac61522806ab474e657e79f04e5f9109464676b9b4010dd467550d5c8a4",
+      "bytes": 106568,
+      "source_id": "us-21cfr",
+      "clauses": 24,
+      "records": 49
+    },
+    "us-21cfr/part-1307.json": {
+      "sha256": "sha256:4bd135b434c842399fc631153a4680fcba313c0fedd3ae0d37cb6fcf22c9f85c",
+      "bytes": 23440,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-1308.json": {
+      "sha256": "sha256:57d44be1654c2e93cee605e87c335916e9c23726c3dc7e1e26cba5ba645f6024",
+      "bytes": 171715,
+      "source_id": "us-21cfr",
+      "clauses": 28,
+      "records": 57
+    },
+    "us-21cfr/part-1309.json": {
+      "sha256": "sha256:51081dd44bae0071bee9ec9890ffadccbeb85724136e78c0d76e070c71cba57e",
+      "bytes": 91269,
+      "source_id": "us-21cfr",
+      "clauses": 34,
+      "records": 69
+    },
+    "us-21cfr/part-131.json": {
+      "sha256": "sha256:1d9a046a4720f3abde6bdd2d8ebe321b29b4947481cc0d653769a798bf2f1a81",
+      "bytes": 102671,
+      "source_id": "us-21cfr",
+      "clauses": 21,
+      "records": 43
+    },
+    "us-21cfr/part-1310.json": {
+      "sha256": "sha256:77d446c0e0d440585a04ca6dee83ac8ba3524d1532723273f15d285a31f7d37a",
+      "bytes": 159913,
+      "source_id": "us-21cfr",
+      "clauses": 16,
+      "records": 33
+    },
+    "us-21cfr/part-1311.json": {
+      "sha256": "sha256:3e42861e117693cc5e12c53e6d8b95c28324bfb5b07c6dc1d9e343843f30fd4c",
+      "bytes": 132392,
+      "source_id": "us-21cfr",
+      "clauses": 36,
+      "records": 73
+    },
+    "us-21cfr/part-1312.json": {
+      "sha256": "sha256:47210322b4577212be9ccf15cf7f7d9211df59a328b30829a39fc8d52e897b71",
+      "bytes": 142270,
+      "source_id": "us-21cfr",
+      "clauses": 31,
+      "records": 63
+    },
+    "us-21cfr/part-1313.json": {
+      "sha256": "sha256:448d6d53d27d55d860234c4638a5b619b753617752bd1f4e24165fa667266099",
+      "bytes": 95947,
+      "source_id": "us-21cfr",
+      "clauses": 32,
+      "records": 65
+    },
+    "us-21cfr/part-1314.json": {
+      "sha256": "sha256:10e5ee35fd10059e36905abfd1eff775c362ebab7845162dee4b1f2e859a33a0",
+      "bytes": 59652,
+      "source_id": "us-21cfr",
+      "clauses": 23,
+      "records": 47
+    },
+    "us-21cfr/part-1315.json": {
+      "sha256": "sha256:3b1ebcff108e9e2840dd0a9b3f170b313ec2ad46869864c576d97f1a52ef74b9",
+      "bytes": 91496,
+      "source_id": "us-21cfr",
+      "clauses": 29,
+      "records": 59
+    },
+    "us-21cfr/part-1316.json": {
+      "sha256": "sha256:92a4e15a4bfd99d9d3d6026c77e07bf0c5184f1794155978049d31ba70956cf6",
+      "bytes": 116794,
+      "source_id": "us-21cfr",
+      "clauses": 49,
+      "records": 99
+    },
+    "us-21cfr/part-1317.json": {
+      "sha256": "sha256:0dd151a3b6f378c418dbf2db110245e3f6f99cd892cf4ec96850a6672297bb09",
+      "bytes": 57916,
+      "source_id": "us-21cfr",
+      "clauses": 16,
+      "records": 33
+    },
+    "us-21cfr/part-1318.json": {
+      "sha256": "sha256:2cf7a49f0eba3e125380404bd7bab37cd21a5a11d260d0fd45e9daaf6d0fb7d2",
+      "bytes": 24489,
+      "source_id": "us-21cfr",
+      "clauses": 7,
+      "records": 15
+    },
+    "us-21cfr/part-1321.json": {
+      "sha256": "sha256:68bad37f932c95cfb0555136c6e61a9fd6d408bedf82f3aaea771650efac01a2",
+      "bytes": 10192,
+      "source_id": "us-21cfr",
+      "clauses": 1,
+      "records": 3
+    },
+    "us-21cfr/part-133.json": {
+      "sha256": "sha256:4affd5f0d8ca3b4eb43e76246de325d6adb834ffededd6c4e321fde40ee9c608",
+      "bytes": 327695,
+      "source_id": "us-21cfr",
+      "clauses": 75,
+      "records": 151
+    },
+    "us-21cfr/part-135.json": {
+      "sha256": "sha256:100a325d8c2836f0d9ee89a8074e792d1def40e40b6d502d86f4918c4367818c",
+      "bytes": 40842,
+      "source_id": "us-21cfr",
+      "clauses": 6,
+      "records": 13
+    },
+    "us-21cfr/part-136.json": {
+      "sha256": "sha256:a1de073837692fd8d9321445976be9b2145e04b9fc069bdd15b5c07b942d8d41",
+      "bytes": 26721,
+      "source_id": "us-21cfr",
+      "clauses": 6,
+      "records": 13
+    },
+    "us-21cfr/part-137.json": {
+      "sha256": "sha256:b5c24aa2098370a8e6847a468b5080d1d37a2496fc11e73d4d354ca9f28fe988",
+      "bytes": 104850,
+      "source_id": "us-21cfr",
+      "clauses": 29,
+      "records": 59
+    },
+    "us-21cfr/part-139.json": {
+      "sha256": "sha256:4c88d8ac23ec1a9b8d089c92f7760a0ba19984d64138148e2687d7cc2e37344e",
+      "bytes": 65902,
+      "source_id": "us-21cfr",
+      "clauses": 15,
+      "records": 31
+    },
+    "us-21cfr/part-14.json": {
+      "sha256": "sha256:382a24624ecc6e5072e62ead7bb360e7a4a793adc9371afe9e5e98e9ac60de1a",
+      "bytes": 169534,
+      "source_id": "us-21cfr",
+      "clauses": 43,
+      "records": 87
+    },
+    "us-21cfr/part-1401.json": {
+      "sha256": "sha256:28058ba2fc1686a8958b3c0d84366bb3c0a5bddaa99c1dd19672d95c280aa029",
+      "bytes": 87820,
+      "source_id": "us-21cfr",
+      "clauses": 24,
+      "records": 49
+    },
+    "us-21cfr/part-1402.json": {
+      "sha256": "sha256:dd4cd76c3448d8c3491fa7f42b9a07f44f02727e270aefdd1f66089e23a450b5",
+      "bytes": 12801,
+      "source_id": "us-21cfr",
+      "clauses": 7,
+      "records": 15
+    },
+    "us-21cfr/part-145.json": {
+      "sha256": "sha256:033c3f8ff96131ccb31a089c72db9c2999d6d54177b042bbc41c1eb473050be6",
+      "bytes": 178455,
+      "source_id": "us-21cfr",
+      "clauses": 13,
+      "records": 27
+    },
+    "us-21cfr/part-146.json": {
+      "sha256": "sha256:31ea5458d8dd343da5b8a11531da28466cd6948d613fe862f2b9544e79eef8dc",
+      "bytes": 87618,
+      "source_id": "us-21cfr",
+      "clauses": 20,
+      "records": 41
+    },
+    "us-21cfr/part-15.json": {
+      "sha256": "sha256:95619d8811559045151a610c7b1033ec5d7f2444b1f829082a3b5123e1b6ac4a",
+      "bytes": 18904,
+      "source_id": "us-21cfr",
+      "clauses": 7,
+      "records": 15
+    },
+    "us-21cfr/part-150.json": {
+      "sha256": "sha256:805538e42045c5eb4998ba91537b38722c90619871178d32964b4311c8c4d46f",
+      "bytes": 28636,
+      "source_id": "us-21cfr",
+      "clauses": 3,
+      "records": 7
+    },
+    "us-21cfr/part-155.json": {
+      "sha256": "sha256:6a872b1b28e17bfe2526740f722855bf9314c385478fd9edaa4f5f44dd4107ee",
+      "bytes": 110466,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-156.json": {
+      "sha256": "sha256:cb762ecb9f1b388e69c137a2274ceec0736994f49e3c496e64869fed8e47d1dd",
+      "bytes": 15069,
+      "source_id": "us-21cfr",
+      "clauses": 2,
+      "records": 5
+    },
+    "us-21cfr/part-158.json": {
+      "sha256": "sha256:20776a0eca3b907a279412c5746a1ef4f1a2e2fbdf0e76b23bc0f7e643624870",
+      "bytes": 15806,
+      "source_id": "us-21cfr",
+      "clauses": 2,
+      "records": 5
+    },
+    "us-21cfr/part-16.json": {
+      "sha256": "sha256:505c00e16390dc331b17605cd7e84e408fb363c7ad59ac170183db2f989f666c",
+      "bytes": 48778,
+      "source_id": "us-21cfr",
+      "clauses": 15,
+      "records": 31
+    },
+    "us-21cfr/part-160.json": {
+      "sha256": "sha256:c0eb8b1bc75014efad4eae40792eb6847d2b7d54c306889251a6260ee6c17dcb",
+      "bytes": 35202,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-161.json": {
+      "sha256": "sha256:66d67c4341176d18427d67a5c207986a6ddc61900f48d7e6edc1514ec00cc16c",
+      "bytes": 87209,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-163.json": {
+      "sha256": "sha256:1e8df4575d15cbb90ba6f4da279fb0c6ea81f1af60b4beda048f9f7c877fbf12",
+      "bytes": 56597,
+      "source_id": "us-21cfr",
+      "clauses": 16,
+      "records": 33
+    },
+    "us-21cfr/part-164.json": {
+      "sha256": "sha256:21ccede71829e00ac9e1dc386e4b1feb799ada1a14beba9d65b6cd73b815ac3f",
+      "bytes": 19474,
+      "source_id": "us-21cfr",
+      "clauses": 3,
+      "records": 7
+    },
+    "us-21cfr/part-165.json": {
+      "sha256": "sha256:d51706fefee75dd9aacdd9c4ef7a3e5c71808bcded1aec7871f2f8be12e07f1e",
+      "bytes": 87317,
+      "source_id": "us-21cfr",
+      "clauses": 2,
+      "records": 5
+    },
+    "us-21cfr/part-166.json": {
+      "sha256": "sha256:f4fca09f7a1e21c3c752bd19d5335dea455b8f54eef202e329a275f8cd542cca",
+      "bytes": 14737,
+      "source_id": "us-21cfr",
+      "clauses": 2,
+      "records": 5
+    },
+    "us-21cfr/part-168.json": {
+      "sha256": "sha256:10863ade205139f7c24d9db2b924eb49b9bae769b612b90abc3a2e2e57ddc43a",
+      "bytes": 31883,
+      "source_id": "us-21cfr",
+      "clauses": 9,
+      "records": 19
+    },
+    "us-21cfr/part-169.json": {
+      "sha256": "sha256:f662bfb845b626d8983933556834118b57a2b8d8a01e06ba3f310aa3b88dc10c",
+      "bytes": 35269,
+      "source_id": "us-21cfr",
+      "clauses": 11,
+      "records": 23
+    },
+    "us-21cfr/part-17.json": {
+      "sha256": "sha256:e36ffb0ad2b17201adfdcbe4476e473ab1328baeee8ddcf77734e2298e47b3ea",
+      "bytes": 95555,
+      "source_id": "us-21cfr",
+      "clauses": 34,
+      "records": 69
+    },
+    "us-21cfr/part-170.json": {
+      "sha256": "sha256:d93079226fbd72224a043065dadaebe5a4eaf3a6f57d2bb55fa3f25c925f2fe1",
+      "bytes": 156817,
+      "source_id": "us-21cfr",
+      "clauses": 41,
+      "records": 83
+    },
+    "us-21cfr/part-171.json": {
+      "sha256": "sha256:228f24953c4128236ba4a35b5d9bbe9228c621aa69f4f82d8806bc3838e95e41",
+      "bytes": 35679,
+      "source_id": "us-21cfr",
+      "clauses": 8,
+      "records": 17
+    },
+    "us-21cfr/part-172.json": {
+      "sha256": "sha256:c3f6d12876970199448108b0a6948806e59b99804dc23240218292250c961ca0",
+      "bytes": 613046,
+      "source_id": "us-21cfr",
+      "clauses": 154,
+      "records": 309
+    },
+    "us-21cfr/part-173.json": {
+      "sha256": "sha256:28b2ad54c0dfb061a23cee909548f0eb817a97397b9852825d1b0d1f7116d935",
+      "bytes": 219363,
+      "source_id": "us-21cfr",
+      "clauses": 57,
+      "records": 115
+    },
+    "us-21cfr/part-174.json": {
+      "sha256": "sha256:6fc002c17db63a7bc5b2c560dca3e0f59ade93551afad1524198dd9b64f5392c",
+      "bytes": 6911,
+      "source_id": "us-21cfr",
+      "clauses": 2,
+      "records": 5
+    },
+    "us-21cfr/part-175.json": {
+      "sha256": "sha256:e7d0a5e7a57663e9af9c4d1b1186f855347405613c79448866c61bd1139261e5",
+      "bytes": 192183,
+      "source_id": "us-21cfr",
+      "clauses": 14,
+      "records": 29
+    },
+    "us-21cfr/part-176.json": {
+      "sha256": "sha256:e6f20e60445aef0fbf61ad61d5eb0db524b22b7ee1fc50c026a90213051739d5",
+      "bytes": 192167,
+      "source_id": "us-21cfr",
+      "clauses": 15,
+      "records": 31
+    },
+    "us-21cfr/part-177.json": {
+      "sha256": "sha256:b0c16d19d26a0d604ae7e75e865f9730ce3fdaaaaf9cd801c91482f0b25b6289",
+      "bytes": 616622,
+      "source_id": "us-21cfr",
+      "clauses": 88,
+      "records": 177
+    },
+    "us-21cfr/part-178.json": {
+      "sha256": "sha256:cc0a41efd1b0c8b9f789c6e0660c0b6a6a2a27b5c3bb9f0e00b99af24824044d",
+      "bytes": 473907,
+      "source_id": "us-21cfr",
+      "clauses": 47,
+      "records": 95
+    },
+    "us-21cfr/part-179.json": {
+      "sha256": "sha256:143ffab0e5043311bae79b7bdd157e9a5e0eb72788b6d62c2ac6dbd3d9f237db",
+      "bytes": 35555,
+      "source_id": "us-21cfr",
+      "clauses": 8,
+      "records": 17
+    },
+    "us-21cfr/part-180.json": {
+      "sha256": "sha256:db9acd9829e1563223424987e9cc0292b0ebeb1f632cb53ea4849864d72c6ac8",
+      "bytes": 28669,
+      "source_id": "us-21cfr",
+      "clauses": 4,
+      "records": 9
+    },
+    "us-21cfr/part-181.json": {
+      "sha256": "sha256:897c01a2357e1706b41b0decf70da2c79642f964113685995830a13171819004",
+      "bytes": 35873,
+      "source_id": "us-21cfr",
+      "clauses": 14,
+      "records": 29
+    },
+    "us-21cfr/part-182.json": {
+      "sha256": "sha256:f8cfce71e7c04f7ed77aebf0fbb0d2eebada99429b5790f9fc112c61f4b896d8",
+      "bytes": 155038,
+      "source_id": "us-21cfr",
+      "clauses": 85,
+      "records": 171
+    },
+    "us-21cfr/part-184.json": {
+      "sha256": "sha256:74d932215a4f3c146abc6c9378c244397b2696ca688c7b7bc3576ce908dc6840",
+      "bytes": 726943,
+      "source_id": "us-21cfr",
+      "clauses": 215,
+      "records": 431
+    },
+    "us-21cfr/part-186.json": {
+      "sha256": "sha256:66f9b66d670287ddf835b561a08d450e592ad3f1cfd63fca35085f4600f3a790",
+      "bytes": 40927,
+      "source_id": "us-21cfr",
+      "clauses": 16,
+      "records": 33
+    },
+    "us-21cfr/part-189.json": {
+      "sha256": "sha256:9557d0974b1d481b4fadbd14864c4a875ab9a2fda17350d0cf9f83b41b000e2a",
+      "bytes": 58240,
+      "source_id": "us-21cfr",
+      "clauses": 21,
+      "records": 43
+    },
+    "us-21cfr/part-19.json": {
+      "sha256": "sha256:f4a385f1fec0116a6c4f75009191a12a5978773665f0d08a5425bd186f9afb3a",
+      "bytes": 18232,
+      "source_id": "us-21cfr",
+      "clauses": 7,
+      "records": 15
+    },
+    "us-21cfr/part-190.json": {
+      "sha256": "sha256:ca89d1b398fca5755a2c3765ff9a0d8b3be70f4b3527bf5fa6ddfe7e18b9f0aa",
+      "bytes": 7442,
+      "source_id": "us-21cfr",
+      "clauses": 1,
+      "records": 3
+    },
+    "us-21cfr/part-2.json": {
+      "sha256": "sha256:43450586916e4927b8630791df08afdf1e958f318e514eaf7aab91ea24a7442d",
+      "bytes": 28263,
+      "source_id": "us-21cfr",
+      "clauses": 7,
+      "records": 15
+    },
+    "us-21cfr/part-20.json": {
+      "sha256": "sha256:8694b0cc5eac80c7bf54b292220ef9c45f1f45d382f4ce93ff4ccb42d11a6252",
+      "bytes": 233577,
+      "source_id": "us-21cfr",
+      "clauses": 75,
+      "records": 151
+    },
+    "us-21cfr/part-200.json": {
+      "sha256": "sha256:08a016e9970457851ea9a0f66386af5687e54a2c2a7f8888ff15cb28bc0d98e0",
+      "bytes": 23014,
+      "source_id": "us-21cfr",
+      "clauses": 8,
+      "records": 17
+    },
+    "us-21cfr/part-201.json": {
+      "sha256": "sha256:b568f71c04346fd08b5839768260f7a00930577540765bf4b81299fa81b62d03",
+      "bytes": 511798,
+      "source_id": "us-21cfr",
+      "clauses": 75,
+      "records": 151
+    },
+    "us-21cfr/part-202.json": {
+      "sha256": "sha256:3eae5671c99dfe4dff95eba794a55e49cade760da2a8988df72642cfdec42204",
+      "bytes": 43834,
+      "source_id": "us-21cfr",
+      "clauses": 1,
+      "records": 3
+    },
+    "us-21cfr/part-203.json": {
+      "sha256": "sha256:85a2e03ea4d6405816fc9283a919d4f4f78fab1abd9bf2f67a8e6d02dea78d45",
+      "bytes": 79676,
+      "source_id": "us-21cfr",
+      "clauses": 22,
+      "records": 45
+    },
+    "us-21cfr/part-205.json": {
+      "sha256": "sha256:7696de0e42d94261b2c41fe1a90e395db49ca899627c73b931757d4f3d7309c8",
+      "bytes": 31962,
+      "source_id": "us-21cfr",
+      "clauses": 9,
+      "records": 19
+    },
+    "us-21cfr/part-206.json": {
+      "sha256": "sha256:98b7d3ee8855fca9ec2bc8049eaca6fac7bd583e2b61afe99381b9b118de1f46",
+      "bytes": 12336,
+      "source_id": "us-21cfr",
+      "clauses": 4,
+      "records": 9
+    },
+    "us-21cfr/part-207.json": {
+      "sha256": "sha256:134fdb5be8742a926b6323bd4f3527326d3509e6ff1b99a822b14d8294cf277c",
+      "bytes": 94144,
+      "source_id": "us-21cfr",
+      "clauses": 24,
+      "records": 49
+    },
+    "us-21cfr/part-208.json": {
+      "sha256": "sha256:af5768d53df1d5d3ea1fd2a36de1dda47ffb3caedeb6055a6d49fe0f0f6c9301",
+      "bytes": 22906,
+      "source_id": "us-21cfr",
+      "clauses": 5,
+      "records": 11
+    },
+    "us-21cfr/part-209.json": {
+      "sha256": "sha256:9323c1273c50231a29a8805e34a0da5c8c2cf0564659b7f6c8ae679fad171332",
+      "bytes": 9837,
+      "source_id": "us-21cfr",
+      "clauses": 4,
+      "records": 9
+    },
+    "us-21cfr/part-21.json": {
+      "sha256": "sha256:f5d76e1d7480de3a276bc1f4bd30419c90ad42368d170cff5b74375edf1e01c3",
+      "bytes": 106461,
+      "source_id": "us-21cfr",
+      "clauses": 29,
+      "records": 59
+    },
+    "us-21cfr/part-210.json": {
+      "sha256": "sha256:f38bf8f8700f61de56f8e59b99fd5848eae62ee59fa68b007fcf29322c0ca16f",
+      "bytes": 15758,
+      "source_id": "us-21cfr",
+      "clauses": 3,
+      "records": 7
+    },
+    "us-21cfr/part-211.json": {
+      "sha256": "sha256:7dfd8460d8e78b4667c08bc6978459502b8a5d6d475da456119d86a54c8cfc51",
+      "bytes": 162626,
+      "source_id": "us-21cfr",
+      "clauses": 60,
+      "records": 121
+    },
+    "us-21cfr/part-212.json": {
+      "sha256": "sha256:a3b517aab773e5039c2f47be9a00c14789ada652ac69b4d20c324c4f81b3dd9a",
+      "bytes": 54906,
+      "source_id": "us-21cfr",
+      "clauses": 16,
+      "records": 33
+    },
+    "us-21cfr/part-213.json": {
+      "sha256": "sha256:621f48fe57641899bec77914fc16fef5861b24729f9a4cdebb3ab6e7084f4243",
+      "bytes": 95332,
+      "source_id": "us-21cfr",
+      "clauses": 36,
+      "records": 73
+    },
+    "us-21cfr/part-216.json": {
+      "sha256": "sha256:38a5a9bb9ff458390550d3b4591dd726fac828e069404ff4135642c2cd3af22a",
+      "bytes": 13458,
+      "source_id": "us-21cfr",
+      "clauses": 2,
+      "records": 5
+    },
+    "us-21cfr/part-225.json": {
+      "sha256": "sha256:41022357b0220861ade585b89b6fb438c33c6464c422ec6d11ac2fbe7c239386",
+      "bytes": 53580,
+      "source_id": "us-21cfr",
+      "clauses": 20,
+      "records": 41
+    },
+    "us-21cfr/part-226.json": {
+      "sha256": "sha256:9caeb34b8a21ae9f8388fd9e1d84deb1939b53b0ec43eb4802c52e05fbf2c2bf",
+      "bytes": 32633,
+      "source_id": "us-21cfr",
+      "clauses": 11,
+      "records": 23
+    },
+    "us-21cfr/part-230.json": {
+      "sha256": "sha256:3ea55cc677fb1829bb4bc32f156d9b6df5e31add92705c8044615daef792a146",
+      "bytes": 59461,
+      "source_id": "us-21cfr",
+      "clauses": 15,
+      "records": 31
+    },
+    "us-21cfr/part-25.json": {
+      "sha256": "sha256:6c7883504b3156001455c79b2d76d1c132097021ecd520ce6bcd80a4b17af1f0",
+      "bytes": 81478,
+      "source_id": "us-21cfr",
+      "clauses": 24,
+      "records": 49
+    },
+    "us-21cfr/part-250.json": {
+      "sha256": "sha256:2701d40063999e172cd5334e3ca78fd4f4d36cd02a4da7ed02dc5e178c8da5de",
+      "bytes": 47216,
+      "source_id": "us-21cfr",
+      "clauses": 11,
+      "records": 23
+    },
+    "us-21cfr/part-251.json": {
+      "sha256": "sha256:c010631ce7ee755c3cc31fa586223806819a8ff3edaa93f0929827acdce41755",
+      "bytes": 133319,
+      "source_id": "us-21cfr",
+      "clauses": 21,
+      "records": 43
+    },
+    "us-21cfr/part-290.json": {
+      "sha256": "sha256:2356a0cbc0927e8a45647edadbf46f99deb217180c0cd11d6a5e82c0b0943939",
+      "bytes": 10199,
+      "source_id": "us-21cfr",
+      "clauses": 5,
+      "records": 11
+    },
+    "us-21cfr/part-299.json": {
+      "sha256": "sha256:3063e0c429b066f201614028946505708dce276ac5f933c6771f2529d268cc03",
+      "bytes": 11187,
+      "source_id": "us-21cfr",
+      "clauses": 3,
+      "records": 7
+    },
+    "us-21cfr/part-3.json": {
+      "sha256": "sha256:549a90169dcbd72f6ef3d6d44eb38477a2d0f8dbcb76cf186cd4cdc2d5015e5b",
+      "bytes": 33884,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-300.json": {
+      "sha256": "sha256:33bb2134031502489e7c306cd5b68ffd3824ccaa979cd104b5eaa8eb06f30cb9",
+      "bytes": 11415,
+      "source_id": "us-21cfr",
+      "clauses": 3,
+      "records": 7
+    },
+    "us-21cfr/part-310.json": {
+      "sha256": "sha256:0f8d0e30ab0fad3f88d55a3638486c6d696caae281f8e15c08e3b3f04f3e3c5c",
+      "bytes": 228866,
+      "source_id": "us-21cfr",
+      "clauses": 37,
+      "records": 75
+    },
+    "us-21cfr/part-312.json": {
+      "sha256": "sha256:98f4ccc21311f1631839ebc4b822d18644cb233eb154d37d4b17cb29c377ea91",
+      "bytes": 259174,
+      "source_id": "us-21cfr",
+      "clauses": 60,
+      "records": 121
+    },
+    "us-21cfr/part-314.json": {
+      "sha256": "sha256:c2bbfc76c76f9c7bb2d86d4c381df78bb636663da4913fbd2e553e8fe9e6971d",
+      "bytes": 526469,
+      "source_id": "us-21cfr",
+      "clauses": 69,
+      "records": 139
+    },
+    "us-21cfr/part-315.json": {
+      "sha256": "sha256:4b666d22e57dc771b8dbcaabe1d15d0fc1504f90a1a8e16d692fa2a6388f3ec4",
+      "bytes": 15518,
+      "source_id": "us-21cfr",
+      "clauses": 6,
+      "records": 13
+    },
+    "us-21cfr/part-316.json": {
+      "sha256": "sha256:530ca14014a410ab23c34f7899834798446509f9e2f3fa8f30a4c1b4b46d50e8",
+      "bytes": 82975,
+      "source_id": "us-21cfr",
+      "clauses": 24,
+      "records": 49
+    },
+    "us-21cfr/part-317.json": {
+      "sha256": "sha256:5254c729b7c5d3aa92514d02fb060f6123d079e6751f1347359d8354666c9e4a",
+      "bytes": 4497,
+      "source_id": "us-21cfr",
+      "clauses": 2,
+      "records": 5
+    },
+    "us-21cfr/part-320.json": {
+      "sha256": "sha256:96bfd4cfbce8af09f5cad7d478806cca6087632481ed95a5271b06152b670331",
+      "bytes": 88063,
+      "source_id": "us-21cfr",
+      "clauses": 19,
+      "records": 39
+    },
+    "us-21cfr/part-328.json": {
+      "sha256": "sha256:f37e66941d9140779698d04b79059747ef93a0575b93753df9cf5e2c3c489e03",
+      "bytes": 11213,
+      "source_id": "us-21cfr",
+      "clauses": 4,
+      "records": 9
+    },
+    "us-21cfr/part-329.json": {
+      "sha256": "sha256:17017cb4fd7fa5d15b0da754942c6c09bdd4228c41762484a7461f92e1438e9e",
+      "bytes": 7007,
+      "source_id": "us-21cfr",
+      "clauses": 1,
+      "records": 3
+    },
+    "us-21cfr/part-330.json": {
+      "sha256": "sha256:df674422016b08a8c73a3084909a66611c07f506aacbc4c8220629d99dc4cad0",
+      "bytes": 100247,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-331.json": {
+      "sha256": "sha256:631183c880838ef8e3f221123d89b5db1a26f7be16d1a6103b664c411162531b",
+      "bytes": 25616,
+      "source_id": "us-21cfr",
+      "clauses": 8,
+      "records": 17
+    },
+    "us-21cfr/part-332.json": {
+      "sha256": "sha256:1746d777cb9257b8276b6962dbdbd51c13d08e4b342d1119effe8a3541904011",
+      "bytes": 12451,
+      "source_id": "us-21cfr",
+      "clauses": 6,
+      "records": 13
+    },
+    "us-21cfr/part-333.json": {
+      "sha256": "sha256:6af31eb03fb61b5780c6086d79cefed5edecd81f4fb7de46eabfff3bb6d80a67",
+      "bytes": 54678,
+      "source_id": "us-21cfr",
+      "clauses": 16,
+      "records": 33
+    },
+    "us-21cfr/part-335.json": {
+      "sha256": "sha256:4d67ba0838a1a313611303a2c6fcf2e01d048d50947992f4186944ecde2b7ebc",
+      "bytes": 13576,
+      "source_id": "us-21cfr",
+      "clauses": 4,
+      "records": 9
+    },
+    "us-21cfr/part-336.json": {
+      "sha256": "sha256:923d0b4bac42f2c7e37ea2ffe5cef2a94b4f16ddcaba07bc42a9f227d559b736",
+      "bytes": 14593,
+      "source_id": "us-21cfr",
+      "clauses": 5,
+      "records": 11
+    },
+    "us-21cfr/part-338.json": {
+      "sha256": "sha256:3139cbf21ecb336e53a8f638f86e1cbc5d02a63b803267b486e9d91e4547f29b",
+      "bytes": 10022,
+      "source_id": "us-21cfr",
+      "clauses": 4,
+      "records": 9
+    },
+    "us-21cfr/part-340.json": {
+      "sha256": "sha256:528298b34a97c9de6e1dd3cc568cb1662de6de76bf94a2cb21045ca6856c5082",
+      "bytes": 8681,
+      "source_id": "us-21cfr",
+      "clauses": 4,
+      "records": 9
+    },
+    "us-21cfr/part-341.json": {
+      "sha256": "sha256:2f96fefe981e5657efcd32a6828b3e9cbf82de54ad5270ff9c8e9b8647475bc4",
+      "bytes": 128164,
+      "source_id": "us-21cfr",
+      "clauses": 16,
+      "records": 33
+    },
+    "us-21cfr/part-343.json": {
+      "sha256": "sha256:db92d61695c016d06015e45e686a32343fa96cd403e8cf4728cb139aa5481de9",
+      "bytes": 41485,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-344.json": {
+      "sha256": "sha256:3b54567a649dfd15240ada2d88953e56e91e34e1f7244ba41b084f41b3b79504",
+      "bytes": 14694,
+      "source_id": "us-21cfr",
+      "clauses": 6,
+      "records": 13
+    },
+    "us-21cfr/part-346.json": {
+      "sha256": "sha256:0960e3a6bb284682831ce7e7ab785b1de4f0d33fef59cdc3509e2111d2636ce7",
+      "bytes": 37890,
+      "source_id": "us-21cfr",
+      "clauses": 11,
+      "records": 23
+    },
+    "us-21cfr/part-347.json": {
+      "sha256": "sha256:3639a153d11edccf9d02f09a062729dfc2d12850729944da7a70149e5e0ef1c9",
+      "bytes": 44491,
+      "source_id": "us-21cfr",
+      "clauses": 8,
+      "records": 17
+    },
+    "us-21cfr/part-348.json": {
+      "sha256": "sha256:8cec1c503aaadccf7485354aa8d69defdfdf192431c1a165319369f6eb6fcac6",
+      "bytes": 10274,
+      "source_id": "us-21cfr",
+      "clauses": 4,
+      "records": 9
+    },
+    "us-21cfr/part-349.json": {
+      "sha256": "sha256:c5671efd10a101420b01486893bdc307ac3bb9caa89a84cafcfe3781c46e0d7e",
+      "bytes": 44820,
+      "source_id": "us-21cfr",
+      "clauses": 18,
+      "records": 37
+    },
+    "us-21cfr/part-350.json": {
+      "sha256": "sha256:d6724acf6c90cb8601b1e70516822c5b1307114f1d7bb841385cbe9bf5c9318a",
+      "bytes": 14825,
+      "source_id": "us-21cfr",
+      "clauses": 5,
+      "records": 11
+    },
+    "us-21cfr/part-352.json": {
+      "sha256": "sha256:4ddd7e969ecd8ec747250b75ca0fc38eb44f26a12fef963b6021849666fd859d",
+      "bytes": 59720,
+      "source_id": "us-21cfr",
+      "clauses": 13,
+      "records": 27
+    },
+    "us-21cfr/part-355.json": {
+      "sha256": "sha256:55ea6615f70ff0c6268df1c6cb610f80e13e06fe48b5da3b6983caea3bf90949",
+      "bytes": 30675,
+      "source_id": "us-21cfr",
+      "clauses": 8,
+      "records": 17
+    },
+    "us-21cfr/part-357.json": {
+      "sha256": "sha256:82723483aa1cf2ed84d80c0e79c4608a249dbceac52f30dc4b454ff29eba4692",
+      "bytes": 34421,
+      "source_id": "us-21cfr",
+      "clauses": 15,
+      "records": 31
+    },
+    "us-21cfr/part-358.json": {
+      "sha256": "sha256:5dad8dc34df67926e9b7167b89de2031d80ecab695c3c73a567e47807980c720",
+      "bytes": 67724,
+      "source_id": "us-21cfr",
+      "clauses": 22,
+      "records": 45
+    },
+    "us-21cfr/part-361.json": {
+      "sha256": "sha256:f65ea1fc9ccffa2d69e8bea6fec615d81f67d8d263774ba79b3734ccdbaa2c53",
+      "bytes": 23867,
+      "source_id": "us-21cfr",
+      "clauses": 1,
+      "records": 3
+    },
+    "us-21cfr/part-369.json": {
+      "sha256": "sha256:314b6c5dabd1d292482098f415729ed565931c2d51da5ef654b9483e911fe9e3",
+      "bytes": 43399,
+      "source_id": "us-21cfr",
+      "clauses": 11,
+      "records": 23
+    },
+    "us-21cfr/part-4.json": {
+      "sha256": "sha256:95c17cb623d82e683a68393d84b09bf4cf4c1982a5dccf0b7fce4d244413cd1d",
+      "bytes": 41455,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-5.json": {
+      "sha256": "sha256:090fee91d07a73a96ccd90a19b51fd16bdbe09f6f8aa1350403485468b5b2ac4",
+      "bytes": 2561,
+      "source_id": "us-21cfr",
+      "clauses": 1,
+      "records": 3
+    },
+    "us-21cfr/part-50.json": {
+      "sha256": "sha256:3b59326f89dbeceeb6f87016cb2ba4787041f598ca8291cfa8a80d49f7420b00",
+      "bytes": 73124,
+      "source_id": "us-21cfr",
+      "clauses": 15,
+      "records": 31
+    },
+    "us-21cfr/part-500.json": {
+      "sha256": "sha256:2087e35c51c2851b17c73778302c88ead01f8ccf0554f080cf3142ecc7a2556d",
+      "bytes": 72354,
+      "source_id": "us-21cfr",
+      "clauses": 22,
+      "records": 45
+    },
+    "us-21cfr/part-501.json": {
+      "sha256": "sha256:127a37ecdddbb37e906b3c59fdac9231f508e249b601bfd83bcf2b6ac2c4fa78",
+      "bytes": 92896,
+      "source_id": "us-21cfr",
+      "clauses": 14,
+      "records": 29
+    },
+    "us-21cfr/part-502.json": {
+      "sha256": "sha256:eb001529c3a016a14754e98275ed83ba1a6a33970033bf4ec6de335c281d5881",
+      "bytes": 9525,
+      "source_id": "us-21cfr",
+      "clauses": 2,
+      "records": 5
+    },
+    "us-21cfr/part-507.json": {
+      "sha256": "sha256:d06f9651c2538a65962bed60a553f36360b186c07253d8d9affd085e44f83080",
+      "bytes": 215733,
+      "source_id": "us-21cfr",
+      "clauses": 57,
+      "records": 115
+    },
+    "us-21cfr/part-509.json": {
+      "sha256": "sha256:70c0e59a22104ca15559a590e3ecea2a21235027aa0065d87d0820bf6950195c",
+      "bytes": 26592,
+      "source_id": "us-21cfr",
+      "clauses": 7,
+      "records": 15
+    },
+    "us-21cfr/part-510.json": {
+      "sha256": "sha256:1a5b1d1b87c73b2a6ef3a622b26ab6f65c792c6fe76d5381454c4e12e74349b5",
+      "bytes": 90596,
+      "source_id": "us-21cfr",
+      "clauses": 24,
+      "records": 49
+    },
+    "us-21cfr/part-511.json": {
+      "sha256": "sha256:6ddc6468039bd1d9ceadecb84175362079ca8a1f37316884a3de2661d7b8f406",
+      "bytes": 25678,
+      "source_id": "us-21cfr",
+      "clauses": 2,
+      "records": 5
+    },
+    "us-21cfr/part-514.json": {
+      "sha256": "sha256:0181a1da6ed826e7fe0eb55ddba136022ef19a04c14b0305574a856cc1cdcd22",
+      "bytes": 192183,
+      "source_id": "us-21cfr",
+      "clauses": 25,
+      "records": 51
+    },
+    "us-21cfr/part-515.json": {
+      "sha256": "sha256:d2559f11ee19f397a7c0659523417f50c11366eb8d09ca88042790930c321c0a",
+      "bytes": 32464,
+      "source_id": "us-21cfr",
+      "clauses": 12,
+      "records": 25
+    },
+    "us-21cfr/part-516.json": {
+      "sha256": "sha256:7dbf699d85b5a55c150dae82671e2e2e217c8dcb367240b219be1bb317f0c967",
+      "bytes": 189477,
+      "source_id": "us-21cfr",
+      "clauses": 59,
+      "records": 119
+    },
+    "us-21cfr/part-520.json": {
+      "sha256": "sha256:4fd4d703a874e537c900e6789bc3c05da1b3ad917e51b0aec63eebf4b9d24df5",
+      "bytes": 900325,
+      "source_id": "us-21cfr",
+      "clauses": 320,
+      "records": 641
+    },
+    "us-21cfr/part-522.json": {
+      "sha256": "sha256:7633d8a4f455c7acb595ae62f84ec62ec63efce6e23aad896605e1523e7a8e59",
+      "bytes": 622714,
+      "source_id": "us-21cfr",
+      "clauses": 190,
+      "records": 381
+    },
+    "us-21cfr/part-524.json": {
+      "sha256": "sha256:12951b133baba54dca8b1593ac3e894e3ff2b9a438b17ceb0c0b65e00075a889",
+      "bytes": 237786,
+      "source_id": "us-21cfr",
+      "clauses": 91,
+      "records": 183
+    },
+    "us-21cfr/part-526.json": {
+      "sha256": "sha256:a416ea083a3f6ef39ca2a7f241e174d19615dadd4995f4e2ead293a084b8e51c",
+      "bytes": 41988,
+      "source_id": "us-21cfr",
+      "clauses": 13,
+      "records": 27
+    },
+    "us-21cfr/part-528.json": {
+      "sha256": "sha256:e74a449f58a8cdd4d69a21cf4cfc0a91e9d23b748b3d4dfc24af5eb5214b2b1d",
+      "bytes": 11795,
+      "source_id": "us-21cfr",
+      "clauses": 5,
+      "records": 11
+    },
+    "us-21cfr/part-529.json": {
+      "sha256": "sha256:b9a5bf2e9375a1b01038af9a624196c76335b5f26f43ed1f5bfdb6779d3b81fe",
+      "bytes": 60373,
+      "source_id": "us-21cfr",
+      "clauses": 21,
+      "records": 43
+    },
+    "us-21cfr/part-530.json": {
+      "sha256": "sha256:020662b4b81c30df247aef7c14d925d8a84d157f2b79c6cb25814c85bf22470f",
+      "bytes": 47630,
+      "source_id": "us-21cfr",
+      "clauses": 18,
+      "records": 37
+    },
+    "us-21cfr/part-54.json": {
+      "sha256": "sha256:c3eadd4b2fa5fb4c105489ceef5c34601013c8a2c1524a87b0ff46d667fd1950",
+      "bytes": 22078,
+      "source_id": "us-21cfr",
+      "clauses": 6,
+      "records": 13
+    },
+    "us-21cfr/part-556.json": {
+      "sha256": "sha256:d56d4efef66c6825bf0d027d425c1c041b0456b5c5757b7adebad804b32f49f8",
+      "bytes": 202342,
+      "source_id": "us-21cfr",
+      "clauses": 106,
+      "records": 213
+    },
+    "us-21cfr/part-558.json": {
+      "sha256": "sha256:1847c99671bd4d1d64b0d0261f2b7e0edd92c8d84bcd315187f95020ba7f71ae",
+      "bytes": 567080,
+      "source_id": "us-21cfr",
+      "clauses": 63,
+      "records": 127
+    },
+    "us-21cfr/part-56.json": {
+      "sha256": "sha256:723194a02c2ac32968b70058daebc937b5e2553e97a211fbc30e5deab36989c1",
+      "bytes": 67140,
+      "source_id": "us-21cfr",
+      "clauses": 20,
+      "records": 41
+    },
+    "us-21cfr/part-570.json": {
+      "sha256": "sha256:b866731805c3dcf2780f4247db8ca2cd1cc84fdad368c9a01df1b5ad9b2a88f0",
+      "bytes": 86420,
+      "source_id": "us-21cfr",
+      "clauses": 28,
+      "records": 57
+    },
+    "us-21cfr/part-571.json": {
+      "sha256": "sha256:b0c24ce9c5e886b1168c84ef69fdd0607bd769806c50506abb546589cc7d1a67",
+      "bytes": 32360,
+      "source_id": "us-21cfr",
+      "clauses": 8,
+      "records": 17
+    },
+    "us-21cfr/part-573.json": {
+      "sha256": "sha256:ccc1a13f1d4dc604b9f1cf3aea9d2e2b8d5db8a4a34324d618686a6050525fa7",
+      "bytes": 209811,
+      "source_id": "us-21cfr",
+      "clauses": 70,
+      "records": 141
+    },
+    "us-21cfr/part-579.json": {
+      "sha256": "sha256:2c1214ca63b7fb90a22bfc91ba7ff754dfdce414b9af8291c1e192eb1cfa7ed1",
+      "bytes": 8720,
+      "source_id": "us-21cfr",
+      "clauses": 3,
+      "records": 7
+    },
+    "us-21cfr/part-58.json": {
+      "sha256": "sha256:56b22f4ff188138d6e96e8061fbfd63fd1e5f237b45372e7ca549e5957a93620",
+      "bytes": 101827,
+      "source_id": "us-21cfr",
+      "clauses": 36,
+      "records": 73
+    },
+    "us-21cfr/part-582.json": {
+      "sha256": "sha256:92a2a3642cac43424c069b0e0ee2d416b02454fc6eb544a72f0a8a1a393de179",
+      "bytes": 394647,
+      "source_id": "us-21cfr",
+      "clauses": 243,
+      "records": 487
+    },
+    "us-21cfr/part-584.json": {
+      "sha256": "sha256:f4c8678c28531e333cd8589e24592b25c7a621ea816938f227dbcbd037049b0c",
+      "bytes": 8756,
+      "source_id": "us-21cfr",
+      "clauses": 3,
+      "records": 7
+    },
+    "us-21cfr/part-589.json": {
+      "sha256": "sha256:31b7c1048722b4de1c2b97317ddd79a2a08b5d87e7f3abc0d085266bcc00350c",
+      "bytes": 33177,
+      "source_id": "us-21cfr",
+      "clauses": 5,
+      "records": 11
+    },
+    "us-21cfr/part-60.json": {
+      "sha256": "sha256:7179d355ebba01f9fac8d9700caf1f4c53a727f4d23ae76d6f11893b08df158e",
+      "bytes": 51438,
+      "source_id": "us-21cfr",
+      "clauses": 17,
+      "records": 35
+    },
+    "us-21cfr/part-600.json": {
+      "sha256": "sha256:d52be5944def2c94fe4194b39e00e4d719da5202ec4d41ff3486ed74c9e0220f",
+      "bytes": 101319,
+      "source_id": "us-21cfr",
+      "clauses": 15,
+      "records": 31
+    },
+    "us-21cfr/part-601.json": {
+      "sha256": "sha256:6ca19c48e5cf4c3f6d799346b76a97be9236d636315e5041385b33c6d54e14fe",
+      "bytes": 143471,
+      "source_id": "us-21cfr",
+      "clauses": 39,
+      "records": 79
+    },
+    "us-21cfr/part-606.json": {
+      "sha256": "sha256:437b9fccdc585fe3ed9d430a1cad7ae759e38a690742901979e08fd8c1f75257",
+      "bytes": 81309,
+      "source_id": "us-21cfr",
+      "clauses": 17,
+      "records": 35
+    },
+    "us-21cfr/part-607.json": {
+      "sha256": "sha256:036491dec495ce0e6a67606590a4ff8da73e75f9e500739d0464d483d13ff982",
+      "bytes": 48078,
+      "source_id": "us-21cfr",
+      "clauses": 16,
+      "records": 33
+    },
+    "us-21cfr/part-610.json": {
+      "sha256": "sha256:712d6bc268fc982035a6b7725838a29db459b894d84b6d39a4f9df6b2187031e",
+      "bytes": 111253,
+      "source_id": "us-21cfr",
+      "clauses": 30,
+      "records": 61
+    },
+    "us-21cfr/part-630.json": {
+      "sha256": "sha256:98e961549a14ff6ecdd333af3dbd26b0869cf4b0cd3a2ac51f037264657335fd",
+      "bytes": 58722,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-640.json": {
+      "sha256": "sha256:d0e9a4e541777e888f5f1dbde47f87e1dbb70875be6b7372fe437377246661b9",
+      "bytes": 175518,
+      "source_id": "us-21cfr",
+      "clauses": 61,
+      "records": 123
+    },
+    "us-21cfr/part-660.json": {
+      "sha256": "sha256:b646b646b186ae2698069634b044b3d50fab719e12ef946c76b9c96cdcc2453a",
+      "bytes": 115056,
+      "source_id": "us-21cfr",
+      "clauses": 31,
+      "records": 63
+    },
+    "us-21cfr/part-680.json": {
+      "sha256": "sha256:290d809fefa4b3fe4ee83813666761f84191d58ab6d33b3cbad8a39430b90f70",
+      "bytes": 14337,
+      "source_id": "us-21cfr",
+      "clauses": 3,
+      "records": 7
+    },
+    "us-21cfr/part-7.json": {
+      "sha256": "sha256:0640518e7f25425535413bb53356fd984f0bf2541442d81804048c573feacd11",
+      "bytes": 63628,
+      "source_id": "us-21cfr",
+      "clauses": 17,
+      "records": 35
+    },
+    "us-21cfr/part-70.json": {
+      "sha256": "sha256:031429a3414acf0202b026b1730da814f02690381d12490a19735a8de4c5419b",
+      "bytes": 48478,
+      "source_id": "us-21cfr",
+      "clauses": 13,
+      "records": 27
+    },
+    "us-21cfr/part-700.json": {
+      "sha256": "sha256:a91fb041f70e95718ba2f04310cfd84c296935752be8c12dab30f926e3da4e57",
+      "bytes": 51560,
+      "source_id": "us-21cfr",
+      "clauses": 12,
+      "records": 25
+    },
+    "us-21cfr/part-701.json": {
+      "sha256": "sha256:41e67e187d5dec0b1114f461d9306433aba2cc52f8bc07de2830db358547d1e0",
+      "bytes": 66300,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-71.json": {
+      "sha256": "sha256:7e84aed24620f7281a12314dcdaed606974cd923127f3b9c9f9dfa81b50d474c",
+      "bytes": 47641,
+      "source_id": "us-21cfr",
+      "clauses": 13,
+      "records": 27
+    },
+    "us-21cfr/part-710.json": {
+      "sha256": "sha256:6cd106b016509be1fd479f11d941ee8a27958fa335a00f01957b1352211f7ce5",
+      "bytes": 16535,
+      "source_id": "us-21cfr",
+      "clauses": 9,
+      "records": 19
+    },
+    "us-21cfr/part-720.json": {
+      "sha256": "sha256:2a9b686b0a312ceeb59823dccb1cd764e4d9002976080963ff5b47f845608fc6",
+      "bytes": 28690,
+      "source_id": "us-21cfr",
+      "clauses": 9,
+      "records": 19
+    },
+    "us-21cfr/part-73.json": {
+      "sha256": "sha256:72ed4531548de1021ba16add67682e536bab2d97c49a93f4aa50428532470e9b",
+      "bytes": 407538,
+      "source_id": "us-21cfr",
+      "clauses": 129,
+      "records": 259
+    },
+    "us-21cfr/part-74.json": {
+      "sha256": "sha256:666a2025efb0ca1e615e01d2e196cdc5e4b0c3f2662a6d5ecb95cd2717451258",
+      "bytes": 271006,
+      "source_id": "us-21cfr",
+      "clauses": 89,
+      "records": 179
+    },
+    "us-21cfr/part-740.json": {
+      "sha256": "sha256:cb28f6112e211a99be3c1551d40b86b52945e4daf835be4237629e693a24c8cc",
+      "bytes": 21861,
+      "source_id": "us-21cfr",
+      "clauses": 8,
+      "records": 17
+    },
+    "us-21cfr/part-80.json": {
+      "sha256": "sha256:5627dc13c1f584b793269184ab42ffd57f25d9b1d8946df68394d1d00559391a",
+      "bytes": 38507,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-800.json": {
+      "sha256": "sha256:ef71a05cc49091cb2161fbd5ec917bc068bbfc954ea6fc8806b204d54b4d6322",
+      "bytes": 78002,
+      "source_id": "us-21cfr",
+      "clauses": 6,
+      "records": 13
+    },
+    "us-21cfr/part-801.json": {
+      "sha256": "sha256:0aae8c4d6db4186f1598fea6d3a3d029a2dfabf97c64f8886d50ca192cbdde91",
+      "bytes": 174519,
+      "source_id": "us-21cfr",
+      "clauses": 38,
+      "records": 77
+    },
+    "us-21cfr/part-803.json": {
+      "sha256": "sha256:db8160221bd26dc3a419f086e3abf1965fbb7d34edb1f6841349778b74519b9c",
+      "bytes": 103766,
+      "source_id": "us-21cfr",
+      "clauses": 26,
+      "records": 53
+    },
+    "us-21cfr/part-806.json": {
+      "sha256": "sha256:3113fc11f64ac505ac8e49662058e20bd5bdeb7ef7fe885cc55a46bdc3c01c4f",
+      "bytes": 24202,
+      "source_id": "us-21cfr",
+      "clauses": 6,
+      "records": 13
+    },
+    "us-21cfr/part-807.json": {
+      "sha256": "sha256:c77a965f1df2bac675fb5909e9a197759e8b92806b840c5604f3a27432aecc10",
+      "bytes": 106983,
+      "source_id": "us-21cfr",
+      "clauses": 24,
+      "records": 49
+    },
+    "us-21cfr/part-808.json": {
+      "sha256": "sha256:ff69da3727d8a61754966e63eb1273f97660bad3fdf28d4a62ef2f863727f954",
+      "bytes": 38729,
+      "source_id": "us-21cfr",
+      "clauses": 9,
+      "records": 19
+    },
+    "us-21cfr/part-809.json": {
+      "sha256": "sha256:33ff1a233b48c0a1c0949c1a1d1c5bea4c82457c06e310126d4621797a3f571c",
+      "bytes": 49070,
+      "source_id": "us-21cfr",
+      "clauses": 7,
+      "records": 15
+    },
+    "us-21cfr/part-81.json": {
+      "sha256": "sha256:d603faa8062c7561202e63e6587aaf34f9c14efc4027f7c1ed8d850b8386efe8",
+      "bytes": 32912,
+      "source_id": "us-21cfr",
+      "clauses": 3,
+      "records": 7
+    },
+    "us-21cfr/part-810.json": {
+      "sha256": "sha256:605490493556fb1ec78dae12f015ddda22aa425256573162f7e410806e580e22",
+      "bytes": 46930,
+      "source_id": "us-21cfr",
+      "clauses": 13,
+      "records": 27
+    },
+    "us-21cfr/part-812.json": {
+      "sha256": "sha256:033a64d226964df8b7a34df36bfa80bd3833c25917e685da824067dd18930d37",
+      "bytes": 133608,
+      "source_id": "us-21cfr",
+      "clauses": 33,
+      "records": 67
+    },
+    "us-21cfr/part-814.json": {
+      "sha256": "sha256:8a480def8da0328cd27474aea0e2cf445a2b6893454855d39a42e63e51a6aaf6",
+      "bytes": 146559,
+      "source_id": "us-21cfr",
+      "clauses": 33,
+      "records": 67
+    },
+    "us-21cfr/part-82.json": {
+      "sha256": "sha256:671b9879a38ef4c5593af706939f0f12bdbfc172d3c6e8c1affcee1c672861bc",
+      "bytes": 70334,
+      "source_id": "us-21cfr",
+      "clauses": 39,
+      "records": 79
+    },
+    "us-21cfr/part-820.json": {
+      "sha256": "sha256:a3f585ed377fb5b834139fc5616990da082e4c940768c79b3fa331480550bcc7",
+      "bytes": 30077,
+      "source_id": "us-21cfr",
+      "clauses": 9,
+      "records": 19
+    },
+    "us-21cfr/part-821.json": {
+      "sha256": "sha256:d50a2999ec1421bc0275f3b132f30dd7aae2ecf9f11c5ce455fbd4cf798d1b5a",
+      "bytes": 38741,
+      "source_id": "us-21cfr",
+      "clauses": 10,
+      "records": 21
+    },
+    "us-21cfr/part-822.json": {
+      "sha256": "sha256:43b5425e5f72f810ecd1fe163bb84dac8c603125f77fd5b6948d114d03d5b30c",
+      "bytes": 80643,
+      "source_id": "us-21cfr",
+      "clauses": 38,
+      "records": 77
+    },
+    "us-21cfr/part-830.json": {
+      "sha256": "sha256:1f6fa546b1c3267a0ce0aa29287b31df377a9b04e6d1104ad25d3b2c830805b0",
+      "bytes": 58551,
+      "source_id": "us-21cfr",
+      "clauses": 20,
+      "records": 41
+    },
+    "us-21cfr/part-860.json": {
+      "sha256": "sha256:bd1d277bc22df5fa995e6d49efd36d0c6ea3cd419d8725eeec19c5cd68f37975",
+      "bytes": 120539,
+      "source_id": "us-21cfr",
+      "clauses": 23,
+      "records": 47
+    },
+    "us-21cfr/part-861.json": {
+      "sha256": "sha256:9eb5aec5d81035e528ce5e9411bbd38bfabcd263f394bb20f2f468916d293ffd",
+      "bytes": 28188,
+      "source_id": "us-21cfr",
+      "clauses": 9,
+      "records": 19
+    },
+    "us-21cfr/part-862.json": {
+      "sha256": "sha256:cf37fcbd94145b12205390ed085459577d3ba101c6fdddc961892ea10aa60144",
+      "bytes": 595176,
+      "source_id": "us-21cfr",
+      "clauses": 263,
+      "records": 527
+    },
+    "us-21cfr/part-864.json": {
+      "sha256": "sha256:ce060283829988dffe7b98417ba6fce7a066b215deb930617319777c775dd42e",
+      "bytes": 335060,
+      "source_id": "us-21cfr",
+      "clauses": 127,
+      "records": 255
+    },
+    "us-21cfr/part-866.json": {
+      "sha256": "sha256:071423f4fac3afda313242c0224e6ae2b398680adc79a7d9b4121c2e7f8a4deb",
+      "bytes": 1093788,
+      "source_id": "us-21cfr",
+      "clauses": 264,
+      "records": 529
+    },
+    "us-21cfr/part-868.json": {
+      "sha256": "sha256:6feb0ea9fdcf99d00cc0a8019f03db44ffb274773e5f2ea9eab1b97db415627d",
+      "bytes": 317660,
+      "source_id": "us-21cfr",
+      "clauses": 156,
+      "records": 313
+    },
+    "us-21cfr/part-870.json": {
+      "sha256": "sha256:1cf75e18bf4d36239b014d815dd4aa9c450d8eb278e8a6ac745b134b799bd0a8",
+      "bytes": 423563,
+      "source_id": "us-21cfr",
+      "clauses": 174,
+      "records": 349
+    },
+    "us-21cfr/part-872.json": {
+      "sha256": "sha256:a1a2f095a83ba854303de3941d7cf594abe2dc7a27ea391519f7cba20f35bedf",
+      "bytes": 309535,
+      "source_id": "us-21cfr",
+      "clauses": 141,
+      "records": 283
+    },
+    "us-21cfr/part-874.json": {
+      "sha256": "sha256:98f91f1d2638ea34a93412ce28c46b8c5442590a8dec7171a2b6c7f1fcbe8bc9",
+      "bytes": 172383,
+      "source_id": "us-21cfr",
+      "clauses": 72,
+      "records": 145
+    },
+    "us-21cfr/part-876.json": {
+      "sha256": "sha256:5bc7c64161df52f0ae4cd45c28d2334209cd8e9fe2499d0922b0f2e95110d460",
+      "bytes": 337795,
+      "source_id": "us-21cfr",
+      "clauses": 110,
+      "records": 221
+    },
+    "us-21cfr/part-878.json": {
+      "sha256": "sha256:a44c80e3789dc7890f281bd1656757d350382b75592d7d02791f60daba8a18e6",
+      "bytes": 305621,
+      "source_id": "us-21cfr",
+      "clauses": 111,
+      "records": 223
+    },
+    "us-21cfr/part-880.json": {
+      "sha256": "sha256:e8b6ac48b885801ffa0047527bcda84b76b443e75f2b4e08167afe5b05de2549",
+      "bytes": 307135,
+      "source_id": "us-21cfr",
+      "clauses": 125,
+      "records": 251
+    },
+    "us-21cfr/part-882.json": {
+      "sha256": "sha256:b55d606e84a92f616b4c8e3613c93c31823abb2871fe78f9028f00f8b8966d4a",
+      "bytes": 346915,
+      "source_id": "us-21cfr",
+      "clauses": 145,
+      "records": 291
+    },
+    "us-21cfr/part-884.json": {
+      "sha256": "sha256:6d820081fceb4e4b88d523da846a0fa4db2884fde0d0ad4428ccda6712faeae9",
+      "bytes": 260481,
+      "source_id": "us-21cfr",
+      "clauses": 105,
+      "records": 211
+    },
+    "us-21cfr/part-886.json": {
+      "sha256": "sha256:9cf010ecf70c204ba6f5f2107730418b90c7e0b84aa08b8ee541013c536ce12a",
+      "bytes": 328416,
+      "source_id": "us-21cfr",
+      "clauses": 146,
+      "records": 293
+    },
+    "us-21cfr/part-888.json": {
+      "sha256": "sha256:1e7c4abb93e88f08473786fed46e12a0eab8d64265c8c7bffc5ba5c458939778",
+      "bytes": 310567,
+      "source_id": "us-21cfr",
+      "clauses": 112,
+      "records": 225
+    },
+    "us-21cfr/part-890.json": {
+      "sha256": "sha256:e8eafd6fe5f3cf928791c7336228b9e50ab02c403ba0788b6340931aa237302a",
+      "bytes": 230269,
+      "source_id": "us-21cfr",
+      "clauses": 92,
+      "records": 185
+    },
+    "us-21cfr/part-892.json": {
+      "sha256": "sha256:e3408a2d6d28b3d06d80b9f94e6eaee09de296b5c1d09be8bb9f3897fd5bda5a",
+      "bytes": 238981,
+      "source_id": "us-21cfr",
+      "clauses": 97,
+      "records": 195
+    },
+    "us-21cfr/part-895.json": {
+      "sha256": "sha256:4edb2fee6327a613681eb0376df6b5eb6cf27dd0418e5338445cbb1b03968940",
+      "bytes": 37892,
+      "source_id": "us-21cfr",
+      "clauses": 11,
+      "records": 23
+    },
+    "us-21cfr/part-898.json": {
+      "sha256": "sha256:64c6849e5b529edfbad7417550483de4b9ab1dca108f442a3e914f880a414d41",
+      "bytes": 9555,
+      "source_id": "us-21cfr",
+      "clauses": 4,
+      "records": 9
+    },
+    "us-21cfr/part-900.json": {
+      "sha256": "sha256:31f15ded06fc42d771995375fa5457998f3fa30d7fc34e7403ec8eecfaafd035",
+      "bytes": 191567,
+      "source_id": "us-21cfr",
+      "clauses": 23,
+      "records": 47
+    },
+    "us-21cfr/part-99.json": {
+      "sha256": "sha256:e1de0c3b082a9cdb3954f76dcbe8c48ada0c2ae426583f8794af0c09270c8067",
+      "bytes": 68037,
+      "source_id": "us-21cfr",
+      "clauses": 15,
+      "records": 31
+    },
+    "us-21cfr/title.json": {
+      "sha256": "sha256:b70e74d5d1d7848960a067fde6940f91aabc604b699c5d41c9f0a51874c26d69",
+      "bytes": 95512,
+      "source_id": "us-21cfr",
+      "clauses": 0,
+      "records": 1
+    }
+  },
+  "sources": {
+    "us-21cfr": {
+      "clauses": 8437,
+      "version_date": null,
+      "options": [
+        {
+          "scope": "1",
+          "label": "Part 1：GENERAL ENFORCEMENT REGULATIONS",
+          "clauses": 251,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-1.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "2",
+          "label": "Part 2：GENERAL ADMINISTRATIVE RULINGS AND DECISIONS",
+          "clauses": 7,
+          "without_text": 1,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-2.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "3",
+          "label": "Part 3：PRODUCT JURISDICTION",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-3.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "4",
+          "label": "Part 4：REGULATION OF COMBINATION PRODUCTS",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-4.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "5",
+          "label": "Part 5：ORGANIZATION",
+          "clauses": 1,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-5.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "7",
+          "label": "Part 7：ENFORCEMENT POLICY",
+          "clauses": 17,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-7.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "10",
+          "label": "Part 10：ADMINISTRATIVE PRACTICES AND PROCEDURES",
+          "clauses": 31,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-10.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "10.31": 2
+          }
+        },
+        {
+          "scope": "11",
+          "label": "Part 11：ELECTRONIC RECORDS; ELECTRONIC SIGNATURES",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-11.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "12",
+          "label": "Part 12：FORMAL EVIDENTIARY PUBLIC HEARING",
+          "clauses": 45,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-12.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "13",
+          "label": "Part 13：PUBLIC HEARING BEFORE A PUBLIC BOARD OF INQUIRY",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-13.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "14",
+          "label": "Part 14：PUBLIC HEARING BEFORE A PUBLIC ADVISORY COMMITTEE",
+          "clauses": 43,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-14.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "15",
+          "label": "Part 15：PUBLIC HEARING BEFORE THE COMMISSIONER",
+          "clauses": 7,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-15.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "16",
+          "label": "Part 16：REGULATORY HEARING BEFORE THE FOOD AND DRUG ADMINISTRATION",
+          "clauses": 15,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-16.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "17",
+          "label": "Part 17：CIVIL MONEY PENALTIES HEARINGS",
+          "clauses": 34,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-17.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "19",
+          "label": "Part 19：STANDARDS OF CONDUCT AND CONFLICTS OF INTEREST",
+          "clauses": 7,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-19.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "20",
+          "label": "Part 20：PUBLIC INFORMATION",
+          "clauses": 75,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-20.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "21",
+          "label": "Part 21：PROTECTION OF PRIVACY",
+          "clauses": 29,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-21.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "25",
+          "label": "Part 25：ENVIRONMENTAL IMPACT CONSIDERATIONS",
+          "clauses": 24,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-25.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "50",
+          "label": "Part 50：PROTECTION OF HUMAN SUBJECTS",
+          "clauses": 15,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-50.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "54",
+          "label": "Part 54：FINANCIAL DISCLOSURE BY CLINICAL INVESTIGATORS",
+          "clauses": 6,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-54.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "56",
+          "label": "Part 56：INSTITUTIONAL REVIEW BOARDS",
+          "clauses": 20,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-56.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "58",
+          "label": "Part 58：GOOD LABORATORY PRACTICE FOR NONCLINICAL LABORATORY STUDIES",
+          "clauses": 36,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-58.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "60",
+          "label": "Part 60：PATENT TERM RESTORATION",
+          "clauses": 17,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-60.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "70",
+          "label": "Part 70：COLOR ADDITIVES",
+          "clauses": 13,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-70.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "71",
+          "label": "Part 71：COLOR ADDITIVE PETITIONS",
+          "clauses": 13,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-71.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "73",
+          "label": "Part 73：LISTING OF COLOR ADDITIVES EXEMPT FROM CERTIFICATION",
+          "clauses": 129,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-73.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "74",
+          "label": "Part 74：LISTING OF COLOR ADDITIVES SUBJECT TO CERTIFICATION",
+          "clauses": 89,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-74.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "80",
+          "label": "Part 80：COLOR ADDITIVE CERTIFICATION",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-80.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "81",
+          "label": "Part 81：GENERAL SPECIFICATIONS AND GENERAL RESTRICTIONS FOR PROVISIONAL COLOR ADDITIVES FOR USE IN FOODS, DRUGS, AND COSMETICS",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-81.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "82",
+          "label": "Part 82：LISTING OF CERTIFIED PROVISIONALLY LISTED COLORS AND SPECIFICATIONS",
+          "clauses": 39,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-82.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "99",
+          "label": "Part 99：DISSEMINATION OF INFORMATION ON UNAPPROVED/NEW USES FOR MARKETED DRUGS, BIOLOGICS, AND DEVICES",
+          "clauses": 15,
+          "without_text": 0,
+          "group": "SUBCHAPTER A—GENERAL",
+          "file": "us-21cfr/part-99.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "100",
+          "label": "Part 100：GENERAL",
+          "clauses": 4,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-100.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "101",
+          "label": "Part 101：FOOD LABELING",
+          "clauses": 50,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-101.json",
+          "appendices_not_included": [
+            "Appendix A to Part 101 [Reserved]",
+            "Appendix B to Part 101—Graphic Enhancements Used by the FDA",
+            "Appendix C to Part 101—Nutrition Facts for Raw Fruits and Vegetables",
+            "Appendix D to Part 101—Nutrition Facts for Cooked Fish"
+          ],
+          "images_not_included": {
+            "101.36": 9,
+            "101.9": 14
+          }
+        },
+        {
+          "scope": "102",
+          "label": "Part 102：COMMON OR USUAL NAME FOR NONSTANDARDIZED FOODS",
+          "clauses": 18,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-102.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "104",
+          "label": "Part 104：NUTRITIONAL QUALITY GUIDELINES FOR FOODS",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-104.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "105",
+          "label": "Part 105：FOODS FOR SPECIAL DIETARY USE",
+          "clauses": 4,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-105.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "106",
+          "label": "Part 106：INFANT FORMULA REQUIREMENTS PERTAINING TO CURRENT GOOD MANUFACTURING PRACTICE, QUALITY CONTROL PROCEDURES, QUALITY FACTORS, RECORDS AND REPORTS, AND NOTIFICATIONS",
+          "clauses": 27,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-106.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "107",
+          "label": "Part 107：INFANT FORMULA",
+          "clauses": 16,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-107.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "107.20": 2
+          }
+        },
+        {
+          "scope": "108",
+          "label": "Part 108：EMERGENCY PERMIT CONTROL",
+          "clauses": 9,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-108.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "109",
+          "label": "Part 109：UNAVOIDABLE CONTAMINANTS IN FOOD FOR HUMAN CONSUMPTION AND FOOD-PACKAGING MATERIAL",
+          "clauses": 7,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-109.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "109.16": 1
+          }
+        },
+        {
+          "scope": "110",
+          "label": "Part 110：CURRENT GOOD MANUFACTURING PRACTICE IN MANUFACTURING, PACKING, OR HOLDING HUMAN FOOD",
+          "clauses": 11,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-110.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "111",
+          "label": "Part 111：CURRENT GOOD MANUFACTURING PRACTICE IN MANUFACTURING, PACKAGING, LABELING, OR HOLDING OPERATIONS FOR DIETARY SUPPLEMENTS",
+          "clauses": 84,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-111.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "112",
+          "label": "Part 112：STANDARDS FOR THE GROWING, HARVESTING, PACKING, AND HOLDING OF PRODUCE FOR HUMAN CONSUMPTION",
+          "clauses": 102,
+          "without_text": 1,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-112.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "113",
+          "label": "Part 113：THERMALLY PROCESSED LOW-ACID FOODS PACKAGED IN HERMETICALLY SEALED CONTAINERS",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-113.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "113.40": 7,
+            "113.60": 1
+          }
+        },
+        {
+          "scope": "114",
+          "label": "Part 114：ACIDIFIED FOODS",
+          "clauses": 8,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-114.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "115",
+          "label": "Part 115：SHELL EGGS",
+          "clauses": 1,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-115.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "117",
+          "label": "Part 117：CURRENT GOOD MANUFACTURING PRACTICE, HAZARD ANALYSIS, AND RISK-BASED PREVENTIVE CONTROLS FOR HUMAN FOOD",
+          "clauses": 61,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-117.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "118",
+          "label": "Part 118：PRODUCTION, STORAGE, AND TRANSPORTATION OF SHELL EGGS",
+          "clauses": 11,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-118.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "119",
+          "label": "Part 119：DIETARY SUPPLEMENTS THAT PRESENT A SIGNIFICANT OR UNREASONABLE RISK",
+          "clauses": 1,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-119.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "120",
+          "label": "Part 120：HAZARD ANALYSIS AND CRITICAL CONTROL POINT (HACCP) SYSTEMS",
+          "clauses": 15,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-120.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "121",
+          "label": "Part 121：MITIGATION STRATEGIES TO PROTECT FOOD AGAINST INTENTIONAL ADULTERATION",
+          "clauses": 20,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-121.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "123",
+          "label": "Part 123：FISH AND FISHERY PRODUCTS",
+          "clauses": 13,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-123.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "129",
+          "label": "Part 129：PROCESSING AND BOTTLING OF BOTTLED DRINKING WATER",
+          "clauses": 7,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-129.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "130",
+          "label": "Part 130：FOOD STANDARDS: GENERAL",
+          "clauses": 11,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-130.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "131",
+          "label": "Part 131：MILK AND CREAM",
+          "clauses": 21,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-131.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "133",
+          "label": "Part 133：CHEESES AND RELATED CHEESE PRODUCTS",
+          "clauses": 75,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-133.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "135",
+          "label": "Part 135：FROZEN DESSERTS",
+          "clauses": 6,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-135.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "136",
+          "label": "Part 136：BAKERY PRODUCTS",
+          "clauses": 6,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-136.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "137",
+          "label": "Part 137：CEREAL FLOURS AND RELATED PRODUCTS",
+          "clauses": 29,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-137.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "139",
+          "label": "Part 139：MACARONI AND NOODLE PRODUCTS",
+          "clauses": 15,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-139.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "145",
+          "label": "Part 145：CANNED FRUITS",
+          "clauses": 13,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-145.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "146",
+          "label": "Part 146：CANNED FRUIT JUICES",
+          "clauses": 20,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-146.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "150",
+          "label": "Part 150：FRUIT BUTTERS, JELLIES, PRESERVES, AND RELATED PRODUCTS",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-150.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "155",
+          "label": "Part 155：CANNED VEGETABLES",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-155.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "155.120": 1
+          }
+        },
+        {
+          "scope": "156",
+          "label": "Part 156：VEGETABLE JUICES",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-156.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "158",
+          "label": "Part 158：FROZEN VEGETABLES",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-158.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "160",
+          "label": "Part 160：EGGS AND EGG PRODUCTS",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-160.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "161",
+          "label": "Part 161：FISH AND SHELLFISH",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-161.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "163",
+          "label": "Part 163：CACAO PRODUCTS",
+          "clauses": 16,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-163.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "164",
+          "label": "Part 164：TREE NUT AND PEANUT PRODUCTS",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-164.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "165",
+          "label": "Part 165：BEVERAGES",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-165.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "166",
+          "label": "Part 166：MARGARINE",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-166.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "168",
+          "label": "Part 168：SWEETENERS AND TABLE SIRUPS",
+          "clauses": 9,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-168.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "169",
+          "label": "Part 169：FOOD DRESSINGS AND FLAVORINGS",
+          "clauses": 11,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-169.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "170",
+          "label": "Part 170：FOOD ADDITIVES",
+          "clauses": 41,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-170.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "171",
+          "label": "Part 171：FOOD ADDITIVE PETITIONS",
+          "clauses": 8,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-171.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "172",
+          "label": "Part 172：FOOD ADDITIVES PERMITTED FOR DIRECT ADDITION TO FOOD FOR HUMAN CONSUMPTION",
+          "clauses": 154,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-172.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "172.133": 1
+          }
+        },
+        {
+          "scope": "173",
+          "label": "Part 173：SECONDARY DIRECT FOOD ADDITIVES PERMITTED IN FOOD FOR HUMAN CONSUMPTION",
+          "clauses": 57,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-173.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "174",
+          "label": "Part 174：INDIRECT FOOD ADDITIVES: GENERAL",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-174.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "175",
+          "label": "Part 175：INDIRECT FOOD ADDITIVES: ADHESIVES AND COMPONENTS OF COATINGS",
+          "clauses": 14,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-175.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "175.270": 1,
+            "175.300": 4
+          }
+        },
+        {
+          "scope": "176",
+          "label": "Part 176：INDIRECT FOOD ADDITIVES: PAPER AND PAPERBOARD COMPONENTS",
+          "clauses": 15,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-176.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "177",
+          "label": "Part 177：INDIRECT FOOD ADDITIVES: POLYMERS",
+          "clauses": 88,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-177.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "177.1010": 6,
+            "177.1520": 2,
+            "177.1660": 1,
+            "177.1950": 2,
+            "177.1980": 3,
+            "177.2460": 1
+          }
+        },
+        {
+          "scope": "178",
+          "label": "Part 178：INDIRECT FOOD ADDITIVES: ADJUVANTS, PRODUCTION AIDS, AND SANITIZERS",
+          "clauses": 47,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-178.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "178.3620": 2
+          }
+        },
+        {
+          "scope": "179",
+          "label": "Part 179：IRRADIATION IN THE PRODUCTION, PROCESSING AND HANDLING OF FOOD",
+          "clauses": 8,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-179.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "179.26": 1
+          }
+        },
+        {
+          "scope": "180",
+          "label": "Part 180：FOOD ADDITIVES PERMITTED IN FOOD OR IN CONTACT WITH FOOD ON AN INTERIM BASIS PENDING ADDITIONAL STUDY",
+          "clauses": 4,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-180.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "181",
+          "label": "Part 181：PRIOR-SANCTIONED FOOD INGREDIENTS",
+          "clauses": 14,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-181.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "182",
+          "label": "Part 182：SUBSTANCES GENERALLY RECOGNIZED AS SAFE",
+          "clauses": 85,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-182.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "184",
+          "label": "Part 184：DIRECT FOOD SUBSTANCES AFFIRMED AS GENERALLY RECOGNIZED AS SAFE",
+          "clauses": 215,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-184.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "186",
+          "label": "Part 186：INDIRECT FOOD SUBSTANCES AFFIRMED AS GENERALLY RECOGNIZED AS SAFE",
+          "clauses": 16,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-186.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "189",
+          "label": "Part 189：SUBSTANCES PROHIBITED FROM USE IN HUMAN FOOD",
+          "clauses": 21,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-189.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "190",
+          "label": "Part 190：DIETARY SUPPLEMENTS",
+          "clauses": 1,
+          "without_text": 0,
+          "group": "SUBCHAPTER B—FOOD FOR HUMAN CONSUMPTION",
+          "file": "us-21cfr/part-190.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "200",
+          "label": "Part 200：GENERAL",
+          "clauses": 8,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-200.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "201",
+          "label": "Part 201：LABELING",
+          "clauses": 75,
+          "without_text": 1,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-201.json",
+          "appendices_not_included": [
+            "Appendix A to Part 201—Examples of Graphic Enhancements Used by FDA"
+          ],
+          "images_not_included": {
+            "201.327": 12,
+            "201.66": 4
+          }
+        },
+        {
+          "scope": "202",
+          "label": "Part 202：PRESCRIPTION DRUG ADVERTISING",
+          "clauses": 1,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-202.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "203",
+          "label": "Part 203：PRESCRIPTION DRUG MARKETING",
+          "clauses": 22,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-203.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "205",
+          "label": "Part 205：GUIDELINES FOR STATE LICENSING OF WHOLESALE PRESCRIPTION DRUG DISTRIBUTORS",
+          "clauses": 9,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-205.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "206",
+          "label": "Part 206：IMPRINTING OF SOLID ORAL DOSAGE FORM DRUG PRODUCTS FOR HUMAN USE",
+          "clauses": 4,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-206.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "207",
+          "label": "Part 207：REQUIREMENTS FOR FOREIGN AND DOMESTIC ESTABLISHMENT REGISTRATION AND LISTING FOR HUMAN DRUGS, INCLUDING DRUGS THAT ARE REGULATED UNDER A BIOLOGICS LICENSE APPLICATION, AND ANIMAL DRUGS, AND THE NATIONAL DRUG CODE",
+          "clauses": 24,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-207.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "208",
+          "label": "Part 208：MEDICATION GUIDES FOR PRESCRIPTION DRUG PRODUCTS",
+          "clauses": 5,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-208.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "209",
+          "label": "Part 209：REQUIREMENT FOR AUTHORIZED DISPENSERS AND PHARMACIES TO DISTRIBUTE A SIDE EFFECTS STATEMENT",
+          "clauses": 4,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-209.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "210",
+          "label": "Part 210：CURRENT GOOD MANUFACTURING PRACTICE IN MANUFACTURING, PROCESSING, PACKING, OR HOLDING OF DRUGS; GENERAL",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-210.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "211",
+          "label": "Part 211：CURRENT GOOD MANUFACTURING PRACTICE FOR FINISHED PHARMACEUTICALS",
+          "clauses": 60,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-211.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "212",
+          "label": "Part 212：CURRENT GOOD MANUFACTURING PRACTICE FOR POSITRON EMISSION TOMOGRAPHY DRUGS",
+          "clauses": 16,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-212.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "213",
+          "label": "Part 213：CURRENT GOOD MANUFACTURING PRACTICE FOR MEDICAL GASES",
+          "clauses": 36,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-213.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "216",
+          "label": "Part 216：HUMAN DRUG COMPOUNDING",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-216.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "225",
+          "label": "Part 225：CURRENT GOOD MANUFACTURING PRACTICE FOR MEDICATED FEEDS",
+          "clauses": 20,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-225.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "226",
+          "label": "Part 226：CURRENT GOOD MANUFACTURING PRACTICE FOR TYPE A MEDICATED ARTICLES",
+          "clauses": 11,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-226.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "230",
+          "label": "Part 230：CERTIFICATION AND POSTMARKETING REPORTING FOR DESIGNATED MEDICAL GASES",
+          "clauses": 15,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-230.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "250",
+          "label": "Part 250：SPECIAL REQUIREMENTS FOR SPECIFIC HUMAN DRUGS",
+          "clauses": 11,
+          "without_text": 2,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-250.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "251",
+          "label": "Part 251：SECTION 804 IMPORTATION PROGRAM",
+          "clauses": 21,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-251.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "290",
+          "label": "Part 290：CONTROLLED DRUGS",
+          "clauses": 5,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-290.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "299",
+          "label": "Part 299：DRUGS; OFFICIAL NAMES AND ESTABLISHED NAMES",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "SUBCHAPTER C—DRUGS: GENERAL",
+          "file": "us-21cfr/part-299.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "300",
+          "label": "Part 300：GENERAL",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-300.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "310",
+          "label": "Part 310：NEW DRUGS",
+          "clauses": 37,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-310.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "312",
+          "label": "Part 312：INVESTIGATIONAL NEW DRUG APPLICATION",
+          "clauses": 60,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-312.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "314",
+          "label": "Part 314：APPLICATIONS FOR FDA APPROVAL TO MARKET A NEW DRUG",
+          "clauses": 69,
+          "without_text": 1,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-314.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "315",
+          "label": "Part 315：DIAGNOSTIC RADIOPHARMACEUTICALS",
+          "clauses": 6,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-315.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "316",
+          "label": "Part 316：ORPHAN DRUGS",
+          "clauses": 24,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-316.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "317",
+          "label": "Part 317：QUALIFYING PATHOGENS",
+          "clauses": 2,
+          "without_text": 1,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-317.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "320",
+          "label": "Part 320：BIOAVAILABILITY AND BIOEQUIVALENCE REQUIREMENTS",
+          "clauses": 19,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-320.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "328",
+          "label": "Part 328：OVER-THE-COUNTER DRUG PRODUCTS INTENDED FOR ORAL INGESTION THAT CONTAIN ALCOHOL",
+          "clauses": 4,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-328.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "329",
+          "label": "Part 329：NONPRESCRIPTION HUMAN DRUG PRODUCTS SUBJECT TO SECTION 760 OF THE FEDERAL FOOD, DRUG, AND COSMETIC ACT",
+          "clauses": 1,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-329.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "330",
+          "label": "Part 330：OVER-THE-COUNTER (OTC) HUMAN DRUGS WHICH ARE GENERALLY RECOGNIZED AS SAFE AND EFFECTIVE AND NOT MISBRANDED",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-330.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "331",
+          "label": "Part 331：ANTACID PRODUCTS FOR OVER-THE-COUNTER (OTC) HUMAN USE",
+          "clauses": 8,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-331.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "332",
+          "label": "Part 332：ANTIFLATULENT PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 6,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-332.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "333",
+          "label": "Part 333：TOPICAL ANTIMICROBIAL DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 16,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-333.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "335",
+          "label": "Part 335：ANTIDIARRHEAL DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 4,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-335.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "336",
+          "label": "Part 336：ANTIEMETIC DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 5,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-336.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "338",
+          "label": "Part 338：NIGHTTIME SLEEP-AID DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 4,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-338.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "340",
+          "label": "Part 340：STIMULANT DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 4,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-340.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "341",
+          "label": "Part 341：COLD, COUGH, ALLERGY, BRONCHODILATOR, AND ANTIASTHMATIC DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 16,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-341.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "343",
+          "label": "Part 343：INTERNAL ANALGESIC, ANTIPYRETIC, AND ANTIRHEUMATIC DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 10,
+          "without_text": 3,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-343.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "343.80": 1
+          }
+        },
+        {
+          "scope": "344",
+          "label": "Part 344：TOPICAL OTIC DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 6,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-344.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "346",
+          "label": "Part 346：ANORECTAL DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 11,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-346.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "347",
+          "label": "Part 347：SKIN PROTECTANT DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 8,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-347.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "348",
+          "label": "Part 348：EXTERNAL ANALGESIC DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 4,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-348.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "349",
+          "label": "Part 349：OPHTHALMIC DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 18,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-349.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "350",
+          "label": "Part 350：ANTIPERSPIRANT DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 5,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-350.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "352",
+          "label": "Part 352：SUNSCREEN DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE [STAYED INDEFINITELY]",
+          "clauses": 13,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-352.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "352.73": 1
+          }
+        },
+        {
+          "scope": "355",
+          "label": "Part 355：ANTICARIES DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 8,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-355.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "357",
+          "label": "Part 357：MISCELLANEOUS INTERNAL DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 15,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-357.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "358",
+          "label": "Part 358：MISCELLANEOUS EXTERNAL DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "clauses": 22,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-358.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "361",
+          "label": "Part 361：PRESCRIPTION DRUGS FOR HUMAN USE GENERALLY RECOGNIZED AS SAFE AND EFFECTIVE AND NOT MISBRANDED: DRUGS USED IN RESEARCH",
+          "clauses": 1,
+          "without_text": 0,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-361.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "369",
+          "label": "Part 369：INTERPRETATIVE STATEMENTS RE WARNINGS ON DRUGS AND DEVICES FOR OVER-THE-COUNTER SALE",
+          "clauses": 11,
+          "without_text": 1,
+          "group": "SUBCHAPTER D—DRUGS FOR HUMAN USE",
+          "file": "us-21cfr/part-369.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "500",
+          "label": "Part 500：GENERAL",
+          "clauses": 22,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-500.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "501",
+          "label": "Part 501：ANIMAL FOOD LABELING",
+          "clauses": 14,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-501.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "502",
+          "label": "Part 502：COMMON OR USUAL NAMES FOR NONSTANDARDIZED ANIMAL FOODS",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-502.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "507",
+          "label": "Part 507：CURRENT GOOD MANUFACTURING PRACTICE, HAZARD ANALYSIS, AND RISK-BASED PREVENTIVE CONTROLS FOR FOOD FOR ANIMALS",
+          "clauses": 57,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-507.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "509",
+          "label": "Part 509：UNAVOIDABLE CONTAMINANTS IN ANIMAL FOOD AND FOOD-PACKAGING MATERIAL",
+          "clauses": 7,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-509.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "510",
+          "label": "Part 510：NEW ANIMAL DRUGS",
+          "clauses": 24,
+          "without_text": 1,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-510.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "511",
+          "label": "Part 511：NEW ANIMAL DRUGS FOR INVESTIGATIONAL USE",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-511.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "514",
+          "label": "Part 514：NEW ANIMAL DRUG APPLICATIONS",
+          "clauses": 25,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-514.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "515",
+          "label": "Part 515：MEDICATED FEED MILL LICENSE",
+          "clauses": 12,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-515.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "516",
+          "label": "Part 516：NEW ANIMAL DRUGS FOR MINOR USE AND MINOR SPECIES",
+          "clauses": 59,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-516.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "520",
+          "label": "Part 520：ORAL DOSAGE FORM NEW ANIMAL DRUGS",
+          "clauses": 320,
+          "without_text": 32,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-520.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "522",
+          "label": "Part 522：IMPLANTATION OR INJECTABLE DOSAGE FORM NEW ANIMAL DRUGS",
+          "clauses": 190,
+          "without_text": 5,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-522.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "524",
+          "label": "Part 524：OPHTHALMIC AND TOPICAL DOSAGE FORM NEW ANIMAL DRUGS",
+          "clauses": 91,
+          "without_text": 7,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-524.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "526",
+          "label": "Part 526：INTRAMAMMARY DOSAGE FORM NEW ANIMAL DRUGS",
+          "clauses": 13,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-526.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "528",
+          "label": "Part 528：INTENTIONAL GENOMIC ALTERATIONS IN ANIMALS",
+          "clauses": 5,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-528.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "529",
+          "label": "Part 529：CERTAIN OTHER DOSAGE FORM NEW ANIMAL DRUGS",
+          "clauses": 21,
+          "without_text": 1,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-529.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "530",
+          "label": "Part 530：EXTRALABEL DRUG USE IN ANIMALS",
+          "clauses": 18,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-530.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "556",
+          "label": "Part 556：TOLERANCES FOR RESIDUES OF NEW ANIMAL DRUGS IN FOOD",
+          "clauses": 106,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-556.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "558",
+          "label": "Part 558：NEW ANIMAL DRUGS FOR USE IN ANIMAL FEEDS",
+          "clauses": 63,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-558.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "570",
+          "label": "Part 570：FOOD ADDITIVES",
+          "clauses": 28,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-570.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "571",
+          "label": "Part 571：FOOD ADDITIVE PETITIONS",
+          "clauses": 8,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-571.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "573",
+          "label": "Part 573：FOOD ADDITIVES PERMITTED IN FEED AND DRINKING WATER OF ANIMALS",
+          "clauses": 70,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-573.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "573.640": 2,
+            "573.760": 1
+          }
+        },
+        {
+          "scope": "579",
+          "label": "Part 579：IRRADIATION IN THE PRODUCTION, PROCESSING, AND HANDLING OF ANIMAL FEED AND PET FOOD",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-579.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "582",
+          "label": "Part 582：SUBSTANCES GENERALLY RECOGNIZED AS SAFE",
+          "clauses": 243,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-582.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "584",
+          "label": "Part 584：FOOD SUBSTANCES AFFIRMED AS GENERALLY RECOGNIZED AS SAFE IN FEED AND DRINKING WATER OF ANIMALS",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-584.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "589",
+          "label": "Part 589：SUBSTANCES PROHIBITED FROM USE IN ANIMAL FOOD OR FEED",
+          "clauses": 5,
+          "without_text": 0,
+          "group": "SUBCHAPTER E—ANIMAL DRUGS, FEEDS, AND RELATED PRODUCTS",
+          "file": "us-21cfr/part-589.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "600",
+          "label": "Part 600：BIOLOGICAL PRODUCTS: GENERAL",
+          "clauses": 15,
+          "without_text": 1,
+          "group": "SUBCHAPTER F—BIOLOGICS",
+          "file": "us-21cfr/part-600.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "601",
+          "label": "Part 601：LICENSING",
+          "clauses": 39,
+          "without_text": 0,
+          "group": "SUBCHAPTER F—BIOLOGICS",
+          "file": "us-21cfr/part-601.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "606",
+          "label": "Part 606：CURRENT GOOD MANUFACTURING PRACTICE FOR BLOOD AND BLOOD COMPONENTS",
+          "clauses": 17,
+          "without_text": 0,
+          "group": "SUBCHAPTER F—BIOLOGICS",
+          "file": "us-21cfr/part-606.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "607",
+          "label": "Part 607：ESTABLISHMENT REGISTRATION AND PRODUCT LISTING FOR MANUFACTURERS OF HUMAN BLOOD AND BLOOD PRODUCTS AND LICENSED DEVICES",
+          "clauses": 16,
+          "without_text": 0,
+          "group": "SUBCHAPTER F—BIOLOGICS",
+          "file": "us-21cfr/part-607.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "610",
+          "label": "Part 610：GENERAL BIOLOGICAL PRODUCTS STANDARDS",
+          "clauses": 30,
+          "without_text": 2,
+          "group": "SUBCHAPTER F—BIOLOGICS",
+          "file": "us-21cfr/part-610.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "630",
+          "label": "Part 630：REQUIREMENTS FOR BLOOD AND BLOOD COMPONENTS INTENDED FOR TRANSFUSION OR FOR FURTHER MANUFACTURING USE",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "SUBCHAPTER F—BIOLOGICS",
+          "file": "us-21cfr/part-630.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "640",
+          "label": "Part 640：ADDITIONAL STANDARDS FOR HUMAN BLOOD AND BLOOD PRODUCTS",
+          "clauses": 61,
+          "without_text": 0,
+          "group": "SUBCHAPTER F—BIOLOGICS",
+          "file": "us-21cfr/part-640.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "660",
+          "label": "Part 660：ADDITIONAL STANDARDS FOR DIAGNOSTIC SUBSTANCES FOR LABORATORY TESTS",
+          "clauses": 31,
+          "without_text": 0,
+          "group": "SUBCHAPTER F—BIOLOGICS",
+          "file": "us-21cfr/part-660.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "680",
+          "label": "Part 680：ADDITIONAL STANDARDS FOR MISCELLANEOUS PRODUCTS",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "SUBCHAPTER F—BIOLOGICS",
+          "file": "us-21cfr/part-680.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "700",
+          "label": "Part 700：GENERAL",
+          "clauses": 12,
+          "without_text": 0,
+          "group": "SUBCHAPTER G—COSMETICS",
+          "file": "us-21cfr/part-700.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "701",
+          "label": "Part 701：COSMETIC LABELING",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "SUBCHAPTER G—COSMETICS",
+          "file": "us-21cfr/part-701.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "710",
+          "label": "Part 710：VOLUNTARY REGISTRATION OF COSMETIC PRODUCT ESTABLISHMENTS",
+          "clauses": 9,
+          "without_text": 0,
+          "group": "SUBCHAPTER G—COSMETICS",
+          "file": "us-21cfr/part-710.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "720",
+          "label": "Part 720：VOLUNTARY FILING OF COSMETIC PRODUCT INGREDIENT COMPOSITION STATEMENTS",
+          "clauses": 9,
+          "without_text": 1,
+          "group": "SUBCHAPTER G—COSMETICS",
+          "file": "us-21cfr/part-720.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "740",
+          "label": "Part 740：COSMETIC PRODUCT WARNING STATEMENTS",
+          "clauses": 8,
+          "without_text": 0,
+          "group": "SUBCHAPTER G—COSMETICS",
+          "file": "us-21cfr/part-740.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "800",
+          "label": "Part 800：GENERAL",
+          "clauses": 6,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-800.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "800.30": 15
+          }
+        },
+        {
+          "scope": "801",
+          "label": "Part 801：LABELING",
+          "clauses": 38,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-801.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "801.422": 12,
+            "801.430": 2
+          }
+        },
+        {
+          "scope": "803",
+          "label": "Part 803：MEDICAL DEVICE REPORTING",
+          "clauses": 26,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-803.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "806",
+          "label": "Part 806：MEDICAL DEVICES; REPORTS OF CORRECTIONS AND REMOVALS",
+          "clauses": 6,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-806.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "807",
+          "label": "Part 807：ESTABLISHMENT REGISTRATION AND DEVICE LISTING FOR MANUFACTURERS AND INITIAL IMPORTERS OF DEVICES",
+          "clauses": 24,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-807.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "808",
+          "label": "Part 808：EXEMPTIONS FROM FEDERAL PREEMPTION OF STATE AND LOCAL MEDICAL DEVICE REQUIREMENTS",
+          "clauses": 9,
+          "without_text": 2,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-808.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "809",
+          "label": "Part 809：IN VITRO DIAGNOSTIC PRODUCTS FOR HUMAN USE",
+          "clauses": 7,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-809.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "810",
+          "label": "Part 810：MEDICAL DEVICE RECALL AUTHORITY",
+          "clauses": 13,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-810.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "812",
+          "label": "Part 812：INVESTIGATIONAL DEVICE EXEMPTIONS",
+          "clauses": 33,
+          "without_text": 1,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-812.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "814",
+          "label": "Part 814：PREMARKET APPROVAL OF MEDICAL DEVICES",
+          "clauses": 33,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-814.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "820",
+          "label": "Part 820：QUALITY MANAGEMENT SYSTEM REGULATION",
+          "clauses": 9,
+          "without_text": 3,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-820.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "821",
+          "label": "Part 821：MEDICAL DEVICE TRACKING REQUIREMENTS",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-821.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "822",
+          "label": "Part 822：POSTMARKET SURVEILLANCE",
+          "clauses": 38,
+          "without_text": 1,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-822.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "830",
+          "label": "Part 830：UNIQUE DEVICE IDENTIFICATION",
+          "clauses": 20,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-830.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "860",
+          "label": "Part 860：MEDICAL DEVICE CLASSIFICATION PROCEDURES",
+          "clauses": 23,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-860.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "861",
+          "label": "Part 861：PROCEDURES FOR PERFORMANCE STANDARDS DEVELOPMENT",
+          "clauses": 9,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-861.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "862",
+          "label": "Part 862：CLINICAL CHEMISTRY AND CLINICAL TOXICOLOGY DEVICES",
+          "clauses": 263,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-862.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "862.1385": 1
+          }
+        },
+        {
+          "scope": "864",
+          "label": "Part 864：HEMATOLOGY AND PATHOLOGY DEVICES",
+          "clauses": 127,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-864.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "866",
+          "label": "Part 866：IMMUNOLOGY AND MICROBIOLOGY DEVICES",
+          "clauses": 264,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-866.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "866.5950": 3,
+            "866.6050": 1
+          }
+        },
+        {
+          "scope": "868",
+          "label": "Part 868：ANESTHESIOLOGY DEVICES",
+          "clauses": 156,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-868.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "870",
+          "label": "Part 870：CARDIOVASCULAR DEVICES",
+          "clauses": 174,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-870.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "872",
+          "label": "Part 872：DENTAL DEVICES",
+          "clauses": 141,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-872.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "874",
+          "label": "Part 874：EAR, NOSE, AND THROAT DEVICES",
+          "clauses": 72,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-874.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "876",
+          "label": "Part 876：GASTROENTEROLOGY-UROLOGY DEVICES",
+          "clauses": 110,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-876.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "878",
+          "label": "Part 878：GENERAL AND PLASTIC SURGERY DEVICES",
+          "clauses": 111,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-878.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "880",
+          "label": "Part 880：GENERAL HOSPITAL AND PERSONAL USE DEVICES",
+          "clauses": 125,
+          "without_text": 1,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-880.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "882",
+          "label": "Part 882：NEUROLOGICAL DEVICES",
+          "clauses": 145,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-882.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "884",
+          "label": "Part 884：OBSTETRICAL AND GYNECOLOGICAL DEVICES",
+          "clauses": 105,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-884.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "886",
+          "label": "Part 886：OPHTHALMIC DEVICES",
+          "clauses": 146,
+          "without_text": 1,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-886.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "888",
+          "label": "Part 888：ORTHOPEDIC DEVICES",
+          "clauses": 112,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-888.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "890",
+          "label": "Part 890：PHYSICAL MEDICINE DEVICES",
+          "clauses": 92,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-890.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "892",
+          "label": "Part 892：RADIOLOGY DEVICES",
+          "clauses": 97,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-892.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "895",
+          "label": "Part 895：BANNED DEVICES",
+          "clauses": 11,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-895.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "898",
+          "label": "Part 898：PERFORMANCE STANDARD FOR ELECTRODE LEAD WIRES AND PATIENT CABLES",
+          "clauses": 4,
+          "without_text": 0,
+          "group": "SUBCHAPTER H—MEDICAL DEVICES",
+          "file": "us-21cfr/part-898.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "900",
+          "label": "Part 900：MAMMOGRAPHY",
+          "clauses": 23,
+          "without_text": 2,
+          "group": "SUBCHAPTER I—MAMMOGRAPHY QUALITY STANDARDS ACT",
+          "file": "us-21cfr/part-900.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1000",
+          "label": "Part 1000：GENERAL",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "SUBCHAPTER J—RADIOLOGICAL HEALTH",
+          "file": "us-21cfr/part-1000.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "1000.3": 1
+          }
+        },
+        {
+          "scope": "1002",
+          "label": "Part 1002：RECORDS AND REPORTS",
+          "clauses": 17,
+          "without_text": 1,
+          "group": "SUBCHAPTER J—RADIOLOGICAL HEALTH",
+          "file": "us-21cfr/part-1002.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1003",
+          "label": "Part 1003：NOTIFICATION OF DEFECTS OR FAILURE TO COMPLY",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "SUBCHAPTER J—RADIOLOGICAL HEALTH",
+          "file": "us-21cfr/part-1003.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1004",
+          "label": "Part 1004：REPURCHASE, REPAIRS, OR REPLACEMENT OF ELECTRONIC PRODUCTS",
+          "clauses": 5,
+          "without_text": 0,
+          "group": "SUBCHAPTER J—RADIOLOGICAL HEALTH",
+          "file": "us-21cfr/part-1004.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1005",
+          "label": "Part 1005：IMPORTATION OF ELECTRONIC PRODUCTS",
+          "clauses": 11,
+          "without_text": 0,
+          "group": "SUBCHAPTER J—RADIOLOGICAL HEALTH",
+          "file": "us-21cfr/part-1005.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1010",
+          "label": "Part 1010：PERFORMANCE STANDARDS FOR ELECTRONIC PRODUCTS: GENERAL",
+          "clauses": 7,
+          "without_text": 0,
+          "group": "SUBCHAPTER J—RADIOLOGICAL HEALTH",
+          "file": "us-21cfr/part-1010.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1020",
+          "label": "Part 1020：PERFORMANCE STANDARDS FOR IONIZING RADIATION EMITTING PRODUCTS",
+          "clauses": 7,
+          "without_text": 0,
+          "group": "SUBCHAPTER J—RADIOLOGICAL HEALTH",
+          "file": "us-21cfr/part-1020.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "1020.30": 1,
+            "1020.33": 3
+          }
+        },
+        {
+          "scope": "1030",
+          "label": "Part 1030：PERFORMANCE STANDARDS FOR MICROWAVE AND RADIO FREQUENCY EMITTING PRODUCTS",
+          "clauses": 1,
+          "without_text": 0,
+          "group": "SUBCHAPTER J—RADIOLOGICAL HEALTH",
+          "file": "us-21cfr/part-1030.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1040",
+          "label": "Part 1040：PERFORMANCE STANDARDS FOR LIGHT-EMITTING PRODUCTS",
+          "clauses": 4,
+          "without_text": 0,
+          "group": "SUBCHAPTER J—RADIOLOGICAL HEALTH",
+          "file": "us-21cfr/part-1040.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "1040.10": 8
+          }
+        },
+        {
+          "scope": "1100",
+          "label": "Part 1100：General",
+          "clauses": 7,
+          "without_text": 0,
+          "group": "SUBCHAPTER K—TOBACCO PRODUCTS",
+          "file": "us-21cfr/part-1100.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1105",
+          "label": "Part 1105：GENERAL",
+          "clauses": 1,
+          "without_text": 0,
+          "group": "SUBCHAPTER K—TOBACCO PRODUCTS",
+          "file": "us-21cfr/part-1105.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1107",
+          "label": "Part 1107：EXEMPTION REQUESTS AND SUBSTANTIAL EQUIVALENCE REPORTS",
+          "clauses": 19,
+          "without_text": 0,
+          "group": "SUBCHAPTER K—TOBACCO PRODUCTS",
+          "file": "us-21cfr/part-1107.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1114",
+          "label": "Part 1114：PREMARKET TOBACCO PRODUCT APPLICATIONS",
+          "clauses": 21,
+          "without_text": 0,
+          "group": "SUBCHAPTER K—TOBACCO PRODUCTS",
+          "file": "us-21cfr/part-1114.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1140",
+          "label": "Part 1140：CIGARETTES, SMOKELESS TOBACCO, AND COVERED TOBACCO PRODUCTS",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "SUBCHAPTER K—TOBACCO PRODUCTS",
+          "file": "us-21cfr/part-1140.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1141",
+          "label": "Part 1141：REQUIRED WARNINGS FOR CIGARETTE PACKAGES AND ADVERTISEMENTS",
+          "clauses": 5,
+          "without_text": 0,
+          "group": "SUBCHAPTER K—TOBACCO PRODUCTS",
+          "file": "us-21cfr/part-1141.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1143",
+          "label": "Part 1143：MINIMUM REQUIRED WARNING STATEMENTS",
+          "clauses": 7,
+          "without_text": 0,
+          "group": "SUBCHAPTER K—TOBACCO PRODUCTS",
+          "file": "us-21cfr/part-1143.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1150",
+          "label": "Part 1150：USER FEES",
+          "clauses": 9,
+          "without_text": 0,
+          "group": "SUBCHAPTER K—TOBACCO PRODUCTS",
+          "file": "us-21cfr/part-1150.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1210",
+          "label": "Part 1210：REGULATIONS UNDER THE FEDERAL IMPORT MILK ACT",
+          "clauses": 23,
+          "without_text": 0,
+          "group": "SUBCHAPTER L—REGULATIONS UNDER CERTAIN OTHER ACTS ADMINISTERED BY THE FOOD AND DRUG ADMINISTRATION",
+          "file": "us-21cfr/part-1210.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1230",
+          "label": "Part 1230：REGULATIONS UNDER THE FEDERAL CAUSTIC POISON ACT",
+          "clauses": 29,
+          "without_text": 0,
+          "group": "SUBCHAPTER L—REGULATIONS UNDER CERTAIN OTHER ACTS ADMINISTERED BY THE FOOD AND DRUG ADMINISTRATION",
+          "file": "us-21cfr/part-1230.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "1230.13": 1
+          }
+        },
+        {
+          "scope": "1240",
+          "label": "Part 1240：CONTROL OF COMMUNICABLE DISEASES",
+          "clauses": 15,
+          "without_text": 0,
+          "group": "SUBCHAPTER L—REGULATIONS UNDER CERTAIN OTHER ACTS ADMINISTERED BY THE FOOD AND DRUG ADMINISTRATION",
+          "file": "us-21cfr/part-1240.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1250",
+          "label": "Part 1250：INTERSTATE CONVEYANCE SANITATION",
+          "clauses": 48,
+          "without_text": 0,
+          "group": "SUBCHAPTER L—REGULATIONS UNDER CERTAIN OTHER ACTS ADMINISTERED BY THE FOOD AND DRUG ADMINISTRATION",
+          "file": "us-21cfr/part-1250.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1271",
+          "label": "Part 1271：HUMAN CELLS, TISSUES, AND CELLULAR AND TISSUE-BASED PRODUCTS",
+          "clauses": 49,
+          "without_text": 0,
+          "group": "SUBCHAPTER L—REGULATIONS UNDER CERTAIN OTHER ACTS ADMINISTERED BY THE FOOD AND DRUG ADMINISTRATION",
+          "file": "us-21cfr/part-1271.json",
+          "appendices_not_included": [],
+          "images_not_included": {
+            "1271.3": 1
+          }
+        },
+        {
+          "scope": "1300",
+          "label": "Part 1300：DEFINITIONS",
+          "clauses": 6,
+          "without_text": 0,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1300.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1301",
+          "label": "Part 1301：REGISTRATION OF MANUFACTURERS, DISTRIBUTORS, AND DISPENSERS OF CONTROLLED SUBSTANCES",
+          "clauses": 49,
+          "without_text": 2,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1301.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1302",
+          "label": "Part 1302：LABELING AND PACKAGING REQUIREMENTS FOR CONTROLLED SUBSTANCES",
+          "clauses": 8,
+          "without_text": 0,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1302.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1303",
+          "label": "Part 1303：QUOTAS",
+          "clauses": 25,
+          "without_text": 1,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1303.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1304",
+          "label": "Part 1304：RECORDS AND REPORTS OF REGISTRANTS",
+          "clauses": 21,
+          "without_text": 0,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1304.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1305",
+          "label": "Part 1305：ORDERS FOR SCHEDULE I AND II CONTROLLED SUBSTANCES",
+          "clauses": 26,
+          "without_text": 1,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1305.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1306",
+          "label": "Part 1306：PRESCRIPTIONS",
+          "clauses": 24,
+          "without_text": 1,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1306.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1307",
+          "label": "Part 1307：MISCELLANEOUS",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1307.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1308",
+          "label": "Part 1308：SCHEDULES OF CONTROLLED SUBSTANCES",
+          "clauses": 28,
+          "without_text": 0,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1308.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1309",
+          "label": "Part 1309：REGISTRATION OF MANUFACTURERS, DISTRIBUTORS, IMPORTERS AND EXPORTERS OF LIST I CHEMICALS",
+          "clauses": 34,
+          "without_text": 0,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1309.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1310",
+          "label": "Part 1310：RECORDS AND REPORTS OF LISTED CHEMICALS AND CERTAIN MACHINES; IMPORTATION AND EXPORTATION OF CERTAIN MACHINES",
+          "clauses": 16,
+          "without_text": 0,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1310.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1311",
+          "label": "Part 1311：REQUIREMENTS FOR ELECTRONIC ORDERS AND PRESCRIPTIONS",
+          "clauses": 36,
+          "without_text": 0,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1311.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1312",
+          "label": "Part 1312：IMPORTATION AND EXPORTATION OF CONTROLLED SUBSTANCES",
+          "clauses": 31,
+          "without_text": 0,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1312.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1313",
+          "label": "Part 1313：IMPORTATION AND EXPORTATION OF LIST I AND LIST II CHEMICALS",
+          "clauses": 32,
+          "without_text": 0,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1313.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1314",
+          "label": "Part 1314：RETAIL SALE OF SCHEDULED LISTED CHEMICAL PRODUCTS",
+          "clauses": 23,
+          "without_text": 0,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1314.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1315",
+          "label": "Part 1315：IMPORTATION AND PRODUCTION QUOTAS FOR EPHEDRINE, PSEUDOEPHEDRINE, AND PHENYLPROPANOLAMINE",
+          "clauses": 29,
+          "without_text": 0,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1315.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1316",
+          "label": "Part 1316：ADMINISTRATIVE FUNCTIONS, PRACTICES, AND PROCEDURES",
+          "clauses": 49,
+          "without_text": 0,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1316.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1317",
+          "label": "Part 1317：DISPOSAL",
+          "clauses": 16,
+          "without_text": 0,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1317.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1318",
+          "label": "Part 1318：CONTROLS TO SATISFY THE REQUIREMENTS OF THE ACT APPLICABLE TO THE MANUFACTURING OF MARIHUANA",
+          "clauses": 7,
+          "without_text": 0,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1318.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1321",
+          "label": "Part 1321：DEA MAILING ADDRESSES",
+          "clauses": 1,
+          "without_text": 0,
+          "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
+          "file": "us-21cfr/part-1321.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1401",
+          "label": "Part 1401：PUBLIC AVAILABILITY OF INFORMATION",
+          "clauses": 24,
+          "without_text": 0,
+          "group": "CHAPTER III—OFFICE OF NATIONAL DRUG CONTROL POLICY",
+          "file": "us-21cfr/part-1401.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "1402",
+          "label": "Part 1402：MANDATORY DECLASSIFICATION REVIEW",
+          "clauses": 7,
+          "without_text": 0,
+          "group": "CHAPTER III—OFFICE OF NATIONAL DRUG CONTROL POLICY",
+          "file": "us-21cfr/part-1402.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        }
+      ],
+      "attachments": []
+    },
+    "tw-pharmaceutical-affairs-act": {
+      "clauses": 149,
+      "version_date": "2026-03-04",
+      "options": [
+        {
+          "scope": "第 一 章 總則",
+          "label": "第 一 章 總則",
+          "clauses": 27,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-pharmaceutical-affairs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 二 章 藥商之管理",
+          "label": "第 二 章 藥商之管理",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-pharmaceutical-affairs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 三 章 藥局之管理及藥品之調劑",
+          "label": "第 三 章 藥局之管理及藥品之調劑",
+          "clauses": 5,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-pharmaceutical-affairs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 四 章 藥物之查驗登記",
+          "label": "第 四 章 藥物之查驗登記",
+          "clauses": 16,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-pharmaceutical-affairs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 四 章之一 西藥之專利連結",
+          "label": "第 四 章之一 西藥之專利連結",
+          "clauses": 20,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-pharmaceutical-affairs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 五 章 藥物之販賣及製造",
+          "label": "第 五 章 藥物之販賣及製造",
+          "clauses": 12,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-pharmaceutical-affairs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 六 章 管制藥品及毒劇藥品之管理",
+          "label": "第 六 章 管制藥品及毒劇藥品之管理",
+          "clauses": 6,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-pharmaceutical-affairs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 七 章 藥物廣告之管理",
+          "label": "第 七 章 藥物廣告之管理",
+          "clauses": 7,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-pharmaceutical-affairs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 八 章 稽查及取締",
+          "label": "第 八 章 稽查及取締",
+          "clauses": 12,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-pharmaceutical-affairs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 九 章 罰則",
+          "label": "第 九 章 罰則",
+          "clauses": 25,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-pharmaceutical-affairs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 十 章 附則",
+          "label": "第 十 章 附則",
+          "clauses": 9,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-pharmaceutical-affairs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        }
+      ],
+      "attachments": []
+    },
+    "tw-drug-gmp-regulations": {
+      "clauses": 146,
+      "version_date": "2013-07-30",
+      "options": [
+        {
+          "scope": "第 一 編 總則",
+          "label": "第 一 編 總則",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-gmp-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 二 編 藥品優良製造規範 > 第 一 章 西藥",
+          "label": "第 二 編 藥品優良製造規範 > 第 一 章 西藥",
+          "clauses": 1,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-gmp-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 二 編 藥品優良製造規範 > 第 二 章 中藥",
+          "label": "第 二 編 藥品優良製造規範 > 第 二 章 中藥",
+          "clauses": 56,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-gmp-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 三 編 醫療器材優良製造規範 > 第 一 章 通則",
+          "label": "第 三 編 醫療器材優良製造規範 > 第 一 章 通則",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-gmp-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 三 編 醫療器材優良製造規範 > 第 二 章 標準模式",
+          "label": "第 三 編 醫療器材優良製造規範 > 第 二 章 標準模式",
+          "clauses": 61,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-gmp-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 三 編 醫療器材優良製造規範 > 第 三 章 精要模式",
+          "label": "第 三 編 醫療器材優良製造規範 > 第 三 章 精要模式",
+          "clauses": 16,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-gmp-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 三 編 醫療器材優良製造規範 > 第 四 章 臨床試驗用醫療器材",
+          "label": "第 三 編 醫療器材優良製造規範 > 第 四 章 臨床試驗用醫療器材",
+          "clauses": 6,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-gmp-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 四 編 附則",
+          "label": "第 四 編 附則",
+          "clauses": 1,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-gmp-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        }
+      ],
+      "attachments": []
+    },
+    "tw-controlled-drugs-act": {
+      "clauses": 46,
+      "version_date": "2017-06-14",
+      "options": [
+        {
+          "scope": "第 一 章 總則",
+          "label": "第 一 章 總則",
+          "clauses": 4,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-controlled-drugs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 二 章 使用及調劑",
+          "label": "第 二 章 使用及調劑",
+          "clauses": 9,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-controlled-drugs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 三 章 輸入、 輸出、製造及販賣",
+          "label": "第 三 章 輸入、 輸出、製造及販賣",
+          "clauses": 12,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-controlled-drugs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 四 章 管制",
+          "label": "第 四 章 管制",
+          "clauses": 12,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-controlled-drugs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 五 章 罰則",
+          "label": "第 五 章 罰則",
+          "clauses": 7,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-controlled-drugs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 六 章 附則",
+          "label": "第 六 章 附則",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-controlled-drugs-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        }
+      ],
+      "attachments": [
+        {
+          "name": "管制藥品分級及品項.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000199733"
+        }
+      ]
+    },
+    "tw-drug-injury-relief-act": {
+      "clauses": 28,
+      "version_date": "2026-03-04",
+      "options": [
+        {
+          "scope": "第 一 章 總則",
+          "label": "第 一 章 總則",
+          "clauses": 4,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-injury-relief-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 二 章 藥害救濟基金",
+          "label": "第 二 章 藥害救濟基金",
+          "clauses": 4,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-injury-relief-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 三 章 藥害救濟業務",
+          "label": "第 三 章 藥害救濟業務",
+          "clauses": 11,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-injury-relief-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 四 章 行政救濟",
+          "label": "第 四 章 行政救濟",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-injury-relief-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 五 章 罰則",
+          "label": "第 五 章 罰則",
+          "clauses": 5,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-injury-relief-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 六 章 附則",
+          "label": "第 六 章 附則",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-injury-relief-act.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        }
+      ],
+      "attachments": []
+    },
+    "tw-pharmaceutical-affairs-act-enforcement-rules": {
+      "clauses": 56,
+      "version_date": "2023-10-20",
+      "options": [],
+      "attachments": []
+    },
+    "tw-controlled-drugs-act-enforcement-rules": {
+      "clauses": 31,
+      "version_date": "2018-04-24",
+      "options": [],
+      "attachments": []
+    },
+    "tw-drug-registration-review-regulations": {
+      "clauses": 134,
+      "version_date": "2023-04-27",
+      "options": [
+        {
+          "scope": "第 一 章 總則",
+          "label": "第 一 章 總則",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-registration-review-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 二 章 西藥 > 第 一 節 通則",
+          "label": "第 二 章 西藥 > 第 一 節 通則",
+          "clauses": 31,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-registration-review-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 二 章 西藥 > 第 二 節 查驗登記",
+          "label": "第 二 章 西藥 > 第 二 節 查驗登記",
+          "clauses": 18,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-registration-review-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 二 章 西藥 > 第 三 節 登記事項之變更",
+          "label": "第 二 章 西藥 > 第 三 節 登記事項之變更",
+          "clauses": 27,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-registration-review-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 二 章 西藥 > 第 四 節 許可證之移轉與換發及補發",
+          "label": "第 二 章 西藥 > 第 四 節 許可證之移轉與換發及補發",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-registration-review-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 二 章 西藥 > 第 五 節 許可證之展延登記",
+          "label": "第 二 章 西藥 > 第 五 節 許可證之展延登記",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-registration-review-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 三 章 中藥 > 第 一 節 通則",
+          "label": "第 三 章 中藥 > 第 一 節 通則",
+          "clauses": 26,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-registration-review-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 三 章 中藥 > 第 二 節 中藥查驗登記",
+          "label": "第 三 章 中藥 > 第 二 節 中藥查驗登記",
+          "clauses": 7,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-registration-review-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 三 章 中藥 > 第 三 節 中藥登記事項之變更",
+          "label": "第 三 章 中藥 > 第 三 節 中藥登記事項之變更",
+          "clauses": 13,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-registration-review-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 三 章 中藥 > 第 四 節 中藥許可證之移轉、換發及補發",
+          "label": "第 三 章 中藥 > 第 四 節 中藥許可證之移轉、換發及補發",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-registration-review-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 三 章 中藥 > 第 五 節 中藥許可證之展延登記",
+          "label": "第 三 章 中藥 > 第 五 節 中藥許可證之展延登記",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-registration-review-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 四 章 附則",
+          "label": "第 四 章 附則",
+          "clauses": 1,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-drug-registration-review-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        }
+      ],
+      "attachments": [
+        {
+          "name": "附件一：藥品製劑包裝限量表.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000300210"
+        },
+        {
+          "name": "附件一之一：處方藥仿單格式表.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000300211"
+        },
+        {
+          "name": "附件二：新藥及新劑型、新使用劑量、新單位含量製劑查驗登記應檢附資料表.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000300212"
+        },
+        {
+          "name": "附件三：新藥及新劑型、新使用劑量、新單位含量製劑查驗登記應檢附之技術性資料表.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000340827"
+        },
+        {
+          "name": "附件四：學名藥查驗登記應檢附資料表.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000340828"
+        },
+        {
+          "name": "附件五：微脂粒（Liposome）及經皮吸收劑型學名藥查驗登記應檢附之技術性資料表.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000300215"
+        },
+        {
+          "name": "附件六：生物藥品查驗登記應檢附資料表.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000300216"
+        },
+        {
+          "name": "附件七：生物藥品查驗登記應檢附之技術性資料表.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000300217"
+        },
+        {
+          "name": "附件八：原料藥查驗登記應檢附資料表.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000300218"
+        },
+        {
+          "name": "附件九：原料藥查驗登記應檢附之技術性資料表.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000300219"
+        },
+        {
+          "name": "附件十：核醫放射性藥品查驗登記應檢附資料表.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000340829"
+        },
+        {
+          "name": "附件十一：核醫放射性藥品新藥、新劑型、新劑量查驗登記應檢附之技術性.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000300221"
+        },
+        {
+          "name": "附件十二原料藥技術性資料變更應檢附資料表.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000208146"
+        },
+        {
+          "name": "附件十二之一：應申請成品製程、批量變更之事項.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000300222"
+        },
+        {
+          "name": "附件十二之二：成品製程、批量變更應檢附之資料.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000300223"
+        },
+        {
+          "name": "附件十三：中藥製劑規格及檢驗方法必須記載之項目及內容表.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000271580"
+        }
+      ]
+    },
+    "tw-good-clinical-practice-regulations": {
+      "clauses": 123,
+      "version_date": "2020-08-28",
+      "options": [
+        {
+          "scope": "第 一 章 總則",
+          "label": "第 一 章 總則",
+          "clauses": 15,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 二 章 受試者保護",
+          "label": "第 二 章 受試者保護",
+          "clauses": 9,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 三 章 人體試驗委員會",
+          "label": "第 三 章 人體試驗委員會",
+          "clauses": 5,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 四 章 試驗主持人",
+          "label": "第 四 章 試驗主持人",
+          "clauses": 10,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 五 章 試驗委託者 > 第 一 節 通則",
+          "label": "第 五 章 試驗委託者 > 第 一 節 通則",
+          "clauses": 9,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 五 章 試驗委託者 > 第 二 節 品質保證及品質管制",
+          "label": "第 五 章 試驗委託者 > 第 二 節 品質保證及品質管制",
+          "clauses": 4,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 五 章 試驗委託者 > 第 三 節 數據處理及保存",
+          "label": "第 五 章 試驗委託者 > 第 三 節 數據處理及保存",
+          "clauses": 9,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 五 章 試驗委託者 > 第 四 節 試驗藥品之管理",
+          "label": "第 五 章 試驗委託者 > 第 四 節 試驗藥品之管理",
+          "clauses": 11,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 五 章 試驗委託者 > 第 五 節 監測",
+          "label": "第 五 章 試驗委託者 > 第 五 節 監測",
+          "clauses": 7,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 五 章 試驗委託者 > 第 六 節 稽核",
+          "label": "第 五 章 試驗委託者 > 第 六 節 稽核",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 六 章 臨床試驗之申請與審查",
+          "label": "第 六 章 臨床試驗之申請與審查",
+          "clauses": 6,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 七 章 臨床試驗之進行 > 第 一 節 試驗計畫書",
+          "label": "第 七 章 臨床試驗之進行 > 第 一 節 試驗計畫書",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 七 章 臨床試驗之進行 > 第 二 節 試驗藥品",
+          "label": "第 七 章 臨床試驗之進行 > 第 二 節 試驗藥品",
+          "clauses": 6,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 七 章 臨床試驗之進行 > 第 三 節 紀錄與報告",
+          "label": "第 七 章 臨床試驗之進行 > 第 三 節 紀錄與報告",
+          "clauses": 14,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 七 章 臨床試驗之進行 > 第 四 節 試驗之中止與終止",
+          "label": "第 七 章 臨床試驗之進行 > 第 四 節 試驗之中止與終止",
+          "clauses": 5,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 七 章 臨床試驗之進行 > 第 五 節 多機構合作臨床試驗",
+          "label": "第 七 章 臨床試驗之進行 > 第 五 節 多機構合作臨床試驗",
+          "clauses": 5,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 八 章 附則",
+          "label": "第 八 章 附則",
+          "clauses": 2,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-good-clinical-practice-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        }
+      ],
+      "attachments": []
+    },
+    "tw-western-pharmaceuticals-gdp-regulations": {
+      "clauses": 12,
+      "version_date": "2017-12-28",
+      "options": [],
+      "attachments": [
+        {
+          "name": "附表一：品質管理基準.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000209486"
+        },
+        {
+          "name": "附表二：組織與人事基準.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000209487"
+        },
+        {
+          "name": "附表三：作業場所及設備基準.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000209488"
+        },
+        {
+          "name": "附表四：文件基準.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000209489"
+        },
+        {
+          "name": "附表五：作業程序基準.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000209490"
+        },
+        {
+          "name": "附表六：客戶申訴、退回與回收基準.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000209491"
+        },
+        {
+          "name": "附表七：委外作業基準.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000209492"
+        },
+        {
+          "name": "附表八：自我查核基準.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000209493"
+        },
+        {
+          "name": "附表九：運輸基準.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000209494"
+        },
+        {
+          "name": "附表十：名詞定義.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000209495"
+        }
+      ]
+    },
+    "tw-regenerative-products-registration-regulations": {
+      "clauses": 13,
+      "version_date": "2025-12-04",
+      "options": [],
+      "attachments": [
+        {
+          "name": "附件一  再生醫療製劑查驗登記應檢附之資料表.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000408072"
+        },
+        {
+          "name": "附件二  再生醫療製劑查驗登記應檢附之技術性資料表.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000408073"
+        }
+      ]
+    },
+    "tw-regenerative-products-safety-surveillance-regulations": {
+      "clauses": 15,
+      "version_date": "2025-08-25",
+      "options": [],
+      "attachments": [
+        {
+          "name": "附件一  再生醫療製劑安全性定期報告.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000402508"
+        },
+        {
+          "name": "附件二  再生醫療製劑風險評估及管控計畫.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000402509"
+        }
+      ]
+    },
+    "tw-regenerative-products-traceability-regulations": {
+      "clauses": 8,
+      "version_date": "2025-10-28",
+      "options": [],
+      "attachments": []
+    },
+    "tw-regenerative-products-donor-eligibility-regulations": {
+      "clauses": 13,
+      "version_date": "2025-12-09",
+      "options": [],
+      "attachments": [
+        {
+          "name": "附表一  提供者篩選及測試應包含之傳染性病原或疾病項目.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000408801"
+        },
+        {
+          "name": "附表二  提供者具有下表之情形者，不得判定為合適提供者.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000408802"
+        }
+      ]
+    },
+    "tw-drug-manufacturer-inspection-regulations": {
+      "clauses": 19,
+      "version_date": "2014-02-21",
+      "options": [],
+      "attachments": []
+    },
+    "tw-bioavailability-bioequivalence-regulations": {
+      "clauses": 26,
+      "version_date": "2023-04-27",
+      "options": [
+        {
+          "scope": "第 一 章 總則",
+          "label": "第 一 章 總則",
+          "clauses": 8,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-bioavailability-bioequivalence-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 二 章 生體可用率及生體相等性試驗",
+          "label": "第 二 章 生體可用率及生體相等性試驗",
+          "clauses": 12,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-bioavailability-bioequivalence-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 三 章 溶離曲線比對試驗",
+          "label": "第 三 章 溶離曲線比對試驗",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-bioavailability-bioequivalence-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        },
+        {
+          "scope": "第 四 章 附則",
+          "label": "第 四 章 附則",
+          "clauses": 3,
+          "without_text": 0,
+          "group": "",
+          "file": "tw-bioavailability-bioequivalence-regulations.json",
+          "appendices_not_included": [],
+          "images_not_included": {}
+        }
+      ],
+      "attachments": [
+        {
+          "name": "附件 溶離相似性（f 2值）之計算方式及結果認定.PDF",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000234622"
+        },
+        {
+          "name": "附件 溶離相似性（f 2值）之計算方式及結果認定.DOC",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000063377"
+        }
+      ]
+    },
+    "tw-drug-injury-relief-review-regulations": {
+      "clauses": 20,
+      "version_date": "2023-06-15",
+      "options": [],
+      "attachments": []
+    }
+  }
+}

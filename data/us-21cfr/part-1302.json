@@ -1,0 +1,324 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "1302",
+  "records": [
+    {
+      "clause_id": "_part:1302",
+      "versions": [
+        {
+          "id": 16538,
+          "version_date": "2023-08-01",
+          "citation": "21 CFR Part 1302",
+          "heading": "PART 1302—LABELING AND PACKAGING REQUIREMENTS FOR CONTROLLED SUBSTANCES",
+          "checksum": "sha256:afca4104407614d59a46d52da7a32d82c7173ce4423444a34256cd9980c46054",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 821, 825, 871(b), 958(e).\", \"heading\": \"PART 1302—LABELING AND PACKAGING REQUIREMENTS FOR CONTROLLED SUBSTANCES\", \"sections\": [\"1302.01\", \"1302.02\", \"1302.03\", \"1302.04\", \"1302.05\", \"1302.06\", \"1302.07\", \"1302.08\"], \"source_note\": \"Source:36 FR 7785, Apr. 24, 1971, unless otherwise noted. Redesignated at 38 FR 26609, Sept. 24, 1973.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1302.01",
+      "versions": [
+        {
+          "id": 16522,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1302.01",
+          "heading": "§ 1302.01 Scope of part 1302.",
+          "checksum": "sha256:3660621204fc9edf8e4e231002adac8d0e198a8402a2de3e16bc154a0fe2abb2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Requirements governing the labeling and packaging of controlled substances pursuant to sections 1305 and 1008(d) of the Act (21 U.S.C. 825 and 958(d)) are set forth generally by those sections and specifically by the sections of this part.",
+            "[36 FR 13386, July 21, 1971. Redesignated at 38 FR 26609, Sept. 24, 1973]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1302.01",
+      "versions": [
+        {
+          "id": 16523,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1302.01 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:9c790303585cf60abe713c74d15d844cd3352da6bf19894b24982174c0bf985a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[36 FR 13386, July 21, 1971. Redesignated at 38 FR 26609, Sept. 24, 1973]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1302.02",
+      "versions": [
+        {
+          "id": 16524,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1302.02",
+          "heading": "§ 1302.02 Definitions.",
+          "checksum": "sha256:9f4f14a6a83b0982d63eb5eaf34179cc66e7690cba0bfd60976e15d450cd531b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Any term contained in this part shall have the definition set forth in section 102 of the Act (21 U.S.C. 802) or part 1300 of this chapter.",
+            "[62 FR 13958, Mar. 24, 1997]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1302.02",
+      "versions": [
+        {
+          "id": 16525,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1302.02 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:67781ac75445413f8eaf4e47f8b88318189524a0044aa00f68e2fc855745a70c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[62 FR 13958, Mar. 24, 1997]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1302.03",
+      "versions": [
+        {
+          "id": 16526,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1302.03",
+          "heading": "§ 1302.03 Symbol required; exceptions.",
+          "checksum": "sha256:2f3cadd0694c40b1c5dda54d33965ca603e8380c197741eb5fd7192731a4718a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Each commercial container of a controlled substance (except for a controlled substance excepted by the Administrator pursuant to § 1308.31 of this chapter) shall have printed on the label the symbol designating the schedule in which such controlled substance is listed. Each such commercial container, if it otherwise has no label, must bear a label complying with the requirement of this part.",
+            "(b) Each manufacturer shall print upon the labeling of each controlled substance distributed by him the symbol designating the schedule in which such controlled substance is listed.",
+            "(c) The following symbols shall designate the schedule corresponding thereto:",
+            "Schedule | ",
+            "Schedule I | CI or C-I.",
+            "Schedule II | CII or C-II.",
+            "Schedule III | CIII or C-III.",
+            "Schedule IV | CIV or C-IV.",
+            "Schedule V | CV or C-V.",
+            "The word “schedule” need not be used. No distinction need be made between narcotic and nonnarcotic substances.",
+            "(d) The symbol is not required on a carton or wrapper in which a commercial container is held if the symbol is easily legible through such carton or wrapper.",
+            "(e) The symbol is not required on a commercial container too small or otherwise unable to accommodate a label, if the symbol is printed on the box or package from which the commercial container is removed upon dispensing to an ultimate user.",
+            "(f) The symbol is not required on a commercial container containing, or on the labeling of, a controlled substance being utilized in clinical research involving blind and double blind studies.",
+            "[36 FR 7785, Apr. 24, 1971, as amended at 36 FR 18731, Sept. 21, 1971. Redesignated at 38 FR 26609, Sept. 24, 1973]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1302.03",
+      "versions": [
+        {
+          "id": 16527,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1302.03 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5a8bd99d3a865c352b06bdbc25e387bcfe46aebab4218c08ffeecfdc6f8b6e6b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[36 FR 7785, Apr. 24, 1971, as amended at 36 FR 18731, Sept. 21, 1971. Redesignated at 38 FR 26609, Sept. 24, 1973]\", \"is_record_baseline\": true, \"issued_on\": \"2026-10-21\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1302.04",
+      "versions": [
+        {
+          "id": 16528,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1302.04",
+          "heading": "§ 1302.04 Location and size of symbol on label and labeling.",
+          "checksum": "sha256:2b3244adfe45d5a3f7196eb693a620b672f1bb4c57da4f02aef03b08df93e8b7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The symbol shall be prominently located on the label or the labeling of the commercial container and/or the panel of the commercial container normally displayed to dispensers of any controlled substance. The symbol on labels shall be clear and large enough to afford easy identification of the schedule of the controlled substance upon inspection without removal from the dispenser's shelf. The symbol on all other labeling shall be clear and large enough to afford prompt identification of the controlled substance upon inspection of the labeling.",
+            "[62 FR 13958, Mar. 24, 1997]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1302.04",
+      "versions": [
+        {
+          "id": 16529,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1302.04 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:67781ac75445413f8eaf4e47f8b88318189524a0044aa00f68e2fc855745a70c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[62 FR 13958, Mar. 24, 1997]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1302.05",
+      "versions": [
+        {
+          "id": 16530,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1302.05",
+          "heading": "§ 1302.05 Effective dates of labeling requirements.",
+          "checksum": "sha256:bd09dea492080fe9008d8107a0554c28b3a87dec1d832cd9a8990f935aa02879",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "All labels on commercial containers of, and all labeling of, a controlled substance which either is transferred to another schedule or is added to any schedule shall comply with the requirements of § 1302.03, on or before the effective date established in the final order for the transfer or addition.",
+            "[62 FR 13958, Mar. 24, 1997]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1302.05",
+      "versions": [
+        {
+          "id": 16531,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1302.05 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:67781ac75445413f8eaf4e47f8b88318189524a0044aa00f68e2fc855745a70c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[62 FR 13958, Mar. 24, 1997]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1302.06",
+      "versions": [
+        {
+          "id": 16532,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1302.06",
+          "heading": "§ 1302.06 Sealing of controlled substances.",
+          "checksum": "sha256:6da7f0185db9db2151b4a6c6dcbbafc6ae2aa111881960573dfb0b76c979addd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "On each bottle, multiple dose vial, or other commercial container of any controlled substance, there shall be securely affixed to the stopper, cap, lid, covering, or wrapper or such container a seal to disclose upon inspection any tampering or opening of the container.",
+            "[62 FR 13958, Mar. 24, 1997]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1302.06",
+      "versions": [
+        {
+          "id": 16533,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1302.06 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:67781ac75445413f8eaf4e47f8b88318189524a0044aa00f68e2fc855745a70c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[62 FR 13958, Mar. 24, 1997]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1302.07",
+      "versions": [
+        {
+          "id": 16534,
+          "version_date": "2017-03-21",
+          "citation": "21 CFR 1302.07",
+          "heading": "§ 1302.07 Labeling and packaging requirements for imported and exported substances.",
+          "checksum": "sha256:b2475a30a1418730b0956909387f66ee9b6109e4ed7ccb79256b7b1e495eb1b4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The symbol requirements of §§ 1302.03 through 1302.05 apply to every commercial container containing, and to all labeling of, controlled substances imported into the customs territory of the United States from any place outside thereof (but within the United States), or imported into the United States from any place outside thereof.",
+            "(b) The symbol requirements of §§ 1302.03 through 1302.05 do not apply to any commercial containers containing, or any labeling of, a controlled substance intended for export.",
+            "(c) The sealing requirements of § 1302.06 apply to every bottle, multiple dose vial, or other commercial container of any controlled substance listed in schedule I or II, or any narcotic controlled substance listed in schedule III or IV imported into the customs territory of the United States from any place outside thereof (but within the United States), or imported into the United States from any place outside thereof. The sealing requirements of § 1302.06 apply to every bottle, multiple dose vial, or other commercial container of any controlled substance listed in schedule I or II, or any narcotic controlled substance listed in schedule III or IV, exported or intended for export from the United States. These sealing and labeling requirements are in addition to any sealing requirements required under applicable customs laws.",
+            "[81 FR 97020, Dec. 30, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1302.07",
+      "versions": [
+        {
+          "id": 16535,
+          "version_date": "2017-03-21",
+          "citation": "21 CFR 1302.07 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4c5ec467c61fe9c0c175fb97b5e187e27de93e9cff208c69310b05ce49af6701",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[81 FR 97020, Dec. 30, 2016]\", \"is_record_baseline\": false, \"issued_on\": \"2017-03-21\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1302.08",
+      "versions": [
+        {
+          "id": 16536,
+          "version_date": "2023-08-01",
+          "citation": "21 CFR 1302.08",
+          "heading": "§ 1302.08 False labeling of anabolic steroids.",
+          "checksum": "sha256:df29954be774a6f280923dcd56854a81ee04ea35c25b3b5254ca15adc141bb68",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) It shall be unlawful to import, export, manufacture, distribute, dispense, or possess with intent to manufacture, distribute, or dispense, an anabolic steroid or product containing an anabolic steroid, unless the steroid or product bears a label clearly identifying an anabolic steroid or product containing an anabolic steroid by the nomenclature used by the International Union of Pure and Applied Chemistry (IUPAC).",
+            "(b)(1) A product described in paragraph (b)(2) of this section is exempt from the International Union of Pure and Applied Chemistry nomenclature requirement of this section if such product is labeled in the manner required under the Federal Food, Drug, and Cosmetic Act (21 U.S.C. 301 et seq.).",
+            "(2) A product is described in this paragraph (b)(2) if the product—",
+            "(i) Is the subject of an approved application as described in section 505(b) or (j) of the Federal Food, Drug, and Cosmetic Act (21 U.S.C. 355(b), (j)); or",
+            "(ii) Is exempt from the provisions of section 505 of the Federal Food, Drug, and Cosmetic Act relating to new drugs because—",
+            "(A) It is intended solely for investigational use as described in section 505(i) of the Federal Food, Drug, and Cosmetic Act; and",
+            "(B) Such product is being used exclusively for purposes of a clinical trial that is the subject of an effective investigational new drug application.",
+            "[88 FR 50040, Aug. 1, 2023]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1302.08",
+      "versions": [
+        {
+          "id": 16537,
+          "version_date": "2023-08-01",
+          "citation": "21 CFR 1302.08 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:fb88e3de10d1ad775846b46151be3043a41fce28a3d7099b30933cb70993868b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[88 FR 50040, Aug. 1, 2023]\", \"is_record_baseline\": false, \"issued_on\": \"2023-08-01\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

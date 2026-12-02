@@ -3,18 +3,18 @@
   "sources": {
     "us-21cfr": {
       "last_check": {
-        "checked_at": "2026-12-02T01:42:13+00:00",
+        "checked_at": "2026-12-02T06:38:28+00:00",
         "result": "ok",
-        "changed_since_previous_check": true,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2026-11-30",
-        "detail": "整批同步。Part 11：共 10 條，版本紀錄與資料庫一致，沒有變更；Part 210：共 3 條，版本紀錄與資料庫一致，沒有變更；Part 211：共 60 條，版本紀錄與資料庫一致，沒有變更"
+        "detail": "整批同步。整個 Title 21：263 個 Part、8,437 條現行條文（eCFR 資料更新至 2026-11-30）；260 個 Part 有變動（合計新增 8,364 條、變更 0 條、移除 0 條）：Part 1（新增 251、變更 0、移除 0）、Part 2（新增 7、變更 0、移除 0）、Part 3（新增 10、變更 0、移除 0）、Part 4（新增 10、變更 0、移除 0）、Part 5（新增 1、變更 0、移除 0）、Part 7（新增 17、變更 0、移除 0）、Part 10（新增 31、變更 0、移除 0）、Part 12（新增 45、變更 0、移除 0）、Part 13（新增 10、變更 0、移除 0）、Part 14（新增 43、變更 0、移除 0）、Part 15（新增 7、變更 0、移除 0）、Part 16（新增 15、變更 0、移除 0） …等共 260 個"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T01:42:13+00:00",
+        "checked_at": "2026-12-02T06:38:28+00:00",
         "result": "ok",
-        "changed_since_previous_check": true,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2026-11-30",
-        "detail": "整批同步。Part 11：共 10 條，版本紀錄與資料庫一致，沒有變更；Part 210：共 3 條，版本紀錄與資料庫一致，沒有變更；Part 211：共 60 條，版本紀錄與資料庫一致，沒有變更"
+        "detail": "整批同步。整個 Title 21：263 個 Part、8,437 條現行條文（eCFR 資料更新至 2026-11-30）；260 個 Part 有變動（合計新增 8,364 條、變更 0 條、移除 0 條）：Part 1（新增 251、變更 0、移除 0）、Part 2（新增 7、變更 0、移除 0）、Part 3（新增 10、變更 0、移除 0）、Part 4（新增 10、變更 0、移除 0）、Part 5（新增 1、變更 0、移除 0）、Part 7（新增 17、變更 0、移除 0）、Part 10（新增 31、變更 0、移除 0）、Part 12（新增 45、變更 0、移除 0）、Part 13（新增 10、變更 0、移除 0）、Part 14（新增 43、變更 0、移除 0）、Part 15（新增 7、變更 0、移除 0）、Part 16（新增 15、變更 0、移除 0） …等共 260 個"
       },
       "failing_since": null,
       "unconfirmed_days": 0,
@@ -26,28 +26,289 @@
         "detail": "整批同步。Part 11：共 10 條，版本紀錄與資料庫一致，沒有變更；Part 210：共 3 條，版本紀錄與資料庫一致，沒有變更；Part 211：共 60 條，版本紀錄與資料庫一致，沒有變更"
       },
       "stored": {
-        "clauses": 73,
-        "clause_versions": 73,
-        "supporting_records": 76,
-        "newest_version_date": "2025-12-18",
-        "last_added_at": "2026-12-01T02:00:57+00:00",
+        "clauses": 8437,
+        "clause_versions": 8437,
+        "supporting_records": 8701,
+        "newest_version_date": "2026-11-30",
+        "last_added_at": "2026-12-02T06:38:28+00:00",
         "files": [
+          "us-21cfr/part-1.json",
+          "us-21cfr/part-10.json",
+          "us-21cfr/part-100.json",
+          "us-21cfr/part-1000.json",
+          "us-21cfr/part-1002.json",
+          "us-21cfr/part-1003.json",
+          "us-21cfr/part-1004.json",
+          "us-21cfr/part-1005.json",
+          "us-21cfr/part-101.json",
+          "us-21cfr/part-1010.json",
+          "us-21cfr/part-102.json",
+          "us-21cfr/part-1020.json",
+          "us-21cfr/part-1030.json",
+          "us-21cfr/part-104.json",
+          "us-21cfr/part-1040.json",
+          "us-21cfr/part-105.json",
+          "us-21cfr/part-106.json",
+          "us-21cfr/part-107.json",
+          "us-21cfr/part-108.json",
+          "us-21cfr/part-109.json",
           "us-21cfr/part-11.json",
+          "us-21cfr/part-110.json",
+          "us-21cfr/part-1100.json",
+          "us-21cfr/part-1105.json",
+          "us-21cfr/part-1107.json",
+          "us-21cfr/part-111.json",
+          "us-21cfr/part-1114.json",
+          "us-21cfr/part-112.json",
+          "us-21cfr/part-113.json",
+          "us-21cfr/part-114.json",
+          "us-21cfr/part-1140.json",
+          "us-21cfr/part-1141.json",
+          "us-21cfr/part-1143.json",
+          "us-21cfr/part-115.json",
+          "us-21cfr/part-1150.json",
+          "us-21cfr/part-117.json",
+          "us-21cfr/part-118.json",
+          "us-21cfr/part-119.json",
+          "us-21cfr/part-12.json",
+          "us-21cfr/part-120.json",
+          "us-21cfr/part-121.json",
+          "us-21cfr/part-1210.json",
+          "us-21cfr/part-123.json",
+          "us-21cfr/part-1230.json",
+          "us-21cfr/part-1240.json",
+          "us-21cfr/part-1250.json",
+          "us-21cfr/part-1271.json",
+          "us-21cfr/part-129.json",
+          "us-21cfr/part-13.json",
+          "us-21cfr/part-130.json",
+          "us-21cfr/part-1300.json",
+          "us-21cfr/part-1301.json",
+          "us-21cfr/part-1302.json",
+          "us-21cfr/part-1303.json",
+          "us-21cfr/part-1304.json",
+          "us-21cfr/part-1305.json",
+          "us-21cfr/part-1306.json",
+          "us-21cfr/part-1307.json",
+          "us-21cfr/part-1308.json",
+          "us-21cfr/part-1309.json",
+          "us-21cfr/part-131.json",
+          "us-21cfr/part-1310.json",
+          "us-21cfr/part-1311.json",
+          "us-21cfr/part-1312.json",
+          "us-21cfr/part-1313.json",
+          "us-21cfr/part-1314.json",
+          "us-21cfr/part-1315.json",
+          "us-21cfr/part-1316.json",
+          "us-21cfr/part-1317.json",
+          "us-21cfr/part-1318.json",
+          "us-21cfr/part-1321.json",
+          "us-21cfr/part-133.json",
+          "us-21cfr/part-135.json",
+          "us-21cfr/part-136.json",
+          "us-21cfr/part-137.json",
+          "us-21cfr/part-139.json",
+          "us-21cfr/part-14.json",
+          "us-21cfr/part-1401.json",
+          "us-21cfr/part-1402.json",
+          "us-21cfr/part-145.json",
+          "us-21cfr/part-146.json",
+          "us-21cfr/part-15.json",
+          "us-21cfr/part-150.json",
+          "us-21cfr/part-155.json",
+          "us-21cfr/part-156.json",
+          "us-21cfr/part-158.json",
+          "us-21cfr/part-16.json",
+          "us-21cfr/part-160.json",
+          "us-21cfr/part-161.json",
+          "us-21cfr/part-163.json",
+          "us-21cfr/part-164.json",
+          "us-21cfr/part-165.json",
+          "us-21cfr/part-166.json",
+          "us-21cfr/part-168.json",
+          "us-21cfr/part-169.json",
+          "us-21cfr/part-17.json",
+          "us-21cfr/part-170.json",
+          "us-21cfr/part-171.json",
+          "us-21cfr/part-172.json",
+          "us-21cfr/part-173.json",
+          "us-21cfr/part-174.json",
+          "us-21cfr/part-175.json",
+          "us-21cfr/part-176.json",
+          "us-21cfr/part-177.json",
+          "us-21cfr/part-178.json",
+          "us-21cfr/part-179.json",
+          "us-21cfr/part-180.json",
+          "us-21cfr/part-181.json",
+          "us-21cfr/part-182.json",
+          "us-21cfr/part-184.json",
+          "us-21cfr/part-186.json",
+          "us-21cfr/part-189.json",
+          "us-21cfr/part-19.json",
+          "us-21cfr/part-190.json",
+          "us-21cfr/part-2.json",
+          "us-21cfr/part-20.json",
+          "us-21cfr/part-200.json",
+          "us-21cfr/part-201.json",
+          "us-21cfr/part-202.json",
+          "us-21cfr/part-203.json",
+          "us-21cfr/part-205.json",
+          "us-21cfr/part-206.json",
+          "us-21cfr/part-207.json",
+          "us-21cfr/part-208.json",
+          "us-21cfr/part-209.json",
+          "us-21cfr/part-21.json",
           "us-21cfr/part-210.json",
-          "us-21cfr/part-211.json"
+          "us-21cfr/part-211.json",
+          "us-21cfr/part-212.json",
+          "us-21cfr/part-213.json",
+          "us-21cfr/part-216.json",
+          "us-21cfr/part-225.json",
+          "us-21cfr/part-226.json",
+          "us-21cfr/part-230.json",
+          "us-21cfr/part-25.json",
+          "us-21cfr/part-250.json",
+          "us-21cfr/part-251.json",
+          "us-21cfr/part-290.json",
+          "us-21cfr/part-299.json",
+          "us-21cfr/part-3.json",
+          "us-21cfr/part-300.json",
+          "us-21cfr/part-310.json",
+          "us-21cfr/part-312.json",
+          "us-21cfr/part-314.json",
+          "us-21cfr/part-315.json",
+          "us-21cfr/part-316.json",
+          "us-21cfr/part-317.json",
+          "us-21cfr/part-320.json",
+          "us-21cfr/part-328.json",
+          "us-21cfr/part-329.json",
+          "us-21cfr/part-330.json",
+          "us-21cfr/part-331.json",
+          "us-21cfr/part-332.json",
+          "us-21cfr/part-333.json",
+          "us-21cfr/part-335.json",
+          "us-21cfr/part-336.json",
+          "us-21cfr/part-338.json",
+          "us-21cfr/part-340.json",
+          "us-21cfr/part-341.json",
+          "us-21cfr/part-343.json",
+          "us-21cfr/part-344.json",
+          "us-21cfr/part-346.json",
+          "us-21cfr/part-347.json",
+          "us-21cfr/part-348.json",
+          "us-21cfr/part-349.json",
+          "us-21cfr/part-350.json",
+          "us-21cfr/part-352.json",
+          "us-21cfr/part-355.json",
+          "us-21cfr/part-357.json",
+          "us-21cfr/part-358.json",
+          "us-21cfr/part-361.json",
+          "us-21cfr/part-369.json",
+          "us-21cfr/part-4.json",
+          "us-21cfr/part-5.json",
+          "us-21cfr/part-50.json",
+          "us-21cfr/part-500.json",
+          "us-21cfr/part-501.json",
+          "us-21cfr/part-502.json",
+          "us-21cfr/part-507.json",
+          "us-21cfr/part-509.json",
+          "us-21cfr/part-510.json",
+          "us-21cfr/part-511.json",
+          "us-21cfr/part-514.json",
+          "us-21cfr/part-515.json",
+          "us-21cfr/part-516.json",
+          "us-21cfr/part-520.json",
+          "us-21cfr/part-522.json",
+          "us-21cfr/part-524.json",
+          "us-21cfr/part-526.json",
+          "us-21cfr/part-528.json",
+          "us-21cfr/part-529.json",
+          "us-21cfr/part-530.json",
+          "us-21cfr/part-54.json",
+          "us-21cfr/part-556.json",
+          "us-21cfr/part-558.json",
+          "us-21cfr/part-56.json",
+          "us-21cfr/part-570.json",
+          "us-21cfr/part-571.json",
+          "us-21cfr/part-573.json",
+          "us-21cfr/part-579.json",
+          "us-21cfr/part-58.json",
+          "us-21cfr/part-582.json",
+          "us-21cfr/part-584.json",
+          "us-21cfr/part-589.json",
+          "us-21cfr/part-60.json",
+          "us-21cfr/part-600.json",
+          "us-21cfr/part-601.json",
+          "us-21cfr/part-606.json",
+          "us-21cfr/part-607.json",
+          "us-21cfr/part-610.json",
+          "us-21cfr/part-630.json",
+          "us-21cfr/part-640.json",
+          "us-21cfr/part-660.json",
+          "us-21cfr/part-680.json",
+          "us-21cfr/part-7.json",
+          "us-21cfr/part-70.json",
+          "us-21cfr/part-700.json",
+          "us-21cfr/part-701.json",
+          "us-21cfr/part-71.json",
+          "us-21cfr/part-710.json",
+          "us-21cfr/part-720.json",
+          "us-21cfr/part-73.json",
+          "us-21cfr/part-74.json",
+          "us-21cfr/part-740.json",
+          "us-21cfr/part-80.json",
+          "us-21cfr/part-800.json",
+          "us-21cfr/part-801.json",
+          "us-21cfr/part-803.json",
+          "us-21cfr/part-806.json",
+          "us-21cfr/part-807.json",
+          "us-21cfr/part-808.json",
+          "us-21cfr/part-809.json",
+          "us-21cfr/part-81.json",
+          "us-21cfr/part-810.json",
+          "us-21cfr/part-812.json",
+          "us-21cfr/part-814.json",
+          "us-21cfr/part-82.json",
+          "us-21cfr/part-820.json",
+          "us-21cfr/part-821.json",
+          "us-21cfr/part-822.json",
+          "us-21cfr/part-830.json",
+          "us-21cfr/part-860.json",
+          "us-21cfr/part-861.json",
+          "us-21cfr/part-862.json",
+          "us-21cfr/part-864.json",
+          "us-21cfr/part-866.json",
+          "us-21cfr/part-868.json",
+          "us-21cfr/part-870.json",
+          "us-21cfr/part-872.json",
+          "us-21cfr/part-874.json",
+          "us-21cfr/part-876.json",
+          "us-21cfr/part-878.json",
+          "us-21cfr/part-880.json",
+          "us-21cfr/part-882.json",
+          "us-21cfr/part-884.json",
+          "us-21cfr/part-886.json",
+          "us-21cfr/part-888.json",
+          "us-21cfr/part-890.json",
+          "us-21cfr/part-892.json",
+          "us-21cfr/part-895.json",
+          "us-21cfr/part-898.json",
+          "us-21cfr/part-900.json",
+          "us-21cfr/part-99.json",
+          "us-21cfr/title.json"
         ]
       }
     },
     "tw-pharmaceutical-affairs-act": {
       "last_check": {
-        "checked_at": "2026-12-02T01:42:17+00:00",
+        "checked_at": "2026-12-02T06:38:30+00:00",
         "result": "ok",
         "changed_since_previous_check": false,
         "source_last_amended_on": "2026-03-04",
         "detail": "官網修正日期 2026-03-04；本機版本 2026-03-04"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T01:42:17+00:00",
+        "checked_at": "2026-12-02T06:38:30+00:00",
         "result": "ok",
         "changed_since_previous_check": false,
         "source_last_amended_on": "2026-03-04",
@@ -69,14 +330,14 @@
     },
     "tw-drug-gmp-regulations": {
       "last_check": {
-        "checked_at": "2026-12-02T01:42:21+00:00",
+        "checked_at": "2026-12-02T06:38:33+00:00",
         "result": "ok",
         "changed_since_previous_check": false,
         "source_last_amended_on": "2013-07-30",
         "detail": "官網修正日期 2013-07-30；本機版本 2013-07-30"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T01:42:21+00:00",
+        "checked_at": "2026-12-02T06:38:33+00:00",
         "result": "ok",
         "changed_since_previous_check": false,
         "source_last_amended_on": "2013-07-30",
@@ -93,6 +354,412 @@
         "last_added_at": "2026-12-01T02:01:17+00:00",
         "files": [
           "tw-drug-gmp-regulations.json"
+        ]
+      }
+    },
+    "tw-controlled-drugs-act": {
+      "last_check": {
+        "checked_at": "2026-12-02T06:38:44+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2017-06-14",
+        "detail": "官網修正日期 2017-06-14；本機版本 2017-06-14"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-02T06:38:44+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2017-06-14",
+        "detail": "官網修正日期 2017-06-14；本機版本 2017-06-14"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 46,
+        "clause_versions": 46,
+        "supporting_records": 2,
+        "newest_version_date": "2017-06-14",
+        "last_added_at": "2026-12-02T06:38:44+00:00",
+        "files": [
+          "tw-controlled-drugs-act.json"
+        ]
+      }
+    },
+    "tw-drug-injury-relief-act": {
+      "last_check": {
+        "checked_at": "2026-12-02T06:38:45+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2026-03-04",
+        "detail": "官網修正日期 2026-03-04；本機版本 2026-03-04"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-02T06:38:45+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2026-03-04",
+        "detail": "官網修正日期 2026-03-04；本機版本 2026-03-04"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 28,
+        "clause_versions": 28,
+        "supporting_records": 2,
+        "newest_version_date": "2026-03-04",
+        "last_added_at": "2026-12-02T06:38:45+00:00",
+        "files": [
+          "tw-drug-injury-relief-act.json"
+        ]
+      }
+    },
+    "tw-pharmaceutical-affairs-act-enforcement-rules": {
+      "last_check": {
+        "checked_at": "2026-12-02T06:39:10+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2023-10-20",
+        "detail": "官網修正日期 2023-10-20；本機版本 2023-10-20"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-02T06:39:10+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2023-10-20",
+        "detail": "官網修正日期 2023-10-20；本機版本 2023-10-20"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 56,
+        "clause_versions": 56,
+        "supporting_records": 1,
+        "newest_version_date": "2023-10-20",
+        "last_added_at": "2026-12-02T06:39:10+00:00",
+        "files": [
+          "tw-pharmaceutical-affairs-act-enforcement-rules.json"
+        ]
+      }
+    },
+    "tw-controlled-drugs-act-enforcement-rules": {
+      "last_check": {
+        "checked_at": "2026-12-02T06:39:11+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2018-04-24",
+        "detail": "官網修正日期 2018-04-24；本機版本 2018-04-24"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-02T06:39:11+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2018-04-24",
+        "detail": "官網修正日期 2018-04-24；本機版本 2018-04-24"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 31,
+        "clause_versions": 31,
+        "supporting_records": 1,
+        "newest_version_date": "2018-04-24",
+        "last_added_at": "2026-12-02T06:39:11+00:00",
+        "files": [
+          "tw-controlled-drugs-act-enforcement-rules.json"
+        ]
+      }
+    },
+    "tw-drug-registration-review-regulations": {
+      "last_check": {
+        "checked_at": "2026-12-02T06:39:13+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2023-04-27",
+        "detail": "官網修正日期 2023-04-27；本機版本 2023-04-27"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-02T06:39:13+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2023-04-27",
+        "detail": "官網修正日期 2023-04-27；本機版本 2023-04-27"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 134,
+        "clause_versions": 134,
+        "supporting_records": 3,
+        "newest_version_date": "2023-04-27",
+        "last_added_at": "2026-12-02T06:39:13+00:00",
+        "files": [
+          "tw-drug-registration-review-regulations.json"
+        ]
+      }
+    },
+    "tw-good-clinical-practice-regulations": {
+      "last_check": {
+        "checked_at": "2026-12-02T06:39:16+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2020-08-28",
+        "detail": "官網修正日期 2020-08-28；本機版本 2020-08-28"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-02T06:39:16+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2020-08-28",
+        "detail": "官網修正日期 2020-08-28；本機版本 2020-08-28"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 123,
+        "clause_versions": 123,
+        "supporting_records": 1,
+        "newest_version_date": "2020-08-28",
+        "last_added_at": "2026-12-02T06:39:16+00:00",
+        "files": [
+          "tw-good-clinical-practice-regulations.json"
+        ]
+      }
+    },
+    "tw-western-pharmaceuticals-gdp-regulations": {
+      "last_check": {
+        "checked_at": "2026-12-02T06:39:17+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2017-12-28",
+        "detail": "官網修正日期 2017-12-28；本機版本 2017-12-28"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-02T06:39:17+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2017-12-28",
+        "detail": "官網修正日期 2017-12-28；本機版本 2017-12-28"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 12,
+        "clause_versions": 12,
+        "supporting_records": 2,
+        "newest_version_date": "2017-12-28",
+        "last_added_at": "2026-12-02T06:39:17+00:00",
+        "files": [
+          "tw-western-pharmaceuticals-gdp-regulations.json"
+        ]
+      }
+    },
+    "tw-regenerative-products-registration-regulations": {
+      "last_check": {
+        "checked_at": "2026-12-02T06:39:18+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2025-12-04",
+        "detail": "官網修正日期 2025-12-04；本機版本 2025-12-04"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-02T06:39:18+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2025-12-04",
+        "detail": "官網修正日期 2025-12-04；本機版本 2025-12-04"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 13,
+        "clause_versions": 13,
+        "supporting_records": 3,
+        "newest_version_date": "2025-12-04",
+        "last_added_at": "2026-12-02T06:39:18+00:00",
+        "files": [
+          "tw-regenerative-products-registration-regulations.json"
+        ]
+      }
+    },
+    "tw-regenerative-products-safety-surveillance-regulations": {
+      "last_check": {
+        "checked_at": "2026-12-02T06:39:18+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2025-08-25",
+        "detail": "官網修正日期 2025-08-25；本機版本 2025-08-25"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-02T06:39:18+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2025-08-25",
+        "detail": "官網修正日期 2025-08-25；本機版本 2025-08-25"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 15,
+        "clause_versions": 15,
+        "supporting_records": 3,
+        "newest_version_date": "2025-08-25",
+        "last_added_at": "2026-12-02T06:39:18+00:00",
+        "files": [
+          "tw-regenerative-products-safety-surveillance-regulations.json"
+        ]
+      }
+    },
+    "tw-regenerative-products-traceability-regulations": {
+      "last_check": {
+        "checked_at": "2026-12-02T06:39:19+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2025-10-28",
+        "detail": "官網修正日期 2025-10-28；本機版本 2025-10-28"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-02T06:39:19+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2025-10-28",
+        "detail": "官網修正日期 2025-10-28；本機版本 2025-10-28"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 8,
+        "clause_versions": 8,
+        "supporting_records": 2,
+        "newest_version_date": "2025-10-28",
+        "last_added_at": "2026-12-02T06:39:19+00:00",
+        "files": [
+          "tw-regenerative-products-traceability-regulations.json"
+        ]
+      }
+    },
+    "tw-regenerative-products-donor-eligibility-regulations": {
+      "last_check": {
+        "checked_at": "2026-12-02T06:39:19+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2025-12-09",
+        "detail": "官網修正日期 2025-12-09；本機版本 2025-12-09"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-02T06:39:19+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2025-12-09",
+        "detail": "官網修正日期 2025-12-09；本機版本 2025-12-09"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 13,
+        "clause_versions": 13,
+        "supporting_records": 3,
+        "newest_version_date": "2025-12-09",
+        "last_added_at": "2026-12-02T06:39:19+00:00",
+        "files": [
+          "tw-regenerative-products-donor-eligibility-regulations.json"
+        ]
+      }
+    },
+    "tw-drug-manufacturer-inspection-regulations": {
+      "last_check": {
+        "checked_at": "2026-12-02T06:39:20+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2014-02-21",
+        "detail": "官網修正日期 2014-02-21；本機版本 2014-02-21"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-02T06:39:20+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2014-02-21",
+        "detail": "官網修正日期 2014-02-21；本機版本 2014-02-21"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 19,
+        "clause_versions": 19,
+        "supporting_records": 1,
+        "newest_version_date": "2014-02-21",
+        "last_added_at": "2026-12-02T06:39:20+00:00",
+        "files": [
+          "tw-drug-manufacturer-inspection-regulations.json"
+        ]
+      }
+    },
+    "tw-bioavailability-bioequivalence-regulations": {
+      "last_check": {
+        "checked_at": "2026-12-02T06:39:21+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2023-04-27",
+        "detail": "官網修正日期 2023-04-27；本機版本 2023-04-27"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-02T06:39:21+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2023-04-27",
+        "detail": "官網修正日期 2023-04-27；本機版本 2023-04-27"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 26,
+        "clause_versions": 26,
+        "supporting_records": 2,
+        "newest_version_date": "2023-04-27",
+        "last_added_at": "2026-12-02T06:39:21+00:00",
+        "files": [
+          "tw-bioavailability-bioequivalence-regulations.json"
+        ]
+      }
+    },
+    "tw-drug-injury-relief-review-regulations": {
+      "last_check": {
+        "checked_at": "2026-12-02T06:39:22+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2023-06-15",
+        "detail": "官網修正日期 2023-06-15；本機版本 2023-06-15"
+      },
+      "last_successful_check": {
+        "checked_at": "2026-12-02T06:39:22+00:00",
+        "result": "ok",
+        "changed_since_previous_check": null,
+        "source_last_amended_on": "2023-06-15",
+        "detail": "官網修正日期 2023-06-15；本機版本 2023-06-15"
+      },
+      "failing_since": null,
+      "unconfirmed_days": 0,
+      "last_change_detected": null,
+      "stored": {
+        "clauses": 20,
+        "clause_versions": 20,
+        "supporting_records": 1,
+        "newest_version_date": "2023-06-15",
+        "last_added_at": "2026-12-02T06:39:22+00:00",
+        "files": [
+          "tw-drug-injury-relief-review-regulations.json"
         ]
       }
     }

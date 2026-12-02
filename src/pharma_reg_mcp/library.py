@@ -27,6 +27,15 @@ from .store import now_utc, to_local
 # 資料庫裡除了條文本身，還存兩種附屬紀錄（代號以「_」開頭，和一般條文區分）：
 META_PREFIX = "_meta:"  # 每一條的附屬資訊：沿革註記、所屬 Subpart、是不是起算版本
 PART_PREFIX = "_part:"  # 每個 Part 的目錄，以及 Part 開頭的來源註記
+# 整個 Title 的分章：每個 Part 在哪一個 Chapter、哪一個 Subchapter（一行一個 Part 的 JSON）。
+# 設定頁面用它把兩百多個 Part 分組；只有在「一次下載整個 Title」的時候才拿得到，所以單獨存一筆。
+TITLE_STRUCTURE_ID = "_title:structure"
+
+# 整批同步 21 CFR 時，需要重新下載全文的 Part 超過這個數目，就改成一次下載整個 Title（一個請求、約 4 MB）；
+# 沒超過就一個 Part 一個請求（每個幾十 KB）。平常一天有變動的 Part 是 0 到幾個。
+WHOLE_TITLE_WHEN_MORE_THAN = 5
+# 同步結果的摘要裡，最多點名幾個有變動的 Part（其餘只寫總數；完整的在變更清單）
+MAX_PARTS_IN_SUMMARY = 12
 
 _PART_RE = re.compile(r"\d{1,4}")
 _ELLIPSIS_RE = re.compile(r"\s*(?:…+|\.{3,})\s*")
@@ -71,7 +80,11 @@ class LibraryMixin:
                 "message": f"scope 看不懂：「{scope}」。{targets[0].scope_hint}。",
             }
 
-        results = [self._sync_one(src, scope) for src in targets]
+        self._tw_bulk_cache = {}  # 台灣的整包資料在這一次同步裡只下載一次
+        try:
+            results = [self._sync_one(src, scope) for src in targets]
+        finally:
+            self._tw_bulk_cache = None  # 整包資料很大（上百 MB），同步完就丟掉
         good = [r for r in results if r["status"] == "ok"]
         flagged = [r["source_id"] for r in results if r["status"] == "suspicious"]
         if flagged:
@@ -105,8 +118,16 @@ class LibraryMixin:
 
     def _sync_one(self, src: Source, scope: str | None) -> dict[str, Any]:
         if src.provider == "ecfr":
-            return self._sync_ecfr(src, [scope] if scope else list(src.sync_scopes))
+            if scope:
+                return self._sync_ecfr(src, [scope])
+            if "*" in src.sync_scopes:
+                return self._sync_ecfr_title(src)  # 整個 Title：用整批的方式，不一個 Part 一個 Part 問
+            return self._sync_ecfr(src, list(src.sync_scopes))
         return self._sync_tw_report(src)
+
+    def _default_parts(self, src: Source) -> list[str]:
+        """（21 CFR）列目錄、本機搜尋沒有指定 Part 時看哪幾個。"""
+        return list(src.default_scopes) if "*" in src.sync_scopes else list(src.sync_scopes)
 
     def _sync_ecfr(self, src: Source, parts: list[str]) -> dict[str, Any]:
         try:
@@ -172,17 +193,24 @@ class LibraryMixin:
             if entry.get("type") == "section" and entry.get("identifier"):
                 by_section[entry["identifier"]].append(entry)
         current: dict[str, dict[str, Any]] = {}  # 目前有效的每一條 → 它的版本紀錄
+        removal_dates: dict[str, str] = {}       # 版本紀錄明講已經移除的條文 → 移除的日期
         for section, entries in by_section.items():
             picked = ecfr.pick_version(entries, as_of)
-            if picked and not picked.get("removed"):
+            if picked and picked.get("removed"):
+                removal_dates[section] = picked["date"]
+            elif picked:
                 current[section] = picked
         previous = self._part_meta(src, part)  # 上一次存的目錄；還沒同步過就是 None
-        label = f"{ecfr.TITLE} CFR Part {part} "
         if not current:
-            if previous and previous["sections"] and not self.accept_suspicious:
-                raise guard.SuspiciousData(label, [
-                    f"來源的版本紀錄裡沒有任何現行條文，但上一次這個 Part 有 {len(previous['sections'])} 條"
-                ])
+            if previous and previous["sections"]:
+                return self._clear_ecfr_part(src, part, previous, removal_dates, as_of, versions.url)
+            if previous is not None:  # 上一次就已經沒有條文了（例如整個 Part 已改成保留）
+                return {
+                    "scope": part, "status": "ok", "as_of": as_of, "clauses_total": 0,
+                    "added": [], "changed": [], "removed": [], "unchanged": 0,
+                    "downloaded_full_text": False, "source_url": versions.url,
+                    "message": "這個 Part 目前沒有現行條文（和上一次一樣），沒有變更",
+                }
             raise NotFound(f"eCFR 的版本紀錄裡沒有 Part {part}")
 
         # 資料庫裡已經有什麼？少了哪些、哪些版本日期對不上？
@@ -215,16 +243,44 @@ class LibraryMixin:
             raise SourceUnavailable(
                 "下載到了條文，但無法向 eCFR 查證版本紀錄的起算日；為了不存進不完整的紀錄，這次沒有寫入"
             )
+        return self._write_ecfr_part(src, part, text, current, by_section, previous, start, start_known,
+                                     set(removal_dates), as_of)
+
+    def _write_ecfr_part(
+        self,
+        src: Source,
+        part: str,
+        text: ecfr.PartText,
+        current: dict[str, dict[str, Any]],
+        by_section: dict[str, list[dict[str, Any]]],
+        previous: dict[str, Any] | None,
+        start: str | None,
+        start_known: bool,
+        removed_officially: set[str],
+        as_of: str,
+    ) -> dict[str, Any]:
+        """把一個 Part 這次抓到的全文寫進資料庫：先過入庫前把關，通過了才在同一批裡全部寫入。
+
+        單獨同步一個 Part、整個 Title 一起同步，走的都是這一個函式。
+        current 是版本紀錄列為現行有效的每一條；previous 是上一次存的目錄（第一次收錄是 None）。
+        """
+        label = f"{ecfr.TITLE} CFR Part {part} "
         # 入庫前把關：和上一次存的比一比，不對勁就整個 Part 都不寫入（規則與門檻在 guard.py）
-        stored = {
-            section: row["content"]
+        stored_rows = {
+            section: row
             for section in (previous["sections"] if previous else [])
             if (row := self.store.get_version(src.id, section)) is not None
         }
         concerns = guard.review(
-            previous=stored if previous else None,
+            previous={section: row["content"] for section, row in stored_rows.items()} if previous else None,
             incoming={item.section: (item.heading, item.text) for item in text.sections},
             declared=set(current),
+            removed_officially=removed_officially,
+            # 版本紀錄說這一條有新版本（版本日期和上一次存的不同）
+            revised_officially={
+                section for section, entry in current.items()
+                if section in stored_rows and stored_rows[section]["version_date"] != entry["date"]
+            },
         )
         if concerns and not self.accept_suspicious:
             raise guard.SuspiciousData(label, concerns)
@@ -232,55 +288,62 @@ class LibraryMixin:
         changed: list[dict[str, Any]] = []
         unchanged = 0
         toc: list[str] = []
-        for item in text.sections:
-            entry = current.get(item.section)
-            version_date = entry["date"] if entry else ""
-            before = self.store.get_version(src.id, item.section)
-            _, is_new = self.store.add_version(
-                src.id, item.section, ecfr.citation(item.section), item.heading, version_date,
-                item.text, text.url,
-            )
-            if before is None:
-                added.append(item.section)
-            elif is_new:
-                changed.append({
-                    "clause_id": item.section,
-                    "previous_version_date": before["version_date"] or None,
-                    "version_date": version_date or None,
-                })
-            else:
-                unchanged += 1
-            baseline: bool | None = None
-            section_first = ecfr.earliest_version(by_section.get(item.section, []))
-            if entry and section_first:
-                if section_first["date"] != version_date:
-                    baseline = False
-                elif start_known:
-                    baseline = section_first["issue_date"] == start
-            meta = {
-                "amendment_history_note": item.amendment_note,
-                "subpart": item.subpart,
-                "subpart_heading": item.subpart_heading,
-                "issued_on": entry.get("issue_date") if entry else None,
-                "is_record_baseline": baseline,
-                "record_starts_on": start,
+        with self.store.transaction():  # 一個 Part 要嘛整個寫入，要嘛完全不寫
+            for item in text.sections:
+                entry = current.get(item.section)
+                version_date = entry["date"] if entry else ""
+                before = self.store.get_version(src.id, item.section)
+                _, is_new = self.store.add_version(
+                    src.id, item.section, ecfr.citation(item.section), item.heading, version_date,
+                    item.text, text.url,
+                )
+                if before is None:
+                    added.append(item.section)
+                elif is_new:
+                    changed.append({
+                        "clause_id": item.section,
+                        "previous_version_date": before["version_date"] or None,
+                        "version_date": version_date or None,
+                    })
+                else:
+                    unchanged += 1
+                baseline: bool | None = None
+                section_first = ecfr.earliest_version(by_section.get(item.section, []))
+                if entry and section_first:
+                    if section_first["date"] != version_date:
+                        baseline = False
+                    elif start_known:
+                        baseline = section_first["issue_date"] == start
+                meta = {
+                    "amendment_history_note": item.amendment_note,
+                    "subpart": item.subpart,
+                    "subpart_heading": item.subpart_heading,
+                    "issued_on": entry.get("issue_date") if entry else None,
+                    "is_record_baseline": baseline,
+                    "record_starts_on": start,
+                }
+                self.store.add_version(
+                    src.id, META_PREFIX + item.section, f"{ecfr.citation(item.section)} 附屬資訊", "",
+                    version_date, json.dumps(meta, ensure_ascii=False, sort_keys=True), text.url,
+                )
+                toc.append(item.section)
+            part_meta: dict[str, Any] = {
+                "heading": text.heading,
+                "authority_note": text.authority_note,
+                "source_note": text.source_note,
+                "sections": toc,
             }
+            # 來源有、但沒有收錄的東西：有才記（沒有附錄、沒有圖的 Part，目錄的樣子和以前一樣）
+            if text.appendices:
+                part_meta["appendices_not_included"] = text.appendices
+            if text.images_by_section:
+                part_meta["images_not_included"] = text.images_by_section
+            dates = [entry["date"] for entry in current.values()]
             self.store.add_version(
-                src.id, META_PREFIX + item.section, f"{ecfr.citation(item.section)} 附屬資訊", "",
-                version_date, json.dumps(meta, ensure_ascii=False, sort_keys=True), text.url,
+                src.id, PART_PREFIX + part, f"{ecfr.TITLE} CFR Part {part}", text.heading,
+                max(dates) if dates else as_of,
+                json.dumps(part_meta, ensure_ascii=False, sort_keys=True), text.url,
             )
-            toc.append(item.section)
-        part_meta = {
-            "heading": text.heading,
-            "authority_note": text.authority_note,
-            "source_note": text.source_note,
-            "sections": toc,
-        }
-        self.store.add_version(
-            src.id, PART_PREFIX + part, f"{ecfr.TITLE} CFR Part {part}", text.heading,
-            max(entry["date"] for entry in current.values()),
-            json.dumps(part_meta, ensure_ascii=False, sort_keys=True), text.url,
-        )
         removed = sorted(set(previous["sections"]) - set(toc)) if previous else []
         report = {
             "scope": part, "status": "ok", "as_of": as_of, "clauses_total": len(toc),
@@ -295,6 +358,243 @@ class LibraryMixin:
             report["accepted_concerns"] = concerns
             report["message"] += f"（已由人工確認後收錄；原本的疑點：{'；'.join(concerns)}）"
         return report
+
+    def _clear_ecfr_part(
+        self, src: Source, part: str, previous: dict[str, Any], removal_dates: dict[str, str],
+        as_of: str, source_url: str,
+    ) -> dict[str, Any]:
+        """一個 Part 已經沒有任何現行條文（例如官方把整個 Part 改成保留）：把它的目錄記成空的。
+
+        上一次的每一條，版本紀錄都明講移除了 → 是官方的變動，照實記下，不擋。
+        有任何一條的消失是版本紀錄沒有交代的 → 可疑，不寫入（除非人已經確認）。
+        過去存的條文版本都原封不動留著。
+        """
+        gone = list(previous["sections"])
+        unexplained = [section for section in gone if section not in removal_dates]
+        concerns = [
+            f"來源的版本紀錄裡沒有任何現行條文，但上一次這個 Part 有 {len(gone)} 條，"
+            f"其中 {len(unexplained)} 條版本紀錄沒有說它被移除"
+        ] if unexplained else []
+        if concerns and not self.accept_suspicious:
+            raise guard.SuspiciousData(f"{ecfr.TITLE} CFR Part {part} ", concerns)
+        cleared = {**previous, "sections": []}
+        heading = self.store.get_version(src.id, PART_PREFIX + part)["heading"]
+        self.store.add_version(
+            src.id, PART_PREFIX + part, f"{ecfr.TITLE} CFR Part {part}", heading,
+            max((removal_dates[section] for section in gone if section in removal_dates), default=as_of),
+            json.dumps(cleared, ensure_ascii=False, sort_keys=True), source_url,
+        )
+        report = {
+            "scope": part, "status": "ok", "as_of": as_of, "clauses_total": 0,
+            "added": [], "changed": [], "removed": sorted(gone), "unchanged": 0,
+            "downloaded_full_text": False, "source_url": source_url,
+            "message": f"官方已移除這個 Part 的全部 {len(gone)} 條條文（版本紀錄逐條記載了移除）；過去的版本仍然保留",
+        }
+        if concerns:
+            report["accepted_concerns"] = concerns
+            report["message"] += f"（已由人工確認後收錄；原本的疑點：{'；'.join(concerns)}）"
+        return report
+
+    # ── 整個 Title 一起同步 ─────────────────────────────────────────
+
+    def _sync_ecfr_title(self, src: Source) -> dict[str, Any]:
+        """同步整個 Title 21：先用版本紀錄找出哪些 Part 有缺或有變，只下載那些 Part 的全文。
+
+        對官方介面的請求數：Title 狀態 1 個、版本清單一頁 1000 筆（目前 16 頁）；
+        全文是「有變動的 Part 一個請求」，超過幾個就改成「整個 Title 一個請求」。不會一條一條去問。
+        """
+        def unavailable(exc: Exception) -> dict[str, Any]:
+            self.store.record_check(src.id, False, None, str(exc))
+            return {
+                "source_id": src.id,
+                "status": "source_unavailable",
+                "message": f"連不上 {src.provider_name}，無法同步，也無法確認是否最新；本機資料沒有變動。",
+                "error": str(exc),
+                "scopes": [],
+            }
+
+        try:
+            status = ecfr.fetch_title_status(self.http)
+            versions = ecfr.fetch_versions(self.http, until=status.up_to_date_as_of)
+            if versions.truncated:
+                raise SourceUnavailable(
+                    f"eCFR 的版本清單沒有抓完整（來源說有 {versions.total:,} 筆，只拿到 {len(versions.entries):,} 筆）："
+                    f"{versions.url}"
+                )
+        except (SourceUnavailable, NotFound) as exc:
+            return unavailable(exc)
+        as_of = status.up_to_date_as_of
+
+        # ── 版本紀錄說：現在有哪些條文、各自是哪個版本、哪些已經移除 ──
+        by_section: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for entry in versions.entries:
+            if entry.get("type") == "section" and entry.get("identifier"):
+                by_section[entry["identifier"]].append(entry)
+        current: dict[str, dict[str, Any]] = {}
+        removal_dates: dict[str, str] = {}
+        by_part: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
+        for section, entries in by_section.items():
+            picked = ecfr.pick_version(entries, as_of)
+            if picked and picked.get("removed"):
+                removal_dates[section] = picked["date"]
+            elif picked:
+                current[section] = picked
+                by_part[str(picked.get("part") or section.split(".")[0])][section] = picked
+
+        # ── 資料庫裡現在有什麼（一次查完，不一條一條問）──
+        index = self.store.latest_index(src.id)
+        tocs = {
+            clause_id[len(PART_PREFIX):]: json.loads(row["content"])
+            for clause_id, row in self.store.latest_with_prefix(src.id, PART_PREFIX).items()
+        }
+        previous_all = {section for toc in tocs.values() for section in toc["sections"]}
+
+        def flagged(concerns: list[str]) -> dict[str, Any]:
+            """整個 Title 這次的資料可疑：什麼都不寫入。"""
+            problem = guard.SuspiciousData(f"{ecfr.TITLE} CFR（整個 Title）", concerns)
+            check = self.store.record_check(src.id, False, None, str(problem))
+            return {
+                "source_id": src.id, "status": "suspicious",
+                "source_last_amended_on": status.latest_amended_on, "source_up_to_date_as_of": as_of,
+                "checked_at": to_local(check["checked_at"]),
+                "scopes": [{"scope": "", "status": "suspicious", "message": str(problem), "reasons": concerns}],
+                "message": str(problem),
+            }
+
+        accepted: list[str] = []
+        concerns = guard.review_title(
+            previous_all, set(current), set(removal_dates),
+            redated={s for s in previous_all & current.keys() if s in index and index[s]["version_date"] != current[s]["date"]},
+        )
+        if concerns and not self.accept_suspicious:
+            return flagged(concerns)
+        accepted += concerns
+
+        # ── 哪些 Part 需要重新下載全文：目錄不一樣，或有條文缺了、版本日期對不上 ──
+        need: list[str] = []
+        emptied: list[str] = []
+        for part in sorted(set(by_part) | set(tocs), key=_part_order):
+            now, toc = by_part.get(part, {}), tocs.get(part)
+            if not now:
+                if toc and toc["sections"]:
+                    emptied.append(part)
+                continue
+            if toc is None or set(toc["sections"]) != set(now) or any(
+                section not in index
+                or index[section]["version_date"] != entry["date"]
+                or index.get(META_PREFIX + section, {}).get("version_date") != entry["date"]
+                for section, entry in now.items()
+            ):
+                need.append(part)
+
+        # ── 下載全文：少數幾個 Part 就一個一個拿；很多，或還沒有分章資料，就整個 Title 一次拿 ──
+        structure = self._title_structure(src)
+        whole = structure is None or len(need) > WHOLE_TITLE_WHEN_MORE_THAN or any(part not in structure for part in need)
+        texts: dict[str, ecfr.PartText] = {}
+        failures: dict[str, dict[str, Any]] = {}
+        title: ecfr.TitleText | None = None
+        if whole:
+            try:
+                title = ecfr.fetch_title(self.http, as_of)
+            except (SourceUnavailable, NotFound) as exc:
+                return unavailable(exc)
+            concerns = guard.review_title_text(len(current), sum(len(item.sections) for item in title.parts.values()))
+            if concerns and not self.accept_suspicious:
+                return flagged(concerns)
+            accepted += concerns
+            texts = title.parts
+        else:
+            for part in need:
+                try:
+                    texts[part] = ecfr.fetch_part(self.http, part, as_of)
+                except NotFound as exc:
+                    failures[part] = {"scope": part, "status": "not_found",
+                                      "message": f"來源沒有 Part {part} 的條文（{exc}）。"}
+                except SourceUnavailable as exc:
+                    failures[part] = {"scope": part, "status": "source_unavailable",
+                                      "message": f"Part {part} 同步失敗，無法確認是否最新。", "error": str(exc)}
+
+        # ── 寫入：一個 Part 一批；某個 Part 被把關擋下，只有那個 Part 不寫，其他照常 ──
+        first = ecfr.earliest_version(versions.entries)
+        start = first["issue_date"] if first else None  # 整個 Title 的版本紀錄裡最早的那一期，就是起算日
+        if start:
+            self._ecfr_record_start = start
+        scopes: list[dict[str, Any]] = []
+        for part in sorted([*need, *emptied], key=_part_order):
+            try:
+                if part in failures:
+                    scopes.append(failures[part])
+                elif part in emptied:
+                    scopes.append(self._clear_ecfr_part(src, part, tocs[part], removal_dates, as_of, versions.url))
+                else:
+                    text = texts.get(part) or ecfr.PartText(part, "", "", "", title.url if title else "", [])
+                    scopes.append(self._write_ecfr_part(
+                        src, part, text, by_part[part], by_section, tocs.get(part), start, True,
+                        set(removal_dates), as_of,
+                    ))
+            except guard.SuspiciousData as exc:
+                scopes.append({"scope": part, "status": "suspicious", "message": str(exc), "reasons": exc.reasons})
+        if title is not None:
+            self._store_title_structure(src, title, as_of)
+
+        # ── 檢查紀錄與摘要 ──
+        troubled = [scope for scope in scopes if scope["status"] != "ok"]
+        suspicious = [scope for scope in troubled if scope["status"] == "suspicious"]
+        touched = [scope for scope in scopes if scope["status"] == "ok"]
+        summary = (
+            f"整個 Title {ecfr.TITLE}：{len(by_part):,} 個 Part、{len(current):,} 條現行條文"
+            f"（eCFR 資料更新至 {as_of}）；" + _parts_summary(touched, troubled)
+        )
+        if accepted:
+            summary += f"（已由人工確認後收錄；原本的疑點：{'；'.join(accepted)}）"
+        # 只要有一個 Part 連不上或資料可疑，這次檢查就記成「沒有成功」：
+        # 不能讓「一部分沒有確認」在檢查紀錄裡看起來像「已確認是最新的」。
+        confirmed = not troubled
+        detail = f"整批同步。{summary}"
+        if suspicious:  # 檢查紀錄以「可疑，需要人工確認」開頭，status.json 才分得出這不是單純連不上
+            detail = "；".join(scope["message"] for scope in suspicious) + "｜" + detail
+        check = self.store.record_check(src.id, confirmed, status.latest_amended_on if confirmed else None, detail)
+        skipped = {scope["scope"] for scope in troubled}
+        for part in by_part:
+            if part not in skipped:
+                self._remember_ecfr_part(part, as_of, to_local(check["checked_at"]))
+        return {
+            "source_id": src.id,
+            "status": "suspicious" if suspicious else ("partial" if troubled else "ok"),
+            "source_last_amended_on": status.latest_amended_on,
+            "source_up_to_date_as_of": as_of,
+            "checked_at": to_local(check["checked_at"]),
+            "parts_checked": len(by_part),
+            "clauses_total": len(current),
+            "parts_unchanged": len(by_part) - len({scope["scope"] for scope in scopes} & set(by_part)),
+            "full_text_requests": 1 if whole else len(need),
+            "downloaded_whole_title": whole,
+            "scopes": scopes,
+            "message": summary,
+        }
+
+    def _title_structure(self, src: Source) -> dict[str, dict[str, Any]] | None:
+        """資料庫裡最新的分章資料：{Part 編號: {chapter, subchapter, …}}；還沒有就是 None。"""
+        row = self.store.get_version(src.id, TITLE_STRUCTURE_ID)
+        if row is None:
+            return None
+        return {item["part"]: item for item in map(json.loads, row["content"].split("\n"))}
+
+    def _store_title_structure(self, src: Source, title: ecfr.TitleText, as_of: str) -> None:
+        """記下每個 Part 在哪一個 Chapter、哪一個 Subchapter。內容和上一次一樣就不再存一筆。"""
+        content = "\n".join(
+            json.dumps({
+                "part": item.part, "heading": item.heading, "has_clauses": bool(item.sections),
+                "chapter": item.chapter, "chapter_heading": item.chapter_heading,
+                "subchapter": item.subchapter, "subchapter_heading": item.subchapter_heading,
+            }, ensure_ascii=False, sort_keys=True)
+            for item in title.parts.values()
+        )
+        latest = self.store.get_version(src.id, TITLE_STRUCTURE_ID)
+        if latest is None or latest["content"] != content:
+            self.store.add_version(
+                src.id, TITLE_STRUCTURE_ID, f"{ecfr.TITLE} CFR 的分章", f"Title {ecfr.TITLE}", as_of, content, title.url,
+            )
 
     def _sync_tw_report(self, src: Source) -> dict[str, Any]:
         before = [d for d in self.store.version_dates(src.id) if d]
@@ -371,7 +671,7 @@ class LibraryMixin:
         if src.provider == "ecfr":
             if scope and not _PART_RE.fullmatch(scope):
                 return {"status": "invalid_input", "message": f"scope 看不懂：「{scope}」。{src.scope_hint}。"}
-            return self._list_clauses_ecfr(src, [scope] if scope else list(src.sync_scopes))
+            return self._list_clauses_ecfr(src, [scope] if scope else self._default_parts(src))
         return self._list_clauses_tw(src, scope)
 
     def _list_clauses_ecfr(self, src: Source, parts: list[str]) -> dict[str, Any]:
@@ -531,7 +831,7 @@ class LibraryMixin:
                 "source_id": src.id, "status": "invalid_input", "results": [],
                 "message": f"scope 看不懂：「{part}」。寫 Part 編號（例如 211），或寫 title 搜尋整個 Title 21。",
             }
-        parts = [part] if part else list(src.sync_scopes)
+        parts = [part] if part else self._default_parts(src)
         ready = self._ensure_ecfr_parts(src, parts)
         keywords = [k.lower() for k in query.split()]
         hits = []
@@ -776,6 +1076,35 @@ class LibraryMixin:
             for row in self.store.snapshot(src.id, version_date)
             if not row["clause_id"].startswith("_")
         }
+
+
+def _part_order(part: str) -> tuple[int, str]:
+    """Part 編號的順序：11 排在 210 前面。"""
+    digits = re.match(r"\d+", part)
+    return (int(digits.group(0)) if digits else 10**9, part)
+
+
+def _parts_summary(touched: list[dict[str, Any]], troubled: list[dict[str, Any]]) -> str:
+    """整個 Title 同步結果的一句摘要：幾個 Part 有變動、點名前幾個；其餘只寫總數。"""
+    pieces: list[str] = []
+    if touched:
+        named = "、".join(
+            f"Part {scope['scope']}（新增 {len(scope['added'])}、變更 {len(scope['changed'])}、移除 {len(scope['removed'])}）"
+            for scope in touched[:MAX_PARTS_IN_SUMMARY]
+        )
+        more = f" …等共 {len(touched)} 個" if len(touched) > MAX_PARTS_IN_SUMMARY else ""
+        total = lambda key: sum(len(scope[key]) for scope in touched)  # noqa: E731
+        pieces.append(
+            f"{len(touched)} 個 Part 有變動（合計新增 {total('added'):,} 條、變更 {total('changed'):,} 條、"
+            f"移除 {total('removed'):,} 條）：{named}{more}"
+        )
+    else:
+        pieces.append("條文都和資料庫一致，沒有變更")
+    if troubled:
+        named = "、".join(f"Part {scope['scope']}" for scope in troubled[:MAX_PARTS_IN_SUMMARY])
+        more = f" …等共 {len(troubled)} 個" if len(troubled) > MAX_PARTS_IN_SUMMARY else ""
+        pieces.append(f"另有 {len(troubled)} 個 Part 沒有寫入（資料可疑或連不上）：{named}{more}")
+    return "；".join(pieces)
 
 
 QUOTE_COMPARISON = (

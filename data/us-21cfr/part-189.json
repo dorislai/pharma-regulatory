@@ -1,0 +1,807 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "189",
+  "records": [
+    {
+      "clause_id": "_part:189",
+      "versions": [
+        {
+          "id": 5672,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR Part 189",
+          "heading": "PART 189—SUBSTANCES PROHIBITED FROM USE IN HUMAN FOOD",
+          "checksum": "sha256:c9acf0c5a4d6cb6c2308b7c423a3eb187511e5e16dad80541b6868dffa92b386",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 321, 342, 348, 371, 381.\", \"heading\": \"PART 189—SUBSTANCES PROHIBITED FROM USE IN HUMAN FOOD\", \"sections\": [\"189.1\", \"189.5\", \"189.110\", \"189.113\", \"189.120\", \"189.130\", \"189.135\", \"189.140\", \"189.145\", \"189.155\", \"189.165\", \"189.175\", \"189.180\", \"189.190\", \"189.191\", \"189.220\", \"189.240\", \"189.250\", \"189.280\", \"189.300\", \"189.301\"], \"source_note\": \"Source:42 FR 14659, Mar. 15, 1977, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.1",
+      "versions": [
+        {
+          "id": 5630,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.1",
+          "heading": "§ 189.1 Substances prohibited from use in human food.",
+          "checksum": "sha256:eac5200e36fcd0a9482cf9bbf011e0150f377ac062ff76654c6cba0b98153d35",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The food ingredients listed in this section have been prohibited from use in human food by the Food and Drug Administration because of a determination that they present a potential risk to the public health or have not been shown by adequate scientific data to be safe for use in human food. Use of any of these substances in violation of this section causes the food involved to be adulterated in violation of the act.",
+            "(b) This section includes only a partial list of substances prohibited from use in human food, for easy reference purposes, and is not a complete list of substances that may not lawfully be used in human food. No substance may be used in human food unless it meets all applicable requirements of the act.",
+            "(c) The Commissioner of Food and Drugs, either on his own initiative or on behalf of any interested person who has submitted a petition, may publish a proposal to establish, amend, or repeal a regulation under this section on the basis of new scientific evaluation or information. Any such petition shall include an adequate scientific basis to support the petition, pursuant to part 10 of this chapter, and will be published for comment if it contains reasonable grounds.",
+            "[42 FR 14659, Mar. 15, 1977, as amended at 54 FR 24899, June 12, 1989]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.1",
+      "versions": [
+        {
+          "id": 5631,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:69ab0c56f3dedcaefd5cc0e21b719358d73185946874255ad1a67171c40cd921",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[42 FR 14659, Mar. 15, 1977, as amended at 54 FR 24899, June 12, 1989]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.5",
+      "versions": [
+        {
+          "id": 5632,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.5",
+          "heading": "§ 189.5 Prohibited cattle materials.",
+          "checksum": "sha256:672d8455caa829d8e59d9650a4630a7d01feab096e8478451f65fbb104ebf944",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Definitions. The definitions and interpretations of terms contained in section 201 of the Federal Food, Drug, and Cosmetic Act (the FD&C Act) apply to such terms when used in this part. The following definitions also apply:",
+            "(1) Prohibited cattle materials mean specified risk materials, small intestine of all cattle except as provided in paragraph (b)(2) of this section, material from nonambulatory disabled cattle, material from cattle not inspected and passed, or mechanically separated (MS)(Beef). Prohibited cattle materials do not include the following:",
+            "(i) Tallow that contains no more than 0.15 percent insoluble impurities, tallow derivatives, gelatin, hides and hide-derived products, and milk and milk products, and",
+            "(ii) Cattle materials inspected and passed from a country designated under paragraph (e) of this section.",
+            "(2) Inspected and passed means that the product has been inspected and passed for human consumption by the appropriate regulatory authority, and at the time it was inspected and passed, it was found to be not adulterated.",
+            "(3) Mechanically separated (MS) (Beef) means a meat food product that is finely comminuted, resulting from the mechanical separation and removal of most of the bone from attached skeletal muscle of cattle carcasses and parts of carcasses that meets the specifications contained in 9 CFR 319.5, the U.S. Department of Agriculture regulation that prescribes the standard of identity for MS (Species).",
+            "(4) Nonambulatory disabled cattle means cattle that cannot rise from a recumbent position or that cannot walk, including, but not limited to, those with broken appendages, severed tendons or ligaments, nerve paralysis, fractured vertebral column, or metabolic conditions.",
+            "(5) Specified risk material means the brain, skull, eyes, trigeminal ganglia, spinal cord, vertebral column (excluding the vertebrae of the tail, the transverse processes of the thoracic and lumbar vertebrae, and the wings of the sacrum), and dorsal root ganglia of cattle 30 months of age and older and the tonsils and distal ileum of the small intestine of all cattle.",
+            "(6) Tallow means the rendered fat of cattle obtained by pressing or by applying any other extraction process to tissues derived directly from discrete adipose tissue masses or to other carcass parts and tissues. Tallow must be produced from tissues that are not prohibited cattle materials or must contain no more than 0.15 percent insoluble impurities as determined by the method entitled “Insoluble Impurities” (AOCS Official Method Ca 3a-46), American Oil Chemists' Society (AOCS), 5th Edition, 1997, incorporated by reference in accordance with 5 U.S.C. 552(a) and 1 CFR part 51, or another method equivalent in accuracy, precision, and sensitivity to AOCS Official Method Ca 3a-46. You may obtain copies of the method from AOCS (http://www.aocs.org) 2211 W. Bradley Ave. Champaign, IL 61821. Copies may be examined at the Food and Drug Administration's Main Library, 10903 New Hampshire Ave., Bldg. 2, Third Floor, Silver Spring, MD 20993, 301-796-2039, or at the National Archives and Records Administration (NARA). For information on the availability of this material at NARA, call 202-741-6030, or go to http://www.archives.gov/federal_register/code_of_federal_regulations/ibr_locations.html.",
+            "(7) Tallow derivative means any chemical obtained through initial hydrolysis, saponification, or trans-esterification of tallow; chemical conversion of material obtained by hydrolysis, saponification, or trans-esterification may be applied to obtain the desired product.",
+            "(8) Gelatin means a product that has been obtained by the partial hydrolysis of collagen derived from hides, connective tissue, and/or bone bones of cattle and swine. Gelatin may be either Type A (derived from an acid-treated precursor) or Type B (derived from an alkali-treated precursor) that has gone through processing steps that include filtration and sterilization or an equivalent process in terms of infectivity reduction.",
+            "(b) Requirements. (1) No human food shall be manufactured from, processed with, or otherwise contain, prohibited cattle materials.",
+            "(2) The small intestine is not considered prohibited cattle material if the distal ileum is removed by a procedure that removes at least 80 inches of the uncoiled and trimmed small intestine, as measured from the caeco-colic junction and progressing proximally towards the jejunum, or by a procedure that the establishment can demonstrate is equally effective in ensuring complete removal of the distal ileum.",
+            "(c) Records. (1) Manufacturers and processors of a human food that is manufactured from, processed with, or otherwise contains, material from cattle must establish and maintain records sufficient to demonstrate that the food is not manufactured from, processed with, or does not otherwise contain, prohibited cattle materials.",
+            "(2) Records must be retained for 2 years after the date they were created.",
+            "(3) Records must be retained at the manufacturing or processing establishment or at a reasonably accessible location.",
+            "(4) The maintenance of electronic records is acceptable. Electronic records are considered to be reasonably accessible if they are accessible from an onsite location.",
+            "(5) Records required by this section and existing records relevant to compliance with this section must be available to FDA for inspection and copying.",
+            "(6) When filing entry with U.S. Customs and Border Protection, the importer of record of a human food manufactured from, processed with, or otherwise containing, cattle material must affirm that the food was manufactured from, processed with, or otherwise contains, cattle material and must affirm that the food was manufactured in accordance with this section. If a human food is manufactured from, processed with, or otherwise contains, cattle material, then the importer of record must, if requested, provide within 5 days records sufficient to demonstrate that the food is not manufactured from, processed with, or does not otherwise contain, prohibited cattle material.",
+            "(7) Records established or maintained to satisfy the requirements of this subpart that meet the definition of electronic records in § 11.3(b)(6) of this chapter are exempt from the requirements of part 11 of this chapter. Records that satisfy the requirements of this subpart but that are also required under other applicable statutory provisions or regulations remain subject to part 11 of this chapter.",
+            "(d) Adulteration. (1) Failure of a manufacturer or processor to operate in compliance with the requirements of paragraphs (b) or (c) of this section renders human food adulterated under section 402(a)(4) of the act.",
+            "(2) Human food manufactured from, processed with, or otherwise containing, prohibited cattle materials is unfit for human food and deemed adulterated under section 402(a)(3) of the act.",
+            "(3) Food additive status. Prohibited cattle materials for use in human food are food additives subject to section 409 of the act, except when used as dietary ingredients in dietary supplements. The use or intended use of any prohibited cattle material in human food causes the material and the food to be adulterated under section 402(a)(2)(C) of the act if the prohibited cattle material is a food additive, unless it is the subject of a food additive regulation or of an investigational exemption for a food additive under § 170.17 of this chapter.",
+            "(e) Process for designating countries. A country seeking designation must send a written request to the Director, Office of the Center Director, Center for Food Safety and Applied Nutrition, Food and Drug Administration, at the address designated in 21 CFR 5.1100. The request shall include information about a country's bovine spongiform encephalopathy (BSE) case history, risk factors, measures to prevent the introduction and transmission of BSE, and any other information relevant to determining whether specified risk materials, the small intestine of cattle except as provided in paragraph (b)(2) of this section, material from nonambulatory disabled cattle, or MS (Beef) from cattle from the country should be considered prohibited cattle materials. FDA shall respond in writing to any such request and may impose conditions in granting any such request. A country designation granted by FDA under this paragraph will be subject to future review by FDA, and may be revoked if FDA determines that it is no longer appropriate.",
+            "[70 FR 53068, Sept. 7, 2005, as amended at 71 FR 59668, Oct. 11, 2006; 73 FR 20793, Apr. 17, 2008; 81 FR 5596, Feb. 3, 2016; 81 FR 14731, Mar. 18, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.5",
+      "versions": [
+        {
+          "id": 5633,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.5 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:ed8a5065e6502d1875afbef5ad74cdf8283bd19ec0ded90351916beecce473c3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[70 FR 53068, Sept. 7, 2005, as amended at 71 FR 59668, Oct. 11, 2006; 73 FR 20793, Apr. 17, 2008; 81 FR 5596, Feb. 3, 2016; 81 FR 14731, Mar. 18, 2016]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Prohibited Cattle Materials\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.110",
+      "versions": [
+        {
+          "id": 5634,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.110",
+          "heading": "§ 189.110 Calamus and its derivatives.",
+          "checksum": "sha256:e131bfabc5c039ef5516ca4bd6fc49b3fa4ef164c634596671d2d7a5d92a4759",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Calamus is the dried rhizome of Acorus calamus L. It has been used as a flavoring compound, especially as the oil or extract.",
+            "(b) Food containing any added calamus, oil of calamus, or extract of calamus is deemed to be adulterated in violation of the act based upon an order published in the Federal Register of May 9, 1968 (33 FR 6967).",
+            "(c) The analytical method used for detecting oil of calamus (β-asarone) is in the “Journal of the Association of Official Analytical Chemists,” Volume 56, (Number 5), pages 1281 to 1283, September 1973, which is incorporated by reference. Copies are available from the AOAC INTERNATIONAL, 481 North Frederick Ave., suite 500, Gaithersburg, MD 20877, also from the Office of Food Additive Safety (HFS-200), Center for Food Safety and Applied Nutrition, Food and Drug Administration, 5001 Campus Dr., College Park, MD 20740, 240-402-1200, or available for inspection at the National Archives and Records Administration (NARA). For information on the availability of this material at NARA, call 202-741-6030, or go to: http://www.archives.gov/federal_register/code_of_federal_regulations/ibr_locations.html.",
+            "[42 FR 14659, Mar. 15, 1977, as amended at 47 FR 11855, Mar. 19, 1982; 54 FR 24899, June 12, 1989; 78 FR 14667, Mar. 7, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.110",
+      "versions": [
+        {
+          "id": 5635,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.110 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4abd6b77a241a7231458e0b95f81af8d317ca00bbeebb6b88426b82272cefb14",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[42 FR 14659, Mar. 15, 1977, as amended at 47 FR 11855, Mar. 19, 1982; 54 FR 24899, June 12, 1989; 78 FR 14667, Mar. 7, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Substances Generally Prohibited From Direct Addition or Use as Human Food\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.113",
+      "versions": [
+        {
+          "id": 5636,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.113",
+          "heading": "§ 189.113 Cinnamyl anthranilate.",
+          "checksum": "sha256:b4004fa72f78846da7968a0ce8f67adfe569d7019ea6b886ed4d60ae6ca2a32a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The food additive cinnamyl anthranilate (C16H15NO2, CAS Reg. No. 87-29-6) is the ester of cinnamyl alcohol and anthranilic acid. Cinnamyl anthranilate is a synthetic chemical that has not been identified in natural products at levels detectable by available methodology. It has been used as a flavoring agent in food.",
+            "(b) Food containing any added cinnamyl anthranilate is deemed to be adulterated in violation of the act based upon an order published in the Federal Register of October 23, 1985.",
+            "[50 FR 42932, Oct. 23, 1985]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.113",
+      "versions": [
+        {
+          "id": 5637,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.113 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a1ad57eeb62246d42b6b77e02ad6ef7c0bd9231d6f4bdf1209c19070036ac122",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[50 FR 42932, Oct. 23, 1985]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Substances Generally Prohibited From Direct Addition or Use as Human Food\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.120",
+      "versions": [
+        {
+          "id": 5638,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.120",
+          "heading": "§ 189.120 Cobaltous salts and its derivatives.",
+          "checksum": "sha256:360072ec9b53e3ccd6c2dfbc86d90c42227f446ed91ffbb8a5181dfa1028c9dd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Cobaltous salts are the chemicals, CoC4H6O4, CoCl2, and CoSO4.They have been used in fermented malt beverages as a foam stabilizer and to prevent “gushing.”",
+            "(b) Food containing any added cobaltous salts is deemed to be adulterated in violation of the act based upon an order published in the Federal Register of August 12, 1966 (31 FR 8788)."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.120",
+      "versions": [
+        {
+          "id": 5639,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.120 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a78b8b45089ea06b40f28f43d2b806c823045dae3c7e55ae0fe4152a0ad88fe6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Substances Generally Prohibited From Direct Addition or Use as Human Food\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.130",
+      "versions": [
+        {
+          "id": 5640,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.130",
+          "heading": "§ 189.130 Coumarin.",
+          "checksum": "sha256:cc911bdffe0dbc0db2d341e3742de20d216d56dd245413fad26ca17039c49b8f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Coumarin is the chemical 1,2-benzopyrone, C9H6O2. It is found in tonka beans and extract of tonka beans, among other natural sources, and is also synthesized. It has been used as a flavoring compound.",
+            "(b) Food containing any added coumarin as such or as a constituent of tonka beans or tonka extract is deemed to be adulterated under the act, based upon an order published in the Federal Register of March 5, 1954 (19 FR 1239).",
+            "(c) The analytical methods used for detecting coumarin in food are in sections 19.016-19.024 of the “Official Methods of Analysis of the Association of Official Analytical Chemists,” 13th Ed. (1980), which is incorporated by reference. Copies may be obtained from the AOAC INTERNATIONAL, 481 North Frederick Ave., suite 500, Gaithersburg, MD 20877, or may be examined at the National Archives and Records Administration (NARA). For information on the availability of this material at NARA, call 202-741-6030, or go to: http://www.archives.gov/federal_register/code_of_federal_regulations/ibr_locations.html.",
+            "[42 FR 14659, Mar. 15, 1977, as amended at 49 FR 10114, Mar. 19, 1984; 54 FR 24899, June 12, 1989]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.130",
+      "versions": [
+        {
+          "id": 5641,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.130 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4ec233b28b46c0263d6293dd7b1d5323d362e3d191957b6caa3b51a6bc1a88a1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[42 FR 14659, Mar. 15, 1977, as amended at 49 FR 10114, Mar. 19, 1984; 54 FR 24899, June 12, 1989]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Substances Generally Prohibited From Direct Addition or Use as Human Food\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.135",
+      "versions": [
+        {
+          "id": 5642,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.135",
+          "heading": "§ 189.135 Cyclamate and its derivatives.",
+          "checksum": "sha256:02eaa462210156b5deb35f8050d86164866cb9143686b836c5b7e3020ff89d39",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Calcium, sodium, magnesium and potassium salts of cyclohexane sulfamic acid, (C6H12NO3S)2Ca, (C6H12NO3S)Na, (C6H12NO3S)2Mg, and (C6H12NO3S)K. Cyclamates are synthetic chemicals having a sweet taste 30 to 40 times that of sucrose, are not found in natural products at levels detectable by the official methodology, and have been used as artificial sweeteners.",
+            "(b) Food containing any added or detectable level of cyclamate is deemed to be adulterated in violation of the act based upon an order published in the Federal Register of October 21, 1969 (34 FR 17063).",
+            "(c) The analytical methods used for detecting cyclamate in food are in sections 20.162-20.172 of the “Official Methods of Analysis of the Association of Official Analytical Chemists,” 13th Ed. (1980), which is incorporated by reference. Copies may be obtained from the AOAC INTERNATIONAL, 481 North Frederick Ave., suite 500, Gaithersburg, MD 20877, or may be examined at the National Archives and Records Administration (NARA). For information on the availability of this material at NARA, call 202-741-6030, or go to: http://www.archives.gov/federal_register/code_of_federal_regulations/ibr_locations.html.",
+            "[42 FR 14659, Mar. 15, 1977, as amended at 49 FR 10114, Mar. 19, 1984; 54 FR 24899, June 12, 1989]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.135",
+      "versions": [
+        {
+          "id": 5643,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.135 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4ec233b28b46c0263d6293dd7b1d5323d362e3d191957b6caa3b51a6bc1a88a1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[42 FR 14659, Mar. 15, 1977, as amended at 49 FR 10114, Mar. 19, 1984; 54 FR 24899, June 12, 1989]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Substances Generally Prohibited From Direct Addition or Use as Human Food\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.140",
+      "versions": [
+        {
+          "id": 5644,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.140",
+          "heading": "§ 189.140 Diethylpyrocarbonate (DEPC).",
+          "checksum": "sha256:f1a369185833b75c1febc7871435ae432ea5bff299b1d6a623ac4bd5ccb5fe09",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Diethylpyrocarbonate is the chemical pyrocarbonic acid diethyl ester, C6H10O5. It is a synthetic chemical not found in natural products at levels detectable by available methodology and has been used as a ferment inhibitor in alcoholic and nonalcoholic beverages.",
+            "(b) Food containing any added or detectable level of DEPC is deemed to be adulterated in violation of the act based upon an order published in the Federal Register of August 2, 1972 (37 FR 15426)."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.140",
+      "versions": [
+        {
+          "id": 5645,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.140 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a78b8b45089ea06b40f28f43d2b806c823045dae3c7e55ae0fe4152a0ad88fe6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Substances Generally Prohibited From Direct Addition or Use as Human Food\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.145",
+      "versions": [
+        {
+          "id": 5646,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.145",
+          "heading": "§ 189.145 Dulcin.",
+          "checksum": "sha256:eecc8f3477c185389c62f69f94d96409c2b3c6d120481c70df09367143538929",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Dulcin is the chemical 4-ethoxyphenylurea, C9H12N2O2. It is a synthetic chemical having a sweet taste about 250 times that of sucrose, is not found in natural products at levels detectable by the official methodology, and has been proposed for use as an artificial sweetener.",
+            "(b) Food containing any added or detectable level of dulcin is deemed to be adulterated in violation of the act, based upon an order published in the Federal Register of January 19, 1950 (15 FR 321).",
+            "(c) The analytical methods used for detecting dulcin in food are in sections 20.173-20.176 of the “Official Methods of Analysis of the Association of Official Analytical Chemists,” 13th Ed. (1980), which is incorporated by reference. Copies may be obtained from the AOAC INTERNATIONAL, 481 North Frederick Ave., suite 500, Gaithersburg, MD 20877, or may be examined at the National Archives and Records Administration (NARA). For information on the availability of this material at NARA, call 202-741-6030, or go to: http://www.archives.gov/federal_register/code_of_federal_regulations/ibr_locations.html.",
+            "[42 FR 14659, Mar. 15, 1977, as amended at 49 FR 10114, Mar. 19, 1984; 54 FR 24899, June 12, 1989]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.145",
+      "versions": [
+        {
+          "id": 5647,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.145 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4ec233b28b46c0263d6293dd7b1d5323d362e3d191957b6caa3b51a6bc1a88a1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[42 FR 14659, Mar. 15, 1977, as amended at 49 FR 10114, Mar. 19, 1984; 54 FR 24899, June 12, 1989]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Substances Generally Prohibited From Direct Addition or Use as Human Food\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.155",
+      "versions": [
+        {
+          "id": 5648,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.155",
+          "heading": "§ 189.155 Monochloroacetic acid.",
+          "checksum": "sha256:61e6909b5bd427b387e82cf051eb00a6ada7c21c48a542ad2bb343d7fb37c0bb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Monochloroacetic acid is the chemical chloroacetic acid, C2H3ClO2. It is a synthetic chemical not found in natural products, and has been proposed as a preservative in alcoholic and nonalcoholic beverages. Monochloroacetic acid is permitted in food package adhesives with an accepted migration level up to 10 parts per billion (ppb) under § 175.105 of this chapter. The official methods do not detect monochloroacetic acid at the 10 ppb level.",
+            "(b) Food containing any added or detectable level of monochloroacetic acid is deemed to be adulterated in violation of the act based upon trade correspondence dated December 29, 1941 (TC-377).",
+            "(c) The analytical methods used for detecting monochloroacetic acid in food are in sections 20.067-20.072 of the “Official Methods of Analysis of the Association of Official Analytical Chemists,” 13th Ed. (1980), which is incorporated by reference. Copies may be obtained from the AOAC INTERNATIONAL, 481 North Frederick Ave., suite 500, Gaithersburg, MD 20877, or may be examined at the National Archives and Records Administration (NARA). For information on the availability of this material at NARA, call 202-741-6030, or go to: http://www.archives.gov/federal_register/code_of_federal_regulations/ibr_locations.html.",
+            "[42 FR 14659, Mar. 15, 1977, as amended at 49 FR 10114, Mar. 19, 1984; 54 FR 24899, June 12, 1989]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.155",
+      "versions": [
+        {
+          "id": 5649,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.155 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:925e06e7afbcd3f291bf63395ea51ca21c5cb9cba672e19b8e5946476df48c48",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[42 FR 14659, Mar. 15, 1977, as amended at 49 FR 10114, Mar. 19, 1984; 54 FR 24899, June 12, 1989]\", \"is_record_baseline\": true, \"issued_on\": \"2022-04-26\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Substances Generally Prohibited From Direct Addition or Use as Human Food\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.165",
+      "versions": [
+        {
+          "id": 5650,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.165",
+          "heading": "§ 189.165 Nordihydroguaiaretic acid (NDGA).",
+          "checksum": "sha256:676e8bab0f2a704d3247fddc038987c248a28ea59bac89f61d3c11305bb54f13",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Nordihydroguaiaretic acid is the chemical 4,4′-(2,3-dimethyltetramethylene) dipyrocatechol, C18H22O4. It occurs naturally in the resinous exudates of certain plants. The commercial product, which is synthesized, has been used as an antioxidant in foods.",
+            "(b) Food containing any added NDGA is deemed to be adulterated in violation of the act based upon an order published in the Federal Register of April 11, 1968 (33 FR 5619).",
+            "(c) The analytical method used for detecting NDGA in food is in section 20.008(b) of the “Official Methods of Analysis of the AOAC INTERNATIONAL,” 13th Ed. (1980), which is incorporated by reference. Copies may be obtained from the AOAC INTERNATIONAL, 481 North Frederick Ave., suite 500, Gaithersburg, MD 20877, or may be examined at the National Archives and Records Administration (NARA). For information on the availability of this material at NARA, call 202-741-6030, or go to: http://www.archives.gov/federal_register/code_of_federal_regulations/ibr_locations.html.",
+            "[42 FR 14659, Mar. 15, 1977, as amended at 49 FR 10114, Mar. 19, 1984; 54 FR 24900, June 12, 1989]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.165",
+      "versions": [
+        {
+          "id": 5651,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.165 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8d4ae14a49658730bf87b51a01d0fdb7cda2b2659c877b04660689735ce1453e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[42 FR 14659, Mar. 15, 1977, as amended at 49 FR 10114, Mar. 19, 1984; 54 FR 24900, June 12, 1989]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Substances Generally Prohibited From Direct Addition or Use as Human Food\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.175",
+      "versions": [
+        {
+          "id": 5652,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.175",
+          "heading": "§ 189.175 P-4000.",
+          "checksum": "sha256:dec7e58a291b94b7e06a41da3ec4f1b5b6d16d6ff888f4309f3198d1d84a3288",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) P-4000 is the chemical 5-nitro-2-n-propoxyaniline, C9H12N2O3. It is a synthetic chemical having a sweet taste about 4000 times that of sucrose, is not found in natural products at levels detectable by the official methodology, and has been proposed for use as an artificial sweetener.",
+            "(b) Food containing any added or detectable level of P-4000 is deemed to be adulterated in violation of the act based upon an order published in the Federal Register of January 19, 1950 (15 FR 321).",
+            "(c) The analytical methods used for detecting P-4000 in food are in sections 20.177-20.181 of the “Official Methods of Analysis of the Association of Official Analytical Chemists,” 13th Ed. (1980), which is incorporated by reference. Copies may be obtained from the AOAC INTERNATIONAL, 481 North Frederick Ave., suite 500, Gaithersburg, MD 20877, or may be examined at the National Archives and Records Administration (NARA). For information on the availability of this material at NARA, call 202-741-6030, or go to: http://www.archives.gov/federal_register/code_of_federal_regulations/ibr_locations.html.",
+            "[42 FR 14659, Mar. 15, 1977, as amended at 49 FR 10114, Mar. 19, 1984; 54 FR 24900, June 12, 1989]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.175",
+      "versions": [
+        {
+          "id": 5653,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.175 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8d4ae14a49658730bf87b51a01d0fdb7cda2b2659c877b04660689735ce1453e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[42 FR 14659, Mar. 15, 1977, as amended at 49 FR 10114, Mar. 19, 1984; 54 FR 24900, June 12, 1989]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Substances Generally Prohibited From Direct Addition or Use as Human Food\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.180",
+      "versions": [
+        {
+          "id": 5654,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.180",
+          "heading": "§ 189.180 Safrole.",
+          "checksum": "sha256:06b9f0905f55219b6f0efee917281a862f9b3562033b6cfd2ae594fb50d5fd44",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Safrole is the chemical 4-allyl-1,2-methylenedioxy-benzene, C10H10O2. It is a natural constituent of the sassafras plant. Oil of sassafras is about 80 percent safrole. Isosafrole and dihydrosafrole are derivatives of safrole, and have been used as flavoring compounds.",
+            "(b) Food containing any added safrole, oil of sassafras, isosafrole, or dihydrosafrole, as such, or food containing any safrole, oil of sassafras, isosafrole, or dihydrosafrole, e.g., sassafras bark, which is intended solely or primarily as a vehicle for imparting such substances to another food, e.g., sassafras tea, is deemed to be adulterated in violation of the act based upon an order published in the Federal Register of December 3, 1960 (25 FR 12412).",
+            "(c) The analytical method used for detecting safrole, isosafrole and dihydrosafrole is in the “Journal of the Association of Official Analytical Chemists,” Volume 54 (Number 4), pages 900 to 902, July 1971, which is incorporated by reference. Copies are available from the Office of Food Additive Safety (HFS-200), Center for Food Safety and Applied Nutrition, Food and Drug Administration, 5001 Campus Dr., College Park, MD 20740, 240-402-1200, or available for inspection at the National Archives and Records Administration (NARA). For information on the availability of this material at NARA, call 202-741-6030, or go to: http://www.archives.gov/federal_register/code_of_federal_regulations/ibr_locations.html.",
+            "[42 FR 14659, Mar. 15, 1977, as amended at 42 FR 56729, Oct. 28, 1977; 47 FR 11855, Mar. 19, 1982; 54 FR 24900, June 12, 1989; 78 FR 14667, Mar. 7, 2013; 81 FR 49897, July 29, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.180",
+      "versions": [
+        {
+          "id": 5655,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.180 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:b5140cfb405589c938ac67ee2ff4079b5688b226a7eb4435dae8a3ea3ab8a0e7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[42 FR 14659, Mar. 15, 1977, as amended at 42 FR 56729, Oct. 28, 1977; 47 FR 11855, Mar. 19, 1982; 54 FR 24900, June 12, 1989; 78 FR 14667, Mar. 7, 2013; 81 FR 49897, July 29, 2016]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Substances Generally Prohibited From Direct Addition or Use as Human Food\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.190",
+      "versions": [
+        {
+          "id": 5656,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.190",
+          "heading": "§ 189.190 Thiourea.",
+          "checksum": "sha256:2c1172894b1f2dc99107d4b5e793acc4bd3a1c1c5bcc8a7fc87598dacfc95072",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Thiourea is the chemical thiocarbamide, CH4N2S. It is a synthetic chemical, is not found in natural products at levels detectable by the official methodology, and has been proposed as an antimycotic for use in dipping citrus.",
+            "(b) Food containing any added or detectable level of thiourea is deemed to be adulterated under the act.",
+            "(c) The analytical methods used for detecting thiourea are in sections 20.115-20.126 of the “Official Methods of Analysis of the Association of Official Analytical Chemists,” 13th Ed. (1980), which is incorporated by reference. Copies may be obtained from the AOAC INTERNATIONAL, 481 North Frederick Ave., suite 500, Gaithersburg, MD 20877, or may be examined at the National Archives and Records Administration (NARA). For information on the availability of this material at NARA, call 202-741-6030, or go to: http://www.archives.gov/federal_register/code_of_federal_regulations/ibr_locations.html.",
+            "[42 FR 14659, Mar. 15, 1977, as amended at 49 FR 10114, Mar. 19, 1984; 54 FR 24900, June 12, 1989]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.190",
+      "versions": [
+        {
+          "id": 5657,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.190 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8d4ae14a49658730bf87b51a01d0fdb7cda2b2659c877b04660689735ce1453e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[42 FR 14659, Mar. 15, 1977, as amended at 49 FR 10114, Mar. 19, 1984; 54 FR 24900, June 12, 1989]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Substances Generally Prohibited From Direct Addition or Use as Human Food\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.191",
+      "versions": [
+        {
+          "id": 5658,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.191",
+          "heading": "§ 189.191 Chlorofluorocarbon propellants.",
+          "checksum": "sha256:7f546738290d5f9b2901c63e0b869c543b3d57b2a984d8ac199df917196e07c2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The use of chlorofluorocarbons in human food as propellants in self-pressurized containers is prohibited as provided by § 2.125 of this chapter.",
+            "[43 FR 11317, Mar. 17, 1978]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.191",
+      "versions": [
+        {
+          "id": 5659,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.191 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:74154990c46d2b722c75a8aebac668466cb213e0ca96cb13d5ec33b22dbc06a7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[43 FR 11317, Mar. 17, 1978]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Substances Generally Prohibited From Direct Addition or Use as Human Food\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.220",
+      "versions": [
+        {
+          "id": 5660,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.220",
+          "heading": "§ 189.220 Flectol H.",
+          "checksum": "sha256:d287fb9550ee9e62bb64dc91a8a2efb081024e232d583b6a010f3403ff3087b7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Flectol H is the chemical 1,2-dihydro-2,2,4-trimethylquinoline, polymerized, C12H15N. It is a synthetic chemical not found in natural products, and has been used as a component of food packaging adhesives.",
+            "(b) Food containing any added or detectable level of this substance is deemed to be adulterated in violation of the act based upon an order published in the Federal Register of April 7, 1967 (32 FR 5675).",
+            "[42 FR 14659, Mar. 15, 1977, as amended at 58 FR 17099, Apr. 1, 1993]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.220",
+      "versions": [
+        {
+          "id": 5661,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.220 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:ad9a0da917e4c16473b1ad5ab24793bb94cdc998f9c942e33aeb54476ed36e83",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[42 FR 14659, Mar. 15, 1977, as amended at 58 FR 17099, Apr. 1, 1993]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Substances Prohibited From Indirect Addition to Human Food Through Food-Contact Surfaces\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.240",
+      "versions": [
+        {
+          "id": 5662,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.240",
+          "heading": "§ 189.240 Lead solders.",
+          "checksum": "sha256:1760ff992e852deeff5ee70171f323516c339d875162284498fccebdd4be5593",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Lead solders are alloys of metals that include lead and are used in the construction of metal food cans.",
+            "(b) Food packaged in any container that makes use of lead in can solder is deemed to be adulterated in violation of the Federal Food, Drug, and Cosmetic Act, based upon an order published in the Federal Register of June 27, 1995.",
+            "[60 FR 33109, June 27, 1995]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.240",
+      "versions": [
+        {
+          "id": 5663,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.240 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:351110e339651bfd40d82138d70f734481a1563066e9dd979f62453ba19e7266",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[60 FR 33109, June 27, 1995]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Substances Prohibited From Indirect Addition to Human Food Through Food-Contact Surfaces\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.250",
+      "versions": [
+        {
+          "id": 5664,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.250",
+          "heading": "§ 189.250 Mercaptoimidazoline and 2-mercaptoimidazoline.",
+          "checksum": "sha256:873b268656aa407aae10a9da4359a31f1579c7805c0d09391cfcc580a2c4f649",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Mercaptoimidazoline and 2-mercaptoimidazoline both have the molecular formula C3H6N2S. They are synthetic chemicals not found in natural products and have been used in the production of rubber articles that may come into contact with food.",
+            "(b) Food containing any added or delectable levels of these substances is deemed to be adulterated in violation of the act based upon an order published in the Federal Register of November 30, 1973 (38 FR 33072)."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.250",
+      "versions": [
+        {
+          "id": 5665,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.250 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f67dbeba69047b67c61c6239771bc93cdc57d2308b589f9f6f249b19b253b88b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Substances Prohibited From Indirect Addition to Human Food Through Food-Contact Surfaces\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.280",
+      "versions": [
+        {
+          "id": 5666,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.280",
+          "heading": "§ 189.280 4,4′-Methylenebis (2-chloroanaline).",
+          "checksum": "sha256:3abef88184ab9d817e9e33ad76108aca06f9b624ee60ad3a59ef18fe4e702f08",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) 4,4′-Methylenebis (2-chloroanaline) has the molecular formula, C13H12Cl2N2. It is a synthetic chemical not found in natural products and has been used as a polyurethane curing agent and as a component of food packaging adhesives and polyurethane resins.",
+            "(b) Food containing any added or detectable level of this substance is deemed to be adulterated in violation of the act based upon an order published in the Federal Register of December 2, 1969 (34 FR 19073)."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.280",
+      "versions": [
+        {
+          "id": 5667,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.280 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f67dbeba69047b67c61c6239771bc93cdc57d2308b589f9f6f249b19b253b88b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Substances Prohibited From Indirect Addition to Human Food Through Food-Contact Surfaces\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.300",
+      "versions": [
+        {
+          "id": 5668,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.300",
+          "heading": "§ 189.300 Hydrogenated 4,4′-isopropylidene-diphenolphosphite ester resins.",
+          "checksum": "sha256:17437676b5afbbe6ae575ea7c5d3def17b87f27574192b456eaac40859c609d4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Hydrogenated 4,4′-isopropylidene-diphenolphosphite ester resins are the condensation product of 1 mole of triphenyl phosphite and 1.5 moles of hydrogenated 4,4′-isopropylidene-diphenol such that the finished resins have a molecular weight in the range of 2,400 to 3,000. They are synthetic chemicals not found in natural products and have been used as antioxidants and as stabilizers in vinyl chloride polymer resins when such polymer resins are used in the manufacture of rigid vinyl chloride polymer bottles.",
+            "(b) Food containing any added or detectable levels of these substances is deemed to be adulterated and in violation of the Federal Food, Drug, and Cosmetic Act, based upon an order published in the Federal Register of September 9, 1987 (52 FR 33929).",
+            "[54 FR 7188, Feb. 17, 1989]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.300",
+      "versions": [
+        {
+          "id": 5669,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.300 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:900835dd0125ea52836fd4e446e7d867a0a4677c11cf220d0cd2114b39bb01c9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[54 FR 7188, Feb. 17, 1989]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Substances Prohibited From Indirect Addition to Human Food Through Food-Contact Surfaces\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "189.301",
+      "versions": [
+        {
+          "id": 5670,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.301",
+          "heading": "§ 189.301 Tin-coated lead foil capsules for wine bottles.",
+          "checksum": "sha256:2f10d28d80eb611f33a5d98f3b9cee2352e0c129b8a1e825ff17588f0d9ec9cb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Tin-coated lead foil is composed of a lead foil coated on one or both sides with a thin layer of tin. Tin-coated lead foil has been used as a capsule (i.e., as a covering applied over the cork and neck areas) on wine bottles to prevent insect infestation, as a barrier to oxygen, and for decorative purposes. Information received by the Food and Drug Administration establishes that the use of such a capsule on wine bottles may reasonably be expected to result in lead becoming a component of the wine.",
+            "(b) The capping of any bottles of wine after February 8, 1996, with a tin-coated lead foil capsule renders the wine adulterated and in violation of section 402(a)(2)(C) of the Federal Food, Drug, and Cosmetic Act because lead from the capsule, which is an unsafe food additive within the meaning of section 409 of the act, may reasonably be expected to become a component of the wine.",
+            "[61 FR 4820, Feb. 8, 1996]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:189.301",
+      "versions": [
+        {
+          "id": 5671,
+          "version_date": "2016-11-22",
+          "citation": "21 CFR 189.301 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3acac077ce33b356d05b7f37abd3a2979524d5031b429892ca78263c0fe8e299",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[61 FR 4820, Feb. 8, 1996]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Substances Prohibited From Indirect Addition to Human Food Through Food-Contact Surfaces\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

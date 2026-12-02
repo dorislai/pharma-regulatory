@@ -1,0 +1,168 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "340",
+  "records": [
+    {
+      "clause_id": "_part:340",
+      "versions": [
+        {
+          "id": 6860,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR Part 340",
+          "heading": "PART 340—STIMULANT DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "checksum": "sha256:2b5ed6db85eaf48c691ec8a0464cadeeffe60eaaf19e401111f7805ec2a1023d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 321, 351, 352, 353, 355, 360, 371.\", \"heading\": \"PART 340—STIMULANT DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE\", \"sections\": [\"340.1\", \"340.3\", \"340.10\", \"340.50\"], \"source_note\": \"Source:53 FR 6105, Feb. 29, 1988, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "340.1",
+      "versions": [
+        {
+          "id": 6852,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 340.1",
+          "heading": "§ 340.1 Scope.",
+          "checksum": "sha256:0450b496fbe108dcf355d3c37e724279602a7e6933aa04d26b7a6c5cec698bca",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) An over-the-counter stimulant drug product in a form suitable for oral administration is generally recognized as safe and effective and is not misbranded if it meets each of the conditions in this part and each of the general conditions established in § 330.1.",
+            "(b) References in this part to regulatory sections of the Code of Federal Regulations are to chapter I of title 21 unless otherwise noted."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:340.1",
+      "versions": [
+        {
+          "id": 6853,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 340.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "340.3",
+      "versions": [
+        {
+          "id": 6854,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 340.3",
+          "heading": "§ 340.3 Definition.",
+          "checksum": "sha256:2a437c55ff82c393677e06971a1fbfdc30a1d1cc77728f6955bf28faa014128d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "As used in this part:",
+            "Stimulant. A drug which helps restore mental alertness or wakefulness during fatigue or drowsiness."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:340.3",
+      "versions": [
+        {
+          "id": 6855,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 340.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "340.10",
+      "versions": [
+        {
+          "id": 6856,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 340.10",
+          "heading": "§ 340.10 Stimulant active ingredient.",
+          "checksum": "sha256:acdc6ea0beb24cc8374dea441392cd3253ed881d4d36fa47cbbd0e02de1e927b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The active ingredient of the product consists of caffeine when used within the dosage limits established in § 340.50(d)."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:340.10",
+      "versions": [
+        {
+          "id": 6857,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 340.10 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:001ecd67baa0a740a610272fd5db793e9c80788d4059b817df5ef978afe95a03",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Active Ingredient\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "340.50",
+      "versions": [
+        {
+          "id": 6858,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 340.50",
+          "heading": "§ 340.50 Labeling of stimulant drug products.",
+          "checksum": "sha256:a21640b348e57d0c54ed4289aeb854a4242e282fb43bce378988c47f026b42ca",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Statement of identity. The labeling of the product contains the established name of the drug, if any, and identifies the product as an “altertness aid” or a “stimulant.”",
+            "(b) Indications. The labeling of the product states, under the heading “Indications,” the following: “Helps restore mental alertness or wakefulness when experiencing fatigue or drowsiness.” Other truthful and nonmisleading statements, describing only the indications for use that have been established and listed in this paragraph (b), may also be used, as provided in § 330.1(c)(2), subject to the provisions of section 502 of the Act relating to misbranding and the prohibition in section 301(d) of the Act against the introduction or delivery for introduction into interstate commerce of unapproved new drugs in violation of section 505(a) of the Act.",
+            "(c) Warnings. The labeling of the product contains the following warnings under the heading “Warnings”:",
+            "(1) “The recommended dose of this product contains about as much caffeine as a cup of coffee. Limit the use of caffeine-containing medications, foods, or beverages while taking this product because too much caffeine may cause nervousness, irritability, sleeplessness, and, occasionally, rapid heart beat.”",
+            "(2) “For occasional use only. Not intended for use as a substitute for sleep. If fatigue or drowsiness persists or continues to recur, consult a” (select one of the following: “physician” or “doctor”).",
+            "(3) “Do not give to children under 12 years of age.”",
+            "(d) Directions. The labeling of the product contains the following information under the heading “Directions”: Adults and children 12 years of age and over: Oral dosage is 100 to 200 milligrams not more often than every 3 to 4 hours."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:340.50",
+      "versions": [
+        {
+          "id": 6859,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 340.50 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8e1529ff7289d7cebf5294789ad64223184a0cbc4dec4e7eda6810f6601941dd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

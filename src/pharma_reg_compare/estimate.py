@@ -29,7 +29,9 @@ def estimate(settings: Settings, corpus: Corpus, document: str, note: str,
              agencies: tuple[str, ...] | None) -> dict[str, Any]:
     """回傳這次比對的呼叫計畫：每一批有幾條、送出去的文字多長、粗估的 token 數。"""
     codes = list(agencies) if agencies else list(settings.agencies)
-    clauses = [clause for code in codes for clause in corpus.clauses_for(settings.agencies[code])]
+    # 沒有內文的條文（官方保留，或只有標題）不會送給模型，由程式直接標成不適用，所以不算進呼叫次數
+    clauses = [clause for code in codes for clause in corpus.clauses_for(settings.agencies[code])
+               if clause.text.strip()]
     batches = []
     for number, batch in enumerate(plan_batches(clauses, settings.clauses_per_batch), start=1):
         messages = prompts.judge_messages(document, note, batch)

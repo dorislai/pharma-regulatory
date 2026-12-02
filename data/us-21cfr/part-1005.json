@@ -1,0 +1,443 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "1005",
+  "records": [
+    {
+      "clause_id": "_part:1005",
+      "versions": [
+        {
+          "id": 15868,
+          "version_date": "2020-08-03",
+          "citation": "21 CFR Part 1005",
+          "heading": "PART 1005—IMPORTATION OF ELECTRONIC PRODUCTS",
+          "checksum": "sha256:6fdc9b0e57b2ba0ab296774fd8463e7943b994dd6f56f776ce3b5f6d3daeaf1f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 360ii, 360mm.\", \"heading\": \"PART 1005—IMPORTATION OF ELECTRONIC PRODUCTS\", \"sections\": [\"1005.1\", \"1005.2\", \"1005.3\", \"1005.10\", \"1005.11\", \"1005.20\", \"1005.21\", \"1005.22\", \"1005.23\", \"1005.24\", \"1005.25\"], \"source_note\": \"Source:38 FR 28630, Oct. 15, 1973, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1005.1",
+      "versions": [
+        {
+          "id": 15846,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.1",
+          "heading": "§ 1005.1 Applicability.",
+          "checksum": "sha256:0f1cbbaddd36623abb77ddaa6a07b8b3fb741a7a081c466d56f10f801f957ac6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The provisions of §§ 1005.1 through 1005.24 are applicable to electronic products which are subject to the standards prescribed under this subchapter and are offered for importation into the United States.",
+            "(b) Section 1005.25 is applicable to every manufacturer of electronic products offering an electronic product for importation into the United States.",
+            "[38 FR 28630, Oct. 15, 1973, as amended at 45 FR 81739, Dec. 12, 1980]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1005.1",
+      "versions": [
+        {
+          "id": 15847,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3866c1f1c24ebe3bd5442ddccdf4d87733e767d9bbbebcbb611c7a27be84cbd6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[38 FR 28630, Oct. 15, 1973, as amended at 45 FR 81739, Dec. 12, 1980]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1005.2",
+      "versions": [
+        {
+          "id": 15848,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.2",
+          "heading": "§ 1005.2 Definitions.",
+          "checksum": "sha256:f3cfce065611eae1cfa1ef396e3ec627ba64205fd68c2f59cebe2a2f36211e18",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "As used in this part:",
+            "The term owner or consignee means the person who makes entry under the provisions of section 484 of the Tariff Act of 1930, as amended (19 U.S.C. 1484), namely, the “importer of record.”",
+            "[81 FR 85973, Nov. 29, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1005.2",
+      "versions": [
+        {
+          "id": 15849,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.2 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:31a340dedf7bc18bd9adad0ab11e498ef32c5191280868e4f02063ae166509e2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[81 FR 85973, Nov. 29, 2016]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1005.3",
+      "versions": [
+        {
+          "id": 15850,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.3",
+          "heading": "§ 1005.3 Importation of noncomplying goods prohibited.",
+          "checksum": "sha256:c8cacc4338f41b133464933e8d98e144ab8ff7a1a1319663941725808edf00e7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The importation of any electronic product for which standards have been prescribed under section 534 of the Federal Food, Drug, and Cosmetic Act (the act) (21 U.S.C. 360kk) shall be refused admission into the United States unless there is affixed to such product a certification in the form of a label or tag in conformity with section 534(h) of the act (21 U.S.C. 360kk(h)). Merchandise refused admission shall be destroyed or exported under regulations prescribed by the Secretary of the Treasury unless a timely and adequate petition for permission to bring the product into compliance is filed and granted under §§ 1005.21 and 1005.22.",
+            "[69 FR 11314, Mar. 10, 2004]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1005.3",
+      "versions": [
+        {
+          "id": 15851,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:789a7370741755c149622c89b54d0963aa5380beff043f059b8da4fca7a3627d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[69 FR 11314, Mar. 10, 2004]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1005.10",
+      "versions": [
+        {
+          "id": 15852,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.10",
+          "heading": "§ 1005.10 Notice of sampling.",
+          "checksum": "sha256:5b619bf8f4e7d3d20008e5665d512d009345c4b2321f61244f69d9c18cc16138",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "When a sample of a product to be offered for importation has been requested by the Secretary, the District Director of Customs having jurisdiction over the shipment shall, upon the arrival of the shipment, procure the sample and shall give to its owner or consignee prompt notice of the delivery or of the intention to deliver such sample to the Secretary. If the notice so requires, the owner or consignee will hold the shipment of which the sample is typical and not release such shipment until he receives notice of the results of the tests of the sample from the Secretary, stating that the product is in compliance with the requirements of the Act. The District Director of Customs will be given the results of the tests. If the Secretary notifies the District Director of Customs that the product does not meet the requirements of the Act, the District Director of Customs shall require the exportation or destruction of the shipment in accordance with customs laws."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1005.10",
+      "versions": [
+        {
+          "id": 15853,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.10 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:1cb7933329d067c01b1e253c531402539de5b1ab7822fe023973338305968451",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Inspection and Testing\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1005.11",
+      "versions": [
+        {
+          "id": 15854,
+          "version_date": "2020-08-03",
+          "citation": "21 CFR 1005.11",
+          "heading": "§ 1005.11 Payment for samples.",
+          "checksum": "sha256:d7b4d94d1042588882849761154035634acdab465b52a12d98f27f8f71fd1842",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The Department of Health and Human Services will pay for all import samples of electronic products rendered unsalable as a result of testing, or will pay the reasonable costs of repackaging such samples for sale, if the samples are found to be in compliance with the requirements of Subchapter C—Electronic Product Radiation Control of the Federal Food, Drug, and Cosmetic Act (formerly the Radiation Control for Health and Safety Act of 1968). Billing for reimbursement should be made by the owner or consignee to the Food and Drug Administration division where the shipment was offered for import. Payment for samples will not be made if the sample is found to be in violation of the Act, even though subsequently brought into compliance pursuant to terms specified in a notice of permission issued under § 1005.22.",
+            "[73 FR 34860, June 19, 2008, as amended at 85 FR 50783, Aug. 18, 2020]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1005.11",
+      "versions": [
+        {
+          "id": 15855,
+          "version_date": "2020-08-03",
+          "citation": "21 CFR 1005.11 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:d9bade5307c133744aae07922b37b521df73aa05e5a30ca165638e05ba53e93e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[73 FR 34860, June 19, 2008, as amended at 85 FR 50783, Aug. 18, 2020]\", \"is_record_baseline\": false, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Inspection and Testing\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1005.20",
+      "versions": [
+        {
+          "id": 15856,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.20",
+          "heading": "§ 1005.20 Hearing.",
+          "checksum": "sha256:fd7e9049e62c76b69ead38d70f94ccbd35481f5a5142e6682fb66b1d9f5ef3ae",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) If, from an examination of the sample or otherwise, it appears that the product may be subject to a refusal of admission, the Secretary shall give the owner or consignee a written notice to that effect, stating the reasons therefor. The notice shall specify a place and a period of time during which the owner or consignee shall have an opportunity to introduce testimony unless the owner or consignee indicates his intention to bring the product into compliance. Upon timely request, such time and place may be changed. Such testimony shall be confined to matters relevant to the admissibility of the article and may be introduced orally or in writing.",
+            "(b) If the owner or consignee submits or indicates his intention to submit an application for permission to perform such action as is necessary to bring the product into compliance with the Act, such application shall include the information required by § 1005.21.",
+            "(c) If the application is not submitted at or prior to the hearing, the Secretary may allow a reasonable time for filing such application."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1005.20",
+      "versions": [
+        {
+          "id": 15857,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.20 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f1df3a4c15db1727baef3e560551ffa1df1e315ae5216ff2edeee22b3c3301cb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Bonding and Compliance Procedures\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1005.21",
+      "versions": [
+        {
+          "id": 15858,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.21",
+          "heading": "§ 1005.21 Application for permission to bring product into compliance.",
+          "checksum": "sha256:6e54eb0dd3f69d2ee3265c34d3d1f605859759886fb588d49f92e5a4200a9807",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Application for permission to perform such action as is necessary to bring the product into compliance with the Act may be filed only by the owner, consignee, or manufacturer and, in addition to any other information which the Secretary may reasonably require, shall:",
+            "(a) Contain a detailed proposal for bringing the product into compliance with the Act;",
+            "(b) Specify the time and place where such operations will be effected and the approximate time for their completion; and",
+            "(c) Identify the bond required to be filed pursuant to § 1005.23."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1005.21",
+      "versions": [
+        {
+          "id": 15859,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.21 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f1df3a4c15db1727baef3e560551ffa1df1e315ae5216ff2edeee22b3c3301cb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Bonding and Compliance Procedures\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1005.22",
+      "versions": [
+        {
+          "id": 15860,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.22",
+          "heading": "§ 1005.22 Granting permission to bring product into compliance.",
+          "checksum": "sha256:4863ce314fe36af325fb1eae2eb6f6c27fee1768e04c918637c006cab8e86655",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) When permission contemplated by § 1005.21 is granted, the Secretary shall notify the applicant in writing, specifying:",
+            "(1) The procedure to be followed;",
+            "(2) The disposition of the rejected articles or portions thereof;",
+            "(3) That the operations are to be carried out under the supervision of a representative of the Department of Health and Human Services;",
+            "(4) A reasonable time limit for completing the operations; and",
+            "(5) Such other conditions as he finds necessary to maintain adequate supervision and control over the product.",
+            "(b) Upon receipt of a written request for an extension of time to complete the operations necessary to bring the product into compliance, the Secretary may grant such additional time as he deems necessary.",
+            "(c) The notice of permission may be amended upon a showing of reasonable grounds thereof and the filing of an amended application for permission with the Secretary.",
+            "(d) If ownership of a product included in a notice of permission changes before the operations specified in the notice have been completed, the original owner will remain responsible under its bond, unless the new owner has executed a superseding bond on customs Form 7601 and obtained a new notice.",
+            "(e) The Secretary will notify the District Director of Customs having jurisdiction over the shipment involved, of the determination as to whether or not the product has in fact been brought into compliance with the Act."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1005.22",
+      "versions": [
+        {
+          "id": 15861,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.22 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f1df3a4c15db1727baef3e560551ffa1df1e315ae5216ff2edeee22b3c3301cb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Bonding and Compliance Procedures\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1005.23",
+      "versions": [
+        {
+          "id": 15862,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.23",
+          "heading": "§ 1005.23 Bonds.",
+          "checksum": "sha256:aafcfdfbc7cfb9b33b56f60dafc1a7a6260118292d6351ca38cda6b10b509d1e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The bond required under section 360(b) of the Act shall be executed by the owner or consignee on the appropriate form of a customs single-entry bond, customs Form 7551 or term bond, customs Form 7553 or 7595, containing a condition for the redelivery of the shipment or any part thereof not complying with the laws and regulations governing its admission into the commerce of the United States upon demand of the District Director of Customs and containing a provision for the performance of any action necessary to bring the product into compliance with all applicable laws and regulations. The bond shall be filed with the District Director of Customs."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1005.23",
+      "versions": [
+        {
+          "id": 15863,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.23 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f1df3a4c15db1727baef3e560551ffa1df1e315ae5216ff2edeee22b3c3301cb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Bonding and Compliance Procedures\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1005.24",
+      "versions": [
+        {
+          "id": 15864,
+          "version_date": "2020-08-03",
+          "citation": "21 CFR 1005.24",
+          "heading": "§ 1005.24 Costs of bringing product into compliance.",
+          "checksum": "sha256:83e04bf793028f0e21354a336939fe841d6550a03f4045f003e702e4254c1367",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The costs of supervising the operations necessary to bring a product into compliance with the Act shall be paid by the owner or consignee who files an application pursuant to § 1005.21 and executes a bond under section 360(b) of the Act. Such costs shall include:",
+            "(a) Travel expenses of the supervising officer;",
+            "(b) Per diem in lieu of subsistence of the supervising officer when away from his or her home station, as provided by law;",
+            "(c)(1) The charge for the services of the supervising officer, which shall include administrative support, shall be computed at a rate per hour equal to 267 percent of the hourly rate of regular pay of a grade GS-11/4 employee, except that such services performed by a customs officer and subject to the provisions of the act of February 13, 1911, as amended (section 5, 36 Stat. 901, as amended (19 U.S.C. 267)), shall be calculated as provided in that act.",
+            "(2) The charge for the services of the analyst, which shall include administrative and laboratory support, shall be computed at a rate per hour equal to 267 percent of the hourly rate of regular pay of a grade GS-12/4 employee.",
+            "(3) The rate per hour equal to 267 percent of the equivalent hourly rate of regular pay of the supervising officer (GS-11/4) and the analyst (GS-12/4) is computed as follows:",
+            "Table 1 to Paragraph (c)(3)",
+            " | Hours",
+            "Gross number of working hours in 52 40-hour weeks | 2,080",
+            "Less: | ",
+            "10 legal public holidays—New Year's Day, Birthday of Martin Luther King, Jr., Washington's Birthday, Memorial Day, Independence Day, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day, and Christmas Day | 80",
+            "Annual Leave—26 days | 208",
+            "Sick Leave—13 days | 104",
+            "Total | 392",
+            "Net number of working hours | 1,688",
+            "Gross number of working hours in 52 40-hour weeks | 2,080",
+            "Working hour equivalent of Government contributions for employee retirement, life insurance, and health benefits computed at 81⁄2% of annual rate of pay of employee | 176",
+            "Equivalent annual working hours | 2,256",
+            "Support required to equal to 1 person-year | 2,256",
+            "Equivalent gross annual working hours charged to Food and Drug appropriation | 4,512",
+            "Note: Ratio of equivalent gross annual number of working hours charged to Food and Drug appropriation to net number of annual working hours (4,512/1,688) = 267 pct.",
+            "(d) The minimum charge for services of supervising officers shall be not less than the charge for 1 hour and time after the first hour shall be computed in multiples of 1 hour, disregarding fractional parts less than one-half hour.",
+            "[38 FR 28630, Oct. 15, 1973, as amended at 42 FR 55207, Oct. 14, 1977; 42 FR 62130, Dec. 9, 1977; 85 FR 50783, Aug. 18, 2020]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1005.24",
+      "versions": [
+        {
+          "id": 15865,
+          "version_date": "2020-08-03",
+          "citation": "21 CFR 1005.24 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:48f566c48ece02e13ed5a12d3086f5a9220d613b8f00a61320d5f51e5fe8479f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[38 FR 28630, Oct. 15, 1973, as amended at 42 FR 55207, Oct. 14, 1977; 42 FR 62130, Dec. 9, 1977; 85 FR 50783, Aug. 18, 2020]\", \"is_record_baseline\": false, \"issued_on\": \"2026-10-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Bonding and Compliance Procedures\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1005.25",
+      "versions": [
+        {
+          "id": 15866,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.25",
+          "heading": "§ 1005.25 Service of process on manufacturers.",
+          "checksum": "sha256:cc10261568acfff2eb6f584c91761a4a8902777ada07e469bc0ebac5d00b6035",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Every manufacturer of electronic products, prior to offering such product for importation into the United States, shall designate a permanent resident of the United States as the manufacturer's agent upon whom service of all processes, notices, orders, decisions, and requirements may be made for and on behalf of the manufacturer as provided in section 536(d) of Subchapter C—Electronic Product Radiation Control of the Federal Food, Drug, and Cosmetic Act (formerly the Radiation Control for Health and Safety Act of 1968) (21 U.S.C. 360mm(d)) and this section. The agent may be an individual, a firm, or a domestic corporation. For purposes of this section, any number of manufacturers may designate the same agent.",
+            "(b) A manufacturer designating an agent must address the designation to the Center for Devices and Radiological Health, 10903 New Hampshire Ave., Document Mail Center—WO66-G609, Silver Spring, MD 20993-0002. It must be in writing and dated; all signatures must be in ink. The designation must be made in the legal form required to make it valid and binding on the manufacturer under the laws, corporate bylaws, or other requirements governing the making of the designation by the manufacturer at the place and time where it is made, and the persons or person signing the designation shall certify that it is so made. The designation must disclose the manufacturer's full legal name and the name(s) under which the manufacturer conducts the business, if applicable, the principal place of business, and mailing address. If any of the products of the manufacturer do not bear his legal name, the designation must identify the marks, trade names, or other designations of origin which these products bear. The designation must provide that it will remain in effect until withdrawn or replaced by the manufacturer and shall bear a declaration of acceptance duly signed by the designated agent. The full legal name and mailing address of the agent must be stated. Until rejected by the Secretary, designations are binding on the manufacturer even when not in compliance with all the requirements of this section. The designated agent may not assign performance of his function under the designation to another.",
+            "(c) Service of any process, notice, order, requirement, or decision specified in section 536(d) of Subchapter C—Electronic Product Radiation Control of the Federal Food, Drug, and Cosmetic Act (formerly the Radiation Control for Health and Safety Act of 1968) (21 U.S.C. 360mm(d)) may be made by registered or certified mail addressed to the agent with return receipt requested, or in any other manner authorized by law. In the absence of such a designation or if for any reason service on the designated agent cannot be effected, service may be made as provided in section 536(d) by posting such process, notice, order, requirement, or decision in the Office of the Director, Center for Devices and Radiological Health and publishing a notice that such service was made in the Federal Register.",
+            "[38 FR 28630, Oct. 15, 1973, as amended at 53 FR 11254, Apr. 6, 1988; 65 FR 17137, Mar. 31, 2000; 72 FR 17401, Apr. 9, 2007; 73 FR 34860, June 19, 2008; 75 FR 16353, Apr. 1, 2010; 78 FR 18234, Mar. 26, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1005.25",
+      "versions": [
+        {
+          "id": 15867,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1005.25 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:81ae25d57f3198481399f9a80cdad859593bdcd4f00bd6cf45676e0270b7b0b3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[38 FR 28630, Oct. 15, 1973, as amended at 53 FR 11254, Apr. 6, 1988; 65 FR 17137, Mar. 31, 2000; 72 FR 17401, Apr. 9, 2007; 73 FR 34860, June 19, 2008; 75 FR 16353, Apr. 1, 2010; 78 FR 18234, Mar. 26, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Bonding and Compliance Procedures\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

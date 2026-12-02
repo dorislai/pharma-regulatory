@@ -1,0 +1,575 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "810",
+  "records": [
+    {
+      "clause_id": "_part:810",
+      "versions": [
+        {
+          "id": 10838,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR Part 810",
+          "heading": "PART 810—MEDICAL DEVICE RECALL AUTHORITY",
+          "checksum": "sha256:5fd38e6fcb7fbc148a5803961ba880d15663e4db0e96c1b85e7fb63b95ad1757",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 321, 331, 332, 333, 334, 351, 352, 355, 360h, 360i, 371, 374, 375.\", \"heading\": \"PART 810—MEDICAL DEVICE RECALL AUTHORITY\", \"sections\": [\"810.1\", \"810.2\", \"810.3\", \"810.4\", \"810.10\", \"810.11\", \"810.12\", \"810.13\", \"810.14\", \"810.15\", \"810.16\", \"810.17\", \"810.18\"], \"source_note\": \"Source:61 FR 59018, Nov. 20, 1996, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "810.1",
+      "versions": [
+        {
+          "id": 10812,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.1",
+          "heading": "§ 810.1 Scope.",
+          "checksum": "sha256:6cc688d7675571bfd749dee865d7b02412cb0ee9f77cfa50b5ee00ab7aa76f00",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Part 810 describes the procedures that the Food and Drug Administration will follow in exercising its medical device recall authority under section 518(e) of the Federal Food, Drug, and Cosmetic Act."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:810.1",
+      "versions": [
+        {
+          "id": 10813,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "810.2",
+      "versions": [
+        {
+          "id": 10814,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.2",
+          "heading": "§ 810.2 Definitions.",
+          "checksum": "sha256:a34d491f18078855a91e80f1d9494f1adf5caff3991c993e74a2343d7386a48f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "As used in this part:",
+            "(a) Act means the Federal Food, Drug, and Cosmetic Act.",
+            "(b) Agency or FDA means the Food and Drug Administration.",
+            "(c) Cease distribution and notification strategy or mandatory recall strategy means a planned, specific course of action to be taken by the person named in a cease distribution and notification order or in a mandatory recall order, which addresses the extent of the notification or recall, the need for public warnings, and the extent of effectiveness checks to be conducted.",
+            "(d) Consignee means any person or firm that has received, purchased, or used a device that is subject to a cease distribution and notification order or a mandatory recall order. Consignee does not mean lay individuals or patients, i.e., nonhealth professionals.",
+            "(e) Correction means repair, modification, adjustment, relabeling, destruction, or inspection (including patient monitoring) of a device, without its physical removal from its point of use to some other location.",
+            "(f) Device user facility means a hospital, ambulatory surgical facility, nursing home, or outpatient treatment or diagnostic facility that is not a physician's office.",
+            "(g) Health professionals means practitioners, including physicians, nurses, pharmacists, dentists, respiratory therapists, physical therapists, technologists, or any other practitioners or allied health professionals that have a role in using a device for human use.",
+            "(h) Human cell, tissue, or cellular or tissue-based product (HCT/P) regulated as a device means an HCT/P as defined in § 1271.3(d) of this chapter that does not meet the criteria in § 1271.10(a) and that is also regulated as a device.",
+            "(i) Reasonable probability means that it is more likely than not that an event will occur.",
+            "(j) Serious, adverse health consequence means any significant adverse experience, including those that may be either life-threatening or involve permanent or long-term injuries, but excluding injuries that are nonlife-threatening and that are temporary and reasonably reversible.",
+            "(k) Recall means the correction or removal of a device for human use where FDA finds that there is a reasonable probability that the device would cause serious, adverse health consequences or death.",
+            "(l) Removal means the physical removal of a device from its point of use to some other location for repair, modification, adjustment, relabeling, destruction, or inspection.",
+            "(m) Unique device identifier (UDI) means an identifier that adequately identifies a device through its distribution and use by meeting the requirements of § 830.20 of this chapter. A unique device identifier is composed of:",
+            "(1) A device identifier—a mandatory, fixed portion of a UDI that identifies the specific version or model of a device and the labeler of that device; and",
+            "(2) A production identifier—a conditional, variable portion of a UDI that identifies one or more of the following when included on the label of the device:",
+            "(i) The lot or batch within which a device was manufactured;",
+            "(ii) The serial number of a specific device;",
+            "(iii) The expiration date of a specific device;",
+            "(iv) The date a specific device was manufactured.",
+            "(v) For an HCT/P regulated as a device, the distinct identification code required by § 1271.290(c) of this chapter.",
+            "[61 FR 59018, Nov. 20, 1996, as amended at 78 FR 58821, Sept. 24, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:810.2",
+      "versions": [
+        {
+          "id": 10815,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.2 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4c502cdc6e0f7b9ef4dc8dac95ee8dd8e19f91bda2e83e502fce7860df64a1ba",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[61 FR 59018, Nov. 20, 1996, as amended at 78 FR 58821, Sept. 24, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "810.3",
+      "versions": [
+        {
+          "id": 10816,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.3",
+          "heading": "§ 810.3 Computation of time.",
+          "checksum": "sha256:fb52226d29bc50fce08c9c308c52679e475a3cf7835f786b6a26d6e14e79f402",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "In computing any period of time prescribed or allowed by this part, the day of the act or event from which the designated period of time begins to run shall not be included. The computation of time is based only on working days."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:810.3",
+      "versions": [
+        {
+          "id": 10817,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "810.4",
+      "versions": [
+        {
+          "id": 10818,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.4",
+          "heading": "§ 810.4 Service of orders.",
+          "checksum": "sha256:70a77b4d9068bb9a160540f26c0b10fbd4a544e3fa3811711c331acd0a74bec5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Orders issued under this part will be served in person by a designated employee of FDA, or by certified or registered mail or similar mail delivery service with a return receipt record reflecting receipt, to the named person or designated agent at the named person's or designated agent's last known address in FDA's records."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:810.4",
+      "versions": [
+        {
+          "id": 10819,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.4 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "810.10",
+      "versions": [
+        {
+          "id": 10820,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.10",
+          "heading": "§ 810.10 Cease distribution and notification order.",
+          "checksum": "sha256:11e2c8438bf5bf371e0870902b70e4cbb8ffa15fed9d7c032908cf10ea8fe002",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) If, after providing the appropriate person with an opportunity to consult with the agency, FDA finds that there is a reasonable probability that a device intended for human use would cause serious, adverse health consequences or death, the agency may issue a cease distribution and notification order requiring the person named in the order to immediately:",
+            "(1) Cease distribution of the device;",
+            "(2) Notify health professionals and device user facilities of the order; and",
+            "(3) Instruct these professionals and device user facilities to cease use of the device.",
+            "(b) FDA will include the following information in the order:",
+            "(1) The requirements of the order relating to cessation of distribution and notification of health professionals and device user facilities;",
+            "(2) Pertinent descriptive information to enable accurate and immediate identification of the device subject to the order, including, where known:",
+            "(i) The brand name of the device;",
+            "(ii) The common name, classification name, or usual name of the device;",
+            "(iii) The model, catalog, or product code numbers of the device;",
+            "(iv) The manufacturing lot numbers or serial numbers of the device or other identification numbers; and",
+            "(v) The unique device identifier (UDI) that appears on the device label or on the device package; and",
+            "(3) A statement of the grounds for FDA's finding that there is a reasonable probability that the device would cause serious, adverse health consequences or death.",
+            "(c) FDA may also include in the order a model letter for notifying health professionals and device user facilities of the order and a requirement that notification of health professionals and device user facilities be completed within a specified timeframe. The model letter will include the key elements of information that the agency in its discretion has determined, based on the circumstances surrounding the issuance of each order, are necessary to inform health professionals and device user facilities about the order.",
+            "(d) FDA may also require that the person named in the cease distribution and notification order submit any or all of the following information to the agency by a time specified in the order:",
+            "(1) The total number of units of the device produced and the timespan of the production;",
+            "(2) The total number of units of the device estimated to be in distribution channels;",
+            "(3) The total number of units of the device estimated to be distributed to health professionals and device user facilities;",
+            "(4) The total number of units of the device estimated to be in the hands of home users;",
+            "(5) Distribution information, including the names and addresses of all consignees;",
+            "(6) A copy of any written communication used by the person named in the order to notify health professionals and device user facilities;",
+            "(7) A proposed strategy for complying with the cease distribution and notification order;",
+            "(8) Progress reports to be made at specified intervals, showing the names and addresses of health professionals and device user facilities that have been notified, names of specific individuals contacted within device user facilities, and the dates of such contacts; and",
+            "(9) The name, address, and telephone number of the person who should be contacted concerning implementation of the order.",
+            "(e) FDA will provide the person named in a cease distribution and notification order with an opportunity for a regulatory hearing on the actions required by the cease distribution and notification order and on whether the order should be modified, or vacated, or amended to require a mandatory recall of the device.",
+            "(f) FDA will also provide the person named in the cease distribution and notification order with an opportunity, in lieu of a regulatory hearing, to submit a written request to FDA asking that the order be modified, or vacated, or amended.",
+            "(g) FDA will include in the cease distribution and notification order the name, address, and telephone number of an agency employee to whom any request for a regulatory hearing or agency review is to be addressed.",
+            "[61 FR 59018, Nov. 20, 1996, as amended at 78 FR 58821, Sept. 24, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:810.10",
+      "versions": [
+        {
+          "id": 10821,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.10 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:93b89c25165975ca3e2f667ce5765fd7224029d6acd22894057845fc9dd6e1d2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[61 FR 59018, Nov. 20, 1996, as amended at 78 FR 58821, Sept. 24, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2020-04-16\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Mandatory Medical Device Recall Procedures\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "810.11",
+      "versions": [
+        {
+          "id": 10822,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.11",
+          "heading": "§ 810.11 Regulatory hearing.",
+          "checksum": "sha256:96bf4b17cf1a71c831fc199fff59d55c0651920f9d6146da0daad167a90cb151",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Any request for a regulatory hearing shall be submitted in writing to the agency employee identified in the order within the timeframe specified by FDA. Under § 16.22(b) of this chapter, this timeframe ordinarily will not be fewer than 3 working days after receipt of the cease distribution and notification order. However, as provided in § 16.60(h) of this chapter, the Commissioner of Food and Drugs or presiding officer may waive, suspend, or modify any provision of part 16 under § 10.19 of this chapter, including those pertaining to the timing of the hearing. As provided in § 16.26(a), the Commissioner or presiding officer may deny a request for a hearing, in whole or in part, if he or she determines that no genuine and substantial issue of fact is raised by the material submitted in the request.",
+            "(b) If a request for a regulatory hearing is granted, the regulatory hearing shall be limited to:",
+            "(1) Reviewing the actions required by the cease distribution and notification order, determining if FDA should affirm, modify, or vacate the order, and addressing an appropriate cease distribution and notification strategy; and",
+            "(2) Determining whether FDA should amend the cease distribution and notification order to require a recall of the device that was the subject of the order. The hearing may also address the actions that might be required by a recall order, including an appropriate recall strategy, if FDA later orders a recall.",
+            "(c) If a request by the person named in a cease distribution and notification order for a regulatory hearing is granted, the regulatory hearing will be conducted in accordance with the procedures set out in section 201(x) of the act (21 U.S.C. 321(x)) and part 16 of this chapter, except that the order issued under § 810.10, rather than a notice under § 16.22(a) of this chapter, provides the notice of opportunity for a hearing and is part of the administrative record of the regulatory hearing under § 16.80(a) of this chapter. As provided in § 16.60(h) of this chapter, the Commissioner of Food and Drugs or presiding officer may waive, suspend, or modify any provision of part 16 under § 10.19 of this chapter. As provided in § 16.26(b), after the hearing commences, the presiding officer may issue a summary decision on any issue if the presiding officer determines that there is no genuine and substantial issue of fact respecting that issue.",
+            "(d) If the person named in the cease distribution and notification order does not request a regulatory hearing within the timeframe specified by FDA in the cease distribution and notification order, that person will be deemed to have waived his or her right to request a hearing.",
+            "(e) The presiding officer will ordinarily hold any regulatory hearing requested under paragraph (a) of this section no fewer than 2 working days after receipt of the request for a hearing, under § 16.24(e) of this chapter, and no later than 10 working days after the date of issuance of the cease distribution and notification order. However, FDA and the person named in the order may agree to a later date or the presiding officer may determine that the hearing should be held in fewer than 2 days. Moreover, as provided for in § 16.60(h) of this chapter, the Commissioner of Food and Drugs or presiding officer may waive, suspend, or modify any provision of part 16 under § 10.19 of this chapter, including those pertaining to the timing of the hearing. After the presiding officer prepares a written report of the hearing and the agency issues a final decision based on the report, the presiding officer shall provide the requestor written notification of the final decision to affirm, modify, or vacate the order or to amend the order to require a recall of the device within 15 working days of conducting a regulatory hearing."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:810.11",
+      "versions": [
+        {
+          "id": 10823,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.11 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7e736803947f315262ae692ae954c58987063528099cebc6de5f9e8851ead73d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Mandatory Medical Device Recall Procedures\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "810.12",
+      "versions": [
+        {
+          "id": 10824,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.12",
+          "heading": "§ 810.12 Written request for review of cease distribution and notification order.",
+          "checksum": "sha256:9fe0ab83df98231a8027cfe3b8471fa547f0d459fe49872a84d02a7d7c061492",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) In lieu of requesting a regulatory hearing under § 810.11, the person named in a cease distribution and notification order may submit a written request to FDA asking that the order be modified or vacated. Such person shall address the written request to the agency employee identified in the order and shall submit the request within the timeframe specified in the order, unless FDA and the person named in the order agree to a later date.",
+            "(b) A written request for review of a cease distribution and notification order shall identify each ground upon which the requestor relies in asking that the order be modified or vacated, as well as addressing an appropriate cease distribution and notification strategy, and shall address whether the order should be amended to require a recall of the device that was the subject of the order and the actions required by such a recall order, including an appropriate recall strategy.",
+            "(c) The agency official who issued the cease distribution and notification order shall provide the requestor written notification of the agency's decision to affirm, modify, or vacate the order or amend the order to require a recall of the device within 15 working days of receipt of the written request. The agency official shall include in this written notification:",
+            "(1) A statement of the grounds for the decision to affirm, modify, vacate, or amend the order; and",
+            "(2) The requirements of any modified or amended order."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:810.12",
+      "versions": [
+        {
+          "id": 10825,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.12 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7e736803947f315262ae692ae954c58987063528099cebc6de5f9e8851ead73d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Mandatory Medical Device Recall Procedures\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "810.13",
+      "versions": [
+        {
+          "id": 10826,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.13",
+          "heading": "§ 810.13 Mandatory recall order.",
+          "checksum": "sha256:703fb6e5ccc12c6b8a000a3e823000688d7bc1d5ca1b6d80c3e2454373b78fef",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) If the person named in a cease distribution and notification order does not request a regulatory hearing or submit a request for agency review of the order, or, if the Commissioner of Food and Drugs or the presiding officer denies a request for a hearing, or, if after conducting a regulatory hearing under § 810.11 or completing agency review of a cease distribution and notification order under § 810.12, FDA determines that the order should be amended to require a recall of the device with respect to which the order was issued, FDA shall amend the order to require such a recall. FDA shall amend the order to require such a recall within 15 working days of issuance of a cease distribution and notification order if a regulatory hearing or agency review of the order is not requested, or within 15 working days of denying a request for a hearing, or within 15 working days of completing a regulatory hearing under § 810.11, or within 15 working days of receipt of a written request for review of a cease distribution and notification order under § 810.12.",
+            "(b) In a mandatory recall order, FDA may:",
+            "(1) Specify that the recall is to extend to the wholesale, retail, or user level;",
+            "(2) Specify a timetable in accordance with which the recall is to begin and be completed;",
+            "(3) Require the person named in the order to submit to the agency a proposed recall strategy, as described in § 810.14, and periodic reports describing the progress of the mandatory recall, as described in § 810.16; and",
+            "(4) Provide the person named in the order with a model recall notification letter that includes the key elements of information that FDA has determined are necessary to inform health professionals and device user facilities.",
+            "(c) FDA will not include in a mandatory recall order a requirement for:",
+            "(1) Recall of a device from individuals; or",
+            "(2) Recall of a device from device user facilities, if FDA determines that the risk of recalling the device from the facilities presents a greater health risk than the health risk of not recalling the device from use, unless the device can be replaced immediately with an equivalent device.",
+            "(d) FDA will include in a mandatory recall order provisions for notification to individuals subject to the risks associated with use of the device. If a significant number of such individuals cannot be identified, FDA may notify such individuals under section 705(b) of the act."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:810.13",
+      "versions": [
+        {
+          "id": 10827,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.13 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7e736803947f315262ae692ae954c58987063528099cebc6de5f9e8851ead73d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Mandatory Medical Device Recall Procedures\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "810.14",
+      "versions": [
+        {
+          "id": 10828,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.14",
+          "heading": "§ 810.14 Cease distribution and notification or mandatory recall strategy.",
+          "checksum": "sha256:19b7721e9646c5c01697f26dcf0751a4b69f3470b7882101eb472f8548ea3eba",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) General. The person named in a cease distribution and notification order issued under § 810.10 shall comply with the order, which FDA will fashion as appropriate for the individual circumstances of the case. The person named in a cease distribution and notification order modified under § 810.11(e) or § 810.12(c) or a mandatory recall order issued under § 810.13 shall develop a strategy for complying with the order that is appropriate for the individual circumstances and that takes into account the following factors:",
+            "(1) The nature of the serious, adverse health consequences related to the device;",
+            "(2) The ease of identifying the device;",
+            "(3) The extent to which the risk presented by the device is obvious to a health professional or device user facility; and",
+            "(4) The extent to which the device is used by health professionals and device user facilities.",
+            "(b) Submission and review. (1) The person named in the cease distribution and notification order modified under § 810.11(e) or § 810.12(c) or mandatory recall order shall submit a copy of the proposed strategy to the agency within the timeframe specified in the order.",
+            "(2) The agency will review the proposed strategy and make any changes to the strategy that it deems necessary within 7 working days of receipt of the proposed strategy. The person named in the order shall act in accordance with a strategy determined by FDA to be appropriate.",
+            "(c) Elements of the strategy. A proposed strategy shall meet all of the following requirements:",
+            "(1)(i) The person named in the order shall specify the level in the chain of distribution to which the cease distribution and notification order or mandatory recall order is to extend as follows:",
+            "(A) Consumer or user level, e.g., health professionals, consignee, or device user facility level, including any intermediate wholesale or retail level; or",
+            "(B) Retail level, to the level immediately preceding the consumer or user level, and including any intermediate level; or",
+            "(C) Wholesale level.",
+            "(ii) The person named in the order shall not recall a device from individuals; and",
+            "(iii) The person named in the order shall not recall a device from device user facilities if FDA notifies the person not to do so because of a risk determination under § 810.13(c)(2).",
+            "(2) The person named in a recall order shall ensure that the strategy provides for notice to individuals subject to the risks associated with use of the recalled device. The notice may be provided through the individuals' health professionals if FDA determines that such consultation is appropriate and would be the most effective method of notifying patients.",
+            "(3) Effectiveness checks by the person named in the order are required to verify that all health professionals, device user facilities, consignees, and individuals, as appropriate, have been notified of the cease distribution and notification order or mandatory recall order and of the need to take appropriate action. The person named in the cease distribution and notification order or the mandatory recall order shall specify in the strategy the method(s) to be used in addition to written communications as required by § 810.15, i.e., personal visits, telephone calls, or a combination thereof to contact all health professionals, device user facilities, consignees, and individuals, as appropriate. The agency may conduct additional audit checks where appropriate."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:810.14",
+      "versions": [
+        {
+          "id": 10829,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.14 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7e736803947f315262ae692ae954c58987063528099cebc6de5f9e8851ead73d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Mandatory Medical Device Recall Procedures\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "810.15",
+      "versions": [
+        {
+          "id": 10830,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.15",
+          "heading": "§ 810.15 Communications concerning a cease distribution and notification or mandatory recall order.",
+          "checksum": "sha256:32cb15b0c88e0c3510aefea9568df5e9aafa85448e2ea7836a676027ea8bb954",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) General. The person named in a cease distribution and notification order issued under § 810.10 or a mandatory recall order issued under § 810.13 is responsible for promptly notifying each health professional, device user facility, consignee, or individual, as appropriate, of the order. In accordance with § 810.10(c) or § 810.13(b)(4), FDA may provide the person named in the cease distribution and notification or mandatory recall order with a model letter for notifying each health professional, device user facility, consignee, or individual, as appropriate, of the order. However, if FDA does not provide the person named in the cease distribution and notification or mandatory recall order with a model letter, the person named in a cease distribution and notification order issued under § 810.10, or a mandatory recall order issued under § 810.13, is responsible for providing such notification. The purpose of the communication is to convey:",
+            "(1) That FDA has found that there is a reasonable probability that use of the device would cause a serious, adverse health consequence or death;",
+            "(2) That the person named in the order has ceased distribution of the device;",
+            "(3) That health professionals and device user facilities should cease use of the device immediately;",
+            "(4) Where appropriate, that the device is subject to a mandatory recall order; and",
+            "(5) Specific instructions on what should be done with the device.",
+            "(b) Implementation. The person named in a cease distribution and notification order, or a mandatory recall order, shall notify the appropriate person(s) of the order by verified written communication, e.g., telegram, mailgram, or fax. The written communication and any envelope in which it is sent or enclosed shall be conspicuously marked, preferably in bold red ink: “URGENT—[DEVICE CEASE DISTRIBUTION AND NOTIFICATION ORDER] or [MANDATORY DEVICE RECALL ORDER].” Telephone calls or other personal contacts may be made in addition to, but not as a substitute for, the verified written communication, and shall be documented in an appropriate manner.",
+            "(c) Contents. The person named in the order shall ensure that the notice of a cease distribution and notification order or mandatory recall order:",
+            "(1) Is brief and to the point;",
+            "(2) Identifies clearly the device, size, lot number(s), code(s), or serial number(s), and any other pertinent descriptive information to facilitate accurate and immediate identification of the device;",
+            "(3) Explains concisely the serious, adverse health consequences that may occur if use of the device were continued;",
+            "(4) Provides specific instructions on what should be done with the device;",
+            "(5) Provides a ready means for the recipient of the communication to confirm receipt of the communication and to notify the person named in the order of the actions taken in response to the communication. Such means may include, but are not limited to, the return of a postage-paid, self-addressed post card or a toll-free call to the person named in the order; and",
+            "(6) Does not contain irrelevant qualifications, promotional materials, or any other statement that may detract from the message.",
+            "(d) Followup communications. The person named in the cease distribution and notification order or mandatory recall order shall ensure that followup communications are sent to all who fail to respond to the initial communication.",
+            "(e) Responsibility of the recipient. Health professionals, device user facilities, and consignees who receive a communication concerning a cease distribution and notification order or a mandatory recall order should immediately follow the instructions set forth in the communication. Where appropriate, these recipients should immediately notify their consignees of the order in accordance with paragraphs (b) and (c) of this section."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:810.15",
+      "versions": [
+        {
+          "id": 10831,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.15 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:6327b96916b4023603a2230f00969ae4401a2cf573d47d67825d216d2da95f8e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Mandatory Medical Device Recall Procedures\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "810.16",
+      "versions": [
+        {
+          "id": 10832,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.16",
+          "heading": "§ 810.16 Cease distribution and notification or mandatory recall order status reports.",
+          "checksum": "sha256:7a6e16242823bf4250002f22714c3a89c6840a259dc7acf5f2ded196aa630346",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The person named in a cease distribution and notification order issued under § 810.10 or a mandatory recall order issued under § 810.13 shall submit periodic status reports to FDA to enable the agency to assess the person's progress in complying with the order. The frequency of such reports and the agency official to whom such reports shall be submitted will be specified in the order.",
+            "(b) Unless otherwise specified in the order, each status report shall contain the following information:",
+            "(1) The number and type of health professionals, device user facilities, consignees, or individuals notified about the order and the date and method of notification;",
+            "(2) The number and type of health professionals, device user facilities, consignees, or individuals who have responded to the communication and the quantity of the device on hand at these locations at the time they received the communication;",
+            "(3) The number and type of health professionals, device user facilities, consignees, or individuals who have not responded to the communication;",
+            "(4) The number of devices returned or corrected by each health professional, device user facility, consignee, or individual contacted, and the quantity of products accounted for;",
+            "(5) The number and results of effectiveness checks that have been made; and",
+            "(6) Estimated timeframes for completion of the requirements of the cease distribution and notification order or mandatory recall order.",
+            "(c) The person named in the cease distribution and notification order or recall order may discontinue the submission of status reports when the agency terminates the order in accordance with § 810.17."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:810.16",
+      "versions": [
+        {
+          "id": 10833,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.16 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7e736803947f315262ae692ae954c58987063528099cebc6de5f9e8851ead73d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Mandatory Medical Device Recall Procedures\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "810.17",
+      "versions": [
+        {
+          "id": 10834,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.17",
+          "heading": "§ 810.17 Termination of a cease distribution and notification or mandatory recall order.",
+          "checksum": "sha256:010716aec859884795382328e821df29c54909267b53535e40a1285d72dc7cee",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The person named in a cease distribution and notification order issued under § 810.10 or a mandatory recall order issued under § 810.13 may request termination of the order by submitting a written request to FDA. The person submitting a request shall certify that he or she has complied in full with all of the requirements of the order and shall include a copy of the most current status report submitted to the agency under § 810.16. A request for termination of a recall order shall include a description of the disposition of the recalled device.",
+            "(b) FDA may terminate a cease distribution and notification order issued under § 810.10 or a mandatory recall order issued under § 810.13 when the agency determines that the person named in the order:",
+            "(1) Has taken all reasonable efforts to ensure and to verify that all health professionals, device user facilities, consignees, and, where appropriate, individuals have been notified of the cease distribution and notification order, and to verify that they have been instructed to cease use of the device and to take other appropriate action; or",
+            "(2) Has removed the device from the market or has corrected the device so that use of the device would not cause serious, adverse health consequences or death.",
+            "(c) FDA will provide written notification to the person named in the order when a request for termination of a cease distribution and notification order or a mandatory recall order has been granted or denied. FDA will respond to a written request for termination of a cease distribution and notification or recall order within 30 working days of its receipt."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:810.17",
+      "versions": [
+        {
+          "id": 10835,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.17 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7e736803947f315262ae692ae954c58987063528099cebc6de5f9e8851ead73d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Mandatory Medical Device Recall Procedures\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "810.18",
+      "versions": [
+        {
+          "id": 10836,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.18",
+          "heading": "§ 810.18 Public notice.",
+          "checksum": "sha256:54b106b15e444153286da5db53191bffcb22c993cee0876e4b1640e5fae3833f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The agency will make available to the public in the weekly FDA Enforcement Report a descriptive listing of each new mandatory recall issued under § 810.13. The agency will delay public notification of orders when the agency determines that such notification may cause unnecessary and harmful anxiety in individuals and that initial consultation between individuals and their health professionals is essential."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:810.18",
+      "versions": [
+        {
+          "id": 10837,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 810.18 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7e736803947f315262ae692ae954c58987063528099cebc6de5f9e8851ead73d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Mandatory Medical Device Recall Procedures\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

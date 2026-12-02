@@ -1,0 +1,709 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "333",
+  "records": [
+    {
+      "clause_id": "_part:333",
+      "versions": [
+        {
+          "id": 6822,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR Part 333",
+          "heading": "PART 333—TOPICAL ANTIMICROBIAL DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE",
+          "checksum": "sha256:30ade38d874f16e13703c442c515e145223ea5daebca5b46e47c751a6599f706",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 321, 351, 352, 353, 355, 360, 371.\", \"heading\": \"PART 333—TOPICAL ANTIMICROBIAL DRUG PRODUCTS FOR OVER-THE-COUNTER HUMAN USE\", \"sections\": [\"333.101\", \"333.103\", \"333.110\", \"333.120\", \"333.150\", \"333.160\", \"333.201\", \"333.203\", \"333.210\", \"333.250\", \"333.280\", \"333.301\", \"333.303\", \"333.310\", \"333.320\", \"333.350\"], \"source_note\": \"Source:52 FR 47322, Dec. 11, 1987, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "333.101",
+      "versions": [
+        {
+          "id": 6790,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.101",
+          "heading": "§ 333.101 Scope.",
+          "checksum": "sha256:6e20cb7ed43ea56073b1d43bb67dd27219c3fa25c6647af49d913163912570b5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) An over-the-counter first aid antibiotic drug product in a form suitable for topical administration is generally recognized as safe and effective and is not misbranded if it meets each of the conditions in this subpart and each of the general conditions established in § 330.1.",
+            "(b) References in this subpart to regulatory sections of the Code of Federal Regulations are to chapter I of title 21 unless otherwise noted."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:333.101",
+      "versions": [
+        {
+          "id": 6791,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.101 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:871a163c84b675f384f96f966bb080ab3da70f8ff987adc45d1af757862ba4d2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—First Aid Antibiotic Drug Products\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "333.103",
+      "versions": [
+        {
+          "id": 6792,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.103",
+          "heading": "§ 333.103 Definitions.",
+          "checksum": "sha256:297607bdf9a1d5f97dc5a671e283ae47a8b950058a2004e77af882d540ace205",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "As used in this subpart:",
+            "First aid antibiotic. An antibiotic-containing drug product applied topically to the skin to help prevent infection in minor cuts, scrapes, and burns.",
+            "[52 FR 47322, Dec. 11, 1987, as amended at 64 FR 403, Jan. 5, 1999]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:333.103",
+      "versions": [
+        {
+          "id": 6793,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.103 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:06b72944de5940bdb5918d6dea7d7e2dc32cc00892a52e09ab955f52a47b959e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[52 FR 47322, Dec. 11, 1987, as amended at 64 FR 403, Jan. 5, 1999]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—First Aid Antibiotic Drug Products\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "333.110",
+      "versions": [
+        {
+          "id": 6794,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.110",
+          "heading": "§ 333.110 First aid antibiotic active ingredients.",
+          "checksum": "sha256:008dfca724b2133781a8ae912386545d09f1fd4c3c5f714dd8e73f11c0c75ce9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The product consists of any of the following active ingredients within the specified concentration established for each ingredient and in the specified dosage form:",
+            "(a) Bacitracin ointment containing, in each gram, 500 units of bacitracin in a suitable ointment base.",
+            "(b) Bacitracin zinc ointment containing, in each gram, 500 units of bacitracin zinc in a suitable ointment base.",
+            "(c) Chlortetracycline hydrochloride ointment containing, in each gram, 30 milligrams of chlortetracycline hydrochloride in a suitable ointment base.",
+            "(d) Neomycin sulfate ointment containing, in each gram, 3.5 milligrams of neomycin in a suitable water soluble or oleaginous ointment base.",
+            "(e) Neomycin sulfate cream containing, in each gram, 3.5 milligrams of neomycin in a suitable cream base.",
+            "(f) Tetracycline hydrochloride ointment containing, in each gram, 30 milligrams of tetracycline hydrochloride in a suitable ointment base.",
+            "[52 FR 47322, Dec. 11, 1987, as amended at 53 FR 18838, May 25, 1988; 64 FR 403, Jan. 5, 1999]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:333.110",
+      "versions": [
+        {
+          "id": 6795,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.110 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3ca4b81e52550573ce905f608fec3d2a34d835b41d4d0a703930da2ae6449487",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[52 FR 47322, Dec. 11, 1987, as amended at 53 FR 18838, May 25, 1988; 64 FR 403, Jan. 5, 1999]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—First Aid Antibiotic Drug Products\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "333.120",
+      "versions": [
+        {
+          "id": 6796,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.120",
+          "heading": "§ 333.120 Permitted combinations of active ingredients.",
+          "checksum": "sha256:cb736bdf586f97390d8a801e1ee42f289ff3dc8749977f3d63e4b1303b4839d2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The following combinations are permitted provided each active ingredient is present within the established concentration and in the specified dosage form, and the product is labeled in accordance with § 333.160.",
+            "(a) Combinations of antibiotic active ingredients. (1) Bacitracin-neomycin sulfate ointment containing, in each gram, 500 units of bacitracin and 3.5 milligrams of neomycin in a suitable ointment base.",
+            "(2) Bacitracin-neomycin sulfate-polymyxin B sulfate ointment containing, in each gram, in a suitable ointment base the following:",
+            "(i) 500 units of bacitracin, 3.5 milligrams of neomycin, and 5,000 units of polymyxin B; or",
+            "(ii) 400 units of bacitracin, 3.5 milligrams of neomycin, and 5,000 units of polymyxin B;",
+            "(3) Bacitracin-polymyxin B sulfate topical aerosol containing, in each gram, 500 units of bacitracin and 5,000 units of polymyxin B in a suitable vehicle, packaged in a pressurized container with suitable inert gases.",
+            "(4) Bacitracin zinc-neomycin sulfate ointment containing, in each gram, 500 units of bacitracin and 3.5 milligrams of neomycin in a suitable ointment base.",
+            "(5) Bacitracin zinc-neomycin sulfate-polymyxin B sulfate ointment containing, in each gram, in a suitable ointment base the following:",
+            "(i) 400 units of bacitracin, 3 milligrams of neomycin, and 8,000 units of polymyxin B; or",
+            "(ii) 400 units of bacitracin, 3.5 milligrams of neomycin, and 5,000 units of polymyxin B; or",
+            "(iii) 500 units of bacitracin, 3.5 milligrams of neomycin, and 5,000 units of polymyxin B; or",
+            "(iv) 500 units of bacitracin, 3.5 milligrams of neomycin, and 10,000 units of polymyxin B;",
+            "(6) Bacitracin zinc-polymyxin B sulfate ointment containing, in each gram, 500 units of bacitracin and 10,000 units of polymyxin B in a suitable ointment base.",
+            "(7) Bacitracin zinc-polymyxin B sulfate topical aerosol containing, in each gram, 120 units of bacitracin and 2,350 units of polymyxin B in a suitable vehicle, packaged in a pressurized container with suitable inert gases.",
+            "(8) Bacitracin zinc-polymyxin B sulfate topical powder containing, in each gram, 500 units of bacitracin and 10,000 units of polymyxin B in a suitable base.",
+            "(9) Neomycin sulfate-polymyxin B sulfate ointment containing, in each gram, 3.5 milligrams of neomycin and 5,000 units of polymyxin B in a suitable water miscible base.",
+            "(10) Neomycin sulfate-polymyxin B sulfate cream containing, in each gram, 3.5 milligrams of neomycin and 10,000 units of polymyxin B in a suitable vehicle.",
+            "(11) Oxytetracycline hydrochloride-polymyxin B sulfate ointment containing, in each gram, 30 milligrams of oxytetracycline and 10,000 units of polymyxin B in a suitable ointment base.",
+            "(12) Oxytetracycline hydrochloride-polymyxin B sulfate topical powder containing, in each gram, 30 milligrams of oxytetracycline and 10,000 units of polymyxin B with a suitable filler.",
+            "(b) Combinations of first aid antibiotic active ingredients and local anesthetic active ingredients. (1) Bacitracin ointment containing, in each gram, 500 units of bacitracin and any single generally recognized as safe and effective amine or “caine”-type local anesthetic active ingredient in a suitable ointment base.",
+            "(2) Bacitracin-neomycin sulfate-polymyxin B sulfate ointment containing, in each gram, in a suitable ointment base the following:",
+            "(i) 500 units of bacitracin, 3.5 milligrams of neomycin, 5,000 units of polymyxin B, and any single generally recognized as safe and effective amine or “caine”-type local anesthetic active ingredient; or",
+            "(ii) 400 units of bacitracin, 3.5 milligrams of neomycin, 5,000 units of polymyxin B, and any single generally recognized as safe and effective amine or “caine”-type local anesthetic active ingredient.",
+            "(3) Bacitracin-polymyxin B sulfate topical aerosol containing, in each gram, 500 units of bacitracin and 5,000 units of polymyxin B and any single generally recognized as safe and effective amine or “caine”-type local anesthetic active ingredient in a suitable vehicle, packaged in a pressurized container with suitable inert gases.",
+            "(4) Bacitracin zinc-neomycin sulfate-polymyxin B sulfate ointment containing, in each gram, in a suitable ointment base the following:",
+            "(i) 400 units of bacitracin, 3 milligrams of neomycin, 8,000 units of polymyxin B, and any single generally recognized as safe and effective amine or “caine”-type local anesthetic active ingredient; or",
+            "(ii) 400 units of bacitracin, 3.5 milligrams of neomycin, 5,000 units of polymyxin B, and any single generally recognized as safe and effective amine or “caine”-type local anesthetic active ingredient; or",
+            "(iii) 500 units of bacitracin, 3.5 milligrams of neomycin, 5,000 units of polymyxin B, and any single generally recognized as safe and effective amine or “caine”-type local anesthetic active ingredient; or",
+            "(iv) 500 units of bacitracin, 3.5 milligrams of neomycin, 10,000 units of polymyxin B, and any single generally recognized as safe and effective amine or “caine”-type local anesthetic active ingredient;",
+            "(5) Bacitracin zinc-polymyxin B sulfate ointment containing, in each gram, 500 units of bacitracin, 10,000 units of polymyxin B, and any single generally recognized as safe and effective amine or “caine”-type local anesthetic active ingredient in a suitable ointment base.",
+            "(6) Neomycin sulfate-polymyxin B sulfate cream containing, in each gram, 3.5 milligrams of neomycin, 10,000 units of polymyxin B, and any single generally recognized as safe and effective amine or “caine”-type local anesthetic active ingredient in a suitable vehicle.",
+            "[52 FR 47322, Dec. 11, 1987; 52 FR 48792, Dec. 24, 1987, as amended at 53 FR 18838, May 25, 1988; 55 FR 9722, Mar. 15, 1990; 55 FR 40381, Oct. 3, 1990; 55 FR 50172, Dec. 5, 1990; 64 FR 403, Jan. 5, 1999]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:333.120",
+      "versions": [
+        {
+          "id": 6797,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.120 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a0af7fddc85b00c3ff827b531c2ceba47761eca3749a8640510020658c49388d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[52 FR 47322, Dec. 11, 1987; 52 FR 48792, Dec. 24, 1987, as amended at 53 FR 18838, May 25, 1988; 55 FR 9722, Mar. 15, 1990; 55 FR 40381, Oct. 3, 1990; 55 FR 50172, Dec. 5, 1990; 64 FR 403, Jan. 5, 1999]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—First Aid Antibiotic Drug Products\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "333.150",
+      "versions": [
+        {
+          "id": 6798,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.150",
+          "heading": "§ 333.150 Labeling of first aid antibiotic drug products.",
+          "checksum": "sha256:d3359c2b80cf25fc85876e4a93f89fdb549cf1ff74e93d9875b3e7f6de07872d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Statement of identity. The labeling of the product contains the established name of the drug, if any, and identifies the product as a “first aid antibiotic.”",
+            "(b) Indications. The labeling of the product states, under the heading “Indications,” the following: “First aid to help” [select one of the following: “prevent,” (“decrease” (“the risk of” or “the chance of”)), (“reduce” (“the risk of” or “the chance of”)), “guard against,” or “protect against”] [select one of the following: “infection,” “bacterial contamination,” or “skin infection”] “in minor cuts, scrapes, and burns.” Other truthful and nonmisleading statements describing only the indications for use that have been established and listed in this paragraph (b), may also be used, as provided in § 330.1(c)(2), subject to the provisions of section 502 of the act relating to misbranding and the prohibition in section 301(d) of the act against the introduction or delivery for introduction into interstate commerce of unapproved new drugs in violation of section 505(a) of the act.",
+            "(c) Warnings. The labeling of the product contains the following warnings under the heading “Warnings”:",
+            "(1) “For external use only. Do not use in the eyes or apply over large areas of the body. In case of deep or puncture wounds, animal bites, or serious burns, consult a doctor.”",
+            "(2) For products containing chlortetracycline hydrochloride or tetracycline hydrochloride.“Stop use and consult a doctor if the condition persists or gets worse. Do not use longer than 1 week unless directed by doctor.”",
+            "(3) For any product containing bacitracin, bacitracin zinc, neomycin, neomycin sulfate, polymyxin B, and/or polymyxin B sulfate. “Stop use and consult a doctor if the condition persists or gets worse, or if a rash or other allergic reaction develops. Do not use if you are allergic to any of the ingredients. Do not use longer than 1 week unless directed by a doctor.”",
+            "(d) Directions. The labeling of the product contains the following statements under the heading “Directions”: (1) For ointment and cream products. “Clean the affected area. Apply a small amount of this product (an amount equal to the surface area of the tip of a finger) on the area 1 to 3 times daily. May be covered with a sterile bandage.”",
+            "(2) For powder products. “Clean the affected area. Apply a light dusting of the powder on the area 1 to 3 times daily. May be covered with a sterile bandage.”",
+            "(3) For aerosol products. “Clean the affected area. Spray a small amount of this product on the area 1 to 3 times daily. May be covered with a sterile bandage.”",
+            "(e) The word “doctor” may be substituted for the word “physician” in any of the labeling statements in this subpart.",
+            "[52 FR 47332, Dec. 11, 1987, as amended at 61 FR 58472, Nov. 15, 1996]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:333.150",
+      "versions": [
+        {
+          "id": 6799,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.150 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:d206dec59488e5c7d222d975bb5f4bb7900cea8184665a2a6ee5539f3e38aa7c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[52 FR 47332, Dec. 11, 1987, as amended at 61 FR 58472, Nov. 15, 1996]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—First Aid Antibiotic Drug Products\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "333.160",
+      "versions": [
+        {
+          "id": 6800,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.160",
+          "heading": "§ 333.160 Labeling of permitted combinations of active ingredients.",
+          "checksum": "sha256:f5dd3dfcf47272bf639d59d02ee8c7fcd60a0e219f11b9baf642364acca482f1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Statements of identity, indications, warnings, and directions for use, respectively, applicable to each ingredient in the product may be combined to eliminate duplicative words or phrases so that the resulting information is clear and understandable.",
+            "(a) Statement of identity. For a combination drug product that has an established name, the labeling of the product states the established name of the combination drug product, followed by the statement of identity for each ingredient in the combination, as established in the statement of identity sections of the applicable OTC drug monographs. For a combination drug product that does not have an established name, the labeling of the product states the statement of identity for each ingredient in the combination, as established in the statement of identity sections of the applicable OTC drug monographs.",
+            "(b) Indications. The labeling of the product states, under the heading “Indications,” the indication(s) for each ingredient in the combination, as established in the “Indications” sections of the applicable OTC drug monographs, unless otherwise stated in this paragraph. Other truthful and nonmisleading statements, describing only the indications for use that have been established and listed in this paragraph (b), may also be used, as provided in § 330.1(c)(2), subject to the provisions of section 502 of the act relating to misbranding and the prohibition in section 301(d) of the act against the introduction or delivery for introduction into interstate commerce of unapproved new drugs in violation of section 505(a) of the act.",
+            "(1) For permitted combinations identified in § 333.120(a). The indications in § 333.150 should be used.",
+            "(2) For permitted combinations identified in § 333.120(b). In addition to the required indication identified in § 333.150, the labeling of the product may state, under the heading “Indications,” the following additional indication: “First aid for the temporary relief of” (select one of the following: “pain,” “discomfort,” “pain or discomfort” or “pain and itching”) “in minor cuts, scrapes, and burns.”",
+            "(c) Warnings. The labeling of the product states, under the heading “Warnings,” the warning(s) for each ingredient in the combination, as established in the warnings sections of the applicable OTC drug monographs.",
+            "(d) Directions. The labeling of the product states, under the heading “Directions,” directions that conform to the directions established for each ingredient in the directions sections of the applicable OTC drug monographs. When the time intervals or age limitations for administrations of the individual ingredients differ, the directions for the combination product may not exceed any maximum dosage limits established for the individual ingredients in the applicable OTC drug monograph."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:333.160",
+      "versions": [
+        {
+          "id": 6801,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.160 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:871a163c84b675f384f96f966bb080ab3da70f8ff987adc45d1af757862ba4d2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—First Aid Antibiotic Drug Products\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "333.201",
+      "versions": [
+        {
+          "id": 6802,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.201",
+          "heading": "§ 333.201 Scope.",
+          "checksum": "sha256:979271768baa53ca6ecca3c5f774f8befff3090e26d9bd21e5f925d129bb2793",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) An over-the-counter antifungal drug product in a form suitable for topical administration is generally recognized as safe and effective and is not misbranded if it meets each of the conditions in this subpart and each general condition established in § 330.1 of this chapter.",
+            "(b) Reference in this subpart to regulatory sections of the Code of Federal Regulations are to chapter I of title 21 unless otherwise noted."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:333.201",
+      "versions": [
+        {
+          "id": 6803,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.201 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a65cb4d78bd56c45611cd64a49a8110ec10ac52edc62f7ecaa2ace2f1544df43",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Topical Antifungal Drug Products\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "333.203",
+      "versions": [
+        {
+          "id": 6804,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.203",
+          "heading": "§ 333.203 Definitions.",
+          "checksum": "sha256:3892ce800e5462547a99e5fd0c9df5402ea2a58305165bd1821cad1888a36936",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "As used in this subpart:",
+            "(a) Antifungal. A drug which inhibits the growth and reproduction of fungal cells and decreases the number of fungi present.",
+            "(b) Athlete's foot. An infection of the feet caused by certain dermatophytic fungi.",
+            "(c) Dermatophyte. A fungus that invades and lives upon the skin or in the hair or nails.",
+            "(d) Fungus. Any of a large division of plants, including dermatophytes, yeasts, and molds, characterized by a simple cell structure and the absence of chlorophyll.",
+            "(e) Jock itch. A chronic and recurrent infection caused by certain dermatophytic fungi; affects the upper, inner thighs and sometimes extends to the groin and the pubic area; the condition most frequently occurs in men, but may also occur in women.",
+            "(f) Ringworm. A skin infection caused by certain dermatophytic fungi."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:333.203",
+      "versions": [
+        {
+          "id": 6805,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.203 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a65cb4d78bd56c45611cd64a49a8110ec10ac52edc62f7ecaa2ace2f1544df43",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Topical Antifungal Drug Products\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "333.210",
+      "versions": [
+        {
+          "id": 6806,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.210",
+          "heading": "§ 333.210 Antifungal active ingredients.",
+          "checksum": "sha256:8af2818e3ee91c10674e5d5902830128009f0f5bcd8fd613946077480b0426a5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The active ingredient of the product consists of any one of the following within the specified concentration established for each ingredient:",
+            "(a) Clioquinol 3 percent.",
+            "(b) Haloprogin 1 percent.",
+            "(c) Miconazole nitrate 2 percent.",
+            "(d) Povidone-iodine 10 percent.",
+            "(e) Tolnaftate 1 percent.",
+            "(f) Undecylenic acid, calcium undecylenate, copper undecylenate, and zinc undecylenate may be used individually or in any ratio that provides a total undecylenate concentration of 10 to 25 percent.",
+            "(g) Clotrimazole 1 percent.",
+            "[58 FR 49898, Sept. 23, 1993, as amended at 67 FR 5943, Feb. 8, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:333.210",
+      "versions": [
+        {
+          "id": 6807,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.210 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:0f05b738d2131703a2c0ed4a473ff2b8665bd4e33ce10155af3c6652d6f91ab0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[58 FR 49898, Sept. 23, 1993, as amended at 67 FR 5943, Feb. 8, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Topical Antifungal Drug Products\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "333.250",
+      "versions": [
+        {
+          "id": 6808,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.250",
+          "heading": "§ 333.250 Labeling of antifungal drug products.",
+          "checksum": "sha256:5307098897e403f385fe2fb93e5102c67d66dc861d452081c04c5e1922d73608",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Statement of identity. The labeling of the product contains the established name of the drug, if any, and identifies the product as an “antifungal.”",
+            "(b) Indications. The labeling of the product states, under the heading “Indications,” the phrase listed in paragraph (b)(1)(i) of this section and may contain the additional phrase listed in paragraph (b)(1)(ii) of this section. Other truthful and nonmisleading statements, describing only the indications for use that have been established in paragraph (b) of this section, may also be used, as provided in § 330.1(c)(2) of this chapter, subject to the provisions of section 502 of the Federal Food, Drug, and Cosmetic Act (the act) relating to misbranding and the prohibition in section 301(d) of the act against the introduction or delivery for introduction into interstate commerce of unapproved new drugs in violation of section 505(a) of the act.",
+            "(1) For products containing any ingredient identified in § 333.210 labeled for the treatment of athlete's foot, jock itch, and ringworm. (i) (Select one of the following: “Treats,” “For the treatment of,” “For effective treatment of,” “Cures,” “For the cure of,” “Clears up,” or “Proven clinically effective in the treatment of”) “most” (select one condition from any one or more of the following groups of conditions:",
+            "(A) “Athlete's foot,” athlete's foot (dermatophytosis),” “athlete's foot (tinea pedis),” or “tinea pedis (athlete's foot)”;",
+            "(B) “Jock itch,” “jock itch (tinea cruris),” or “tinea cruris (jock itch)”; or",
+            "(C) “Ringworm,” “ringworm (tinea corporis),” or “tinea corporis (ringworm).”)",
+            "(ii) In addition to the information identified in paragraph (b)(1)(i) of this section, the labeling of the product may contain the following statement: (Select one of the following: “Relieves,” “For relief of,” “For effective relief of,” or “Soothes,”) (select one or more of the following: “Itching,” “scaling,” “cracking,” “burning,” “redness,” “soreness,” “irritation,” “discomfort,” “chafing associated with jock itch,” “itchy, scaly skin between the toes,” or “itching, burning feet”).",
+            "(2) For products containing the ingredient identified in § 333.210(e) labeled for the prevention of athlete's foot. (i) (Select one of the following: “Clinically proven to prevent,” “Prevents,” “Proven effective in the prevention of,” “Helps prevent,” “For the prevention of,” “For the prophylaxis (prevention) of,” “Guards against,” or “Prevents the recurrence of”) “most” (select one of the following: “Athlete's foot,” “athlete's foot (dermatophytosis),” “athlete's foot (tinea pedis),” or “tinea pedis (athlete's foot)”) “with daily use.”",
+            "(ii) In addition to the information identified in paragraph (b)(2)(i) of this section, the labeling of the product may contain the following statement: “Clears up most athlete's foot infection and with daily use helps keep it from coming back.”",
+            "(c) Warnings. The labeling of the product contains the following warnings under the heading “Warnings”:",
+            "(1) For products containing any ingredient identified in § 330.210. (i) “Do not use on children under 2 years of age unless directed by a doctor.”",
+            "(ii) “For external use only.”",
+            "(iii) “Avoid contact with the eyes.”",
+            "(2) For products labeled according to paragraph (b)(1) of this section for the treatment of athlete's foot and ringworm. “If irritation occurs or if there is no improvement within 4 weeks, discontinue use and consult a doctor.”",
+            "(3) For products labeled according to paragraph (b)(1) of this section for the treatment of jock itch. “If irritation occurs or if there is no improvement within 2 weeks, discontinue use and consult a doctor.”",
+            "(4) For products labeled according to paragraph (b)(2) of this section for the prevention of athlete's foot. “If irritation occurs, discontinue use and consult a doctor.”",
+            "(5) For products containing the ingredient identified in § 333.210(a) labeled according to paragraph (b)(1) of this section. The following statements must appear in boldface type as the first warnings under the “Warnings” heading. (i) “Do not use on children under 2 years of age.” (This warning is to be used in place of the warning in paragraph (c)(1)(i) of this section.)",
+            "(ii) “Do not use for diaper rash.”",
+            "(d) Directions. The labeling of the product contains the following statements under the heading “Directions”:",
+            "(1) For products labeled according to paragraph (b)(1) of this section for the treatment of athlete's foot, jock itch, and ringworm. [Select one of the following: “Clean” or “Wash”] “the affected area and dry thoroughly. Apply” (the word “spray” may be used to replace the word “apply” for aerosol products) “a thin layer of the product over affected area twice daily (morning and night) or as directed by a doctor. Supervise children in the use of this product. For athlete's foot: Pay special attention to spaces between the toes; wear well-fitting, ventilated shoes, and change shoes and socks at least once daily. For athlete's foot and ringworm, use daily for 4 weeks; for jock itch, use daily for 2 weeks. If condition persists longer, consult a doctor. This product is not effective on the scalp or nails.”",
+            "(2) For products labeled according to paragraph (b)(2) of this section for the prevention of athlete's foot. “To prevent athlete's foot,” (select one of the following: “clean” or “wash”) “the feet and dry thoroughly. Apply” (the word “spray” may be used to replace the word “apply” for aerosol products) “a thin layer of the product to the feet once or twice daily (morning and/or night). Supervise children in the use of this product. Pay special attention to spaces between the toes; wear well-fitting, ventilated shoes, and change shoes and socks at least once daily.”",
+            "(e) The word “physician” may be substituted for the word “doctor” in any of the labeling statements in this section.",
+            "[58 FR 49898, Sept. 23, 1993, as amended at 65 FR 52305, Aug. 29, 2000]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:333.250",
+      "versions": [
+        {
+          "id": 6809,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.250 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:6563bd109327858fca30c2eca0dd35e118c803723a2dc94bd4a5334754d88b4c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[58 FR 49898, Sept. 23, 1993, as amended at 65 FR 52305, Aug. 29, 2000]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Topical Antifungal Drug Products\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "333.280",
+      "versions": [
+        {
+          "id": 6810,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.280",
+          "heading": "§ 333.280 Professional labeling.",
+          "checksum": "sha256:b02a0db1f0de0d37c4deddd119741a5adb657432434082b8d595b88f1589e0f0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The labeling provided to health professionals (but not to the general public) may contain the following additional indication:",
+            "(a) For products containing haloprogin or miconazole nitrate identified in § 333.210 (a) and (c). “For the treatment of superficial skin infections caused by yeast (Candida albicans).”",
+            "(b) [Reserved]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:333.280",
+      "versions": [
+        {
+          "id": 6811,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.280 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a65cb4d78bd56c45611cd64a49a8110ec10ac52edc62f7ecaa2ace2f1544df43",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Topical Antifungal Drug Products\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "333.301",
+      "versions": [
+        {
+          "id": 6812,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.301",
+          "heading": "§ 333.301 Scope.",
+          "checksum": "sha256:0805e87707ed89369f7470495458b6e412bd162f45010734fe759906d3f15808",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) An over-the-counter acne drug product in a form suitable for topical application is generally recognized as safe and effective and is not misbranded if it meets each of the conditions in this subpart and each general condition established in § 330.1 of this chapter.",
+            "(b) References in this subpart to regulatory sections of the Code of Federal Regulations are to chapter I of title 21 unless otherwise noted."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:333.301",
+      "versions": [
+        {
+          "id": 6813,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.301 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:d8db10e9eb8fe1235d54d2ffcc50a39e3467aaa499fd0f64f072e4b15bd0c101",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Topical Acne Drug Products\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "333.303",
+      "versions": [
+        {
+          "id": 6814,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.303",
+          "heading": "§ 333.303 Definitions.",
+          "checksum": "sha256:ca92fc717303843c73a25d19ac2ad8527cd7fa80e18ef268dc5081363e67bf03",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "As used in this subpart:",
+            "(a) Acne. A disease involving the oil glands and hair follicles of the skin which is manifested by blackheads, whiteheads, acne pimples, and acne blemishes.",
+            "(b) Acne blemish. A flaw in the skin resulting from acne.",
+            "(c) Acne drug product. A drug product used to reduce the number of acne blemishes, acne pimples, blackheads, and whiteheads.",
+            "(d) Acne pimple. A small, prominent, inflamed elevation of the skin resulting from acne.",
+            "(e) Blackhead. A condition of the skin that occurs in acne and is characterized by a black tip.",
+            "(f) Whitehead. A condition of the skin that occurs in acne and is characterized by a small, firm, whitish elevation of the skin."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:333.303",
+      "versions": [
+        {
+          "id": 6815,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.303 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:d8db10e9eb8fe1235d54d2ffcc50a39e3467aaa499fd0f64f072e4b15bd0c101",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Topical Acne Drug Products\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "333.310",
+      "versions": [
+        {
+          "id": 6816,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.310",
+          "heading": "§ 333.310 Acne active ingredients.",
+          "checksum": "sha256:c898f5afb53ae77b8034a6de1a334935c6c1f19e433778abd5e88b7fdac41172",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The active ingredient of the product consists of any of the following:",
+            "(a) Benzoyl peroxide, 2.5 to 10 percent.",
+            "(b) Resorcinol, 2 percent, when combined with sulfur in accordance with § 333.320(a).",
+            "(c) Resorcinol monoacetate, 3 percent, when combined with sulfur in accordance with § 333.320(b).",
+            "(d) Salicylic acid, 0.5 to 2 percent.",
+            "(e) Sulfur, 3 to 10 percent.",
+            "(f) Sulfur, 3 to 8 percent, when combined with resorcinol or resorcinol monoacetate in accordance with § 333.320.",
+            "[75 FR 9776, Mar. 4, 2010]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:333.310",
+      "versions": [
+        {
+          "id": 6817,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.310 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:883209176a981f2e02a98d4f3bc612d26fe6df5db6f851bcb5ec1bf89bf05fe0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[75 FR 9776, Mar. 4, 2010]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Topical Acne Drug Products\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "333.320",
+      "versions": [
+        {
+          "id": 6818,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.320",
+          "heading": "§ 333.320 Permitted combinations of active ingredients.",
+          "checksum": "sha256:7f66c21d5b42d1db0ee3be9628c1332e33a841b0980fb58ff94d5470e6263e1e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Resorcinol identified in § 333.310(b) may be combined with sulfur identified in § 333.310(f).",
+            "(b) Resorcinol monoacetate identified in § 333.310(c) may be combined with sulfur identified in § 333.310(f).",
+            "[75 FR 9776, Mar. 4, 2010]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:333.320",
+      "versions": [
+        {
+          "id": 6819,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.320 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:883209176a981f2e02a98d4f3bc612d26fe6df5db6f851bcb5ec1bf89bf05fe0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[75 FR 9776, Mar. 4, 2010]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Topical Acne Drug Products\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "333.350",
+      "versions": [
+        {
+          "id": 6820,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.350",
+          "heading": "§ 333.350 Labeling of acne drug products.",
+          "checksum": "sha256:17e229ab343919f0b5bef6a5426f79e5b9b9806dab0588e97d972ab951360272",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Statement of identity. The labeling of the product contains the established name of the drug, if any, and identifies the product as an “acne medication,” “acne treatment,” “acne medication” (insert dosage form, e.g., “cream,” “gel,” “lotion,” or “ointment”), or “acne treatment” (insert dosage form, e.g., “cream,” “gel,” “lotion,” or “ointment”).",
+            "(b) Indications. The labeling of the product states, under the heading “Indications,” the phrase listed in paragraph (b)(1) of this section and may contain any of the additional phrases listed in paragraph (b)(2) of this section. Other truthful and nonmisleading statements, describing only the indications for use that have been established and listed in paragraph (b) of this section, may also be used, as provided in § 330.1(c)(2) of this chapter, subject to the provisions of section 502 of the Federal Food, Drug, and Cosmetic Act (the act) relating to misbranding and the prohibition in section 301(d) of the act against the introduction or delivery for introduction into interstate commerce of unapproved new drugs in violation of section 505(a) of the act.",
+            "(1) “For the” (select one of the following: “management” or “treatment”) “of acne.”",
+            "(2) In addition to the information identified in paragraph (b)(1) of this section, the labeling of the product may contain any one or more of the following statements:",
+            "(i) (Select one of the following: “Clears,” “Clears up,” “Clears up most,” “Dries,” “Dries up,” “Dries and clears,” “Helps clear,” “Helps clear up,” “Reduces the number of,” or “Reduces the severity of”) (select one or more of the following: “acne blemishes,” “acne pimples,” “blackheads,” or “whiteheads”) which may be followed by “and allows skin to heal.”",
+            "(ii) “Penetrates pores to” (select one of the following: “eliminate most,” “control,” “clear most,” or “reduce the number of”) (select one or more of the following: “acne blemishes,” “acne pimples,” “blackheads,” or “whiteheads”).",
+            "(iii) “Helps keep skin clear of new” (select one or more of the following: “acne blemishes,” “acne pimples,” “blackheads,” or “whiteheads”).",
+            "(iv) “Helps prevent new” (select one or more of the following: “acne blemishes,” “acne pimples,” “blackheads,” or “whiteheads”) which may be followed by “from forming.”",
+            "(v) “Helps prevent the development of new” (select one or more of the following: “acne blemishes,” “acne pimples,” “blackheads,” or “whiteheads”).",
+            "(c) Warnings. The labeling of the product contains the following warnings under the heading “Warnings”:",
+            "(1) For products containing any ingredients identified in § 330.310.",
+            "(i) The labeling states “For external use only.”",
+            "(ii) The labeling states “When using this product [bullet] skin irritation and dryness is more likely to occur if you use another topical acne medication at the same time. If irritation occurs, only use one topical acne medication at a time.”",
+            "(2) For products containing sulfur identified in § 333.310(e) and (f).",
+            "(i) The labeling states “Do not use on [bullet] broken skin [bullet] large areas of the skin.”",
+            "(ii) The labeling states “When using this product [bullet] apply only to areas with acne.”",
+            "(3) For products containing any combination identified in § 333.320. (i) The labeling states “When using this product [bullet] rinse right away with water if it gets in eyes.”",
+            "(ii) The labeling states “Stop use and ask a doctor [bullet] if skin irritation occurs or gets worse.”",
+            "(4) For products containing benzoyl peroxide identified in § 333.310(a).",
+            "(i) The labeling states “Do not use if you [bullet] have very sensitive skin [bullet] are sensitive to benzoyl peroxide.”",
+            "(ii) The labeling states “When using this product [bullet] avoid unnecessary sun exposure and use a sunscreen [bullet] avoid contact with the eyes, lips, and mouth [bullet] avoid contact with hair and dyed fabrics, which may be bleached by this product [bullet] skin irritation may occur, characterized by redness, burning, itching, peeling, or possibly swelling. Irritation may be reduced by using the product less frequently or in a lower concentration.”",
+            "(iii) The labeling states “Stop use and ask a doctor if [bullet] irritation becomes severe.”",
+            "(d) Directions. The labeling of the product contains the following information under the heading “Directions”:",
+            "(1) For products applied containing any ingredient identified in § 333.310. The labeling states “[bullet] clean the skin thoroughly before applying this product [bullet] cover the entire affected area with a thin layer one to three times daily [bullet] because excessive drying of the skin may occur, start with one application daily, then gradually increase to two or three times daily if needed or as directed by a doctor [bullet] if bothersome dryness or peeling occurs, reduce application to once a day or every other day.”",
+            "(2) For products applied and left on the skin containing benzoyl peroxide identified in § 333.310(a).",
+            "(i) The labeling states the directions in paragraph (d)(1) of this section.",
+            "(ii) The labeling states “[bullet] if going outside, apply sunscreen after using this product. If irritation or sensitivity develops, stop use of both products and ask a doctor.”",
+            "(3) For products applied and removed from the skin containing any ingredient identified in § 333.310. Products, such as soaps and masks, may be applied and removed and should include appropriate directions. All products containing benzoyl peroxide should include the directions in paragraph (d)(2)(ii) of this section.",
+            "(4) Optional directions. In addition to the required directions in paragraphs (d)(1) and (d)(2) of this section, the product may contain the following optional labeling: “Sensitivity Test for a New User. Apply product sparingly to one or two small affected areas during the first 3 days. If no discomfort occurs, follow the directions stated (select one of the following: ‘elsewhere on this label,’ ‘above,’ or ‘below’).”",
+            "[56 FR 41019, Aug. 16, 1991, as amended at 75 FR 9776, Mar. 4, 2010]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:333.350",
+      "versions": [
+        {
+          "id": 6821,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 333.350 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f2f6512a130f3760c8ca509921ff97a3b7133be2cce4319eb7a67354c2b2786d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[56 FR 41019, Aug. 16, 1991, as amended at 75 FR 9776, Mar. 4, 2010]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Topical Acne Drug Products\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

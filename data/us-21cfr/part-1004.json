@@ -1,0 +1,236 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "1004",
+  "records": [
+    {
+      "clause_id": "_part:1004",
+      "versions": [
+        {
+          "id": 15845,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR Part 1004",
+          "heading": "PART 1004—REPURCHASE, REPAIRS, OR REPLACEMENT OF ELECTRONIC PRODUCTS",
+          "checksum": "sha256:9d21c29fd7a7775819988da20f630e1459969985907cff3f422688b9dbd62857",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 360hh-360ss.\", \"heading\": \"PART 1004—REPURCHASE, REPAIRS, OR REPLACEMENT OF ELECTRONIC PRODUCTS\", \"sections\": [\"1004.1\", \"1004.2\", \"1004.3\", \"1004.4\", \"1004.6\"], \"source_note\": \"Source:38 FR 28629, Oct. 15, 1973, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1004.1",
+      "versions": [
+        {
+          "id": 15835,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1004.1",
+          "heading": "§ 1004.1 Manufacturer's obligation to repair, replace, or refund cost of electronic products.",
+          "checksum": "sha256:8d9ebef904493d4fee08db880829dff44ece7e9414d5d2523e3893d36d63b963",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) If any electronic product fails to comply with an applicable Federal standard or has a defect and the notification specified in § 1003.10(b) of this chapter is required to be furnished, the manufacturer of such product shall;",
+            "(1) Without charge, bring such product into conformity with such standard or remedy such defect and provide reimbursement for any expenses for transportation of such product incurred in connection with having such product brought into conformity or having such defect remedied; or",
+            "(2) Replace such product with a like or equivalent product which complies with each applicable Federal standard and which has no defect relating to the safety of its use; or",
+            "(3) Make a refund of the cost of the product to the purchaser.",
+            "(b) The manufacturer shall take the action required by this section in accordance with a plan approved by the Secretary pursuant to § 1004.6."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1004.1",
+      "versions": [
+        {
+          "id": 15836,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1004.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1004.2",
+      "versions": [
+        {
+          "id": 15837,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1004.2",
+          "heading": "§ 1004.2 Plans for the repair of electronic products.",
+          "checksum": "sha256:16feb6df1a3b50b2f9b7130933fae9c706a2dcab5f335e8fb6688b479a021e5d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Every plan for bringing an electronic product into conformity with applicable Federal standards or for remedying any defect in such product shall be submitted to the Secretary in writing, and in addition to other relevant information which the Secretary may require, shall include:",
+            "(a) Identification of the product involved.",
+            "(b) The approximate number of defective product units which have left the place of manufacture.",
+            "(c) The specific modifications, alterations, changes, repairs, corrections, or adjustments to be made to bring the product into conformity or remedy any defect.",
+            "(d) The manner in which the operations described in paragraph (c) will be accomplished, including the procedure for obtaining access to, or possession of, the products and the location where such operations will be performed.",
+            "(e) The technical data, test results or studies demonstrating the effectiveness of the proposed remedial action.",
+            "(f) A time limit, reasonable in light of the circumstances, for completion of the operations.",
+            "(g) The system by which the manufacturer will provide reimbursement for any transportation expenses incurred in connection with having such product brought into conformity or having any defect remedied.",
+            "(h) The text of the statement which the manufacturer will send to the persons specified in § 1003.10(b) of this chapter informing such persons;",
+            "(1) That the manufacturer, at his expense, will repair the electronic product involved,",
+            "(2) Of the method by which the manufacturer will obtain access to or possession of the product to make such repairs,",
+            "(3) That the manufacturer will reimburse such persons for any transportation expenses incurred in connection with making such repairs, and",
+            "(4) Of the manner in which such reimbursement will be effected.",
+            "(i) An assurance that the manufacturer will provide the Secretary with progress reports on the effectiveness of the plan, including the number of electronic products repaired."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1004.2",
+      "versions": [
+        {
+          "id": 15838,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1004.2 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1004.3",
+      "versions": [
+        {
+          "id": 15839,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1004.3",
+          "heading": "§ 1004.3 Plans for the replacement of electronic products.",
+          "checksum": "sha256:e581e4440a5275aef708add23e6379e313b1761b5a70a1ad7910b27087a184e5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Every plan for replacing an electronic product with a like or equivalent product shall be submitted to the Secretary in writing, and in addition to other relevant information which the Secretary may require, shall include:",
+            "(a) Identification of the product to be replaced.",
+            "(b) A description of the replacement product in sufficient detail to support the manufacturer's contention that the replacement product is like or equivalent to the product being replaced.",
+            "(c) The approximate number of defective product units which have left the place of manufacture.",
+            "(d) The manner in which the replacement operation will be effected including the procedure for obtaining possession of the product to be replaced.",
+            "(e) A time limit, reasonable, in light of the circumstances for completion of the replacement.",
+            "(f) The steps which the manufacturer will take to insure that the defective product will not be reintroduced into commerce, until it complies with each applicable Federal standard and has no defect relating to the safety of its use.",
+            "(g) The system by which the manufacturer will provide reimbursement for any expenses for transportation of such product incurred in connection with effecting the replacement.",
+            "(h) The text of the statement which the manufacturer will send to the persons specified in § 1003.10(b) of this chapter informing such persons;",
+            "(1) That the manufacturer, at its expense, will replace the electronic product involved,",
+            "(2) Of the method by which the manufacturer will obtain possession of the product and effect the replacement,",
+            "(3) That the manufacturer will reimburse such persons for any transportation expenses incurred in connection with effecting such replacement, and",
+            "(4) Of the manner in which such reimbursement will be made.",
+            "(i) An assurance that the manufacturer will provide the Secretary with progress reports on the effectiveness of the plan, including the number of electronic products replaced."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1004.3",
+      "versions": [
+        {
+          "id": 15840,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1004.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1004.4",
+      "versions": [
+        {
+          "id": 15841,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1004.4",
+          "heading": "§ 1004.4 Plans for refunding the cost of electronic products.",
+          "checksum": "sha256:18e2ab1cae594121341b3d97a899d48f56e9111b4569eae3523be6222a0b5919",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Every plan for refunding the cost of an electronic product shall be submitted to the Secretary in writing, and in addition to other relevant information which the Secretary may require, shall include:",
+            "(a) Identification of the product involved.",
+            "(b) The approximate number of defective product units which have left the place of manufacture.",
+            "(c) The manner in which the refund operation will be effected including the procedure for obtaining possession of the product for which the refund is to be made.",
+            "(d) The steps which the manufacturer will take to insure that the defective products will not be reintroduced into commerce, until it complies with each applicable Federal standard and has no defect relating to the safety of its use.",
+            "(e) A time limit, reasonable in light of the circumstances, for obtaining the product and making the refund.",
+            "(f) A statement that the manufacturer will refund the cost of such product together with the information the manufacturer has used to determine the amount of the refund.",
+            "(g) The text of the statement which the manufacturer will send to the persons specified in § 1003.10(b) of this chapter informing such persons;",
+            "(1) That the manufacturer, at his expense, will refund the cost of the electronic product plus any transportation costs,",
+            "(2) Of the amount to be refunded exclusive of transportation costs,",
+            "(3) Of the method by which the manufacturer will obtain possession of the product and make the refund.",
+            "(h) An assurance that the manufacturer will provide the Secretary with progress reports on the effectiveness of the plan, including the number of refunds made."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1004.4",
+      "versions": [
+        {
+          "id": 15842,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1004.4 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1004.6",
+      "versions": [
+        {
+          "id": 15843,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1004.6",
+          "heading": "§ 1004.6 Approval of plans.",
+          "checksum": "sha256:cd2b26f9cdc8913f870f06857d8f9fc079277ad6b1e15a4931955dba2e997a86",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "If, after review of any plan submitted pursuant to this subchapter, the Secretary determines that the action to be taken by the manufacturer will expeditiously and effectively fulfill the manufacturer's obligation under § 1004.1 in a manner designed to encourage the public to respond to the proposal, the Secretary will send written notice of his approval of such plan to the manufacturer. Such approval may be conditioned upon such additional terms as the Secretary deems necessary to protect the public health and safety. Any person who contests denial of a plan shall have an opportunity for a regulatory hearing before the Food and Drug Administration pursuant to part 16 of this chapter.",
+            "[38 FR 28629, Oct. 15, 1973, as amended at 41 FR 48269, Nov. 2, 1976; 42 FR 15676, Mar. 22, 1977]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1004.6",
+      "versions": [
+        {
+          "id": 15844,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1004.6 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:d4b47c5319fa451cc8cfeff2bf5f710098b8fda666af2ffe642d70582065ce4a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[38 FR 28629, Oct. 15, 1973, as amended at 41 FR 48269, Nov. 2, 1976; 42 FR 15676, Mar. 22, 1977]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

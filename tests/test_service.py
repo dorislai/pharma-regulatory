@@ -28,6 +28,7 @@ from conftest import (
     tw_law,
     tw_page,
 )
+from pharma_reg_mcp import registry
 from pharma_reg_mcp.http import NotFound, SourceUnavailable
 from pharma_reg_mcp.service import RegulationService
 from pharma_reg_mcp.store import Store
@@ -643,17 +644,15 @@ def test_search_with_no_match_says_so(service: RegulationService, http: FakeHttp
 def test_search_reports_partial_when_one_source_is_down(
     service: RegulationService, http: FakeHttp
 ):
+    http.add("LawAll.aspx?pcode=", DOWN)  # 其他台灣法規的法規頁都連不上
     add_tw_act(http)
-    http.add("LawAll.aspx?pcode=L0030073", DOWN)
     http.add("ecfr.gov", DOWN)
     result = service.search_clauses("藥物")
     assert result["status"] == "partial"
     statuses = {s["source_id"]: s["status"] for s in result["sources_searched"]}
-    assert statuses == {
-        US: "source_unavailable",
-        ACT: "ok",
-        "tw-drug-gmp-regulations": "source_unavailable",
-    }
+    assert len(statuses) == len(registry.SOURCES) == 17
+    assert statuses.pop(ACT) == "ok"
+    assert set(statuses.values()) == {"source_unavailable"}  # 其餘 16 個都照實回報連不上
     assert {r["source_id"] for r in result["results"]} == {ACT}
     assert "無法確認是否最新" in result["message"]
 
@@ -677,11 +676,11 @@ def test_search_tw_on_stale_local_copy_is_flagged_unverified(
 def test_list_sources_before_and_after_checks(service: RegulationService, http: FakeHttp):
     before = service.list_sources()
     assert before["status"] == "ok"
-    assert [s["source_id"] for s in before["sources"]] == [
-        US, ACT, "tw-drug-gmp-regulations",
-    ]
+    assert [s["source_id"] for s in before["sources"]] == list(registry.SOURCES)
+    assert [s["source_id"] for s in before["sources"]][:3] == [US, ACT, "tw-drug-gmp-regulations"]
     assert all(s["last_checked_at"] is None for s in before["sources"])
-    assert len(before["warnings"]) == 3  # 三個法源都還沒檢查過
+    assert len(before["warnings"]) == 17  # 每一個法源都還沒檢查過
+    assert all(s["attachments_not_included"] == [] for s in before["sources"])  # 還沒同步，不知道有沒有附件
 
     http.add("titles.json", ecfr_titles(amended="2026-11-12"))
     http.add("versions/title-21.json", ecfr_versions(VERSIONS_211_52))
@@ -707,11 +706,14 @@ def test_list_sources_answers_which_sources_belong_to_an_authority(service: Regu
 
     # 「Taiwan FDA」裡雖然也有 FDA 三個字母，但查 FDA 不可以對到台灣的法源
     tfda = service.list_sources(authority="tfda")
-    assert [s["source_id"] for s in tfda["sources"]] == [ACT, "tw-drug-gmp-regulations"]
-    assert [s["source_id"] for s in service.list_sources(authority="台灣")["sources"]] == [
-        ACT, "tw-drug-gmp-regulations",
-    ]
+    taiwan = [source_id for source_id, item in registry.SOURCES.items() if item.jurisdiction == "TW"]
+    assert len(taiwan) == 16 and taiwan[:2] == [ACT, "tw-drug-gmp-regulations"]
+    assert [s["source_id"] for s in tfda["sources"]] == taiwan
+    assert [s["source_id"] for s in service.list_sources(authority="台灣")["sources"]] == taiwan
     assert "PIC/S" in tfda["sources"][1]["coverage_note"]  # 老實寫出還沒收錄的部分
+    # 實際要求寫在附表裡、而附表沒有收錄的那一部，說明裡一定要講清楚
+    gdp = next(s for s in tfda["sources"] if s["source_id"] == "tw-western-pharmaceuticals-gdp-regulations")
+    assert "附表沒有收錄，目前無法就附表的內容比對" in gdp["coverage_note"]
 
 
 def test_list_sources_for_an_unregistered_authority_says_it_cannot_be_compared(

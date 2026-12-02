@@ -1,0 +1,725 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "60",
+  "records": [
+    {
+      "clause_id": "_part:60",
+      "versions": [
+        {
+          "id": 1889,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR Part 60",
+          "heading": "PART 60—PATENT TERM RESTORATION",
+          "checksum": "sha256:5cd123476278fa409e29a4951538b4422051e56b49261034d793c8f019b5cb18",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 348, 355, 360e, 360j, 371, 379e; 35 U.S.C. 156; 42 U.S.C. 262.\", \"heading\": \"PART 60—PATENT TERM RESTORATION\", \"sections\": [\"60.1\", \"60.2\", \"60.3\", \"60.10\", \"60.20\", \"60.22\", \"60.24\", \"60.26\", \"60.28\", \"60.30\", \"60.32\", \"60.34\", \"60.36\", \"60.40\", \"60.42\", \"60.44\", \"60.46\"], \"source_note\": \"Source:53 FR 7305, Mar. 7, 1988, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.1",
+      "versions": [
+        {
+          "id": 1855,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.1",
+          "heading": "§ 60.1 Scope.",
+          "checksum": "sha256:6df1d6e2ebf9b1f23325950e02b39d6f42b3c0eb8e6493515a1475aad8f658e2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) This part sets forth procedures and requirements for the Food and Drug Administration's review of applications for the extension of the term of certain patents under 35 U.S.C. 156. Patent term restoration is available for certain patents related to drug products (as defined in 35 U.S.C. 156(f)(2)), and to medical devices, food additives, or color additives subject to regulation under the Federal Food, Drug, and Cosmetic Act or the Public Health Service Act. Food and Drug Administration actions in this area include:",
+            "(1) Assisting the United States Patent and Trademark Office in determining eligibility for patent term restoration;",
+            "(2) Determining the length of a product's regulatory review period;",
+            "(3) If petitioned, reviewing and ruling on due diligence challenges to the Food and Drug Administration's regulatory review period determinations; and",
+            "(4) Conducting hearings to review initial Food and Drug Administration findings on due diligence challenges.",
+            "(b) References in this part to the Code of Federal Regulations are to chapter I of title 21, unless otherwise noted.",
+            "[53 FR 7305, Mar. 7, 1988, as amended at 57 FR 56261, Nov. 27, 1992]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.1",
+      "versions": [
+        {
+          "id": 1856,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:77fac78b7f44ad30a225a8068acbb86b0f10b6375f47c1c7fcc07e7a1e9b4f1b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[53 FR 7305, Mar. 7, 1988, as amended at 57 FR 56261, Nov. 27, 1992]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.2",
+      "versions": [
+        {
+          "id": 1857,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.2",
+          "heading": "§ 60.2 Purpose.",
+          "checksum": "sha256:683a6a59feb9a5e1500ffc5db884b253afc587b02c7860c8efcbd60d32322480",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The purpose of this part is to establish a thorough yet efficient process for the Food and Drug Administration review of patent term restoration applications. To achieve this purpose, the regulations are intended to:",
+            "(1) Facilitate determinations of patent term restoration eligibility and regulatory review period length, and",
+            "(2) Ensure that parties interested in due diligence challenges will have an opportunity to participate in that process, including informal hearings.",
+            "(b) The regulations are intended to complement those promulgated by the United States Patent and Trademark Office to implement those parts of the law which are under that agency's jurisdiction. These regulations shall be construed in light of these objectives."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.2",
+      "versions": [
+        {
+          "id": 1858,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.2 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.3",
+      "versions": [
+        {
+          "id": 1859,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.3",
+          "heading": "§ 60.3 Definitions.",
+          "checksum": "sha256:59b6df296b1360d442d0bf0e2f45ee51d9048a6aeb057b1bd5ab1ad529dac193",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The definitions contained in 35 U.S.C. 156 apply to those terms when used in this part.",
+            "(b) The following definitions of terms apply to this part:",
+            "(1) The term Act means the Federal Food, Drug, and Cosmetic Act (secs. 201-901, 52 Stat. 1040 et seq. as amended (21 U.S.C. 301-392)).",
+            "(2) Active ingredient means any component that is intended to furnish pharmacological activity or other direct effect in the diagnosis, cure, mitigation, treatment, or prevention of disease, or to affect the structure or any function of the body of man or of animals. The term includes those components that may undergo chemical change in the manufacture of the drug product and be present in the drug product in a modified form intended to furnish the specified activity or effect.",
+            "(3) Applicant means any person who submits an application or an amendment or supplement to an application under 35 U.S.C. 156 seeking patent term restoration.",
+            "(4) Application means an application for patent term restoration submitted under 35 U.S.C. 156.",
+            "(5) Clinical investigation or study means any experiment that involves a test article and one or more subjects and that is either subject to requirements for prior submission to the Food and Drug Administration under section 505(i), 512(j), or 520(g) of the Federal Food, Drug, and Cosmetic Act, or is not subject to the requirements for prior submission to FDA under those sections of the Federal Food, Drug, and Cosmetic Act, but the results of which are intended to be submitted later to, or held for inspection by, FDA as part of an application for a research or marketing permit. The term does not include experiments that are subject to the provisions of part 58 regarding nonclinical laboratory studies.",
+            "(6) Color additive means any substance that meets the definition in section 201(t) of the Act and which is subject to premarketing approval under section 721 of the Act.",
+            "(7) Due diligence petition means a petition submitted under § 60.30(a).",
+            "(8) FDA means the Food and Drug Administration.",
+            "(9) Food additive means any substance that meets the definition in section 201(s) of the Act and which is subject to premarketing approval under section 409 of the Act.",
+            "(10) Human drug product means the active ingredient of a new drug or human biologic product (as those terms are used in the Act and the Public Health Service Act), including any salt or ester of the active ingredient, as a single entity or in combination with another active ingredient.",
+            "(11) Marketing applicant means any person who submits an application for premarketing approval by FDA under:",
+            "(i) Section 505(b) of the Act or section 351 of the Public Health Service Act (human drug products);",
+            "(ii) Section 515 of the Act (medical devices);",
+            "(iii) Section 409 or 721 of the Act (food and color additives); or",
+            "(iv) Section 512 of the Act (animal drug products).",
+            "(12) Marketing application means an application for:",
+            "(i) Human drug products submitted under section 505(b) of the Act or section 351 of the Public Health Service Act;",
+            "(ii) Medical devices submitted under section 515 of the Act;",
+            "(iii) Food and color additives submitted under section 409 or 721 of the Act; or",
+            "(iv) Animal drug products submitted under section 512 of the Act.",
+            "(13) Medical device means any article that meets the definition in section 201(h) of the Act and which is subject to premarketing approval under section 515 of the Act.",
+            "(14) Product means a human drug product, animal drug product, medical device, food additive, or color additive, as those terms are defined in this section.",
+            "(15) PTO means the United States Patent and Trademark Office.",
+            "(16) Animal drug product means the active ingredient of a new animal drug (as that term is used in the Act) that is not primarily manufactured using recombinant deoxyribonucleic acid (DNA), recombinant ribonucleic acid (RNA), hybridoma technology, or other processes involving site-specific genetic manipulation techniques, including any salt or ester of the active ingredient, as a single entity or in combination with another active ingredient.",
+            "[53 FR 7305, Mar. 7, 1988, as amended at 57 FR 56261, Nov. 27, 1992; 64 FR 399, Jan. 5, 1999]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.3",
+      "versions": [
+        {
+          "id": 1860,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:582f0a232f7d1f80508535611d384545d3d7bfea75c9dbf75cdef1fc3bed070c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[53 FR 7305, Mar. 7, 1988, as amended at 57 FR 56261, Nov. 27, 1992; 64 FR 399, Jan. 5, 1999]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.10",
+      "versions": [
+        {
+          "id": 1861,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 60.10",
+          "heading": "§ 60.10 FDA assistance on eligibility.",
+          "checksum": "sha256:cf9c6540513cf0951657e449b7b64d3e400badcb39430760d83f9bcf90e8b6dc",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Upon written request from the U.S. Patent and Trademark Office, FDA will assist the U.S. Patent and Trademark Office in determining whether a patent related to a product is eligible for patent term restoration as follows:",
+            "(1) Verifying whether the product was subject to a regulatory review period before its commercial marketing or use;",
+            "(2) For human drug products, food additives, color additives, and medical devices, determining whether the permission for commercial marketing or use of the product after the regulatory review period is the first permitted commercial marketing or use of the product either:",
+            "(i) Under the provision of law under which the regulatory review period occurred; or",
+            "(ii) Under the process claimed in the patent when the patent claims a method of manufacturing the product that primarily uses recombinant deoxyribonucleic acid (DNA) technology in the manufacture of the product;",
+            "(3) For animal drug products, determining whether the permission for commercial marketing or use of the product after the regulatory review period:",
+            "(i) Is the first permitted commercial marketing or use of the product; or",
+            "(ii) Is the first permitted commercial marketing or use of the product for administration to a food-producing animal, whichever is applicable, under the provision of law under which the regulatory review period occurred;",
+            "(4) Informing the U.S. Patent and Trademark Office whether the patent term restoration application was submitted within 60 days after the product was approved for marketing or use, or, if the product is an animal drug approved for use in a food-producing animal, verifying whether the application was filed within 60 days of the first approval for marketing or use in a food-producing animal; and",
+            "(5) Providing the U.S. Patent and Trademark Office with any other information relevant to the U.S. Patent and Trademark Office's determination of whether a patent related to a product is eligible for patent term restoration.",
+            "(b) FDA will notify the U.S. Patent and Trademark Office of its findings in writing, send a copy of this notification to the applicant, and file a copy of the notification in the docket established for the application in FDA's Dockets Management Staff (HFA-305), 5630 Fishers Lane, rm. 1061, Rockville, MD 20852.",
+            "[57 FR 56261, Nov. 27, 1992]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.10",
+      "versions": [
+        {
+          "id": 1862,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 60.10 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:12ecf35e17133197fc02263bc09ff6f5e29a6f5778eae09d2fa8183bb216dc27",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[57 FR 56261, Nov. 27, 1992]\", \"is_record_baseline\": false, \"issued_on\": \"2023-07-14\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Eligibility Assistance\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.20",
+      "versions": [
+        {
+          "id": 1863,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 60.20",
+          "heading": "§ 60.20 FDA action on regulatory review period determinations.",
+          "checksum": "sha256:e89c04c9dd4eb7a6c9b61d5cc13b572403d84c8c85f64cb83eaed2eaaf3c8af5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) FDA will consult its records and experts to verify the dates contained in the application and to determine the length of the product's regulatory review period under § 60.22. The application shall contain information relevant to the determination of the regulatory review period as stated in the “Guidelines for Extension of Patent Term Under 35 U.S.C. 156” published on October 9, 1984, in PTO's Official Gazette and as required by 37 CFR chapter I.",
+            "(b) After determining the length of the regulatory review period, FDA will notify PTO in writing of its determination, send a copy of this determination to the applicant, and file a copy of the determination in the docket established for the application in FDA's Dockets Management Staff (HFA-305), 5630 Fishers Lane, rm. 1061, Rockville, MD 20852.",
+            "(c) FDA will also publish the regulatory review period determination in the Federal Register. The notice will include the following:",
+            "(1) The name of the applicant;",
+            "(2) The trade name and generic name (if applicable) of the product;",
+            "(3) The number of the patent for which an extension of the term is sought;",
+            "(4) The approved indications or uses for the product;",
+            "(5) An explanation of any discrepancies between the dates in the application and FDA records;",
+            "(6) Where appropriate, an explanation that FDA has no record in which to review the date(s) contained in the application; and",
+            "(7) The regulatory review period determination, including a statement of the length of the testing and approval phases and the dates used in calculating each phase.",
+            "[53 FR 7305, Mar. 7, 1988, as amended at 59 FR 14364, Mar. 28, 1994]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.20",
+      "versions": [
+        {
+          "id": 1864,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 60.20 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:93b14e61584a54e56b7ae95f131208b6020bbd0550f8ab46a0099dfa0bcccd24",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[53 FR 7305, Mar. 7, 1988, as amended at 59 FR 14364, Mar. 28, 1994]\", \"is_record_baseline\": false, \"issued_on\": \"2023-07-14\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Regulatory Review Period Determinations\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.22",
+      "versions": [
+        {
+          "id": 1865,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.22",
+          "heading": "§ 60.22 Regulatory review period determinations.",
+          "checksum": "sha256:4c0ed898dc5d976f2d6e8442705a42259c5cc66ee2ea28b8d5869151913d1577",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "In determining a product's regulatory review period, which consists of the sum of the lengths of a testing phase and an approval phase, FDA will review the information in each application using the following definitions of the testing phase and the approval phase for that class of products.",
+            "(a) For human drugs:",
+            "(1) The testing phase begins on the date an exemption under section 505(i) of the Act becomes effective (or the date an exemption under former section 507(d) of the Act became effective) for the approved human drug product and ends on the date a marketing application under section 351 of the Public Health Service Act or section 505 of the act is initially submitted to FDA (or was initially submitted to FDA under former section 507 of the Act), and",
+            "(2) The approval phase begins on the date a marketing application under section 351 of the Public Health Service Act or section 505(b) of the Act is initially submitted to FDA (or was initially submitted under former section 507 of the Act) and ends on the date the application is approved.",
+            "(b) For food and color additives:",
+            "(1) The testing phase begins on the date a major health or environmental effects test is begun and ends on the date a petition relying on the test and requesting the issuance of a regulation for use of the additive under section 409 or 721 of the Act is initially submitted to FDA.",
+            "(2) The approval phase begins on the date a petition requesting the issuance of a regulation for use of the additive under section 409 or 721 of the Act is initially submitted to FDA and ends upon whichever of the following occurs last:",
+            "(i) The regulation for the additive becomes effective; or",
+            "(ii) Objections filed against the regulation that result in a stay of effectiveness are resolved and commercial marketing is permitted; or",
+            "(iii) Proceedings resulting from objections to the regulation, after commercial marketing has been permitted and later stayed pending resolution of the proceedings, are finally resolved and commercial marketing is permitted.",
+            "(c) For medical devices:",
+            "(1) The testing phase begins on the date a clinical investigation on humans is begun and ends on the date an application for premarket approval of the device or a notice of completion of a product development protocol is initially submitted under section 515 of the Act. For purposes of this part, a clinical investigation is considered to begin on whichever of the following dates applies:",
+            "(i) If an investigational device exemption (IDE) under section 520(g) of the Act is required, the effective date of the exemption.",
+            "(ii) If an IDE is not required, but institutional review board (IRB) approval under section 520(g)(3) of the Act is required, the IRB approval date.",
+            "(iii) If neither an IDE nor IRB approval is required, the date on which the device is first used with human subjects as part of a clinical investigation to be filed with FDA to secure premarket approval of the device.",
+            "(2) The approval phase either:",
+            "(i) Begins on the date an application for premarket approval of the device is initially submitted under section 515 of the Act and ends on the date the application is approved; or",
+            "(ii) Begins on the date a notice of completion of a product development protocol is initially submitted under section 515 of the Act and ends on the date the protocol is declared to be completed.",
+            "(d) For animal drugs:",
+            "(1) The testing phase begins on the date a major health or environmental effects test is begun or the date on which the agency acknowledges the filing of a notice of claimed investigational exemption for a new animal drug, whichever is earlier, and ends on the date a marketing application under section 512 of the Act is initially submitted to FDA.",
+            "(2) The approval phase begins on the date a marketing application under section 512 of the Act is initially submitted to FDA and ends on the date the application is approved.",
+            "(e) For purposes of this section, a “major health or environmental effects test” may be any test which:",
+            "(1) Is reasonably related to the evaluation of the product's health or environmental effects, or both:",
+            "(2) Produces data necessary for marketing approval; and",
+            "(3) Is conducted over a period of no less than 6 months duration, excluding time required to analyze or evaluate test results.",
+            "(f) For purposes of determining the regulatory review period for any product, a marketing application, a notice of completion of a product development protocol, or a petition is initially submitted on the date it contains sufficient information to allow FDA to commence review of the application. A marketing application, a notice of completion of a product development protocol, or a petition is approved on the date FDA sends the applicant a letter informing it of the approval or, by order declares a product development protocol to be completed, or, in the case of food and color additives, on the effective date of the final rule listing the additive for use as published in the Federal Register or, in the case of a new animal drug in a Category II Type A medicated article, on the date of publication in the Federal Register of the notice of approval pursuant to section 512(i) of the Act. For purposes of this section, the regulatory review period for an animal drug shall mean either the regulatory review period relating the drug's approval for use in nonfood-producing animals or the regulatory review period relating to the drug's approval for use in food-producing animals, whichever is applicable.",
+            "[53 FR 7305, Mar. 7, 1988, as amended at 57 FR 56262, Nov. 27, 1992; 64 FR 400, Jan. 5, 1999]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.22",
+      "versions": [
+        {
+          "id": 1866,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.22 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:15168925c3af31733aa0922f1111a080d67e46e10fb6ba237ade60fe84d9ab32",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[53 FR 7305, Mar. 7, 1988, as amended at 57 FR 56262, Nov. 27, 1992; 64 FR 400, Jan. 5, 1999]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Regulatory Review Period Determinations\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.24",
+      "versions": [
+        {
+          "id": 1867,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 60.24",
+          "heading": "§ 60.24 Revision of regulatory review period determinations.",
+          "checksum": "sha256:d880b923842d4f6430cadf2e8c53b5a8aac92dd23074f494f1485b2ccb2c91d4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Any person may request a revision of the regulatory review period determination within 60 days after its initial publication in the Federal Register. The request shall be sent to the Dockets Management Staff (HFA-305), Food and Drug Administration, 5630 Fishers Lane, rm. 1061, Rockville, MD 20852. The request shall specify the following:",
+            "(1) The type of action requested;",
+            "(2) The identity of the product;",
+            "(3) The identity of the applicant;",
+            "(4) The FDA docket number; and",
+            "(5) The basis for the request for revision, including any documentary evidence.",
+            "(b) Unless the applicant is the person requesting the revision, the applicant shall respond to the request within 15 days. In responding to the request, the applicant may submit information which is relevant to the events during the regulatory review period but which was not included in the original patent term restoration application. A request for a revision is not equivalent to a due diligence petition under § 60.30 or a request for a hearing under § 60.40. If no response is submitted, FDA will decide the matter on the basis of the information in the patent term restoration application, request for revision, and FDA records.",
+            "(c) FDA shall apply the provisions of § 60.22 in considering the request for a revision of the regulatory review period determination. lf FDA revises its prior determination, FDA will notify PTO of the revision, send a copy of this notification to the applicant, and publish the revision in the Federal Register, including a statement giving the reasons for the revision.",
+            "[53 FR 7305, Mar. 7, 1988, as amended at 59 FR 14364, Mar. 28, 1994; 67 FR 9585, Mar. 4, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.24",
+      "versions": [
+        {
+          "id": 1868,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 60.24 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:1514bc4320829f878e7ba658bdb770fb2933c8b3e746c4e772466474d6c6a317",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[53 FR 7305, Mar. 7, 1988, as amended at 59 FR 14364, Mar. 28, 1994; 67 FR 9585, Mar. 4, 2002]\", \"is_record_baseline\": false, \"issued_on\": \"2023-07-14\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Regulatory Review Period Determinations\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.26",
+      "versions": [
+        {
+          "id": 1869,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 60.26",
+          "heading": "§ 60.26 Final action on regulatory review period determinations.",
+          "checksum": "sha256:6bbb41c35931a73d7b52d7fe57df01b889418e55b00a279b8c038573df986253",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) FDA will consider a regulatory review period determination to be final upon expiration of the 180-day period for filing a due diligence petition under § 60.30 unless FDA receives:",
+            "(1) New information from PTO records, FDA records, or FDA centers that affects the regulatory review period determination;",
+            "(2) A request under § 60.24 for revision of the regulatory review period determination;",
+            "(3) A due diligence petition filed under § 60.30; or",
+            "(4) A request for a hearing filed under § 60.40.",
+            "(b) FDA will notify PTO that the regulatory review period determination is final upon:",
+            "(1) The expiration of the 180-day period for filing a due diligence petition; or",
+            "(2) If FDA has received a request for a revision, a due diligence petition, or a request for a hearing, upon resolution of the request for a revision, the petition, or the hearing, whichever is later. FDA will send a copy of the notification to the applicant and file a copy of the notification in the docket established for the application in FDA's Dockets Management Staff (HFA-305), 5630 Fishers Lane, rm. 1061, Rockville, MD 20852.",
+            "[53 FR 7305, Mar. 7, 1988, as amended at 59 FR 14364, Mar. 28, 1994]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.26",
+      "versions": [
+        {
+          "id": 1870,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 60.26 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:93b14e61584a54e56b7ae95f131208b6020bbd0550f8ab46a0099dfa0bcccd24",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[53 FR 7305, Mar. 7, 1988, as amended at 59 FR 14364, Mar. 28, 1994]\", \"is_record_baseline\": false, \"issued_on\": \"2023-07-14\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Regulatory Review Period Determinations\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.28",
+      "versions": [
+        {
+          "id": 1871,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.28",
+          "heading": "§ 60.28 Time frame for determining regulatory review periods.",
+          "checksum": "sha256:3fbd5b35df68c0c88cda0d382d05791aa4ba9ee5d6da98014bb7dc595eefbfc0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) FDA will determine the regulatory review period for a product within 30 days of the receipt of a written request from PTO for such a determination and a copy of the patent term restoration application.",
+            "(b) FDA may extend the 30-day period if:",
+            "(1) A related FDA action that may affect the regulatory review period determination is pending; or",
+            "(2) PTO requests that FDA temporarily suspend the determination process; or",
+            "(3) PTO or FDA receives new information about the product that warrants an extension of the time required for the determination of the regulatory review period.",
+            "(c) This section does not apply to applications withdrawn by the applicant or applications that PTO determines are ineligible for patent term restoration."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.28",
+      "versions": [
+        {
+          "id": 1872,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.28 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f5d7cc19a8d010e1ddbfdd1f3b6d60faeaed1fdc8e8bcad6908a72e776dba2b8",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Regulatory Review Period Determinations\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.30",
+      "versions": [
+        {
+          "id": 1873,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.30",
+          "heading": "§ 60.30 Filing, format, and content of petitions.",
+          "checksum": "sha256:6db48e636151f27da2da58c554c0a37d614bb2b5261c77730ca21f667d30ae80",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Any person may file a petition with FDA, no later than 180 days after the publication of a regulatory review period determination under § 60.20, that challenges FDA's determination by alleging that the applicant for patent term restoration did not act with due diligence in seeking FDA approval of the product during the regulatory review period.",
+            "(b) The petition shall be filed in accordance with § 10.20, under the docket number of the Federal Register notice of the agency's regulatory review period determination, and shall be in the format specified in § 10.30. The petition shall contain the information specified in § 10.30 and any additional information required by this subpart. If any provision of § 10.20 or § 10.30 is inconsistent with any provision of this part, FDA will consider the petition in accordance with this part.",
+            "(c) The petition shall claim that the applicant did not act with due diligence during some part of the regulatory review period and shall set forth sufficient facts, including dates if possible, to merit an investigation by FDA of whether the applicant acted with due diligence.",
+            "(d) The petition shall contain a certification that the petitioner has served a true and complete copy of the petition upon the applicant by certified or registered mail (return receipt requested) or by personal delivery.",
+            "[53 FR 7305, Mar. 7, 1988, as amended at 67 FR 9585, Mar. 4, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.30",
+      "versions": [
+        {
+          "id": 1874,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.30 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:75b0a2596909668c3d7b36a1fd58fbf4d6c07e430bb6f2f673f75c38070d273b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[53 FR 7305, Mar. 7, 1988, as amended at 67 FR 9585, Mar. 4, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Due Diligence Petitions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.32",
+      "versions": [
+        {
+          "id": 1875,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.32",
+          "heading": "§ 60.32 Applicant response to petition.",
+          "checksum": "sha256:a3019f39275eb82d2ee737d44f85552b81242d29cb7e492263809304f00efd4c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The applicant shall file with FDA a written response to the petition no later than 30 days after the applicant's receipt of a copy of the petition.",
+            "(b) The applicant's response may present additional facts and circumstances to address the assertions in the petition, but shall be limited to the issue of whether the applicant acted with due diligence during the regulatory review period. The applicant's response may include documents that were not in the original patent extension application.",
+            "(c) If the applicant does not respond to the petition, FDA will decide the matter on the basis of the information submitted in the patent term restoration application, due diligence petition, and FDA records."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.32",
+      "versions": [
+        {
+          "id": 1876,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.32 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:341e98dd50cbfcfcfff1c2a3a79c2543de58dd66e05f1f5d537b727bae9712bd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Due Diligence Petitions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.34",
+      "versions": [
+        {
+          "id": 1877,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.34",
+          "heading": "§ 60.34 FDA action on petitions.",
+          "checksum": "sha256:61ef37a3edebbab7e3b7518a20f889be673812a9e5a6e4f600a2b9c03e302456",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Within 90 days after FDA receives a petition filed under § 60.30(a), the agency will either deny the petition under paragraph (b) or (c) of this section or investigate and determine under § 60.36 whether the applicant acted with due diligence during the regulatory review period. FDA will publish its due diligence determination in the Federal Register, notify PTO of the due diligence determination in writing, and send copies of the notice to PTO, the applicant, and the petitioner.",
+            "(b) FDA may deny a due diligence petition without considering the merits of the petition if:",
+            "(1) The petition is not filed in accordance with § 60.30;",
+            "(2) The petition is not filed in accordance with § 10.20;",
+            "(3) The petition does not contain the information required by § 10.30;",
+            "(4) The petition fails to contain information or allegations upon which it may reasonably be determined that the applicant did not act with due diligence during the applicable regulatory review period; or",
+            "(5) The petition fails to allege a sufficient total amount of time during which the applicant did not exercise due diligence such that, even if the petition were granted, the petition would not affect the maximum patent extension the applicant sought in the application."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.34",
+      "versions": [
+        {
+          "id": 1878,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.34 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:341e98dd50cbfcfcfff1c2a3a79c2543de58dd66e05f1f5d537b727bae9712bd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Due Diligence Petitions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.36",
+      "versions": [
+        {
+          "id": 1879,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.36",
+          "heading": "§ 60.36 Standard of due diligence.",
+          "checksum": "sha256:2e2b18ace4f3f56fe203ea72b4ea985ac044b3e4cf3a150f550aeaca57e9e23a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) In determining the due diligence of an applicant, FDA will examine the facts and circumstances of the applicant's actions during the regulatory review period to determine whether the applicant exhibited that degree of attention, continuous directed effort, and timeliness as may reasonably be expected from, and are ordinarily exercised by, a person during a regulatory review period. FDA will take into consideration all relevant factors, such as the amount of time between the approval of an investigational exemption or research permit and the commencement of a clinical investigation and the amount of time required to conduct a clinical investigation.",
+            "(b) For purposes of this part, the actions of the marketing applicant shall be imputed to the applicant for patent term restoration. The actions of an agent, attorney, contractor, employee, licensee, or predecessor in interest of the marketing applicant or applicant for patent term restoration shall be imputed to the applicant for patent term restoration."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.36",
+      "versions": [
+        {
+          "id": 1880,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.36 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:341e98dd50cbfcfcfff1c2a3a79c2543de58dd66e05f1f5d537b727bae9712bd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Due Diligence Petitions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.40",
+      "versions": [
+        {
+          "id": 1881,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 60.40",
+          "heading": "§ 60.40 Request for hearing.",
+          "checksum": "sha256:a2b7786a674a53a722db859758cb0f31b3c458f25c075330039d7b15e0f62573",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Any person may request, not later than 60 days after the publication under § 60.34(a) of FDA's due diligence determination, that FDA conduct an informal hearing on the due diligence determination.",
+            "(b) The request for a hearing under this section shall:",
+            "(1) Be sent by mail, personal delivery, or any other mode of written communication to the Dockets Management Staff and filed under the relevant product file;",
+            "(2) Specify the facts and the action that are the subject of the hearing;",
+            "(3) Provide the name and address of the person requesting the hearing; and",
+            "(4) Certify that the requesting party has served a true and complete copy of the request upon the petitioner and the applicant by certified or registered mail (return receipt requested) or by personal delivery.",
+            "(c) The request shall state whether the requesting party seeks a hearing within 30 days or 60 days of FDA's receipt of the request.",
+            "[53 FR 7305, Mar. 7, 1988, as amended at 67 FR 9585, Mar. 4, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.40",
+      "versions": [
+        {
+          "id": 1882,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 60.40 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:ee614e107347eea0c67019a723412f6cd03cb249cc69b37df387090eb5e9864b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[53 FR 7305, Mar. 7, 1988, as amended at 67 FR 9585, Mar. 4, 2002]\", \"is_record_baseline\": false, \"issued_on\": \"2023-07-14\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Due Diligence Hearings\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.42",
+      "versions": [
+        {
+          "id": 1883,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.42",
+          "heading": "§ 60.42 Notice of hearing.",
+          "checksum": "sha256:655c87bde7fe594424f994040f68e23744010dbe2cec159fde2623de8af02a10",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Ten days before the hearing, FDA will notify the requesting party, the applicant, and the petitioner, orally or in writing, of the date, time, and location of the hearing. The agency will provide the requesting party, the applicant, and the petitioner with an opportunity to participate as a party in the hearing."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.42",
+      "versions": [
+        {
+          "id": 1884,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.42 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8ac1094a000aed3ce54af2884f3dd7c18888b8f06501348087a16799786eb338",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Due Diligence Hearings\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.44",
+      "versions": [
+        {
+          "id": 1885,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.44",
+          "heading": "§ 60.44 Hearing procedures.",
+          "checksum": "sha256:f996092ffa19ef92d6c3ed85579afc037f5f13ffc8537e28fb538cf7be23e9a0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The due diligence hearing shall be conducted in accordance with this part, supplemented by the nonconflicting procedures in part 16. During the due diligence hearing, the applicant and the petitioner shall enjoy all the rights and privileges accorded a person requesting a hearing under part 16. The standard of due diligence set forth in § 60.36 will apply in the due diligence hearing. The party requesting the due diligence hearing shall have the burden of proof at the hearing."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.44",
+      "versions": [
+        {
+          "id": 1886,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.44 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8ac1094a000aed3ce54af2884f3dd7c18888b8f06501348087a16799786eb338",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Due Diligence Hearings\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "60.46",
+      "versions": [
+        {
+          "id": 1887,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.46",
+          "heading": "§ 60.46 Administrative decision.",
+          "checksum": "sha256:f463152e2630f6a100e5b7c62e05fcfeafce6fdcb23a8806b91944a9ae44c7ec",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Within 30 days after the completion of the due diligence hearing, the Commissioner will affirm or revise the determination made under § 60.34(a) and will publish the due diligence redetermination in the Federal Register, notify PTO of the redetermination, and send copies of the notice to PTO and to the requesting party, the applicant, and the petitioner."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:60.46",
+      "versions": [
+        {
+          "id": 1888,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 60.46 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8ac1094a000aed3ce54af2884f3dd7c18888b8f06501348087a16799786eb338",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Due Diligence Hearings\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

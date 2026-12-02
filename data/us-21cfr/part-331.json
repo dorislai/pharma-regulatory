@@ -1,0 +1,363 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "331",
+  "records": [
+    {
+      "clause_id": "_part:331",
+      "versions": [
+        {
+          "id": 6776,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR Part 331",
+          "heading": "PART 331—ANTACID PRODUCTS FOR OVER-THE-COUNTER (OTC) HUMAN USE",
+          "checksum": "sha256:de6912f8aca15b437efdd40cbd12f8c4b858868bd539f3505742cdec057ea5c0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 321, 351, 352, 353, 355, 360, 371.\", \"heading\": \"PART 331—ANTACID PRODUCTS FOR OVER-THE-COUNTER (OTC) HUMAN USE\", \"sections\": [\"331.1\", \"331.10\", \"331.11\", \"331.15\", \"331.20\", \"331.21\", \"331.30\", \"331.80\"], \"source_note\": \"Source:39 FR 19874, June 4, 1974, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "331.1",
+      "versions": [
+        {
+          "id": 6760,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 331.1",
+          "heading": "§ 331.1 Scope.",
+          "checksum": "sha256:9c8e4597b3a99bf4eebbac41c06bf39a8a82dbe700d7f92c8a8544c74ce43d43",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "An over-the-counter antacid product in a form suitable for oral administration is generally recognized as safe and effective and is not misbranded if it meets each of the following conditions and each of the general conditions established in § 330.1 of this chapter."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:331.1",
+      "versions": [
+        {
+          "id": 6761,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 331.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "331.10",
+      "versions": [
+        {
+          "id": 6762,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 331.10",
+          "heading": "§ 331.10 Antacid active ingredients.",
+          "checksum": "sha256:308b20d8dd83ca8ecb281b5b1a529ca962cbec363d3a126c8ae2c0125069cc20",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The active antacid ingredients of the product consist of one or more of the ingredients permitted in § 331.11 within any maximum daily dosage limit established, each ingredient is included at a level that contributes at least 25 percent of the total acid neutralizing capacity of the product, and the finished product contains at least 5 meq of acid neutralizing capacity as measured by the procedure provided in the United States Pharmacopeia 23/National Formulary 18. The method established in § 331.20 shall be used to determine the percent contribution of each antacid active ingredient.",
+            "(b) This section does not apply to an antacid ingredient specifically added as a corrective to prevent a laxative or constipating effect.",
+            "[39 FR 19874, June 4, 1974, as amended at 61 FR 4822, Feb. 8, 1996]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:331.10",
+      "versions": [
+        {
+          "id": 6763,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 331.10 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:455d3c3f3e659a53896e2b981f2c087517db52a8886a2acd8d4dab573e4746f3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[39 FR 19874, June 4, 1974, as amended at 61 FR 4822, Feb. 8, 1996]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Active Ingredients\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "331.11",
+      "versions": [
+        {
+          "id": 6764,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 331.11",
+          "heading": "§ 331.11 Listing of specific active ingredients.",
+          "checksum": "sha256:e1c27c1c594f668bcf7120458e144c16f0b427fc3fc790753fd06ccf293e1a67",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Aluminum-containing active ingredients:",
+            "(1) Basic aluminum carbonate gel.",
+            "(2) Aluminum hydroxide (or as aluminum hydroxide-hexitol stabilized polymer, aluminum hydroxide-magnesium carbonate codried gel, aluminum hydroxide-magnesium trisilicate codried gel, aluminum-hydroxide sucrose powder hydrated).",
+            "(3) Dihydroxyaluminum aminoacetate and dihydroxyaluminum aminoacetic acid.",
+            "(4) Aluminum phosphate gel when used as part of an antacid combination product and contributing at least 25 percent of the total acid neutralizing capacity; maximum daily dosage limit is 8 grams.",
+            "(5) Dihydroxyaluminum sodium carbonate.",
+            "(b) Bicarbonate-containing active ingredients: Bicarbonate ion; maximum daily dosage limit 200 mEq. for persons up to 60 years old and 100 mEq. for persons 60 years or older.",
+            "(c) Bismuth-containing active ingredients:",
+            "(1) Bismuth aluminate.",
+            "(2) Bismuth carbonate.",
+            "(3) Bismuth subcarbonate.",
+            "(4) Bismuth subgallate.",
+            "(5) Bismuth subnitrate.",
+            "(d) Calcium-containing active ingredients: Calcium, as carbonate or phosphate; maximum daily dosage limit 160 mEq. calcium (e.g., 8 grams calcium carbonate).",
+            "(e) Citrate-containing active ingredients: Citrate ion, as citric acid or salt; maximum daily dosage limit 8 grams.",
+            "(f) Glycine (aminoacetic acid).",
+            "(g) Magnesium-containing active ingredients:",
+            "(1) Hydrate magnesium aluminate activated sulfate.",
+            "(2) Magaldrate.",
+            "(3) Magnesium aluminosilicates.",
+            "(4) Magnesium carbonate.",
+            "(5) Magnesium glycinate.",
+            "(6) Magnesium hydroxide.",
+            "(7) Magnesium oxide.",
+            "(8) Magnesium trisilicate.",
+            "(h) Milk solids, dried.",
+            "(i) Phosphate-containing active ingredients:",
+            "(1) Aluminum phosphate; maximum daily dosage limit 8 grams.",
+            "(2) Mono or dibasic calcium salt; maximum daily dosage limit 2 grams.",
+            "(3) Tricalcium phosphate; maximum daily dosage limit 24 grams.",
+            "(j) Potassium-containing active ingredients:",
+            "(1) Potassium bicarbonate (or carbonate when used as a component of an effervescent preparation); maximum daily dosage limit 200 mEq. of bicarbonate ion for persons up to 60 years old and 100 mEq. of bicarbonate ion for persons 60 years or older.",
+            "(2) Sodium potassium tartrate.",
+            "(k) Sodium-containing active ingredients:",
+            "(1) Sodium bicarbonate (or carbonate when used as a component of an effervescent preparation); maximum daily dosage limit 200 mEq. of sodium for persons up to 60 years old and 100 mEq. of sodium for persons 60 years or older, and 200 mEq. of bicarbonate ion for persons up to 60 years old and 100 mEq. of bicarbonate ion for persons 60 years or older. That part of the warning required by § 330.1(g), which states, “Keep this and all drugs out of the reach of children” is not required on a product which contains only sodium bicarbonate powder and which is intended primarily for other than drug uses.",
+            "(2) Sodium potassium tartrate.",
+            "(l) Silicates:",
+            "(1) Magnesium aluminosilicates.",
+            "(2) Magnesium trisilicate.",
+            "(m) Tartrate-containing active ingredients. Tartaric acid or its salts; maximum daily dosage limit 200 mEq. (15 grams) of tartrate.",
+            "[39 FR 19874, June 4, 1974, as amended at 51 FR 27763, Aug. 1, 1986; 55 FR 19859, May 11, 1990]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:331.11",
+      "versions": [
+        {
+          "id": 6765,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 331.11 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:aa510a15328f77a868a9a48221c8caf53d251c9382cc8ca4ab2a128b4304ac34",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[39 FR 19874, June 4, 1974, as amended at 51 FR 27763, Aug. 1, 1986; 55 FR 19859, May 11, 1990]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Active Ingredients\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "331.15",
+      "versions": [
+        {
+          "id": 6766,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 331.15",
+          "heading": "§ 331.15 Combination with nonantacid active ingredients.",
+          "checksum": "sha256:fd075c63e81d62f3694f87911ad4cd343c7cd85efc3f021df6f6096edae92fd8",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) An antacid may contain any generally recognized as safe and effective nonantacid laxative ingredient to correct for constipation caused by the antacid. No labeling claim of the laxative effect may be used for such a product.",
+            "(b) An antacid may contain any generally recognized as safe and effective analgesic ingredient(s), if it is indicated for use solely for the concurrent symptoms involved, e.g., headache and acid indigestion, and is marketed in a form intended for ingestion as a solution.",
+            "(c) An antacid may contain any generally recognized as safe and effective antiflatulent ingredient if it is indicated for use solely for the concurrent symptoms of gas associated with heartburn, sour stomach or acid indigestion."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:331.15",
+      "versions": [
+        {
+          "id": 6767,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 331.15 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:374972d04ed0dd87e262848875343ac0c7f6db74cb1a2ab0587c71b0abb4bfe7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Active Ingredients\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "331.20",
+      "versions": [
+        {
+          "id": 6768,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 331.20",
+          "heading": "§ 331.20 Determination of percent contribution of active ingredients.",
+          "checksum": "sha256:28b801ff4c11c8ef11e6032ebd31084aeb10e3b4a89792ed3195c12aa489d6ba",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "To determine the percent contribution of an antacid active ingredient, place an accurately weighed amount of the antacid active ingredient equal to the amount present in a unit dose of the product into a 250-milliliter (mL) beaker. If wetting is desired, add not more than 5 mL of alcohol (neutralized to an apparent pH of 3.5), and mix to wet the sample thoroughly. Add 70 mL of water, and mix on a magnetic stirrer at 300 ±30 r.p.m. for 1 minute. Analyze the acid neutralizing capacity of the sample according to the procedure provided in the United States Pharmacopeia 23/National Formulary 18 and calculate the percent contribution of the antacid active ingredient in the total product as follows:",
+            "Percent contribution = (Total mEq. Antacid Active Ingredient × 100)/(Total mEq. Antacid Product).",
+            "[61 FR 4823, Feb. 8, 1996]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:331.20",
+      "versions": [
+        {
+          "id": 6769,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 331.20 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:04c6a7ba942b4860ba13d60ad06a2bcecad4450e25ee05f47a7a5d0cb187e04b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[61 FR 4823, Feb. 8, 1996]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Testing Procedures\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "331.21",
+      "versions": [
+        {
+          "id": 6770,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 331.21",
+          "heading": "§ 331.21 Test modifications.",
+          "checksum": "sha256:9ba1d64a313c1c6c62993451b497c9ed0434d7b53e9993b1187eb5ca5ed0ad4c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The formulation or mode of administration of certain products may require a modification of the United States Pharmacopeia 23/National Formulary 18 acid neutralizing capacity test. Any proposed modification and the data to support it shall be submitted as a petition under the rules established in § 10.30 of this chapter. All information submitted will be subject to the disclosure rules in part 20 of this chapter.",
+            "[61 FR 4823, Feb. 8, 1996]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:331.21",
+      "versions": [
+        {
+          "id": 6771,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 331.21 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:04c6a7ba942b4860ba13d60ad06a2bcecad4450e25ee05f47a7a5d0cb187e04b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[61 FR 4823, Feb. 8, 1996]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Testing Procedures\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "331.30",
+      "versions": [
+        {
+          "id": 6772,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 331.30",
+          "heading": "§ 331.30 Labeling of antacid products.",
+          "checksum": "sha256:76018e75abe7dc21a060bbdb76228c5967764c9aa62fb8e2285068524a3c850d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Statement of identity. The labeling of the product contains the established name of the drug, if any, and identifies the product as an “antacid.”",
+            "(b) Indications. The labeling of the product states, under the heading “Indications,” the following: “For the relief of” (optional, any or all of the following:) “heartburn,” “sour stomach,” and/or “acid indigestion” (which may be followed by the optional statement:) “and upset stomach associated with” (optional, as appropriate) “this symptom” or “these symptoms.” Other truthful and nonmisleading statements, describing only the indications for use that have been established and listed in this paragraph (b), may also be used, as provided in § 330.1(c)(2) of this chapter, subject to the provisions of section 502 of the act relating to misbranding and the prohibition in section 301(d) of the act against the introduction or delivery for introduction into interstate commerce of unapproved new drugs in violation of section 505(a) of the act.",
+            "(c) Warnings. The labeling of the product contains the following warnings, under the heading “Warnings”, which may be combined but not rearranged to eliminate duplicative words or phrases if the resulting warning is clear and understandable:",
+            "(1) “Do not take more than (maximum recommended daily dosage, broken down by age groups if appropriate, expressed in units such as tablets or teaspoonfuls) in a 24-hour period, or use the maximum dosage of this product for more than 2 weeks, except under the advice and supervision of a physician.”",
+            "(2) For products which cause constipation in 5 percent or more of persons who take the maximum recommended dosage: “May cause constipation.”",
+            "(3) For products which cause laxation in 5 percent or more of persons who take the maximum recommended dosage: “May have laxative effect.”",
+            "(4) For products containing more than 5 gm per day lactose in a maximum daily dosage: “Do not use this product except under advice and supervision of a physician if you are allergic to milk or milk products.”",
+            "(d) Drug interaction precaution. The labeling of the product contains the following statement “Ask a doctor or pharmacist before use if you are [bullet] 1 presently taking a prescription drug. Antacids may interact with certain prescription drugs.”",
+            "1 See § 201.66(b)(4) of this chapter.",
+            "(e) Directions for use. The labeling of the product contains the recommended dosage, under the heading “Directions”, per time interval (e.g., every 4 hours) or time period (e.g., 4 times a day) broken down by age groups if appropriate, followed by “or as directed by a physician.”",
+            "(f) Exemption from the general accidental overdose warning. The labeling for antacid drug products containing the active ingredients identified in § 331.11(a), (b), and (d) through (m); permitted combinations of these ingredients provided for in § 331.10; and any of these ingredients or combinations of these ingredients in combination with simethicone (identified in § 332.10 of this chapter and provided for in § 331.15(c)), are exempt from the requirement in § 330.1(g) of this chapter that the labeling bear the general warning statement “In case of accidental overdose, seek professional assistance or contact a poison control center immediately.” With the exception of sodium bicarbonate powder products identified in § 331.11(k)(1), the labeling must continue to bear the first part of the general warning in § 330.1(g) of this chapter, which states, “Keep this and all drugs out of the reach of children.”",
+            "(g) [Reserved]",
+            "(h) The word “doctor” may be substituted for the word “physician” in any of the labeling statements in this section.",
+            "[39 FR 19874, June 4, 1974, as amended at 47 FR 38484, Aug. 31, 1982; 51 FR 16266, May 1, 1986; 51 FR 27763, Aug. 1, 1986; 52 FR 7830, Mar. 13, 1987; 55 FR 11581, Mar. 29, 1990; 58 FR 45208, Aug. 26, 1993; 59 FR 60556, Nov. 25, 1994; 61 FR 17806, Apr. 22, 1996; 64 FR 13295, Mar. 17, 1999; 69 FR 13734, Mar. 24, 2004]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:331.30",
+      "versions": [
+        {
+          "id": 6773,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 331.30 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:b35c6fb649721ead343326d4b8dba7ffdc56833197c93fefb046f23b25189d90",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[39 FR 19874, June 4, 1974, as amended at 47 FR 38484, Aug. 31, 1982; 51 FR 16266, May 1, 1986; 51 FR 27763, Aug. 1, 1986; 52 FR 7830, Mar. 13, 1987; 55 FR 11581, Mar. 29, 1990; 58 FR 45208, Aug. 26, 1993; 59 FR 60556, Nov. 25, 1994; 61 FR 17806, Apr. 22, 1996; 64 FR 13295, Mar. 17, 1999; 69 FR 13734, Mar. 24, 2004]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Labeling\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "331.80",
+      "versions": [
+        {
+          "id": 6774,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 331.80",
+          "heading": "§ 331.80 Professional labeling.",
+          "checksum": "sha256:c425503e3b6294cc81b1923302e12ca79105004b9207691b3d8a97a47450ce50",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The labeling of the product provided to health professionals (but not to the general public):",
+            "(1) Shall contain the neutralizing capacity of the product as calculated using the procedure set forth in United States Pharmacopeia 23/National Formulary 18 expressed in terms of the dosage recommended per minimum time interval or, if the labeling recommends more than one dosage, in terms of the minimum dosage recommended per minimum time interval.",
+            "(2) May contain an indication for the symptomatic relief of hyperacidity associated with the diagnosis of peptic ulcer, gastritis, peptic esophagitis, gastric hyperacidity, and hiatal hernia.",
+            "(3) For products containing basic aluminum carbonate gel identified in § 331.11(a)(1)—Indication. “For the treatment, control, or management of hyperphosphatemia, or for use with a low phosphate diet to prevent formation of phosphate urinary stones, through the reduction of phosphates in the serum and urine.”",
+            "(4) For products containing aluminum identified in § 331.11(a)—Warnings. (i) Prolonged use of aluminum-containing antacids in patients with renal failure may result in or worsen dialysis osteomalacia. Elevated tissue aluminum levels contribute to the development of the dialysis encephalopathy and osteomalacia syndromes. Small amounts of aluminum are absorbed from the gastrointestinal tract and renal excretion of aluminum is impaired in renal failure. Aluminum is not well removed by dialysis because it is bound to albumin and transferrin, which do not cross dialysis membranes. As a result, aluminum is deposited in bone, and dialysis osteomalacia may develop when large amounts of aluminum are ingested orally by patients with impaired renal function.",
+            "(ii) Aluminum forms insoluble complexes with phosphate in the gastrointestinal tract, thus decreasing phosphate absorption. Prolonged use of aluminum-containing antacids by normophosphatemic patients may result in hypophosphatemia if phosphate intake is not adequate. In its more severe forms, hypophosphatemia can lead to anorexia, malaise, muscle weakness, and osteomalacia.",
+            "(b) Professional labeling for an antacid-antiflatulent combination may contain the information allowed for health professionals for antacids and antiflatulents.",
+            "[39 FR 19874, June 4, 1974. Redesignated and amended at 55 FR 19859, May 11, 1990]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:331.80",
+      "versions": [
+        {
+          "id": 6775,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 331.80 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f76cfe27cc4ec57a20d0155d4bb690520fbd44d1e63c7da687abe024fdcb026c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[39 FR 19874, June 4, 1974. Redesignated and amended at 55 FR 19859, May 11, 1990]\", \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Labeling\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "54",
+  "records": [
+    {
+      "clause_id": "_part:54",
+      "versions": [
+        {
+          "id": 1740,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR Part 54",
+          "heading": "PART 54—FINANCIAL DISCLOSURE BY CLINICAL INVESTIGATORS",
+          "checksum": "sha256:5a6251a7d7a2c29659b75d0ba5525b288a0e3bccfb4b7cc053219d74ab79de77",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 321, 331, 351, 352, 353, 355, 360, 360c-360j, 371, 372, 373, 374, 375, 376, 379; 42 U.S.C. 262.\", \"heading\": \"PART 54—FINANCIAL DISCLOSURE BY CLINICAL INVESTIGATORS\", \"sections\": [\"54.1\", \"54.2\", \"54.3\", \"54.4\", \"54.5\", \"54.6\"], \"source_note\": \"Source:63 FR 5250, Feb. 2, 1998, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "54.1",
+      "versions": [
+        {
+          "id": 1728,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 54.1",
+          "heading": "§ 54.1 Purpose.",
+          "checksum": "sha256:38c7de700e8937a7684e818d6bab9012123d3ff5da89a894ecd47336acedd095",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The Food and Drug Administration (FDA) evaluates clinical studies submitted in marketing applications, required by law, for new human drugs and biological products and marketing applications and reclassification petitions for medical devices.",
+            "(b) The agency reviews data generated in these clinical studies to determine whether the applications are approvable under the statutory requirements. FDA may consider clinical studies inadequate and the data inadequate if, among other things, appropriate steps have not been taken in the design, conduct, reporting, and analysis of the studies to minimize bias. One potential source of bias in clinical studies is a financial interest of the clinical investigator in the outcome of the study because of the way payment is arranged (e.g., a royalty) or because the investigator has a proprietary interest in the product (e.g., a patent) or because the investigator has an equity interest in the sponsor of the covered study. This section and conforming regulations require an applicant whose submission relies in part on clinical data to disclose certain financial arrangements between sponsor(s) of the covered studies and the clinical investigators and certain interests of the clinical investigators in the product under study or in the sponsor of the covered studies. FDA will use this information, in conjunction with information about the design and purpose of the study, as well as information obtained through on-site inspections, in the agency's assessment of the reliability of the data."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:54.1",
+      "versions": [
+        {
+          "id": 1729,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 54.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "54.2",
+      "versions": [
+        {
+          "id": 1730,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 54.2",
+          "heading": "§ 54.2 Definitions.",
+          "checksum": "sha256:ccd7630f687fb1a86e4d712445b027d229b698bbe227a0b252a8f0499d80c79b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "For the purposes of this part:",
+            "(a) Compensation affected by the outcome of clinical studies means compensation that could be higher for a favorable outcome than for an unfavorable outcome, such as compensation that is explicitly greater for a favorable result or compensation to the investigator in the form of an equity interest in the sponsor of a covered study or in the form of compensation tied to sales of the product, such as a royalty interest.",
+            "(b) Significant equity interest in the sponsor of a covered study means any ownership interest, stock options, or other financial interest whose value cannot be readily determined through reference to public prices (generally, interests in a nonpublicly traded corporation), or any equity interest in a publicly traded corporation that exceeds $50,000 during the time the clinical investigator is carrying out the study and for 1 year following completion of the study.",
+            "(c) Proprietary interest in the tested product means property or other financial interest in the product including, but not limited to, a patent, trademark, copyright or licensing agreement.",
+            "(d) Clinical investigator means only a listed or identified investigator or subinvestigator who is directly involved in the treatment or evaluation of research subjects. The term also includes the spouse and each dependent child of the investigator.",
+            "(e) Covered clinical study means any study of a drug or device in humans submitted in a marketing application or reclassification petition subject to this part that the applicant or FDA relies on to establish that the product is effective (including studies that show equivalence to an effective product) or any study in which a single investigator makes a significant contribution to the demonstration of safety. This would, in general, not include phase l tolerance studies or pharmacokinetic studies, most clinical pharmacology studies (unless they are critical to an efficacy determination), large open safety studies conducted at multiple sites, treatment protocols, and parallel track protocols. An applicant may consult with FDA as to which clinical studies constitute “covered clinical studies” for purposes of complying with financial disclosure requirements.",
+            "(f) Significant payments of other sorts means payments made by the sponsor of a covered study to the investigator or the institution to support activities of the investigator that have a monetary value of more than $25,000, exclusive of the costs of conducting the clinical study or other clinical studies, (e.g., a grant to fund ongoing research, compensation in the form of equipment or retainers for ongoing consultation or honoraria) during the time the clinical investigator is carrying out the study and for 1 year following the completion of the study.",
+            "(g) Applicant means the party who submits a marketing application to FDA for approval of a drug, device, or biologic product. The applicant is responsible for submitting the appropriate certification and disclosure statements required in this part.",
+            "(h) Sponsor of the covered clinical study means the party supporting a particular study at the time it was carried out.",
+            "[63 FR 5250, Feb. 2, 1998, as amended at 63 FR 72181, Dec. 31, 1998]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:54.2",
+      "versions": [
+        {
+          "id": 1731,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 54.2 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:fcebaa407f77f4092a150394079e6069c20a774a57d7a0ab32f79d81ac6e4009",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[63 FR 5250, Feb. 2, 1998, as amended at 63 FR 72181, Dec. 31, 1998]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "54.3",
+      "versions": [
+        {
+          "id": 1732,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 54.3",
+          "heading": "§ 54.3 Scope.",
+          "checksum": "sha256:d6ecc46183c1401130c971c8a81a46420abc221f3a5a00520130983f26e10530",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The requirements in this part apply to any applicant who submits a marketing application for a human drug, biological product, or device and who submits covered clinical studies. The applicant is responsible for making the appropriate certification or disclosure statement where the applicant either contracted with one or more clinical investigators to conduct the studies or submitted studies conducted by others not under contract to the applicant."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:54.3",
+      "versions": [
+        {
+          "id": 1733,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 54.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "54.4",
+      "versions": [
+        {
+          "id": 1734,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 54.4",
+          "heading": "§ 54.4 Certification and disclosure requirements.",
+          "checksum": "sha256:4ac0371620f555bb5849e11bcade532494340664a509134429ea8288b6f4f3d9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "For purposes of this part, an applicant must submit a list of all clinical investigators who conducted covered clinical studies to determine whether the applicant's product meets FDA's marketing requirements, identifying those clinical investigators who are full-time or part-time employees of the sponsor of each covered study. The applicant must also completely and accurately disclose or certify information concerning the financial interests of a clinical investigator who is not a full-time or part-time employee of the sponsor for each covered clinical study. Clinical investigators subject to investigational new drug or investigational device exemption regulations must provide the sponsor of the study with sufficient accurate information needed to allow subsequent disclosure or certification. The applicant is required to submit for each clinical investigator who participates in a covered study, either a certification that none of the financial arrangements described in § 54.2 exist, or disclose the nature of those arrangements to the agency. Where the applicant acts with due diligence to obtain the information required in this section but is unable to do so, the applicant shall certify that despite the applicant's due diligence in attempting to obtain the information, the applicant was unable to obtain the information and shall include the reason.",
+            "(a) The applicant (of an application submitted under sections 505, 506, 510(k), 513, or 515 of the Federal Food, Drug, and Cosmetic Act, or section 351 of the Public Health Service Act) that relies in whole or in part on clinical studies shall submit, for each clinical investigator who participated in a covered clinical study, either a certification described in paragraph (a)(1) of this section or a disclosure statement described in paragraph (a)(3) of this section.",
+            "(1) Certification: The applicant covered by this section shall submit for all clinical investigators (as defined in § 54.2(d)), to whom the certification applies, a completed Form FDA 3454 attesting to the absence of financial interests and arrangements described in paragraph (a)(3) of this section. The form shall be dated and signed by the chief financial officer or other responsible corporate official or representative.",
+            "(2) If the certification covers less than all covered clinical data in the application, the applicant shall include in the certification a list of the studies covered by this certification.",
+            "(3) Disclosure Statement: For any clinical investigator defined in § 54.2(d) for whom the applicant does not submit the certification described in paragraph (a)(1) of this section, the applicant shall submit a completed Form FDA 3455 disclosing completely and accurately the following:",
+            "(i) Any financial arrangement entered into between the sponsor of the covered study and the clinical investigator involved in the conduct of a covered clinical trial, whereby the value of the compensation to the clinical investigator for conducting the study could be influenced by the outcome of the study;",
+            "(ii) Any significant payments of other sorts from the sponsor of the covered study, such as a grant to fund ongoing research, compensation in the form of equipment, retainer for ongoing consultation, or honoraria;",
+            "(iii) Any proprietary interest in the tested product held by any clinical investigator involved in a study;",
+            "(iv) Any significant equity interest in the sponsor of the covered study held by any clinical investigator involved in any clinical study; and",
+            "(v) Any steps taken to minimize the potential for bias resulting from any of the disclosed arrangements, interests, or payments.",
+            "(b) The clinical investigator shall provide to the sponsor of the covered study sufficient accurate financial information to allow the sponsor to submit complete and accurate certification or disclosure statements as required in paragraph (a) of this section. The investigator shall promptly update this information if any relevant changes occur in the course of the investigation or for 1 year following completion of the study.",
+            "(c) Refusal to file application. FDA may refuse to file any marketing application described in paragraph (a) of this section that does not contain the information required by this section or a certification by the applicant that the applicant has acted with due diligence to obtain the information but was unable to do so and stating the reason.",
+            "[63 FR 5250, Feb. 2, 1998; 63 FR 35134, June 29, 1998, as amended at 64 FR 399, Jan. 5, 1999]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:54.4",
+      "versions": [
+        {
+          "id": 1735,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 54.4 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:11ef153cbf6f6c95c496046b54d1f1a99717ed02ee25e29457084a97abd85eb7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[63 FR 5250, Feb. 2, 1998; 63 FR 35134, June 29, 1998, as amended at 64 FR 399, Jan. 5, 1999]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "54.5",
+      "versions": [
+        {
+          "id": 1736,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 54.5",
+          "heading": "§ 54.5 Agency evaluation of financial interests.",
+          "checksum": "sha256:4c1403c2a892a5c63179913d475af51dcc848b646735e8ee8fe56b9ecab1c2f9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Evaluation of disclosure statement. FDA will evaluate the information disclosed under § 54.4(a)(2) about each covered clinical study in an application to determine the impact of any disclosed financial interests on the reliability of the study. FDA may consider both the size and nature of a disclosed financial interest (including the potential increase in the value of the interest if the product is approved) and steps that have been taken to minimize the potential for bias.",
+            "(b) Effect of study design. In assessing the potential of an investigator's financial interests to bias a study, FDA will take into account the design and purpose of the study. Study designs that utilize such approaches as multiple investigators (most of whom do not have a disclosable interest), blinding, objective endpoints, or measurement of endpoints by someone other than the investigator may adequately protect against any bias created by a disclosable financial interest.",
+            "(c) Agency actions to ensure reliability of data. If FDA determines that the financial interests of any clinical investigator raise a serious question about the integrity of the data, FDA will take any action it deems necessary to ensure the reliability of the data including:",
+            "(1) Initiating agency audits of the data derived from the clinical investigator in question;",
+            "(2) Requesting that the applicant submit further analyses of data, e.g., to evaluate the effect of the clinical investigator's data on overall study outcome;",
+            "(3) Requesting that the applicant conduct additional independent studies to confirm the results of the questioned study; and",
+            "(4) Refusing to treat the covered clinical study as providing data that can be the basis for an agency action."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:54.5",
+      "versions": [
+        {
+          "id": 1737,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 54.5 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "54.6",
+      "versions": [
+        {
+          "id": 1738,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 54.6",
+          "heading": "§ 54.6 Recordkeeping and record retention.",
+          "checksum": "sha256:678e9c6659c32bf8e97c9076540393d9c568f82d0964883c48631fa565aec72c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Financial records of clinical investigators to be retained. An applicant who has submitted a marketing application containing covered clinical studies shall keep on file certain information pertaining to the financial interests of clinical investigators who conducted studies on which the application relies and who are not full or part-time employees of the applicant, as follows:",
+            "(1) Complete records showing any financial interest or arrangement as described in § 54.4(a)(3)(i) paid to such clinical investigators by the sponsor of the covered study.",
+            "(2) Complete records showing significant payments of other sorts, as described in § 54.4(a)(3)(ii), made by the sponsor of the covered clinical study to the clinical investigator.",
+            "(3) Complete records showing any financial interests held by clinical investigators as set forth in § 54.4(a)(3)(iii) and (a)(3)(iv).",
+            "(b) Requirements for maintenance of clinical investigators' financial records. (1) For any application submitted for a covered product, an applicant shall retain records as described in paragraph (a) of this section for 2 years after the date of approval of the application.",
+            "(2) The person maintaining these records shall, upon request from any properly authorized officer or employee of FDA, at reasonable times, permit such officer or employee to have access to and copy and verify these records."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:54.6",
+      "versions": [
+        {
+          "id": 1739,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 54.6 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

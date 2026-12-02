@@ -52,7 +52,7 @@ from .common import (
     ACCEPTED_EXTENSIONS, EXAMPLES, EXCEPTION_HANDLERS, MAX_NOTE_CHARACTERS, MORE_EXAMPLES, NAME_AGENCY_ON_THE_PAGE,
     STATIC, STREAM_HEADERS, Documents, Problem, SameOriginGuard, frame, read_json, utc_now,
 )
-from .overrides import describe_settings, settings_from_document
+from .overrides import describe_settings, scope_sizes, settings_from_document
 
 PROJECT_URL = "https://github.com/dorislai/pharma-regulatory"
 AUTHOR = "Doris Lai"
@@ -62,6 +62,16 @@ PUBLIC_NOTICE = "示範網站：請勿上傳機密文件，內容不會被儲存
 DEMO_VERDICT_NOTICE = "目前的判定是示範用，不是真的。"
 VISITOR_SETTINGS = "訪客在自己的瀏覽器裡調整的設定"  # 報告裡「設定是從哪裡來的」那一欄
 STOP_WAIT_SECONDS = 30  # 訪客中途離開時，最多等流程收尾多久
+
+# 一次比對最多幾條條文。訪客可以在設定裡把範圍勾得很大（21 CFR 有兩百多個 Part、八千多條），
+# 公開的網站不能讓一個請求把整份法規都讀進來，也不能讓最後那一則回應大到送不出去。
+# 取 400 的理由（2026-12-02 用假大腦實測；回應是串流，但最後一則帶著整份報告）：
+# - 夠用：預設的範圍是 75 條；21 CFR 最大的一個 Part（Part 520）是 320 條，任何單獨一個 Part 都放得下。
+# - 回應的大小是真正的限制：代管平台一次回應的上限是 4.5 MB。400 條的回應一般約 1.4 MB，
+#   挑文字最密的 Part 湊滿 400 條也只有 1.5 MB（上限的三分之一）；800 條是 2.8～3.0 MB，1200 條就到 4.5 MB 了。
+# - 時間不是問題：400 條伺服器約 0.1～0.3 秒，瀏覽器收下並畫出報告約 0.2 秒；800 條兩邊都還在 0.5 秒以內。
+MAX_CLAUSES = 400
+SHRINK_SCOPE = "請到右上角的「設定」，把「對照哪些法規」勾選的範圍縮小之後再試一次。"
 
 
 class _Stopped(Exception):
@@ -164,7 +174,19 @@ def create_hosted_app(
                 raise Problem(422, f"設定沒有通過檢查：{exc}") from exc
             raise Problem(422, f"你在這台瀏覽器存的設定沒有通過檢查：{exc} "
                                "請到「設定」修正後重新儲存，或按「恢復預設」。") from exc
-        return settings if changes_from_default(settings) else default  # 和預設一模一樣就當作沒有調整
+        if not changes_from_default(settings):
+            return default  # 和預設一模一樣就當作沒有調整
+        if checking:
+            # 存設定的時候就先說：光是對照某一個機構就超過上限的範圍，存了也跑不動
+            try:
+                sizes = scope_sizes(settings, Corpus(data))
+            except CorpusError:
+                sizes = {}
+            for code, size in sizes.items():
+                if size is not None and size > MAX_CLAUSES:
+                    raise Problem(422, f"設定沒有通過檢查：對照 {code} 勾選的範圍共有 {size:,} 條條文，"
+                                       f"超過這個網站一次最多比對 {MAX_CLAUSES:,} 條的上限。請少勾幾個範圍再儲存。")
+        return settings
 
     def compare_stream(job: Job, score: Callable[[dict[str, Any]], dict[str, Any]] | None) -> Iterator[str]:
         """跑一次比對，邊跑邊把進度送出去，最後送結果。全部發生在這一個請求裡。"""
@@ -244,6 +266,7 @@ def create_hosted_app(
             "accepted_extensions": list(ACCEPTED_EXTENSIONS),
             "max_document_characters": MAX_DOCUMENT_CHARACTERS,
             "max_note_characters": MAX_NOTE_CHARACTERS,
+            "max_clauses": MAX_CLAUSES,
             "agencies": [{"code": code, "name": agency.name} for code, agency in (settings.agencies.items() if settings else [])],
             "settings": None if settings is None else {
                 "using": "default", "config_version": settings.config_version, "override_file": None,
@@ -263,6 +286,11 @@ def create_hosted_app(
         settings = settings_for(body, checking=False)
         name, text, note, agencies = documents.read_inputs(body, settings)
         corpus = load_corpus()
+        codes = agencies or tuple(settings.agencies)
+        sizes = scope_sizes(settings, corpus)
+        if all(sizes.get(code) is not None for code in codes) and sum(sizes[code] for code in codes) > MAX_CLAUSES:
+            raise Problem(422, f"照目前的設定要比對 {sum(sizes[code] for code in codes):,} 條條文，"
+                               f"超過這個網站一次最多 {MAX_CLAUSES:,} 條的上限。{SHRINK_SCOPE}")
         try:
             plan = estimating.estimate(settings, corpus, text, note, agencies)
         except CorpusError as exc:
@@ -277,7 +305,8 @@ def create_hosted_app(
         settings = settings_for(body, checking=False)
         name, text, note, agencies = documents.read_inputs(body, settings)
         job = Job(document_name=name, document_text=text, settings=settings, brain=fake_brain(), corpus=load_corpus(),
-                  note=note, agencies=agencies, clock=clock, name_agency_by=NAME_AGENCY_ON_THE_PAGE)
+                  note=note, agencies=agencies, clock=clock, name_agency_by=NAME_AGENCY_ON_THE_PAGE,
+                  max_clauses=MAX_CLAUSES, too_many_clauses_hint=SHRINK_SCOPE)
         return StreamingResponse(compare_stream(job, documents.scorer_for(text)),
                                  media_type="text/event-stream", headers=STREAM_HEADERS)
 
@@ -287,7 +316,7 @@ def create_hosted_app(
         except CorpusError:
             corpus = None
         using = "browser" if changes_from_default(current) else "default"
-        return describe_settings(current, default_settings(), corpus, using=using)
+        return describe_settings(current, default_settings(), corpus, using=using, max_clauses=MAX_CLAUSES)
 
     async def get_settings(request: Request) -> Response:
         return JSONResponse(describe(default_settings()))

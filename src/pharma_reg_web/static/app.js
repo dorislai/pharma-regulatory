@@ -1111,6 +1111,8 @@
       root.append(card);
     }
     markChangedSettings();
+    state.scopeInfo = data.scope || {};  // 上限與提醒的門檻；勾選有變動時重算要用
+    updateScopeSummaries();
   }
 
   function renderField(field, data) {
@@ -1143,9 +1145,93 @@
         h('details', null, h('summary', { text: '調了會怎樣' }), h('p', { text: field.help }))));
   }
 
+  // 一個範圍的勾選框。條數記在元素上，之後算「已勾選幾條」時用。
+  function scopeCheck(option, checked) {
+    return h('label', { class: 'check', 'data-scope-label': `${option.scope} ${option.label}`.toLowerCase() },
+      h('input', { type: 'checkbox', 'data-role': 'scope', value: option.scope, checked, 'data-clauses': String(option.clauses) }),
+      h('span', null, option.label, ' ', h('small', { text: `（${option.clauses} 條）` })));
+  }
+
+  // 範圍很多的法規（21 CFR 有兩百多個 Part）：已勾選的排最上面，其餘照分章收合，上面有一格可以篩選。
+  function groupedScopes(options, source, scopes) {
+    const filter = h('input', { type: 'search', class: 'scope-filter', 'data-role': 'scope-filter',
+      placeholder: '用編號或名稱篩選，例如 314 或 biologics', 'aria-label': `篩選${source.name}的範圍` });
+    options.append(filter);
+    const picked = source.options.filter((option) => scopes.includes(option.scope));
+    if (picked.length) {
+      options.append(h('details', { class: 'scope-group', open: true },
+        h('summary', { text: `已勾選的（${picked.length} 個）` }),
+        h('div', { class: 'scope-options' }, picked.map((option) => scopeCheck(option, true)))));
+    }
+    const groups = new Map();
+    for (const option of source.options) {
+      if (scopes.includes(option.scope)) continue;
+      const name = option.group || '其他';
+      if (!groups.has(name)) groups.set(name, []);
+      groups.get(name).push(option);
+    }
+    for (const [name, members] of groups) {
+      options.append(h('details', { class: 'scope-group' },
+        h('summary', { text: `${name}（${members.length} 個）` }),
+        h('div', { class: 'scope-options' }, members.map((option) => scopeCheck(option, false)))));
+    }
+    options.append(h('p', { class: 'help', 'data-role': 'no-match', hidden: true, text: '沒有符合的範圍。' }));
+  }
+
+  // 篩選：只留下編號或名稱裡有這幾個字的範圍；有符合的分章自動展開。清空就回到原本的樣子。
+  function filterScopes(box, text) {
+    const wanted = text.trim().toLowerCase();
+    let shown = 0;
+    for (const group of box.querySelectorAll('.scope-group')) {
+      let visible = 0;
+      for (const label of group.querySelectorAll('[data-scope-label]')) {
+        label.hidden = Boolean(wanted) && !label.dataset.scopeLabel.includes(wanted);
+        if (!label.hidden) visible += 1;
+      }
+      group.hidden = visible === 0;
+      if (wanted && visible) group.open = true;
+      shown += visible;
+    }
+    const none = box.querySelector('[data-role="no-match"]');
+    if (none) none.hidden = shown > 0;
+  }
+
+  // 這部法規目前勾了幾條；整個機構加起來超過上限（線上）或很大（本機）時，在這裡說。
+  function updateScopeSummaries() {
+    const scope = state.scopeInfo || {};
+    const totals = {};
+    for (const box of document.querySelectorAll('#settings-groups .scope-source')) {
+      let count = 0;
+      if (box.querySelector('[data-role="include"]').checked) {
+        const whole = box.querySelector('[data-role="scope"][value="*"]');
+        const chosen = whole && whole.checked ? [whole] : [...box.querySelectorAll('[data-role="scope"]:checked')];
+        count = chosen.reduce((sum, input) => sum + Number(input.dataset.clauses || 0), 0);
+      }
+      totals[box.dataset.agency] = (totals[box.dataset.agency] || 0) + count;
+      box.querySelector('[data-role="scope-summary"]').textContent = count ? `已勾選 ${count.toLocaleString()} 條。` : '';
+    }
+    for (const note of document.querySelectorAll('#settings-groups [data-role="agency-total"]')) {
+      const total = totals[note.dataset.agency] || 0;
+      let text = `對照 ${note.dataset.agency} 時，一共會比對 ${total.toLocaleString()} 條。`;
+      note.className = 'help';
+      if (scope.max_clauses && total > scope.max_clauses) {
+        text += `超過這個網站一次最多 ${scope.max_clauses.toLocaleString()} 條的上限，請少勾幾個範圍。`;
+        note.className = 'notice is-warning';
+      } else if (!scope.max_clauses && scope.large_scope_reminder && total > scope.large_scope_reminder) {
+        text += '範圍很大：比對會跑比較久；用真的模型時呼叫次數與費用也會跟著變多，建議先用「只估算」看看。';
+        note.className = 'notice is-warning';
+      }
+      note.textContent = text;
+    }
+  }
+
   function renderScopeGroup(card, data) {
+    if (data.scope && data.scope.max_clauses) {
+      card.append(h('p', { class: 'help', text: `這個網站一次最多比對 ${data.scope.max_clauses.toLocaleString()} 條條文。` }));
+    }
     for (const agency of data.agencies) {
-      card.append(h('h3', { text: `${agency.code}　${agency.name}` }));
+      card.append(h('h3', { text: `${agency.code}　${agency.name}` }),
+        h('p', { class: 'help', 'data-role': 'agency-total', 'data-agency': agency.code }));
       const current = (data.values.agencies[agency.code] || { sources: [] }).sources;
       const fallback = (data.defaults.agencies[agency.code] || { sources: [] }).sources;
       for (const source of agency.sources) {
@@ -1153,25 +1239,32 @@
         const scopes = chosen ? chosen.scopes : [];
         const defaults = (fallback.find((item) => item.source_id === source.source_id) || { scopes: [] }).scopes;
         const box = h('div', { class: 'scope-source', 'data-agency': agency.code, 'data-agency-name': agency.name, 'data-source': source.source_id });
-        const total = source.options.reduce((sum, option) => sum + option.clauses, 0);
+        const total = source.clauses === null || source.clauses === undefined
+          ? source.options.reduce((sum, option) => sum + option.clauses, 0) : source.clauses;
         box.dataset.defaultScopes = JSON.stringify(defaults);
         box.append(
           h('h4', null, source.name, ' ', h('span', { class: 'changed-tag', 'data-role': 'changed', hidden: true, text: '已調整' })),
           h('label', { class: 'check' },
             h('input', { type: 'checkbox', 'data-role': 'include', checked: Boolean(chosen) }),
             h('span', null, h('strong', { text: `對照 ${agency.code} 時，比對這部法規` }))),
-          h('p', { class: 'help', text: `預設：${defaults.length ? defaults.join('、') : '不比對'}` }));
-        const options = h('div', { class: 'scope-options' });
+          h('p', { class: 'help', text: `預設：${defaults.length ? defaults.join('、') : '不比對'}` }),
+          h('p', { class: 'help', 'data-role': 'scope-summary' }));
+        // 附件（表格、附表）沒有收錄的法規：把來源說明寫在這裡。沒有要比對時是一行小字，勾了要比對就變成醒目的提醒
+        if ((source.attachments_not_included || []).length) {
+          box.append(h('p', { class: 'help', 'data-role': 'attachment-note', text: source.coverage_note }));
+        }
+        const grouped = source.options.some((option) => option.group);
+        const options = h('div', { class: grouped ? 'scope-body' : 'scope-options', 'data-role': 'scope-body' });
         if (source.whole_law_allowed) {
           options.append(h('label', { class: 'check' },
-            h('input', { type: 'checkbox', 'data-role': 'scope', value: '*', checked: scopes.includes('*') }),
+            h('input', { type: 'checkbox', 'data-role': 'scope', value: '*', checked: scopes.includes('*'), 'data-clauses': String(total) }),
             h('span', null, '整部法規 ', h('small', { text: `（共 ${total} 條）` }))));
         }
         const known = new Set(source.options.map((option) => option.scope));
-        for (const option of source.options) {
-          options.append(h('label', { class: 'check' },
-            h('input', { type: 'checkbox', 'data-role': 'scope', value: option.scope, checked: scopes.includes(option.scope) }),
-            h('span', null, option.label, ' ', h('small', { text: `（${option.clauses} 條）` }))));
+        if (grouped) {
+          groupedScopes(options, source, scopes);
+        } else {
+          for (const option of source.options) options.append(scopeCheck(option, scopes.includes(option.scope)));
         }
         for (const scope of scopes.filter((item) => item !== '*' && !known.has(item))) {
           options.append(h('label', { class: 'check' },
@@ -1179,7 +1272,9 @@
             h('span', null, scope, ' ', h('small', { text: '（自己寫的範圍，不在上面的清單裡）' }))));
         }
         if (!source.options.length) {
-          options.append(h('p', { class: 'notice is-warning', text: '法規資料裡沒有這部法規，所以列不出可以勾選的範圍。' }));
+          // 快照裡有這部法規、只是它沒有分章：只能整部勾選，不用另外提醒
+          if (!total) options.append(h('p', { class: 'notice is-warning', text: '法規資料裡沒有這部法規，所以列不出可以勾選的範圍。' }));
+          else options.append(h('p', { class: 'help', text: '這部法規沒有分章，只能整部比對。' }));
         }
         box.append(options);
         card.append(box);
@@ -1188,10 +1283,16 @@
     }
   }
 
-  // 沒有勾「比對這部法規」時，底下的範圍不能勾；勾了「整部法規」時，其他範圍不用再勾。
+  // 沒有勾「比對這部法規」時，底下的範圍收起來（機構底下的法規很多，只有要比對的才展開）；
+  // 勾了「整部法規」時，其他範圍不用再勾。
   function syncScopeBox(box) {
     const include = box.querySelector('[data-role="include"]').checked;
     const whole = box.querySelector('[data-role="scope"][value="*"]');
+    box.querySelector('[data-role="scope-body"]').hidden = !include;
+    const note = box.querySelector('[data-role="attachment-note"]');
+    if (note) note.className = include ? 'notice is-warning' : 'help';
+    // 沒有分章的法規只有「整部法規」可以選：勾了要比對，就直接幫忙勾上
+    if (include && whole && box.querySelectorAll('[data-role="scope"]').length === 1) whole.checked = true;
     for (const input of box.querySelectorAll('[data-role="scope"]')) {
       input.disabled = !include || (whole && whole.checked && input !== whole);
     }
@@ -1249,12 +1350,20 @@
   }
 
   $('settings-form').addEventListener('change', (event) => {
+    if (event.target.dataset.role === 'scope-filter') return;  // 篩選框只是幫忙找，不是設定
     const box = event.target.closest('.scope-source');
     if (box) syncScopeBox(box);
     markChangedSettings();
+    updateScopeSummaries();
     settingsMessage('', '');
   });
-  $('settings-form').addEventListener('input', markChangedSettings);
+  $('settings-form').addEventListener('input', (event) => {
+    if (event.target.dataset.role === 'scope-filter') {
+      filterScopes(event.target.closest('.scope-source'), event.target.value);
+      return;
+    }
+    markChangedSettings();
+  });
 
   // （線上示範）後端只檢查、不儲存；通過了由瀏覽器自己存，只影響這個訪客。
   async function saveInBrowser(settings) {

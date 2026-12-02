@@ -1,0 +1,200 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "tw-regenerative-products-traceability-regulations",
+  "scope": null,
+  "records": [
+    {
+      "clause_id": "1",
+      "versions": [
+        {
+          "id": 17913,
+          "version_date": "2025-10-28",
+          "citation": "再生醫療製劑供應來源及流向資料保存辦法 第 1 條",
+          "heading": "",
+          "checksum": "sha256:d9b5a41c7f312f1b118f43b1c75c7c27421a31c158f14035c98e082066bd32cb",
+          "source_url": "https://law.moj.gov.tw/api/Ch/Order/JSON",
+          "fetched_at": "2026-12-02T06:39:19+00:00",
+          "content_lines": [
+            "本辦法依再生醫療製劑條例（以下簡稱本條例）第十八條第二項規定訂定之。"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "2",
+      "versions": [
+        {
+          "id": 17914,
+          "version_date": "2025-10-28",
+          "citation": "再生醫療製劑供應來源及流向資料保存辦法 第 2 條",
+          "heading": "",
+          "checksum": "sha256:608742cb9674daf16f1f9132db76c5376a5fe1ddfc1814f0c320b27a121711a7",
+          "source_url": "https://law.moj.gov.tw/api/Ch/Order/JSON",
+          "fetched_at": "2026-12-02T06:39:19+00:00",
+          "content_lines": [
+            "再生醫療製劑藥品許可證或有附款許可之所有人，應依製劑之許可證或許可字號，分別保存下列來源及流向資料：",
+            "一、再生醫療製劑製造或輸入資訊：",
+            "（一）國內製造者，各批號及其生產數量。",
+            "（二）國外輸入者，各批號及其輸入數量與報關日期。",
+            "（三）各批號之製造日期及有效期間，或保存期限。",
+            "二、再生醫療製劑有效成分資訊：",
+            "（一）組織、細胞追蹤編碼。",
+            "（二）有效成分之製造廠名稱、地址及國別。",
+            "三、再生醫療製劑流向資訊：各批號分別之供應對象名稱、地址、聯絡人與電話，及各次之供應數量與交貨日期。",
+            "再生醫療製劑之製造，未涉及組織或細胞提供者，免為前項第二款第一目資料之保存。"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "3",
+      "versions": [
+        {
+          "id": 17915,
+          "version_date": "2025-10-28",
+          "citation": "再生醫療製劑供應來源及流向資料保存辦法 第 3 條",
+          "heading": "",
+          "checksum": "sha256:b914cae119cb6c4eff7f82ea3dffe3d1b299905dfe84ca81a7af5ff23696c8c5",
+          "source_url": "https://law.moj.gov.tw/api/Ch/Order/JSON",
+          "fetched_at": "2026-12-02T06:39:19+00:00",
+          "content_lines": [
+            "前條以外從事再生醫療製劑販賣之藥商，應就其販賣之製劑，依許可證或許可字號，分別保存下列來源及流向資料：",
+            "一、再生醫療製劑供應商資訊：",
+            "（一）供應商名稱、地址、聯絡人與電話，及各次進貨之批號、數量與日期。",
+            "（二）各批號之製造日期及有效期間，或保存期限。",
+            "二、再生醫療製劑流向資訊：各批號分別之供應對象名稱、地址、聯絡人與電話，及各次之供應數量與交貨日期。"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "4",
+      "versions": [
+        {
+          "id": 17916,
+          "version_date": "2025-10-28",
+          "citation": "再生醫療製劑供應來源及流向資料保存辦法 第 4 條",
+          "heading": "",
+          "checksum": "sha256:c0f36042e5dadb51fbbf367e412d650ffa099e244450891c09f2c7fd06fbdc92",
+          "source_url": "https://law.moj.gov.tw/api/Ch/Order/JSON",
+          "fetched_at": "2026-12-02T06:39:19+00:00",
+          "content_lines": [
+            "醫療機構就其使用之再生醫療製劑，應依許可證或許可字號，分別保存下列來源及流向資料：",
+            "一、再生醫療製劑供應商資訊：",
+            "（一）供應商名稱、地址、聯絡人與電話，及各次進貨之批號、數量與日期。",
+            "（二）各批號之製造日期及有效期間，或保存期限。",
+            "二、使用再生醫療製劑之病人資訊：依各別批號，其所使用之病人姓名、國民身分證統一編號或身分證明文件號碼及聯絡資料。"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "5",
+      "versions": [
+        {
+          "id": 17917,
+          "version_date": "2025-10-28",
+          "citation": "再生醫療製劑供應來源及流向資料保存辦法 第 5 條",
+          "heading": "",
+          "checksum": "sha256:586a960c34eead412439089a6510b341729c3a5996346b91b027f572ad3ea77f",
+          "source_url": "https://law.moj.gov.tw/api/Ch/Order/JSON",
+          "fetched_at": "2026-12-02T06:39:19+00:00",
+          "content_lines": [
+            "第二條及第三條之資料，藥商應於再生醫療製劑之保存期限屆至後，保存至少三十年。",
+            "前條資料，醫療機構應自使用日起，保存至少十五年。但使用於未成年者，至少應保存至其成年後十五年。"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "6",
+      "versions": [
+        {
+          "id": 17918,
+          "version_date": "2025-10-28",
+          "citation": "再生醫療製劑供應來源及流向資料保存辦法 第 6 條",
+          "heading": "",
+          "checksum": "sha256:a985ede0da6d04ed290b08d53f89cbeef253b22dc4558627113d04a3bea0e29a",
+          "source_url": "https://law.moj.gov.tw/api/Ch/Order/JSON",
+          "fetched_at": "2026-12-02T06:39:19+00:00",
+          "content_lines": [
+            "主管機關得依本條例第二十二條規定，為定期或不定期稽查。",
+            "前項稽查，得要求藥商、醫療機構提供再生醫療製劑供應來源、流向資料及其證明文件，並得為現場查核，藥商、醫療機構不得規避、妨礙或拒絕。",
+            "主管機關執行前項稽查時，得邀請學者、專家或相關機關（構）代表參與。"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "7",
+      "versions": [
+        {
+          "id": 17919,
+          "version_date": "2025-10-28",
+          "citation": "再生醫療製劑供應來源及流向資料保存辦法 第 7 條",
+          "heading": "",
+          "checksum": "sha256:5a5d51139b5a80c59f9ac6664db3a245a53f84f989e8a9310a6eccd4d25f2ecb",
+          "source_url": "https://law.moj.gov.tw/api/Ch/Order/JSON",
+          "fetched_at": "2026-12-02T06:39:19+00:00",
+          "content_lines": [
+            "藥商及醫療機構為執行本辦法規定事項，有蒐集、處理或利用個人資料之必要時，應依個人資料保護法及相關法規規定辦理。"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "8",
+      "versions": [
+        {
+          "id": 17920,
+          "version_date": "2025-10-28",
+          "citation": "再生醫療製劑供應來源及流向資料保存辦法 第 8 條",
+          "heading": "",
+          "checksum": "sha256:1e011f982eaa9b5dc9352d0236c8d0b5dc6037293f80724757a1da6e4151455b",
+          "source_url": "https://law.moj.gov.tw/api/Ch/Order/JSON",
+          "fetched_at": "2026-12-02T06:39:19+00:00",
+          "content_lines": [
+            "本辦法自本條例施行之日施行。"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_effective_note",
+      "versions": [
+        {
+          "id": 17922,
+          "version_date": "2025-10-28",
+          "citation": "再生醫療製劑供應來源及流向資料保存辦法 生效內容註記",
+          "heading": "",
+          "checksum": "sha256:3a6047b587c6538cd40fa027622bd89bbabc64a4ffa1b51875d4013ef474dc08",
+          "source_url": "https://law.moj.gov.tw/api/Ch/Order/JSON",
+          "fetched_at": "2026-12-02T06:39:19+00:00",
+          "content_lines": [
+            "一百十四年十月二十八日訂定發布全文 8 條，自再生醫療製劑條例施行之日施行"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_history",
+      "versions": [
+        {
+          "id": 17921,
+          "version_date": "2025-10-28",
+          "citation": "再生醫療製劑供應來源及流向資料保存辦法 沿革",
+          "heading": "",
+          "checksum": "sha256:07318ca4fa448383fd1a1280900e41f4674b2d5703e7015416bb9875f86fbc91",
+          "source_url": "https://law.moj.gov.tw/api/Ch/Order/JSON",
+          "fetched_at": "2026-12-02T06:39:19+00:00",
+          "content_lines": [
+            "1.中華民國一百十四年十月二十八日衛生福利部衛授食字第 1141419964",
+            "  號令訂定發布全文 8  條；並自再生醫療製劑條例施行之日施行",
+            "  中華民國一百十四年十二月三十日行政院院臺衛字第 1141035478 號令",
+            "  發布「再生醫療製劑條例」定自一百十五年一月一日施行"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "5",
+  "records": [
+    {
+      "clause_id": "_part:5",
+      "versions": [
+        {
+          "id": 1010,
+          "version_date": "2026-06-15",
+          "citation": "21 CFR Part 5",
+          "heading": "PART 5—ORGANIZATION",
+          "checksum": "sha256:0a2c904b3cd23e8eb2aa13e71371b6f0d271095c89be581cbf36fbb3bd7c154f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:5 U.S.C. 552; 21 U.S.C. 301-397.\", \"heading\": \"PART 5—ORGANIZATION\", \"sections\": [\"5.1100\"], \"source_note\": \"Source:77 FR 15962, Mar. 19, 2012, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "5.1100",
+      "versions": [
+        {
+          "id": 1008,
+          "version_date": "2026-06-15",
+          "citation": "21 CFR 5.1100",
+          "heading": "§ 5.1100 Agency Organization Information.",
+          "checksum": "sha256:294121d679d592533844e7dcb9e81296c76db43c1f175da1470426929724b5ab",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Information about the organization of the Food and Drug Administration (including its central and field offices) is available on the Agency's website at http://www.fda.gov, including in FDA's Staff Manual Guides. Relevant contact information for Agency offices, including email addresses, is also available on the Agency's website.",
+            "[91 FR 35886, June 15, 2026]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:5.1100",
+      "versions": [
+        {
+          "id": 1009,
+          "version_date": "2026-06-15",
+          "citation": "21 CFR 5.1100 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:19beab3f9081d09e47fff1ff66307d2f327f053bb2c1a1984036e08170f5b967",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[91 FR 35886, June 15, 2026]\", \"is_record_baseline\": false, \"issued_on\": \"2026-06-15\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"M\", \"subpart_heading\": \"Subpart M—Organization\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

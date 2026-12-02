@@ -1,0 +1,174 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "209",
+  "records": [
+    {
+      "clause_id": "_part:209",
+      "versions": [
+        {
+          "id": 5988,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR Part 209",
+          "heading": "PART 209—REQUIREMENT FOR AUTHORIZED DISPENSERS AND PHARMACIES TO DISTRIBUTE A SIDE EFFECTS STATEMENT",
+          "checksum": "sha256:26e9b4d5b6ace994e94deef3b377cedc45605e1f8d8bdc1092e0c2bb16011f13",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 321, 331, 351, 352, 353, 355, 360, 371; 42 U.S.C. 241.\", \"heading\": \"PART 209—REQUIREMENT FOR AUTHORIZED DISPENSERS AND PHARMACIES TO DISTRIBUTE A SIDE EFFECTS STATEMENT\", \"sections\": [\"209.1\", \"209.2\", \"209.10\", \"209.11\"], \"source_note\": \"Source:73 FR 404, Jan. 3, 2008, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "209.1",
+      "versions": [
+        {
+          "id": 5980,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 209.1",
+          "heading": "§ 209.1 Scope and purpose.",
+          "checksum": "sha256:98de1c1ff409921450ae1a313945ad4f0d6448b88035092e2ef646b45878dacc",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) This part sets forth requirements for human prescription drug products approved under section 505 of the Federal Food, Drug, and Cosmetic Act and dispensed by authorized dispensers and pharmacies to consumers. This part requires distribution of a side effects statement and applies to new and refill prescriptions. This part is not intended to apply to authorized dispensers dispensing or administering prescription drug products to inpatients in a hospital or health care facility under an order of a licensed practitioner, or as part of supervised home health care.",
+            "(b) The purpose of providing the side effects statement is to enable consumers to report side effects of prescription drug products to FDA."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:209.1",
+      "versions": [
+        {
+          "id": 5981,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 209.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "209.2",
+      "versions": [
+        {
+          "id": 5982,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 209.2",
+          "heading": "§ 209.2 Definitions.",
+          "checksum": "sha256:7341895f21a90d8694731c3d5efa079c63f1a44557317623bc17849834fcce29",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "For the purposes of this part, the following definitions apply:",
+            "Act means the Federal Food, Drug, and Cosmetic Act (sections 201-907 (21 U.S.C. 301-397)).",
+            "Authorized dispenser means an individual licensed, registered, or otherwise permitted by the jurisdiction in which the individual practices to provide drug products on prescription in the course of professional practice.",
+            "Consumer medication information means written information voluntarily provided to consumers by dispensing pharmacists as part of patient medication counseling activities.",
+            "Medication Guide means FDA-approved patient labeling conforming to the specifications set forth in part 208 of this chapter and other applicable regulations.",
+            "Pharmacy includes, but is not limited to, a retail, mail order, Internet, hospital, university, or clinic pharmacy, or a public health agency, regularly and lawfully engaged in dispensing prescription drugs.",
+            "Side effects statement means the following verbatim statement: “Call your doctor for medical advice about side effects. You may report side effects to FDA at 1-800-FDA-1088.”"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:209.2",
+      "versions": [
+        {
+          "id": 5983,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 209.2 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "209.10",
+      "versions": [
+        {
+          "id": 5984,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 209.10",
+          "heading": "§ 209.10 Content and format of the side effects statement.",
+          "checksum": "sha256:d945093cc77d5690f2519358b5bddb110aa84afef07a1847f96afd8379deb9ed",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Content. The side effects statement provided with each prescription drug product approved under section 505 of the act must read: “Call your doctor for medical advice about side effects. You may report side effects to FDA at 1-800-FDA-1088.”",
+            "(b) Format. The side effects statement must be in a single, clear, easy-to-read type style. The letter height or type size used for the side effects statement in accordance with paragraphs (b)(1) and (b)(2) of § 209.11 must be no smaller than 6 points (1 point = 0.0138 inch). The letter height or type size for the side effects statement under paragraphs (b)(3), (b)(4), and (b)(5) of § 209.11 must be no smaller than 10 points."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:209.10",
+      "versions": [
+        {
+          "id": 5985,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 209.10 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:0c06b7da36612eff983de9a84152b26db34b8e9634ef4fcc76e86628d88ff4bb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Requirements\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "209.11",
+      "versions": [
+        {
+          "id": 5986,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 209.11",
+          "heading": "§ 209.11 Dispensing and distributing the side effects statement.",
+          "checksum": "sha256:71ccf25849c93a913e2b6a5392e107b06c36fae0d367ecfe6094e2bb229cbfa9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Each authorized dispenser or pharmacy must distribute the side effects statement with each prescription drug product approved under section 505 of the act and dispensed. The side effects statement must be distributed with new and refill prescriptions.",
+            "(b) An authorized dispenser or pharmacy must choose one or more of the following options to distribute the side effects statement:",
+            "(1) Distribute the side effects statement on a sticker attached to the unit package, vial, or container of the drug product;",
+            "(2) Distribute the side effects statement on a preprinted pharmacy prescription vial cap;",
+            "(3) Distribute the side effects statement on a separate sheet of paper;",
+            "(4) Distribute the side effects statement in consumer medication information; or",
+            "(5) Distribute the appropriate FDA-approved Medication Guide that contains the side effects statement."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:209.11",
+      "versions": [
+        {
+          "id": 5987,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 209.11 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:0c06b7da36612eff983de9a84152b26db34b8e9634ef4fcc76e86628d88ff4bb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Requirements\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

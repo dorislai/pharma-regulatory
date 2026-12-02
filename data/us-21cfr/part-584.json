@@ -1,0 +1,147 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "584",
+  "records": [
+    {
+      "clause_id": "_part:584",
+      "versions": [
+        {
+          "id": 10007,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR Part 584",
+          "heading": "PART 584—FOOD SUBSTANCES AFFIRMED AS GENERALLY RECOGNIZED AS SAFE IN FEED AND DRINKING WATER OF ANIMALS",
+          "checksum": "sha256:7a0cb4c2de1ce29c64d0cfca984f6b12b54d5588b09695e087e7afc612820612",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 321, 342, 348, 371.\", \"heading\": \"PART 584—FOOD SUBSTANCES AFFIRMED AS GENERALLY RECOGNIZED AS SAFE IN FEED AND DRINKING WATER OF ANIMALS\", \"sections\": [\"584.200\", \"584.700\", \"584.725\"], \"source_note\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "584.200",
+      "versions": [
+        {
+          "id": 10001,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR 584.200",
+          "heading": "§ 584.200 Ethyl alcohol containing ethyl acetate.",
+          "checksum": "sha256:d1df40e1607dd7fe861d4939acf42330119c48e9943f43ceaff5c751e0f2c3d6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The feed additive ethyl alcohol containing ethyl acetate meets the requirement of 27 CFR 21.62, being not less than 92.5 percent ethyl alcohol, each 100 gallons having had added the equivalent of 4.25 gallons of 100 percent ethyl acetate. It is used in accordance with good feeding practices in ruminant feed supplements as a source of added energy.",
+            "[46 FR 52333, Oct. 27, 1981, as amended at 72 FR 41620, July 31, 2007]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:584.200",
+      "versions": [
+        {
+          "id": 10002,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR 584.200 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:c5cf8b5afd27e4ff1abb548aa5a3acb719b7fb845a274553913a6eb9091fcc82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[46 FR 52333, Oct. 27, 1981, as amended at 72 FR 41620, July 31, 2007]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Listing of Specific Substances Affirmed as GRAS\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "584.700",
+      "versions": [
+        {
+          "id": 10003,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR 584.700",
+          "heading": "§ 584.700 Hydrophobic silicas.",
+          "checksum": "sha256:abe25a71ae9d25a2199c7ffd6d06b881d41ae20956f56c2540220c425206194c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Product. Amorphous fumed hydrophobic silica or precipitated hydrophobic silica (CAS Reg. No. 68611-0944-099, silane, dichlorodimethyl-, reaction products with silica).",
+            "(b) Conditions of use. An anticaking/free-flow agent in vitamin preparations for animal feed.",
+            "(c) Limitations. Not to exceed 5 percent in the vitamin preparation. It shall be used in accordance with good manufacturing or feeding practices. It must be of purity suitable for intended use, and it must comply with the following specifications:",
+            "(i) Amorphous fumed hydrophobic silica: Not less than 99.0 percent silicon dioxide after ignition. Not more than 3 ppm arsenic. Not more than 0.003 percent heavy metals (as lead). Not more than 10 ppm lead. Not more than 2.5 percent loss on drying. Not more than 2 percent loss on ignition after drying. Not more than 1 percent insoluble substances. Not more than 50 parts per million dichlorodimethylsilane.",
+            "(ii) Precipated hydrophobic silica: Not less than 94.0 percent silicon dioxide after ignition. Not more than 3 ppm arsenic. Not more than 0.003 percent heavy metals (as lead). Not more than 10 ppm lead. Not more than 7 percent loss on drying. Not more than 8.5 percent loss on ignition after drying. Not more than 5 percent soluble ionizable salts (as sodium sulfate). Not more than 1 percent insoluble substances. Not more than 50 parts per million dichlorodimethylsilane.",
+            "[61 FR 43453, Aug. 23, 1996]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:584.700",
+      "versions": [
+        {
+          "id": 10004,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR 584.700 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a5e29c2dda80a9073e61bf39832219aa8602b5ebf3a49a73a113ef30e3597392",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[61 FR 43453, Aug. 23, 1996]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Listing of Specific Substances Affirmed as GRAS\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "584.725",
+      "versions": [
+        {
+          "id": 10005,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR 584.725",
+          "heading": "§ 584.725 25-Hydroxyvitamin D3.",
+          "checksum": "sha256:873dc27a968ab345bb80b7f170d897c6b718e911ce9229e9e545f03d5ccf8a12",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Product. 25-Hydroxyvitamin D3 (9,10-secocholesta-5,7,10(19)-triene-3β, 25-diol).",
+            "(b) Conditions of use. This substance is generally recognized as safe as a source of vitamin D3 activity in feed or drinking water of broiler chickens when used in accordance with the limitations in paragraph (c) of this section.",
+            "(c) Limitations. (1) Not to exceed 69 parts per billion (ppb) in feed or 34.5 ppb in drinking water. It shall be used in accordance with good manufacturing and feeding practices.",
+            "(2) The product must comply with the following specifications:",
+            "(i) Not less than 94.0 percent 25-hydroxyvitamin D3.",
+            "(ii) Not more than 1 percent of any individual sterol.",
+            "(iii) Not more than 5 percent water.",
+            "(iv) Not more than 20 parts per million (ppm) lead.",
+            "(v) Not more than 20 ppm aluminum.",
+            "(vi) Not more than 1.0 percent solvents and non-detectable levels of 2′. 4′. 5′. 7′-tetraiodofluorescin.",
+            "(3) Product labeling shall bear the following:",
+            "(i) A statement to indicate that the maximum use level of 25-hydroxyvitamin D3 must not exceed 69 ppb in feed or 34.5 ppb in drinking water.",
+            "(ii) Adequate use directions to ensure that 25-hydroxyvitamin D3 (and all premixes) is uniformly blended throughout the feed or drinking water.",
+            "(iii) An expiration date on all premix labeling.",
+            "(iv) A statement on all premix labeling (feed and drinking water forms) that 25-hydroxyvitamin D3 should not be used simultaneously in both feed and water.",
+            "[72 FR 12564, Mar. 16, 2007]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:584.725",
+      "versions": [
+        {
+          "id": 10006,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR 584.725 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e8fa7ae2f8320c3e1f9b68ab1ff303dfdf2658aabae0e00b976d6b06c34ff6f3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[72 FR 12564, Mar. 16, 2007]\", \"is_record_baseline\": true, \"issued_on\": \"2019-10-08\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Listing of Specific Substances Affirmed as GRAS\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

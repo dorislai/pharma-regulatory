@@ -49,6 +49,14 @@ _STEP_NAME = dict(STEPS)
 QUOTE_FAILED = "引述核對未通過，需人工確認"
 JUDGEMENT_FAILED = "判定失敗，需人工處理"
 
+# 官方全文裡沒有內文的條文（標示為保留 Reserved，或只有標題）：沒有要求可以比對，所以不送給大腦，
+# 由程式直接標成「不適用」。這段理由會原樣出現在報告裡。
+NO_TEXT_REQUIREMENT = "（這一條在官方全文裡沒有內文）"
+NO_TEXT_REASON = (
+    "不適用（官方保留／沒有內文）：這一條在官方全文裡標示為保留（Reserved），或只有標題、沒有內文，"
+    "沒有可以比對的要求。這是程式依條文內容直接標示的，沒有經過 AI 判定。"
+)
+
 # 每一份報告都會列出的限制（設定檔關不掉）
 FIXED_LIMITATIONS = (
     "台灣西藥的具體 GMP 要求寫在主管機關參照 PIC/S 訂定的規範（PIC/S GMP）裡，這份規範還沒有收錄，"
@@ -109,6 +117,10 @@ class Job:
     # 判斷不出送審機構時，要請使用者改成自己指定。怎麼指定，指令列和網頁的操作不同，
     # 所以這半句話由呼叫的一方給（會接在「請」「可以改」的後面）。預設是指令列的說法
     name_agency_by: str = "用 --agency "
+    # 一次比對最多幾條條文（None 代表不限）。公開的示範網站會設上限；超過時怎麼縮小範圍，
+    # 指令列和網頁的操作不同，所以那句話也由呼叫的一方給
+    max_clauses: int | None = None
+    too_many_clauses_hint: str = ""
     events: list[ProgressEvent] = field(default_factory=list)
 
     def emit(self, step: str, status: str, message: str = "", current: int | None = None,
@@ -214,8 +226,13 @@ def load_clauses(job: Job, agencies: list[dict[str, Any]]) -> tuple[list[Clause]
     clauses: list[Clause] = []
     sources = []
     now = job.clock()
-    for item in agencies:
-        agency = job.settings.agencies[item["authority"]]
+    chosen = [job.settings.agencies[item["authority"]] for item in agencies]
+    if job.max_clauses is not None:
+        # 先看索引就知道大概幾條：範圍太大時不必真的把幾十 MB 的條文讀進來才拒絕
+        sizes = [job.corpus.clause_count(scoped.source_id, scoped.scopes) for agency in chosen for scoped in agency.sources]
+        if all(size is not None for size in sizes):
+            _require_within_limit(job, sum(sizes))
+    for agency in chosen:
         own = job.corpus.clauses_for(agency)
         clauses += own
         for scoped in agency.sources:
@@ -226,6 +243,14 @@ def load_clauses(job: Job, agencies: list[dict[str, Any]]) -> tuple[list[Clause]
                 "authority": agency.code,
                 "scopes": list(scoped.scopes),
                 "clauses": sum(1 for clause in own if clause.source_id == scoped.source_id),
+                # 其中沒有內文的條文數（21 CFR 標示為保留或只有標題的條文）：由程式直接標成不適用
+                "clauses_without_text": sum(
+                    1 for clause in own if clause.source_id == scoped.source_id and not clause.text.strip()
+                ),
+                # 這部法規的附件（表格、附表）：內容沒有收錄，所以沒有比對
+                "attachments_not_included": [item["name"] for item in job.corpus.attachments(scoped.source_id)],
+                # （21 CFR）這個範圍裡來源有、但沒有收錄的：附錄的標題、有圖的條文
+                "not_included": job.corpus.not_included(scoped.source_id, scoped.scopes),
                 "last_successful_check_at": fresh.last_successful_check_at,
                 "last_check_at": fresh.last_check_at,
                 "last_check_result": fresh.last_check_result,
@@ -234,12 +259,22 @@ def load_clauses(job: Job, agencies: list[dict[str, Any]]) -> tuple[list[Clause]
             })
     if not clauses:
         raise PipelineError("設定的範圍裡沒有任何條文可以比對。")
+    _require_within_limit(job, len(clauses))
     return clauses, {
-        "fingerprint": job.corpus.fingerprint,
-        "files": dict(job.corpus.files),
+        "fingerprint": job.corpus.fingerprint,  # 整份快照的指紋（涵蓋每一個條文檔）
+        "file_count": len(job.corpus.files),    # 整份快照有幾個條文檔
+        "files": job.corpus.files_read,         # 這次比對實際讀取、而且核對過指紋的條文檔
         "stale_after_days": job.settings.stale_after_days,
         "sources": sources,
     }
+
+
+def _require_within_limit(job: Job, count: int) -> None:
+    """超過一次比對的條文上限就停下來，並說明怎麼縮小範圍。沒有設上限時什麼都不做。"""
+    if job.max_clauses is not None and count > job.max_clauses:
+        raise PipelineError(
+            f"這次要比對 {count:,} 條條文，超過一次最多 {job.max_clauses:,} 條的上限。{job.too_many_clauses_hint}".strip()
+        )
 
 
 # ════════════════════════════════════════════════════════════
@@ -278,10 +313,24 @@ def _judge_batch(job: Job, batch: list[Clause]) -> dict[str, dict[str, Any]]:
 
 
 def judge(job: Job, clauses: list[Clause]) -> dict[str, dict[str, Any]]:
-    """把全部條文分批交給大腦判定。同時最多送幾批由設定決定；結果照原本的順序整理，和誰先做完無關。"""
-    batches = plan_batches(clauses, job.settings.clauses_per_batch)
+    """把全部條文分批交給大腦判定。同時最多送幾批由設定決定；結果照原本的順序整理，和誰先做完無關。
+
+    沒有內文的條文（官方標示為保留，或只有標題）不送給大腦：由程式直接標成「不適用」。
+    """
     results: dict[str, dict[str, Any]] = {}
-    done = 0
+    blank = [clause for clause in clauses if not clause.text.strip()]
+    for clause in blank:
+        results[clause.key] = {
+            "findings": [{
+                "requirement": NO_TEXT_REQUIREMENT, "clause_quote": clause.heading, "verdict": "不適用",
+                "document_quote": "", "reason": NO_TEXT_REASON, "suggestion": "",
+            }],
+            "attempts": 0, "decided_by": "program",
+        }
+    done = len(blank)
+    if blank:
+        job.emit("judge", "progress", f"{len(blank)} 條沒有內文，由程式標為不適用", current=done, total=len(clauses))
+    batches = plan_batches([clause for clause in clauses if clause.text.strip()], job.settings.clauses_per_batch)
     with ThreadPoolExecutor(max_workers=job.settings.concurrent_batches) as pool:
         for batch, outcome in zip(batches, pool.map(lambda batch: _judge_batch(job, batch), batches)):
             results.update(outcome)
@@ -311,6 +360,8 @@ def verify_quotes(job: Job, clauses: list[Clause], judgements: dict[str, dict[st
             "version_date": clause.version_date, "version_is_record_baseline": clause.version_is_record_baseline,
             "amendment_history_note": clause.amendment_history_note, "checksum": clause.checksum,
             "source_url": clause.source_url, "web_url": clause.web_url,
+            # 這一條是誰判定的：brain 是大腦；program 是程式直接標示（官方全文裡沒有內文的條文）
+            "decided_by": outcome.get("decided_by", "brain"),
         }
         if "failure" in outcome:
             entry.update(status="judgement_failed", status_text=JUDGEMENT_FAILED,
@@ -382,6 +433,31 @@ def build_report(job: Job, document: dict[str, Any], agencies: dict[str, Any], s
     scopes = "；".join(f"{source['name']}：{'、'.join(source['scopes'])}（{source['clauses']} 條）"
                       for source in snapshot["sources"])
     limitations.append(f"比對範圍由設定檔決定——{scopes}。範圍以外的條文沒有比對。")
+    for source in snapshot["sources"]:
+        attachments = source.get("attachments_not_included") or []
+        if attachments:
+            limitations.append(
+                f"《{source['name']}》另有 {len(attachments)} 個附件（表格、附表），官方只提供 PDF 檔，沒有收錄，"
+                f"所以沒有比對：{'、'.join(attachments)}。條文裡寫「如附件」「依附表」的要求，實際內容在這些附件裡。"
+            )
+        if source.get("clauses_without_text"):
+            limitations.append(
+                f"{source['name']}的比對範圍裡有 {source['clauses_without_text']} 條在官方全文裡沒有內文"
+                "（標示為保留，或只有標題）。這些條文沒有送給 AI 判定，由程式直接標成「不適用」，列在不適用的條文裡。"
+            )
+        missing = source.get("not_included") or {}
+        if missing.get("appendices"):
+            limitations.append(
+                f"{source['name']}的比對範圍裡有 {len(missing['appendices'])} 個附錄（Appendix）沒有收錄，所以沒有比對："
+                f"{'；'.join(missing['appendices'])}。"
+            )
+        if missing.get("images"):
+            where = "、".join(f"§ {section}" for section in list(missing["images"])[:12])
+            more = f" …等共 {len(missing['images'])} 條" if len(missing["images"]) > 12 else ""
+            limitations.append(
+                f"{source['name']}的比對範圍裡有 {sum(missing['images'].values())} 張圖沒有收錄（在 {where}{more}）。"
+                "這些條文只比對了文字；圖裡的內容（例如標示範例、化學結構式）沒有比對。"
+            )
     if any(item["basis"] == "user" for item in agencies["agencies"]):
         limitations.append("送審機構是由使用者指定的，沒有經過 AI 從文件判斷。")
     not_selected = [code for code in job.settings.agencies if code not in {a["authority"] for a in agencies["agencies"]}]

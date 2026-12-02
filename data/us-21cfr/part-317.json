@@ -1,0 +1,113 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "317",
+  "records": [
+    {
+      "clause_id": "_part:317",
+      "versions": [
+        {
+          "id": 6687,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR Part 317",
+          "heading": "PART 317—QUALIFYING PATHOGENS",
+          "checksum": "sha256:2d3df83f52cd2958b2c0fab916ed15420c69e7c02545d076a4b70d9322b38165",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 355f, 371.\", \"heading\": \"PART 317—QUALIFYING PATHOGENS\", \"sections\": [\"317.1\", \"317.2\"], \"source_note\": \"Source:79 FR 32480, June 5, 2014, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "317.1",
+      "versions": [
+        {
+          "id": 6683,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 317.1",
+          "heading": "§ 317.1 [Reserved]",
+          "checksum": "sha256:83d30893f3bcedff63b355441f90b06380701193e54731f5ba00980dfab28b56",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:317.1",
+      "versions": [
+        {
+          "id": 6684,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 317.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "317.2",
+      "versions": [
+        {
+          "id": 6685,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 317.2",
+          "heading": "§ 317.2 List of qualifying pathogens that have the potential to pose a serious threat to public health.",
+          "checksum": "sha256:879c4ad8018bca8bd1e91b1e39363a3e0d3973ccf0d493f2f5d7fa0fd27a5264",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The term “qualifying pathogen” in section 505E(f) of the Federal Food, Drug, and Cosmetic Act is defined to mean any of the following:",
+            "(a) Acinetobacter species.",
+            "(b) Aspergillus species.",
+            "(c) Burkholderia cepacia complex.",
+            "(d) Campylobacter species.",
+            "(e) Candida species.",
+            "(f) Clostridium difficile.",
+            "(g) Coccidioides species.",
+            "(h) Cryptococcus species.",
+            "(i) Enterobacteriaceae.",
+            "(j) Enterococcus species.",
+            "(k) Helicobacter pylori.",
+            "(l) Mycobacterium tuberculosis complex.",
+            "(m) Neisseria gonorrhoeae.",
+            "(n) Neisseria meningitidis.",
+            "(o) Non-tuberculous mycobacteria species.",
+            "(p) Pseudomonas species.",
+            "(q) Staphylococcus aureus.",
+            "(r) Streptococcus agalactiae.",
+            "(s) Streptococcus pneumoniae.",
+            "(t) Streptococcus pyogenes.",
+            "(u) Vibrio cholerae."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:317.2",
+      "versions": [
+        {
+          "id": 6686,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 317.2 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

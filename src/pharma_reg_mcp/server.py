@@ -90,6 +90,34 @@ async def _run(method: str, **kwargs: Any) -> dict[str, Any]:
         }
 
 
+# 同步結果交給 AI 助理之前先收斂：整個 Title 21 第一次同步會新增八千多條，完整清單有三百多 KB，
+# 會塞滿對話。每個範圍只留前幾個條號（總數另外寫明），範圍也只列前幾個；一筆都不少的完整結果
+# 在命令列（pharma-reg-sync --result-file）拿得到。
+MAX_IDS_LISTED_PER_SCOPE = 10
+MAX_SCOPES_LISTED = 30
+
+
+def brief_sync_result(result: dict[str, Any]) -> dict[str, Any]:
+    """把同步結果裡很長的清單收斂成「總數＋前幾個」。數字一律照實，只是不把每一個條號都列出來。"""
+    for source in result.get("results") or []:
+        scopes = source.get("scopes")
+        if not isinstance(scopes, list):
+            continue
+        for scope in scopes:
+            for key in ("added", "changed", "removed"):
+                items = scope.get(key)
+                if not isinstance(items, list):
+                    continue
+                scope[f"{key}_count"] = len(items)
+                if len(items) > MAX_IDS_LISTED_PER_SCOPE:
+                    scope[key] = items[:MAX_IDS_LISTED_PER_SCOPE]
+                    scope["lists_shortened"] = True
+        if len(scopes) > MAX_SCOPES_LISTED:
+            source["scopes_not_listed"] = len(scopes) - MAX_SCOPES_LISTED
+            source["scopes"] = scopes[:MAX_SCOPES_LISTED]
+    return result
+
+
 @mcp.tool(annotations=READ_ONLY)
 async def list_sources(
     authority: Annotated[
@@ -105,6 +133,8 @@ async def list_sources(
     每個法源有 source_id（其他工具要用的代號）、authority（主管機關）、applies_when（適用情境）、
     coverage_note（收錄到哪裡）、last_checked_at（最後一次向來源確認的時間）、
     source_last_amended_on（來源公告的最後修訂日）。
+    attachments_not_included 列出這部法規沒有收錄的附件名稱（官方只提供檔案的表格、附表）：
+    附件的內容查不到、也無法比對，請如實告訴使用者。
     """
     return await _run("list_sources", authority=authority)
 
@@ -121,16 +151,20 @@ async def sync_source(
 ) -> dict[str, Any]:
     """把法規整批抓進本機資料庫，並記下每一條是哪一版。
 
-    用固定程式向官方來源取得登錄範圍內的全部條文（21 CFR 預設 Part 11、210、211；
-    台灣為整部藥事法與藥物優良製造準則），連同版本日期、來源網址、擷取時間、內容指紋一起存入。
+    用固定程式向官方來源取得登錄範圍內的全部條文（21 CFR 是整個 Title 21 的每一個 Part；
+    台灣是登錄的每一部法規，各收整部），連同版本日期、來源網址、擷取時間、內容指紋一起存入。
+    第一次整批同步要下載整個 Title 21，大約需要一分鐘；之後只下載有變動的 Part。
     可以重複執行：資料庫只新增、不覆蓋，沒變的條文不會重複存。
     回傳這次新增（added）、變更（changed）、移除（removed）了哪些條文，以及檢查時間。
     連不上來源時 status 為 source_unavailable 或 partial，代表無法確認是否最新。
     status 為 suspicious 代表這次抓到的資料沒有通過入庫前的檢查（例如條文突然少了很多、內文是空的、
     大量條文同時變更）：那個範圍沒有寫入，既有資料不動，原因在 reasons。這需要人對照官方網站確認，
     請如實轉告使用者；這個工具無法放行，確認屬實後要由人在命令列執行 pharma-reg-sync --accept-suspicious。
+    變動很多時回傳的是摘要：每個範圍的 added、changed、removed 只列前 10 個條號（lists_shortened 為 true），
+    總數看 added_count、changed_count、removed_count；最多列 30 個範圍，其餘的個數在 scopes_not_listed。
+    整體的數字看 message。
     """
-    return await _run("sync_source", source_id=source_id, scope=scope)
+    return brief_sync_result(await _run("sync_source", source_id=source_id, scope=scope))
 
 
 @mcp.tool(annotations=READ_ONLY)
@@ -138,7 +172,7 @@ async def list_clauses(
     source_id: Annotated[str, Field(description="法源代號，例如 us-21cfr、tw-drug-gmp-regulations")],
     scope: Annotated[
         str | None,
-        Field(description="（選填）us-21cfr 填 Part 編號如 211；不填就列出預設收錄的各 Part。台灣法規不需要"),
+        Field(description="（選填）us-21cfr 填 Part 編號如 211，Title 21 的每一個 Part 都可以填；不填就只列出 Part 11、210、211。台灣法規不需要"),
     ] = None,
 ) -> dict[str, Any]:
     """列出某個範圍的完整條文目錄：每一條的條號、標題、版本日期。
@@ -211,7 +245,7 @@ async def search_clauses(
     ] = None,
     scope: Annotated[
         str | None,
-        Field(description="（選填）us-21cfr：Part 編號如 211 只搜該 Part；填 title 搜尋整個 Title 21；不填則搜尋預設收錄的各 Part"),
+        Field(description="（選填）us-21cfr：Part 編號如 211 只搜該 Part；填 title 搜尋整個 Title 21；不填則只搜尋 Part 11、210、211"),
     ] = None,
     limit: Annotated[int, Field(description="每個法源最多回傳幾筆（1–50）")] = 10,
 ) -> dict[str, Any]:

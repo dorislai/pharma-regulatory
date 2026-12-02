@@ -5,8 +5,10 @@
 
 - titles.json            這個 Title 最後修訂日、資料更新到哪一天
 - versions/title-21.json 各條文的版本清單（可依發布日期篩選）
-- full/{日期}/title-21.xml 某一天當時的條文原文（XML）
+- full/{日期}/title-21.xml 某一天當時的條文原文（XML）；不加參數是整個 Title，加 part 是一個 Part
 - search/v1/results      關鍵字搜尋
+
+整批同步用的是「一次拿整個 Title」的兩個請求方式（版本清單、全文），不會一條一條去問。
 
 這個檔案裡全部是固定規則的程式，不使用任何語言模型。
 """
@@ -17,12 +19,13 @@ import html
 import json
 import re
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date as Date
 from datetime import timedelta
 from typing import Any
 from urllib.parse import urlencode
 
+from ..config import BULK_TIMEOUT_SECONDS
 from ..http import HttpClient, SourceUnavailable
 
 BASE_URL = "https://www.ecfr.gov"
@@ -36,7 +39,8 @@ AGENCY_SLUGS = (
     "office-of-national-drug-control-policy",
 )
 
-MAX_VERSION_PAGES = 10  # 版本清單一頁 1000 筆，最多翻 10 頁，避免無止境地抓
+# 版本清單一頁 1000 筆。整個 Title 21 目前約 15,000 筆（16 頁）；上限留到 60 頁，超過就當作沒有抓完
+MAX_VERSION_PAGES = 60
 
 _SECTION_RE = re.compile(r"(?<![\d.])(\d{1,4}\.\d+[a-z]?)(?![\d])")
 
@@ -144,7 +148,9 @@ def fetch_versions(
         total = int(meta.get("result_count") or len(entries))
         total_pages = int(meta.get("total_pages") or 1)
         page += 1
-    return VersionList(entries, first_url, total, truncated=total_pages > MAX_VERSION_PAGES)
+    # 沒有抓完整的兩種情況：頁數超過上限；或來源說有 N 筆，實際拿到的比較少
+    return VersionList(entries, first_url, total,
+                       truncated=total_pages > MAX_VERSION_PAGES or len(entries) < total)
 
 
 def count_issued_before(http: HttpClient, issue_date: str) -> int:
@@ -267,6 +273,14 @@ class PartText:
     source_note: str         # Part 開頭的來源註記（Source）：條文沒有自己的沿革註記時適用
     url: str
     sections: list[PartSection]
+    # 這個 Part 在 Title 裡的位置。只有「整個 Title 一次取回」時才知道；單獨取一個 Part 時是空的
+    chapter: str = ""             # 例如 I
+    chapter_heading: str = ""     # 例如 CHAPTER I—FOOD AND DRUG ADMINISTRATION, …
+    subchapter: str = ""          # 例如 C
+    subchapter_heading: str = ""  # 例如 SUBCHAPTER C—DRUGS: GENERAL
+    # 來源有、但這個工具沒有收錄的兩樣東西（只記「有哪些」，讓讀的人知道缺了什麼）：
+    appendices: list[str] = field(default_factory=list)          # Part 後面的附錄（Appendix）的標題
+    images_by_section: dict[str, int] = field(default_factory=dict)  # {條號: 這一條裡有幾張圖}
 
 
 def part_url(part: str, date: str) -> str:
@@ -289,6 +303,12 @@ def parse_part_xml(raw: bytes, expected_part: str, url: str = "") -> PartText:
         raise SourceUnavailable(
             f"來源回傳的不是所要求的 Part（要求 {expected_part}，收到 {root.tag} {root.get('N')}）"
         )
+    return parse_part_element(root, url)
+
+
+def parse_part_element(root: ET.Element, url: str = "") -> PartText:
+    """把一個 Part 的節點（<DIV5>）拆成一條一條。單獨取一個 Part、整個 Title 一次取回，都用這一個函式。"""
+    expected_part = root.get("N") or ""
 
     def child_text(tag: str) -> str:
         node = root.find(tag)
@@ -312,6 +332,11 @@ def parse_part_xml(raw: bytes, expected_part: str, url: str = "") -> PartText:
                 walk(child, subpart, subpart_heading)
 
     walk(root, "", "")
+    images = {
+        section.get("N") or "": count
+        for section in root.iter("DIV8")
+        if (count := sum(1 for _ in section.iter("img")))
+    }
     return PartText(
         part=expected_part,
         heading=child_text("HEAD"),
@@ -319,19 +344,103 @@ def parse_part_xml(raw: bytes, expected_part: str, url: str = "") -> PartText:
         source_note=child_text("SOURCE"),
         url=url,
         sections=[section for section in sections if section.section],
+        appendices=[
+            _clean("".join(head.itertext()))
+            for appendix in root.iter("DIV9") if (head := appendix.find("HEAD")) is not None
+        ],
+        images_by_section=images,
     )
 
 
+# ── 3c. 整個 Title 一次取回（整批同步用）────────────────────────
+
+
+@dataclass
+class TitleText:
+    url: str
+    parts: dict[str, PartText]  # {Part 編號: 內容}，照來源原本的順序；標示為保留、沒有條文的 Part 也在裡面
+
+
+def title_url(date: str) -> str:
+    return _url(f"/api/versioner/v1/full/{date}/title-{TITLE}.xml")
+
+
+def fetch_title(http: HttpClient, date: str) -> TitleText:
+    """取得整個 Title 在某一天當時的全部條文（一次請求，約 20 MB，傳輸時有壓縮）。"""
+    url = title_url(date)
+    return parse_title_xml(http.get(url, timeout=BULK_TIMEOUT_SECONDS), url)
+
+
+def parse_title_xml(raw: bytes, url: str = "") -> TitleText:
+    """把整個 Title 的 XML 拆成一個一個 Part，並記下每個 Part 在哪一個 Chapter、哪一個 Subchapter。
+
+    結構是 Title（DIV1）> Chapter（DIV3）> Subchapter（DIV4，有的 Chapter 沒有這一層）> Part（DIV5）。
+    回傳的不是這個 Title、或裡面一個 Part 都沒有，就視為失敗。
+    """
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError as exc:
+        raise SourceUnavailable("來源回傳的 XML 無法解析") from exc
+    title = root if root.tag == "DIV1" else root.find("DIV1")
+    if title is None or title.get("N") != str(TITLE):
+        raise SourceUnavailable(f"來源回傳的不是所要求的 Title {TITLE}")
+    parts: dict[str, PartText] = {}
+
+    def heading_of(node: ET.Element) -> str:
+        head = node.find("HEAD")
+        return _clean("".join(head.itertext())) if head is not None else ""
+
+    def walk(node: ET.Element, chapter: tuple[str, str], subchapter: tuple[str, str]) -> None:
+        for child in node:
+            if child.tag == "DIV5":
+                part = parse_part_element(child, url)
+                part.chapter, part.chapter_heading = chapter
+                part.subchapter, part.subchapter_heading = subchapter
+                if part.part in parts:
+                    raise SourceUnavailable(f"來源回傳的內容裡 Part {part.part} 出現了兩次")
+                parts[part.part] = part
+            elif child.tag == "DIV3":
+                walk(child, (child.get("N") or "", heading_of(child)), ("", ""))
+            elif child.tag == "DIV4":
+                walk(child, chapter, (child.get("N") or "", heading_of(child)))
+            elif child.tag.startswith("DIV"):
+                walk(child, chapter, subchapter)
+
+    walk(title, ("", ""), ("", ""))
+    if not parts:
+        raise SourceUnavailable(f"來源回傳的 Title {TITLE} 裡沒有任何 Part")
+    return TitleText(url, parts)
+
+
 def _block_text(element: ET.Element) -> str:
-    """一個段落的文字。遇到表格時，一列一行、儲存格之間用「|」分隔。"""
-    rows = list(element.iter("TR"))
-    if not rows:
+    """一個段落的文字。遇到表格時，一列一行、儲存格之間用「|」分隔。
+
+    表格以外的文字——表格的標題（<CAPTION>）、和表格放在同一個區塊裡的說明或註腳——照原本的順序各自一行，
+    一個字都不能少：條文裡常寫「見本條的 Table 1」，標題不見了就對不起來。
+    """
+    if next(element.iter("TR"), None) is None:
         return _clean("".join(element.itertext()))
-    lines = []
-    for row in rows:
-        cells = [_clean("".join(cell.itertext())) for cell in row if cell.tag in ("TH", "TD")]
-        if any(cells):
-            lines.append(" | ".join(cells))
+    lines: list[str] = []
+
+    def keep(text: str | None) -> None:
+        cleaned = _clean(text or "")
+        if cleaned:
+            lines.append(cleaned)
+
+    def walk(node: ET.Element) -> None:
+        if node.tag == "TR":
+            cells = [_clean("".join(cell.itertext())) for cell in node if cell.tag in ("TH", "TD")]
+            if any(cells):
+                lines.append(" | ".join(cells))
+        elif next(node.iter("TR"), None) is None:
+            keep("".join(node.itertext()))  # 裡面沒有表格列的一整塊（標題、說明、註腳）
+        else:
+            keep(node.text)
+            for child in node:
+                walk(child)
+                keep(child.tail)
+
+    walk(element)
     return "\n".join(lines)
 
 

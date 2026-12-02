@@ -1,0 +1,1862 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "1308",
+  "records": [
+    {
+      "clause_id": "_part:1308",
+      "versions": [
+        {
+          "id": 16812,
+          "version_date": "2026-11-12",
+          "citation": "21 CFR Part 1308",
+          "heading": "PART 1308—SCHEDULES OF CONTROLLED SUBSTANCES",
+          "checksum": "sha256:566d40e279e99a24e9f07e09db3ed71155703cfe2cf570d8a401623adda728b1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 811, 812, 871(b), 956(b), unless otherwise noted.\", \"heading\": \"PART 1308—SCHEDULES OF CONTROLLED SUBSTANCES\", \"sections\": [\"1308.01\", \"1308.02\", \"1308.03\", \"1308.11\", \"1308.12\", \"1308.13\", \"1308.14\", \"1308.15\", \"1308.21\", \"1308.22\", \"1308.23\", \"1308.24\", \"1308.25\", \"1308.26\", \"1308.31\", \"1308.32\", \"1308.33\", \"1308.34\", \"1308.35\", \"1308.41\", \"1308.42\", \"1308.43\", \"1308.44\", \"1308.45\", \"1308.46\", \"1308.47\", \"1308.49\", \"1308.50\"], \"source_note\": \"Source:38 FR 8254, Mar. 30, 1973, unless otherwise noted. Redesignated at 38 FR 26609, Sept. 24, 1973.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.01",
+      "versions": [
+        {
+          "id": 16756,
+          "version_date": "2017-03-21",
+          "citation": "21 CFR 1308.01",
+          "heading": "§ 1308.01 Scope of this part.",
+          "checksum": "sha256:602b9df25373cc2e7d6babb536aa8f525ab305ff9b7848965f5193d45a7183ac",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Schedules of controlled substances established by section 202 of the Act (21 U.S.C. 812) and nonnarcotic substances, chemical preparations, veterinary anabolic steroid implant products, prescription products, anabolic steroid products, and cannabis plant material and products made therefrom that contain tetrahydrocannabinols excluded pursuant to section 201 of the Act (21 U.S.C. 811), as they are changed, updated, and republished from time to time, are set forth in this part.",
+            "[81 FR 97021, Dec. 30, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.01",
+      "versions": [
+        {
+          "id": 16757,
+          "version_date": "2017-03-21",
+          "citation": "21 CFR 1308.01 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:09f901d32fce29012c14fdd6c60448d8114afc3a05d1625eb32b8e092a3c3ee7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[81 FR 97021, Dec. 30, 2016]\", \"is_record_baseline\": false, \"issued_on\": \"2017-03-21\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.02",
+      "versions": [
+        {
+          "id": 16758,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.02",
+          "heading": "§ 1308.02 Definitions.",
+          "checksum": "sha256:70913cd51bb37853a78d1b33679b01cdc544ad501696af96b65c689aae2407c1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Any term contained in this part shall have the definition set forth in section 102 of the Act (21 U.S.C. 802) or part 1300 of this chapter.",
+            "[62 FR 13967, Mar. 24, 1997]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.02",
+      "versions": [
+        {
+          "id": 16759,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.02 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4c2d6f68bc7bc863a5b84ebe446d052cc2e043102f50e5867445f6fbf834fc9a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[62 FR 13967, Mar. 24, 1997]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.03",
+      "versions": [
+        {
+          "id": 16760,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.03",
+          "heading": "§ 1308.03 Administration Controlled Substances Code Number.",
+          "checksum": "sha256:077229d563a93c32d0298279277250f894190b2609a3130429f2677a249a46d6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Each controlled substance, or basic class thereof, has been assigned an “Administration Controlled Substances Code Number” for purposes of identification of the substances or class on certain Certificates of Registration issued by the Administration pursuant to §§ 1301.35 of this chapter and on certain order forms issued by the Administration pursuant to § 1305.05(d) of this chapter. Applicants for procurement and/or individual manufacturing quotas must include the appropriate code number on the application as required in §§ 1303.12(b) and 1303.22(a) of this chapter. Applicants for import and export permits must include the appropriate code number on the application as required in §§ 1312.12(a) and 1312.22(a) of this chapter. Authorized registrants who desire to import or export a controlled substance for which an import or export permit is not required must include the appropriate Administration Controlled Substances Code Number beneath or beside the name of each controlled substance listed on the DEA Form 236 (Controlled Substance Import/Export Declaration) which is executed for such importation or exportation as required in §§ 1312.18(c) and 1312.27(b) of this chapter.",
+            "(b) Except as stated in paragraph (a) of this section, no applicant or registrant is required to use the Administration Controlled Substances Code Number for any purpose.",
+            "[38 FR 8254, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973 and amended at 51 FR 15318, Apr. 23, 1986; 62 FR 13968, Mar. 24, 1997]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.03",
+      "versions": [
+        {
+          "id": 16761,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.03 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:fca087e05ba9cbccf4cec2771016dd3f04b4f128b66ab6f031b12db4785b972e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[38 FR 8254, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973 and amended at 51 FR 15318, Apr. 23, 1986; 62 FR 13968, Mar. 24, 1997]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.11",
+      "versions": [
+        {
+          "id": 16762,
+          "version_date": "2026-11-06",
+          "citation": "21 CFR 1308.11",
+          "heading": "§ 1308.11 Schedule I.",
+          "checksum": "sha256:080b4f6b4698f47db0fe4ed086d74fa8da18222caaecc59a12da85edb203c0b5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Schedule I shall consist of the drugs and other substances, by whatever official name, common or usual name, chemical name, or brand name designated, listed in this section. Each drug or substance has been assigned the DEA Controlled Substances Code Number set forth opposite it.",
+            "(b) Opiates. Unless specifically excepted or unless listed in another schedule, any of the following opiates, including their isomers, esters, ethers, salts, and salts of isomers, esters and ethers, whenever the existence of such isomers, esters, ethers and salts is possible within the specific chemical designation (for purposes of 3-methylthiofentanyl only, the term isomer includes the optical and geometric isomers):",
+            "(1) Acetyl-alpha-methylfentanyl (N-[1-(1-methyl-2-phenethyl)-4-piperidinyl]-N-phenylacetamide) | 9815",
+            "(2) Acetylmethadol | 9601",
+            "(3) Acetyl fentanyl (N-(1-phenethylpiperidin-4-yl)-N-phenylacetamide) | 9821",
+            "(4) Acryl fentanyl (N-(1-phenethylpiperidin-4-yl)-N-phenylacrylamide; also known as acryloylfentanyl) | 9811",
+            "(5) AH-7921 (3,4-dichloro-N-[(1-dimethylamino)cyclohexylmethyl]benzamide) | 9551",
+            "(6) Allylprodine | 9602",
+            "(7) Alphacetylmethadol (except levo-alphacetylmethadol also known as levo-alpha-acetylmethadol, levomethadyl acetate, or LAAM) | 9603",
+            "(8) Alphameprodine | 9604",
+            "(9) Alphamethadol | 9605",
+            "(10) alpha′-Methyl butyryl fentanyl (2-methyl-N-(1-phenethylpiperidin-4-yl)-N-phenylbutanamide) | 9864",
+            "(11) alpha-Methylfentanyl (N-[1-(alpha-methyl-beta-phenyl)ethyl-4-piperidyl]propionanilide; 1-(1-methyl-2-phenylethyl)-4-(N-propanilido)piperidine) | 9814",
+            "(12) alpha-Methylthiofentanyl (N-[1-methyl-2-(2-thienyl)ethyl-4-piperidinyl]-N-phenylpropanamide) | 9832",
+            "(13) Benzethidine | 9606",
+            "(14) Betacetylmethadol | 9607",
+            "(15) beta-Hydroxyfentanyl (N-[1-(2-hydroxy-2-phenethyl)-4-piperidinyl]-N-phenylpropanamide) | 9830",
+            "(16) beta-Hydroxy-3-methylfentanyl (N-[1-(2-hydroxy-2-phenylethyl)-3-methyl-4-piperidinyl]-N-phenylpropanamide) | 9831",
+            "(17) beta-Hydroxythiofentanyl (N-[1-[2-hydroxy-2-(thiophen-2-yl)ethyl]piperidin-4-yl]-N-phenylpropionamide) | 9836",
+            "(18) Betameprodine | 9608",
+            "(19) Betamethadol | 9609",
+            "(20) beta-Methyl fentanyl (N-phenyl-N-(1-(2-phenylpropyl)piperidin-4-yl)propionamide; also known as β-methyl fentanyl) | 9856",
+            "(21) beta-methylacetyl fentanyl (N-phenyl-N-(1-(2-phenylpropyl)piperidin-4-yl)acetamide) | 9868",
+            "(22) beta′-Phenyl fentanyl (N-(1-phenethylpiperidin-4-yl)-N,3-diphenylpropanamide; also known as β′-phenyl fentanyl; 3-phenylpropanoyl fentanyl) | 9842",
+            "(23) Betaprodine | 9611",
+            "(24) brorphine (1-(1-(1-(4-bromophenyl)ethyl)piperidin-4-yl)-1,3-dihydro-2H-benzo[d]imidazol-2-one) | 9098",
+            "(25) Butonitazene (2-(2-(4-butoxybenzyl)-5-nitro-1H-benzimidazol-1-yl)-N,N-diethylethan-1-amine) | 9751",
+            "(26) Butyryl fentanyl (N-(1-phenethylpiperidin-4-yl)-N-phenylbutyramide) | 9822",
+            "(27) Clonitazene | 9612",
+            "(28) Crotonyl fentanyl ((E)-N-(1-phenethylpiperidin-4-yl)-N-phenylbut-2-enamide) | 9844",
+            "(29) Cyclopentyl fentanyl (N-(1-phenethylpiperidin-4-yl)-N-phenylcyclopentanecarboxamide) | 9847",
+            "(30) Cyclopropyl fentanyl (N-(1-phenethylpiperidin-4-yl)-N-phenylcyclopropanecarboxamide) | 9845",
+            "(31) Dextromoramide | 9613",
+            "(32) Diampromide | 9615",
+            "(33) Diethylthiambutene | 9616",
+            "(34) Difenoxin | 9168",
+            "(35) Dimenoxadol | 9617",
+            "(36) Dimepheptanol | 9618",
+            "(37) 2′,5′-Dimethoxyfentanyl (N-(1-(2,5-dimethoxyphenethyl)piperidin-4-yl)-N-phenylpropionamide) | 9861",
+            "(38) Dimethylthiambutene | 9619",
+            "(39) Dioxaphetyl butyrate | 9621",
+            "(40) Dipipanone | 9622",
+            "(41) Ethylmethylthiambutene | 9623",
+            "(42) 2-(2-(4-ethoxybenzyl)-1H-benzimidazol-1-yl)-N,N-diethylethan-1-amine (Other names: etodesnitazene; etazene) | 9765",
+            "(43) Etonitazene | 9624",
+            "(44) Etoxeridine | 9625",
+            "(45) Fentanyl carbamate (ethyl (1-phenethylpiperidin-4-yl)(phenyl)carbamate) | 9851",
+            "(46) Flunitazene (N,N-diethyl-2-(2-(4-fluorobenzyl)-5-nitro-1H-benzimidazol-1-yl)ethan-1-amine) | 9756",
+            "(47) 4-Fluoroisobutyryl fentanyl (N-(4-fluorophenyl)-N-(1-phenethylpiperidin-4-yl)isobutyramide; also known as para-fluoroisobutyryl fentanyl) | 9824",
+            "(48) 2′-Fluoro ortho-fluorofentanyl (N-(1-(2-fluorophenethyl)piperidin-4-yl)-N-(2-fluorophenyl)propionamide; also known as 2′-fluoro 2-fluorofentanyl) | 9855",
+            "(49) Furanyl fentanyl (N-(1-phenethylpiperidin-4-yl)-N-phenylfuran-2-carboxamide) | 9834",
+            "(50) 3-Furanyl fentanyl (N-(1-phenethylpiperidin-4-yl)-N-phenylfuran-3-carboxamide) | 9860",
+            "(51) Furethidine | 9626",
+            "(52) Hydroxypethidine | 9627",
+            "(53) Isobutyryl fentanyl (N-(1-phenethylpiperidin-4-yl)-N-phenylisobutyramide) | 9827",
+            "(54) Isotonitazene (N,N-diethyl-2-(2-(4-isopropoxybenzyl)-5-nitro-1H-benzimidazol-1-yl)ethan-1-amine) | 9614",
+            "(55) Isovaleryl fentanyl (3-methyl-N-(1-phenethylpiperidin-4-yl)-N-phenylbutanamide) | 9862",
+            "(56) Ketobemidone | 9628",
+            "(57) Levomoramide | 9629",
+            "(58) Levophenacylmorphan | 9631",
+            "(59) meta-Fluorofentanyl (N-(3-fluorophenyl)-N-(1-phenethylpiperidin-4-yl)propionamide) | 9857",
+            "(60) meta-fluorofuranyl fentanyl (N-(3-fluorophenyl)-N-(1-phenethylpiperidin-4-yl)furan-2-carboxamide) | 9871",
+            "(61) meta-Fluoroisobutyryl fentanyl (N-(3-fluorophenyl)-N-(1-phenethylpiperidin-4-yl)isobutyramide) | 9858",
+            "(62) Methoxyacetyl fentanyl (2-methoxy-N-(1-phenethylpiperidin-4-yl)-N-phenylacetamide) | 9825",
+            "(63) 4′-Methyl acetyl fentanyl (N-(1-(4-methylphenethyl)piperidin-4-yl)-N-phenylacetamide) | 9819",
+            "(64) 2-Methyl AP-237 (1-(2-methyl-4-(3-phenylprop-2-en-1-yl)piperazin-1-yl)butan-1-one) | 9664",
+            "(65) 3-Methylfentanyl (N-[3-methyl-1-(2-phenylethyl)-4-piperidyl]-N-phenylpropanamide) | 9813",
+            "(66) 3-Methylthiofentanyl (N-[3-methyl-1-(2-thienylethyl)-4-piperidinyl]-N-phenylpropanamide) | 9833",
+            "(67) Metodesnitazene (N,N-diethyl-2-(2-(4-methoxybenzyl)-1H-benzimidazol-1-yl)ethan-1-amine) | 9764",
+            "(68) Metonitazene (N,N-diethyl-2-(2-(4-methoxybenzyl)-5-nitro-1H-benzimidazol-1-yl)ethan-1-amine) | 9757",
+            "(69) Morpheridine | 9632",
+            "(70) MPPP (1-methyl-4-phenyl-4-propionoxypiperidine) | 9661",
+            "(71) MT-45 (1-cyclohexyl-4-(1,2-diphenylethyl)piperazine) | 9560",
+            "(72) N-Desethyl isotonitazene (N-ethyl-2-(2-(4-isopropoxybenzyl)-5-nitro-1H-benzimidazol-1-yl)ethan-1-amine) | 9760",
+            "(73) Noracymethadol | 9633",
+            "(74) Norlevorphanol | 9634",
+            "(75) Normethadone | 9635",
+            "(76) Norpipanone | 9636",
+            "(77) N-Piperidinyl etonitazene (2-(4-ethoxybenzyl)-5-nitro-1-(2-(piperidin-1-yl)ethyl)-1H-benzimidazole (other names: etonitazepipne) | 9761",
+            "(78) 2-(4-ethoxybenzyl)-5-nitro-1-(2-(pyrrolidin-1-yl)ethyl)-1H-benzimidazole (Other names: N-pyrrolidino etonitazene; etonitazepyne) | 9758",
+            "(79) 2-(4-methoxybenzyl)-5-nitro-1-(2-(pyrrolidin-1-yl)ethyl)-1H-benzimidazole (Other names: N-pyrrolidino metonitazene; metonitazepyne) | 9762",
+            "(80) 5-nitro-2-(4-propoxybenzyl)-1-(2-(pyrrolidin-1-yl)ethyl)-1H-benzimidazole (other names: N-pyrrolidino protonitazene; protonitazepyne) | 9763",
+            "(81) Ocfentanil (N-(2-fluorophenyl)-2-methoxy-N-(1-phenethylpiperidin-4-yl)acetamide) | 9838",
+            "(82) ortho-chlorofentanyl (N-(2-chlorophenyl)-N-(1-phenethylpiperidin-4-yl)propionamide | 9828",
+            "(83) ortho-Fluoroacryl fentanyl (N-(2-fluorophenyl)-N-(1-phenethylpiperidin-4-yl)acrylamide) | 9852",
+            "(84) ortho-Fluorobutyryl fentanyl (N-(2-fluorophenyl)-N-(1-phenethylpiperidin-4-yl)butyramide; also known as 2-fluorobutyryl fentanyl) | 9846",
+            "(85) ortho-Fluorofentanyl (N-(2-fluorophenyl)-N-(1-phenethylpiperidin-4-yl)propionamide); also known as 2-fluorofentanyl) | 9816",
+            "(86) ortho-Fluorofuranyl fentanyl (N-(2-fluorophenyl)-N-(1-phenethylpiperidin-4-yl)furan-2-carboxamide) | 9863",
+            "(87) ortho-Fluoroisobutyryl fentanyl (N-(2-fluorophenyl)-N-(1-phenethylpiperidin-4-yl)isobutyramide) | 9853",
+            "(88) ortho-Methyl acetylfentanyl (N-(2-methylphenyl)-N-(1-phenethylpiperidin-4-yl)acetamide; also known as 2-methyl acetylfentanyl) | 9848",
+            "(89) ortho-methylcyclopropyl fentanyl (N-(2-methylphenyl)-N-(1-phenethylpiperidin-4-yl)cyclopropanecarboxamide) | 9849",
+            "(90) ortho-Methyl methoxyacetyl fentanyl (2-methoxy-N-(2-methylphenyl)-N-(1-phenethylpiperidin-4-yl)acetamide; also known as 2-methyl methoxyacetyl fentanyl) | 9820",
+            "(91) para-Chloroisobutyryl fentanyl (N-(4-chlorophenyl)-N-(1-phenethylpiperidin-4-yl)isobutyramide) | 9826",
+            "(92) para-chlorofentanyl (N-(4-chlorophenyl)-N-(1-phenethylpiperidin-4-yl)propionamide) | 9818",
+            "(93) para-Fluorobutyryl fentanyl (N-(4-fluorophenyl)-N-(1-phenethylpiperidin-4-yl)butyramide) | 9823",
+            "(94) para-Fluorofentanyl (N-(4-fluorophenyl)-N-[1-(2-phenylethyl)-4-piperidinyl]propanamide) | 9812",
+            "(95) para-Fluoro furanyl fentanyl (N-(4-fluorophenyl)-N-(1-phenethylpiperidin-4-yl)furan-2-carboxamide) | 9854",
+            "(96) para-fluoro valeryl fentanyl (N-(4-fluorophenyl)-N-(1-phenethylpiperidin-4-yl)pentanamide) | 9870",
+            "(97) para-Methoxybutyryl fentanyl (N-(4-methoxyphenyl)-N-(1-phenethylpiperidin-4-yl)butyramide) | 9837",
+            "(98) para-Methoxyfuranyl fentanyl (N-(4-methoxyphenyl)-N-(1-phenethylpiperidin-4-yl)furan-2-carboxamide | 9859",
+            "(99) para-Methylcyclopropyl fentanyl (N-(4-methylphenyl)-N-(1-phenethylpiperidin-4-yl)cyclopropanecarboxamide) | 9865",
+            "(100) para-Methylfentanyl (N-(4-methylphenyl)-N-(1-phenethylpiperidin-4-yl)propionamide; also known as 4-methylfentanyl) | 9817",
+            "(101) PEPAP (1-(2-phenylethyl)-4-phenyl-4-acetoxypiperidine) | 9663",
+            "(102) Phenadoxone | 9637",
+            "(103) Phenampromide | 9638",
+            "(104) Phenomorphan | 9647",
+            "(105) Phenoperidine | 9641",
+            "(106) Phenyl fentanyl (N-(1-phenethylpiperidin-4-yl)-N-phenylbenzamide; also known as benzoyl fentanyl) | 9841",
+            "(107) Piritramide | 9642",
+            "(108) Proheptazine | 9643",
+            "(109) Properidine | 9644",
+            "(110) Propiram | 9649",
+            "(111) N,N-diethyl-2-(5-nitro-2-(4-propoxybenzyl)-1H-benzimidazol-1-yl)ethan-1-amine (Other name: protonitazene) | 9759",
+            "(112) Racemoramide | 9645",
+            "(113) Tetrahydrofuranyl fentanyl (N-(1-phenethylpiperidin-4-yl)-N-phenyltetrahydrofuran-2-carboxamide) | 9843",
+            "(114) tetrahydrothiofuranyl fentanyl (also known as: tetrahydrothiophene fentanyl) (N-(1-phenethylpiperidin-4-yl)-N-phenyltetrahydrothiophene-2-carboxamide) | 9869",
+            "(115) Thiofentanyl (N-phenyl-N-[1-(2-thienyl)ethyl-4-piperidinyl]propanamide) | 9835",
+            "(116) Thiofuranyl fentanyl (N-(1-phenethylpiperidin-4-yl)-N-phenylthiophene-2-carboxamide; also known as 2-thiofuranyl fentanyl; thiophene fentanyl) | 9839",
+            "(117) Tilidine | 9750",
+            "(118) Trimeperidine | 9646",
+            "(119) U-47700 (3,4-dichloro-N-[2-(dimethylamino)cyclohexyl]-N-methylbenzamide) | 9547",
+            "(120) Valeryl fentanyl (N-(1-phenethylpiperidin-4-yl)-N-phenylpentanamide) | 9840",
+            "(121) Zipeprol (1-methoxy-3-[4-(2-methoxy-2-phenylethyl)piperazin-1-yl]-1-phenylpropan-2-ol) | 9873",
+            "(c) Opium derivatives. Unless specifically excepted or unless listed in another schedule, any of the following opium derivatives, its salts, isomers, and salts of isomers whenever the existence of such salts, isomers, and salts of isomers is possible within the specific chemical designation:",
+            "(1) Acetorphine | 9319",
+            "(2) Acetyldihydrocodeine | 9051",
+            "(3) Benzylmorphine | 9052",
+            "(4) Codeine methylbromide | 9070",
+            "(5) Codeine-N-Oxide | 9053",
+            "(6) Cyprenorphine | 9054",
+            "(7) Desomorphine | 9055",
+            "(8) Dihydromorphine | 9145",
+            "(9) Drotebanol | 9335",
+            "(10) Etorphine (except hydrochloride salt) | 9056",
+            "(11) Heroin | 9200",
+            "(12) Hydromorphinol | 9301",
+            "(13) Methyldesorphine | 9302",
+            "(14) Methyldihydromorphine | 9304",
+            "(15) Morphine methylbromide | 9305",
+            "(16) Morphine methylsulfonate | 9306",
+            "(17) Morphine-N-Oxide | 9307",
+            "(18) Myrophine | 9308",
+            "(19) Nicocodeine | 9309",
+            "(20) Nicomorphine | 9312",
+            "(21) Normorphine | 9313",
+            "(22) Pholcodine | 9314",
+            "(23) Thebacon | 9315",
+            "(d) Hallucinogenic substances. Unless specifically excepted or unless listed in another schedule, any material, compound, mixture, or preparation, which contains any quantity of the following hallucinogenic substances, or which contains any of its salts, isomers, and salts of isomers whenever the existence of such salts, isomers, and salts of isomers is possible within the specific chemical designation (for purposes of this paragraph only, the term “isomer” includes the optical, position and geometric isomers):",
+            "(1) Alpha-ethyltryptamine | 7249",
+            "Some trade or other names: etryptamine; Monase; α-ethyl-1H-indole-3-ethanamine; 3-(2-aminobutyl) indole; α-ET; and AET. | ",
+            "(2) 4-bromo-2,5-dimethoxy-amphetamine | 7391",
+            "Some trade or other names: 4-bromo-2,5-dimethoxy-α-methylphenethylamine; 4-bromo-2,5-DMA | ",
+            "(3) 4-Bromo-2,5-dimethoxyphenethylamine | 7392",
+            "Some trade or other names: 2-(4-bromo-2,5-dimethoxyphenyl)-1-aminoethane; alpha-desmethyl DOB; 2C-B, Nexus. | ",
+            "(4) 2,5-dimethoxyamphetamine | 7396",
+            "Some trade or other names: 2,5-dimethoxy-α-methylphenethylamine; 2,5-DMA | ",
+            "(5) 2,5-dimethoxy-4-ethylamphet-amine | 7399",
+            "Some trade or other names: DOET | ",
+            "(6) 2,5-dimethoxy-4-(n)-propylthiophenethylamine (other name: 2C-T-7) | 7348",
+            "(7) 4-methoxyamphetamine | 7411",
+            "Some trade or other names: 4-methoxy-α-methylphenethylamine; paramethoxyamphetamine, PMA | ",
+            "(8) 5-methoxy-3,4-methylenedioxy-amphetamine | 7401",
+            "(9) 4-methyl-2,5-dimethoxy-amphetamine | 7395",
+            "Some trade and other names: 4-methyl-2,5-dimethoxy-α-methylphenethylamine; “DOM”; and “STP” | ",
+            "(10) 3,4-methylenedioxy amphetamine | 7400",
+            "(11) 3,4-methylenedioxymethamphetamine (MDMA) | 7405",
+            "(12) 3,4-methylenedioxy-N-ethylamphetamine (also known as N-ethyl-alpha-methyl-3,4(methylenedioxy)-phenethylamine, N-ethyl MDA, MDE, MDEA | 7404",
+            "(13) N-hydroxy-3,4-methylenedioxyamphetamine (also known as N-hydroxy-alpha-methyl-3,4(methylenedioxy)-phenethylamine, and N-hydroxy MDA | 7402",
+            "(14) 3,4,5-trimethoxy amphetamine | 7390",
+            "(15) 5-methoxy-N,N-dimethyltryptamine Some trade or other names: 5-methoxy-3-[2-(dimethylamino)ethyl]indole; 5-MeO-DMT | 7431",
+            "(16) Alpha-methyltryptamine (other name: AMT) | 7432",
+            "(17) Bufotenine | 7433",
+            "Some trade and other names: 3-(β-Dimethylaminoethyl)-5-hydroxyindole; 3-(2-dimethylaminoethyl)-5-indolol; N, N-dimethylserotonin; 5-hydroxy-N,N-dimethyltryptamine; mappine | ",
+            "(18) Diethyltryptamine | 7434",
+            "Some trade and other names: N,N-Diethyltryptamine; DET | ",
+            "(19) Dimethyltryptamine | 7435",
+            "Some trade or other names: DMT | ",
+            "(20) 5-methoxy-N,N-diisopropyltryptamine (other name: 5-MeO-DIPT) | 7439",
+            "(21) Ibogaine | 7260",
+            "Some trade and other names: 7-Ethyl-6,6β,7,8,9,10,12,13-octahydro-2-methoxy-6,9-methano-5H-pyrido [1′, 2′:1,2] azepino [5,4-b] indole; Tabernanthe iboga | ",
+            "(22) Lysergic acid diethylamide | 7315",
+            "(23) Marihuana | 7360",
+            "(24) Mescaline | 7381",
+            "(25) Parahexyl—7374; some trade or other names: 3-Hexyl-1-hydroxy-7,8,9,10-tetrahydro-6,6,9-trimethyl-6H-dibenzo[b,d]pyran; Synhexyl. | ",
+            "(26) Peyote | 7415",
+            "Meaning all parts of the plant presently classified botanically as Lophophora williamsii Lemaire, whether growing or not, the seeds thereof, any extract from any part of such plant, and every compound, manufacture, salts, derivative, mixture, or preparation of such plant, its seeds or extracts | ",
+            "(Interprets 21 USC 812(c), Schedule I(c) (12)) | ",
+            "(27) N-ethyl-3-piperidyl benzilate | 7482",
+            "(28) N-methyl-3-piperidyl benzilate | 7484",
+            "(29) Psilocybin | 7437",
+            "(30) Psilocyn | 7438",
+            "(31) Tetrahydrocannabinols | 7370",
+            "(i) Meaning tetrahydrocannabinols, except as in paragraph (d)(31)(ii) of this section, naturally contained in a plant of the genus Cannabis (cannabis plant), as well as synthetic equivalents of the substances contained in the cannabis plant, or in the resinous extractives of such plant, and/or synthetic substances, derivatives, and their isomers with similar chemical structure and pharmacological activity to those substances contained in the plant, such as the following: | ",
+            "1 cis or trans tetrahydrocannabinol, and their optical isomers | ",
+            "6 cis or trans tetrahydrocannabinol, and their optical isomers | ",
+            "3, 4 cis or trans tetrahydrocannabinol, and its optical isomers | ",
+            "(Since nomenclature of these substances is not internationally standardized, compounds of these structures, regardless of numerical designation of atomic positions covered.) | ",
+            "(ii) Tetrahydrocannabinols does not include any material, compound, mixture, or preparation that falls within the definition of hemp set forth in 7 U.S.C. 1639o. | ",
+            "(32) Ethylamine analog of phencyclidine | 7455",
+            "Some trade or other names: N-ethyl-1-phenylcyclohexylamine, (1-phenylcyclohexyl)ethylamine, N-(1-phenylcyclohexyl)ethylamine, cyclohexamine, PCE | ",
+            "(33) Pyrrolidine analog of phencyclidine | 7458",
+            "Some trade or other names: 1-(1-phenylcyclohexyl)-pyrrolidine, PCPy, PHP | ",
+            "(34) Thiophene analog of phencyclidine | 7470",
+            "Some trade or other names: 1-[1-(2-thienyl)-cyclohexyl]-piperidine, 2-thienylanalog of phencyclidine, TPCP, TCP | ",
+            "(35) 1-[1-(2-thienyl)cyclohexyl]pyrrolidine | 7473",
+            "Some other names: TCPy | ",
+            "(36) 4-methylmethcathinone (Mephedrone) | 1248",
+            "(37) 3,4-methylenedioxypyrovalerone (MDPV) | 7535",
+            "(38) 2-(2,5-Dimethoxy-4-ethylphenyl)ethanamine (2C-E) | 7509",
+            "(39) 2-(2,5-Dimethoxy-4-methylphenyl)ethanamine (2C-D) | 7508",
+            "(40) 2-(4-Chloro-2,5-dimethoxyphenyl)ethanamine (2C-C) | 7519",
+            "(41) 2-(4-Iodo-2,5-dimethoxyphenyl)ethanamine (2C-I) | 7518",
+            "(42) 2-[4-(Ethylthio)-2,5-dimethoxyphenyl]ethanamine (2C-T-2) | 7385",
+            "(43) 2-[4-(Isopropylthio)-2,5-dimethoxyphenyl]ethanamine (2C-T-4) | 7532",
+            "(44) 2-(2,5-Dimethoxyphenyl)ethanamine (2C-H) | 7517",
+            "(45) 2-(2,5-Dimethoxy-4-nitro-phenyl)ethanamine (2C-N) | 7521",
+            "(46) 2-(2,5-Dimethoxy-4-(n)-propylphenyl)ethanamine (2C-P) | 7524",
+            "(47) 3,4-Methylenedioxy-N-methylcathinone (Methylone) | 7540",
+            "(48) (1-pentyl-1H-indol-3-yl)(2,2,3,3-tetramethylcyclopropyl)methanone (UR-144) | (7144)",
+            "(49) [1-(5-fluoro-pentyl)-1H-indol-3-yl](2,2,3,3-tetramethylcyclopropyl)methanone (5-fluoro-UR-144, XLR11) | (7011)",
+            "(50) N-(1-adamantyl)-1-pentyl-1H-indazole-3-carboxamide (APINACA, AKB48) | (7048)",
+            "(51) quinolin-8-yl 1-pentyl-1H-indole-3-carboxylate (PB-22; QUPIC) | (7222)",
+            "(52) quinolin-8-yl 1-(5-fluoropentyl)-1H-indole-3-carboxylate (5-fluoro-PB-22; 5F-PB-22) | (7225)",
+            "(53) N-(1-amino-3-methyl-1-oxobutan-2-yl)-1-(4-fluorobenzyl)-1H-indazole-3-carboxamide (AB-FUBINACA) | (7012)",
+            "(54) N-(1-amino-3,3-dimethyl-1-oxobutan-2-yl)-1-pentyl-1H-indazole-3-carboxamide (ADB-PINACA) | (7035)",
+            "(55) 2-(4-iodo-2,5-dimethoxyphenyl)-N-(2-methoxybenzyl)ethanamine (25I-NBOMe, 2C-I-NBOMe) | (7538)",
+            "(56) 2-(4-chloro-2,5-dimethoxyphenyl)-N-(2-methoxybenzyl)ethanamine (25C-NBOMe, 2C-C-NBOMe) | (7537)",
+            "(57) 2-(4-bromo-2,5-dimethoxyphenyl)-N-(2-methoxybenzyl)ethanamine (25B-NBOMe, 2C-B-NBOMe) | (7536)",
+            "(58) Marihuana Extract | 7350",
+            "Meaning an extract containing one or more cannabinoids that has been derived from any plant of the genus Cannabis, containing greater than 0.3% delta-9-tetrahydrocannabinol on a dry weight basis, other than the separated resin (whether crude or purified) obtained from the plant. | ",
+            "(59) 4-methyl-N-ethylcathinone (4-MEC) | (1249)",
+            "(60) 4-methyl-alpha-pyrrolidinopropiophenone (4-MePPP) | (7498)",
+            "(61) alpha-pyrrolidinopentiophenone (α-PVP) | (7545)",
+            "(62) 1-(1,3-benzodioxol-5-yl)-2-(methylamino)butan-1-one (butylone, bk-MBDB) | (7541)",
+            "(63) 2-(methylamino)-1-phenylpentan-1-one (pentedrone) | (1246)",
+            "(64) 1-(1,3-benzodioxol-5-yl)-2-(methylamino)pentan-1-one (pentylone, bk-MBDP) | (7542)",
+            "(65) 4-fluoro-N-methylcathinone (4-FMC; flephedrone) | (1238)",
+            "(66) 3-fluoro-N-methylcathinone (3-FMC) | (1233)",
+            "(67) 1-(naphthalen-2-yl)-2-(pyrrolidin-1-yl)pentan-1-one (naphyrone) | (1258)",
+            "(68) alpha-pyrrolidinobutiophenone (α-PBP) | (7546)",
+            "(69) N-(1-amino-3-methyl-1-oxobutan-2-yl)-1-(cyclohexylmethyl)-1H-indazole-3-carboxamide (AB-CHMINACA) | (7031)",
+            "(70) N-(1-amino-3-methyl-1-oxobutan-2-yl)-1-pentyl-1H-indazole-3-carboxamide (AB-PINACA) | (7023)",
+            "(71) [1-(5-fluoropentyl)-1H-indazol-3-yl](naphthalen-1-yl)methanone (THJ-2201) | (7024)",
+            "(72) N-(1-amino-3,3-dimethyl-1-oxobutan-2-yl)-1-(cyclohexylmethyl)-1H-indazole-3-carboxamide (MAB-CHMINACA; ADB-CHMINACA) | (7032)",
+            "(73) methyl 2-(1-(5-fluoropentyl)-1H-indazole-3-carboxamido)-3,3-dimethylbutanoate (Other names: 5F-ADB; 5F-MDMB-PINACA) | 7034",
+            "(74) methyl 2-(1-(5-fluoropentyl)-1H-indazole-3-carboxamido)-3-methylbutanoate (Other names: 5F-AMB) | 7033",
+            "(75) N-(adamantan-1-yl)-1-(5-fluoropentyl)-1H-indazole-3-carboxamide (Other names: 5F-APINACA, 5F-AKB48) | 7049",
+            "(76) N-(1-amino-3,3-dimethyl-1-oxobutan-2-yl)-1-(4-fluorobenzyl)-1H-indazole-3-carboxamide (Other names: ADB-FUBINACA) | 7010",
+            "(77) methyl 2-(1-(cyclohexylmethyl)-1H-indole-3-carboxamido)-3,3-dimethylbutanoate (Other names: MDMB-CHMICA, MMB-CHMINACA) | 7042",
+            "(78) methyl 2-(1-(4-fluorobenzyl)-1H-indazole-3-carboxamido)-3,3-dimethylbutanoate (Other names: MDMB-FUBINACA) | 7020",
+            "(79) methyl 2-(1-(4-fluorobenzyl)-1H-indazole-3-carboxamido)-3-methylbutanoate, (FUB-AMB, MMB-FUBINACA, AMB-FUBINACA) | (7021)",
+            "(80) 1-(1,3-benzodioxol-5-yl)-2-(ethylamino)propan-1-one (ethylone) | 7547",
+            "(81) Naphthalen-1-yl 1-(5-fluoropentyl)-1H-indole-3-carboxylate (Other names: NM2201; CBL2201) | 7221",
+            "(82) N-(1-amino-3-methyl-1-oxobutan-2-yl)-1-(5-fluoropentyl)-1H-indazole-3-carboxamide (Other name: 5F-AB-PINACA) | 7025",
+            "(83) 1-(4-cyanobutyl)-N-(2-phenylpropan-2-yl)-1H-indazole-3-carboxamide (Other names: 4-CN-CUMYL-BUTINACA; 4-cyano-CUMYL-BUTINACA; 4-CN-CUMYL BINACA; CUMYL-4CN-BINACA; SGT-78) | 7089",
+            "(84) methyl 2-(1-(cyclohexylmethyl)-1H-indole-3-carboxamido)-3-methylbutanoate (Other names: MMB-CHMICA; AMB-CHMICA) | 7044",
+            "(85) 1-(5-fluoropentyl)-N-(2-phenylpropan-2-yl)-1H-pyrrolo[2,3-b]pyridine-3-carboxamide (Other name: 5F-CUMYL-P7AICA) | 7085",
+            "(86) N-ethylpentylone (Other names: ephylone, 1-(1,3-benzodioxol-5-yl)-2-(ethylamino)pentan-1-one) | 7543",
+            "(87) methyl 2-(1-(4-fluorobutyl)-1H-indazole-3-carboxamido)-3,3-dimethylbutanoate (4F-MDMB-BINACA, 4F-MDMB-BUTINACA) | 7043",
+            "(88) 1-(4-methoxyphenyl)-N-methylpropan-2-amine (other names: para-methoxymethamphetamine, PMMA) | (1245)",
+            "(89) ethyl 2-(1-(5-fluoropentyl)-1H-indazole-3-carboxamido)-3,3-dimethylbutanoate (other name: 5F-EDMB-PINACA) | 7036",
+            "(90) methyl 2-(1-(5-fluoropentyl)-1H-indole-3-carboxamido)-3,3-dimethylbutanoate (other names: 5F-MDMB-PICA; 5F-MDMB-2201) | 7041",
+            "(91) N-(adamantan-1-yl)-1-(4-fluorobenzyl)-1H-indazole-3-carboxamide (other names: FUB-AKB48; FUB-APINACA; AKB48 N-(4-FLUOROBENZYL)) | 7047",
+            "(92) 1-(5-fluoropentyl)-N-(2-phenylpropan-2-yl)-1H-indazole-3-carboxamide (other names: 5F-CUMYL-PINACA; SGT-25) | 7083",
+            "(93) (1-(4-fluorobenzyl)-1H-indol-3-yl)(2,2,3,3-tetramethylcyclopropyl)methanone (other name: FUB-144) | 7014",
+            "(94) N-Ethylhexedrone (Other names: α-ethylaminohexanophenone; 2-(ethylamino)-1-phenylhexan-1-one) | 7246",
+            "(95) alpha-Pyrrolidinohexanophenone (Other names: α-PHP; α-pyrrolidinohexanophenone; 1-phenyl-2-(pyrrolidin-1-yl)hexan-1-one) | 7544",
+            "(96) 4-Methyl-alpha-ethylaminopentiophenone (Other names: 4-MEAP; 2-(ethylamino)-1-(4-methylphenyl)pentan-1-one) | 7245",
+            "(97) 4′-Methyl-alpha-pyrrolidinohexiophenone (Other names: MPHP; 4′-methyl-alpha-pyrrolidinohexanophenone; 1-(4-methylphenyl)-2-(pyrrolidin-1-yl)hexan-1-one) | 7446",
+            "(98) alpha-Pyrrolidinoheptaphenone (Other names: PV8; 1-phenyl-2-(pyrrolidin-1-yl)heptan-1-one) | 7548",
+            "(99) 4′-Chloro-alpha-pyrrolidinovalerophenone (Other names: 4-chloro-α-PVP; 4′-chloro-α-pyrrolidinopentiophenone; 1-(4-chlorophenyl)-2-(pyrrolidin-1-yl)pentan-1-one) | 7443",
+            "(100) 2-(ethylamino)-2-(3-methoxyphenyl)cyclohexan-1-one (methoxetamine, MXE) | 7286",
+            "(101) 1-(1,3-benzodioxol-5-yl)-2-(ethylamino)butan-1-one (other names: eutylone; bk-EBDB) | 7549",
+            "(102) N-(1-amino-3,3-dimethyl-1-oxobutan-2-yl)-1-butyl-1H-indazole-3-carboxamide (other name: ADB-BUTINACA) | 7027",
+            "(103) 4-methyl-1-phenyl-2-(pyrrolidin-1-yl)pentan-1-one (other names: α-PiHP; alpha-PiHP) | 7551",
+            "(104) 2-(methylamino)-1-(3-methylphenyl)propan-1-one (other names: 3-MMC; 3-methylmethcathinone) | 1259",
+            "(105) 1-(1,3-benzodioxol-5-yl)-2-(dimethylamino)pentan-1-one (other names: dipentylone; N,N-dimethylpentylone) | 7552",
+            "(106) 4-Chloromethcathinone (4-CMC, 1-(4-chlorophenyl)-2-(methylamino)propan-1-one) | 1239",
+            "(107) 1-pentyl-3-(1-naphthoyl)indole (JWH-018 and AM678) | 7118",
+            "(108) 1-(5-fluoropentyl)-3-(1-naphthoyl)indole (AM2201) | 7201",
+            "(109) 3-methoxyphencyclidine (Other names: 1-(1-(3-methoxyphenyl)cyclohexyl)piperidine; 3-MeO-PCP) | 7457",
+            "(110) methyl 3,3-dimethyl-2-(1-(pent-4-en-1-yl)-1H-indazole-3-carboxamido)butanoate (other name: MDMB-4en-PINACA) | 7090",
+            "(111) Methyl 2-[[1-(4-fluorobutyl)indole-3-carbonyl]amino]-3,3-dimethyl-butanoate (other names: 4F-MDMB-BUTICA; 4F-MDMB-BICA) | 7091",
+            "(112) N-(1-Amino-3,3-dimethyl-1-oxobutan-2-yl)-1-(pent-4-en-1-yl)-1H-indazole-3-carboxamide (other name: ADB-4en-PINACA) | 7092",
+            "(113) Ethyl 2-[[1-(5-fluoropentyl)indole-3-carbonyl]amino]-3,3-dimethyl-butanoate (other names: 5F-EDMB-PICA; 5F-EDMB-2201) | 7094",
+            "(114) Methyl 2-(1-(4-fluorobenzyl)-1H-indole-3-carboxamido)-3-methyl butanoate (other name: MMB-FUBICA) | 7095",
+            "(115) 6,6,9-trimethyl-3-pentyl-6a,7,8,9,10,10a-hexahydro-6H-benzo[c]chromen-1-ol (other names: hexahydrocannabinol, HHC) | 7220",
+            "(116) 5-Pentyl-2-(2-phenylpropan-2-yl)pyrido[4,3-b]indol-1-one (other names: CUMYL-PEGACLONE; SGT-151) | 7093",
+            "(117) Diphenidine (other name: 1-(1,2-diphenylethyl)piperidine) | 7292",
+            "(118) 3-Chloromethcathinone (3-CMC, 1-(3-chlorophenyl)-2-(methylamino)propan-1-one) | 1241",
+            "(e) Depressants. Unless specifically excepted or unless listed in another schedule, any material, compound, mixture, or preparation which contains any quantity of the following substances having a depressant effect on the central nervous system, including its salts, isomers, and salts of isomers whenever the existence of such salts, isomers, and salts of isomers is possible within the specific chemical designation:",
+            "(1) Clonazolam (Other name: 6-(2-chlorophenyl)-1-methyl-8-nitro-4H-benzo[f][1,2,4]triazolo[4,3-a][1,4]diazepine) | 2786",
+            "(2) Diclazepam (Other name: 7-chloro-5-(2-chlorophenyl)-1-methyl-1,3-dihydro-2H-benzo[e][1,4]diazepin-2-one) | 2789",
+            "(3) Etizolam (Other name: 4-(2-chlorophenyl)-2-ethyl-9-methyl-6H-thieno[3,2-f][1,2,4]triazolo[4,3-a][1,4]diazepine) | 2780",
+            "(4) Flualprazolam (Other name: 8-chloro-6-(2-fluorophenyl)-1-methyl-4H-benzo[f][1,2,4]triazolo[4,3-a][1,4]diazepine) | 2785",
+            "(5) Flubromazolam (Other name: 8-bromo-6-(2-fluorophenyl)-1-methyl-4H-benzo[f][1,2,4]triazolo[4,3-a][1,4]diazepine) | 2788",
+            "(6) gamma-hydroxybutyric acid (some other names include GHB; gamma-hydroxybutyrate; 4-hydroxybutyrate; 4-hydroxybutanoic acid; sodium oxybate; sodium oxybutyrate) | 2010",
+            "(7) Mecloqualone | 2572",
+            "(8) Methaqualone | 2565",
+            "(f) Stimulants. Unless specifically excepted or unless listed in another schedule, any material, compound, mixture, or preparation which contains any quantity of the following substances having a stimulant effect on the central nervous system, including its salts, isomers, and salts of isomers:",
+            "(1) Amineptine (7-[(10,11-dihydro-5H-dibenzo[a,d]cyclohepten-5-yl)amino]heptanoic acid) | 1219",
+            "(2) Aminorex (Some other names: aminoxaphen; 2-amino-5-phenyl-2-oxazoline; or 4,5-dihydro-5-phenly-2-oxazolamine) | 1585",
+            "(3) N-Benzylpiperazine (some other names: BZP, 1-benzylpiperazine) | 7493",
+            "(4) Cathinone | 1235",
+            "Some trade or other names: 2-amino-1-phenyl-1-propanone, alpha-aminopropiophenone, 2-aminopropiophenone, and norephedrone | ",
+            "(5) 4,4′-Dimethylaminorex (4,4′-DMAR; 4,5-dihydro-4-methyl-5-(4-methylphenyl)-2-oxazolamine; 4-methyl-5-(4-methylphenyl)-4,5-dihydro-1,3-oxazol-2-amine) | 1595",
+            "(6) Ethylphenidate (ethyl 2-phenyl-2-(piperidin-2-yl)acetate) | 1727",
+            "(7) Fenethylline | 1503",
+            "(8) 4-Fluoroamphetamine (4-FA, 1-(4-fluorophenyl)propan-2-amine, para-fluoroamphetamine) | 1476",
+            "(9) Mesocarb (N-phenyl-N ′-(3-(1-phenylpropan-2-yl)-1,2,3-oxadiazol-3-ium-5-yl)carbamimidate) | 1227",
+            "(10) Methcathinone (Some other names: 2-(methylamino)-propiophenone; alpha-(methylamino)propiophenone; 2-(methylamino)-1-phenylpropan-1-one; alpha-N-methylaminopropiophenone; monomethylpropion; ephedrone; N-methylcathinone; methylcathinone; AL-464; AL-422; AL-463 and UR1432), its salts, optical isomers and salts of optical isomers | 1237",
+            "(11) Methiopropamine (N-methyl-1-(thiophen-2-yl)propan-2-amine) | 1478",
+            "(12) (±)cis-4-methylaminorex ((±)cis-4,5-dihydro-4-methyl-5-phenyl-2-oxazolamine) | 1590",
+            "(13) N-ethylamphetamine | 1475",
+            "(14) N,N-dimethylamphetamine (also known as N,N-alpha-trimethyl-benzeneethanamine; N,N-alpha-trimethylphenethylamine) | 1480",
+            "(g) Cannabimimetic agents. Unless specifically exempted or unless listed in another schedule, any material, compound, mixture, or preparation which contains any quantity of cannabimimetic agents, or which contains their salts, isomers, and salts of isomers whenever the existence of such salts, isomers, and salts of isomers is possible within the specific chemical designation:",
+            "(1) Cannabimimetic agents | 7000",
+            "(i) In this paragraph (g), cannabimimetic agent means any substance that is a cannabinoid receptor type 1 (CB1 receptor) agonist as demonstrated by binding studies and functional assays within any of the following structural classes: | ",
+            "(A) 2-(3-hydroxycyclohexyl)phenol with substitution at the 5-position of the phenolic ring by alkyl or alkenyl, whether or not substituted on the cyclohexyl ring to any extent. | ",
+            "(B) 3-(1-naphthoyl)indole or 3-(1-naphthylmethane)indole by substitution at the nitrogen atom of the indole ring, whether or not further substituted on the indole ring to any extent, whether or not substituted on the naphthoyl or naphthyl ring to any extent. | ",
+            "(C) 3-(1-naphthoyl)pyrrole by substitution at the nitrogen atom of the pyrrole ring, whether or not further substituted in the pyrrole ring to any extent, whether or not substituted on the naphthoyl ring to any extent. | ",
+            "(D) 1-(1-naphthylmethylene)indene by substitution of the 3-position of the indene ring, whether or not further substituted in the indene ring to any extent, whether or not substituted on the naphthyl ring to any extent. | ",
+            "(E) 3-phenylacetylindole or 3-benzoylindole by substitution at the nitrogen atom of the indole ring, whether or not further substituted in the indole ring to any extent, whether or not substituted on the phenyl ring to any extent. | ",
+            "(ii) The definition of cannabimimetic agent in this paragraph (g) includes, but is not limited to, the following substances: | ",
+            "(A) 5-(1,1-dimethylheptyl)-2-[(1R,3S)-3-hydroxycyclohexyl]-phenol (CP-47,497); | ",
+            "(B) 5-(1,1-dimethyloctyl)-2-[(1R,3S)-3-hydroxycyclohexyl]-phenol (cannabicyclohexanol or CP-47,497 C8-homolog); | ",
+            "(C) 1-butyl-3-(1-naphthoyl)indole (JWH-073); | ",
+            "(D) 1-hexyl-3-(1-naphthoyl)indole (JWH-019); | ",
+            "(E) 1-[2-(4-morpholinyl)ethyl]-3-(1-naphthoyl)indole (JWH-200); | ",
+            "(F) 1-pentyl-3-(2-methoxyphenylacetyl)indole (JWH-250); | ",
+            "(G) 1-pentyl-3-[1-(4-methoxynaphthoyl)]indole (JWH-081); | ",
+            "(H) 1-pentyl-3-(4-methyl-1-naphthoyl)indole (JWH-122); | ",
+            "(I) 1-pentyl-3-(4-chloro-1-naphthoyl)indole (JWH-398); | ",
+            "(J) 1-(5-fluoropentyl)-3-(2-iodobenzoyl)indole (AM694); | ",
+            "(K) 1-pentyl-3-[(4-methoxy)-benzoyl]indole (SR-19 and RCS-4); | ",
+            "(L) 1-cyclohexylethyl-3-(2-methoxyphenylacetyl)indole (SR-18 and RCS-8); | ",
+            "(M) 1-pentyl-3-(2-chlorophenylacetyl)indole (JWH-203); | ",
+            "(N) (1-((1-methylpiperidin-2-yl)methyl)-1H-indol-3-yl)(naphthalen-1-yl)methanone (AM-1220); | ",
+            "(O) (2-iodophenyl)(1-((1-methylpiperidin-2-yl)methyl)-1H-indol-3-yl)methanone (AM-2233); | ",
+            "(P) (4-ethylnaphthalen-1-yl)(1-(5-fluoropentyl)-1H-indol-3-yl)methanone (EAM-2201); | ",
+            "(Q) (4-methoxynaphthalen-1-yl)(2-methyl-1-pentyl-1H-indol-3-yl)methanone (JWH-098); | ",
+            "(R) 3-((4-methylnaphthalen-1-yl)methyl)-1-pentyl-1H-indole (JWH-184); | ",
+            "(S) (4-methylnaphthalen-1-yl)(1-(2-morpholinoethyl)-1H-indol-3-yl)methanone (JWH-193); | ",
+            "(T) (4-ethylnaphthalen-1-yl)(1-pentyl-1H-indol-3-yl)methanone (JWH-210); | ",
+            "(U) (1-(5-fluoropentyl)-1H-indol-3-yl)(4-methylnaphthalen-1-yl)methanone (MAM-2201); | ",
+            "(V) (2-methyl-1-pentyl-1H-indol-3-yl)(naphthalen-1-yl)methanone (JWH-007); | ",
+            "(W) naphthalen-1-yl(1-(pent-4-en-1-yl)-1H-indol-3-yl)methanone (JWH-022); | ",
+            "(X) (1-hexyl-5-phenyl-1H-pyrrol-3-yl)(naphthalen-1-yl)methanone (JWH-147); | ",
+            "(Y) 2-(3-methoxyphenyl)-1-(1-pentyl-1H-indol-3-yl)ethan-1-one (JWH-302); | ",
+            "(Z) (5-(2-fluorophenyl)-1-pentyl-1H-pyrrol-3-yl)(naphthalen-1-yl)methanone (JWH-307); | ",
+            "(AA) (4-fluoronaphthalen-1-yl)(1-pentyl-1H-indol-3-yl)methanone (JWH-412); | ",
+            "(BB) (5-methyl-3-(morpholinomethyl)-2,3-dihydro-[1,4]oxazino[2,3,4-hi]indol-6-yl)(naphthalen-1-yl)methanone (WIN 55,212-2); | ",
+            "(CC) 2-(5-hydroxy-2-(3-hydroxypropyl)cyclohexyl)-5-(2-methyloctan-2-yl)phenol (CP-55,940); | ",
+            "(DD) 2-(3-hydroxycyclohexyl)-5-(2-methylheptan-2-yl)phenol (CP-47,497 C6 homolog); and | ",
+            "(EE) 2-(3-hydroxycyclohexyl)-5-(2-methyldecan-2-yl)phenol (CP-47,497 C9 homolog). | ",
+            "(2) [Reserved] | ",
+            "(h) Temporary listing of substances subject to emergency scheduling. Any material, compound, mixture or preparation which contains any quantity of the following substances:",
+            "(1)-(29) [Reserved] | ",
+            "(30) Fentanyl-related substances, their isomers, esters, ethers, salts and salts of isomers, esters and ethers | 9850",
+            "(i) Fentanyl-related substance means any substance not otherwise listed under another Administration Controlled Substance Code Number, and for which no exemption or approval is in effect under section 505 of the Federal Food, Drug, and Cosmetic Act [21 U.S.C. 355], that is structurally related to fentanyl by one or more of the following modifications:",
+            "(A) Replacement of the phenyl portion of the phenethyl group by any monocycle, whether or not further substituted in or on the monocycle;",
+            "(B) Substitution in or on the phenethyl group with alkyl, alkenyl, alkoxyl, hydroxyl, halo, haloalkyl, amino or nitro groups;",
+            "(C) Substitution in or on the piperidine ring with alkyl, alkenyl, alkoxyl, ester, ether, hydroxyl, halo, haloalkyl, amino or nitro groups;",
+            "(D) Replacement of the aniline ring with any aromatic monocycle whether or not further substituted in or on the aromatic monocycle; and/or",
+            "(E) Replacement of the N-propionyl group by another acyl group.",
+            "(ii) This definition includes, but is not limited to, the following substances: (A)-(B) [Reserved]",
+            "(31)-(78) [Reserved] | ",
+            "(79) 2-(2-((2,3-dihydrobenzofuran-5-yl)methyl)-5-nitro-1H-benzimidazol-1-yl)-N,N-diethylethan-1-amine, its isomers, esters, ethers, salts, and salts of isomers, esters and ethers (Other name: Ethyleneoxynitazene) | 9770",
+            "(80) 2-(2-(benzodioxol-5-ylmethyl)-5-nitro-1H-benzimidazol-1-yl)-N,N-diethylethan-1-amine, its isomers, esters, ethers, salts, and salts of isomers, esters and ethers (Other names: Methylenedioxynitazene; 3′,4′-methylenedioxynitazene) | 9766",
+            "(81) 2-(2-(4-ethoxybenzyl)-5-methyl-1H-benzimidazol-1-yl)-N,N-diethylethan-1-amine, its isomers, esters, ethers, salts, and salts of isomers, esters and ethers (Other name: 5-methyl etodesnitazene) | 9767",
+            "(82) 2-(2-(4-ethoxybenzyl)-5-nitro-1H-benzimidazol-1-yl)-N-ethylethan-1-amine, its isomers, esters, ethers, salts, and salts of isomers, esters and ethers (Other name: N-desethyl etonitazene) | 9768",
+            "(83) N-ethyl-2-(5-nitro-2-(4-propoxybenzyl)-1H-benzimidazol-1-yl)ethan-1-amine its isomers, esters, ethers, salts, and salts of isomers, esters and ethers (Other name: N-desethyl protonitazene) | 9769",
+            "(84) 2-(2-(4-ethoxybenzyl)-5-nitro-1H-benzimidazol-1-yl)-N,N-dimethylethan-1-amine, its isomers, esters, ethers, salts, and salts of isomers, esters and ethers (Other name: N,N-dimethylamino etonitazene) | 9771",
+            "(85) 2-(4-isopropoxybenzyl)-5-nitro-1-(2-(pyrrolidin-1-yl)ethyl)-1H-benzimidazole, its isomers, esters, ethers, salts, and salts of isomers, esters and ethers (Other name: N-pyrrolidino isotonitazene) | 9772",
+            "(86) 8-bromo-1-methyl-6-phenyl-4H-benzo[f][1,2,4]triazolo[4,3-a][1,4]diazepine, its salts, isomers, and salts of isomers (Other name: bromazolam) | 2778",
+            "(87) 2-Fluorodeschloroketamine, its salts, isomers, and salts of isomers (other name: 2-(2-fluorophenyl)-2-(methylamino)cyclohexan-1-one; also known as 2-FDCK) | 7284",
+            "(88) O-desmethyltramadol, its isomers, esters, ethers, salts, and salts of isomers, esters and ethers (other names: O-DSMT; desmetramadol; 3-[(1R,2R)-2-[(dimethylamino)methyl]-1-hydroxycyclohexyl]phenol) | 9667",
+            "(89) Methyl (E)-2-((1′S,6′S,7′S)-6′-ethyl-4-methoxy-3-oxo-3′,5′,6′,7′,8′,8a′-hexahydro-2′H-spiro[indoline-2,1′-indolizine]-7′-yl)-3-methoxyacrylate (commonly known as mitragynine pseudoindoxyl) including its isomers, esters, ethers, salts, and salts of isomers, esters, and ethers, whenever the existence of such isomers, esters, ethers, and salts is possible. Since nomenclature of this substance is not internationally standardized, compounds of this structure, regardless of numerical designation of atomic positions are covered | 9672",
+            "(90) Methyl (E)-2-((2S,3S,7aS,12aR,12bS)-3-ethyl-7a-hydroxy-8-methoxy-1,2,3,4,6,7,7a,12,12a,12b-decahydroindolo[2,3-a]quinolizin-2-yl)-3-methoxyacrylate (commonly known as MGM-15; also known as dihydro-7-hydroxymitragynine) including its isomers, esters, ethers, salts, and salts of isomers, esters, and ethers, whenever the existence of such isomers, esters, ethers, and salts is possible. Since nomenclature of this substance is not internationally standardized, compounds of this structure, regardless of numerical designation of atomic positions are covered | 9673",
+            "(91) Methyl (E)-2-((2S,3S,7aS,12aR,12bS)-3-ethyl-9-fluoro-7a-hydroxy-8- methoxy-1,2,3,4,6,7,7a,12,12a,12b-decahydroindolo[2,3-a]quinolizin-2-yl)-3-methoxyacrylate (commonly known as MGM-16; also known as 9-fluoro-dihydro-7-hydroxymitragynine; or 10-fluoro-dihydro-7-hydroxymitragynine (depending on numbering convention)) including its isomers, esters, ethers, salts, and salts of isomers, esters, and ethers, whenever the existence of such isomers, esters, ethers, and salts is possible. Since nomenclature of this substance is not internationally standardized, compounds of this structure, regardless of numerical designation of atomic positions are covered | 9674",
+            "(92) 1-(1-(1-(4-bromophenyl)ethyl)piperidin-4-yl)-5,6-dichloro-1,3-dihydro-2H-benzo[d]imidazol-2-one, its isomers, esters, ethers, salts, and salts of isomers, esters, and ethers (Other names: 5,6-dichloro brorphine; SR-14968) | 9097",
+            "(93) 5,6-dichloro-1-(1-(4-chlorobenzyl)piperidin-4-yl)-1,3-dihydro-2H-benzo[d]imidazol-2-one, its isomers, esters, ethers, salts, and salts of isomers, esters, and ethers (Other names: 5,6-dichloro desmethylchlorphine; SR-17018) | 9096",
+            "(94) 3-(3-(1-(1-(4-chlorophenyl)ethyl)piperidin-4-yl)-2-oxo-2,3-dihydro-1H-benzo[d]imidazol-1-yl)propanenitrile, its isomers, esters, ethers, salts, and salts of isomers, esters, and ethers (Other names: N-propionitrile chlorphine; cychlorphine) | 9094",
+            "(95) 8-(1-(4-chlorophenyl)ethyl)-1-phenyl-1,3,8-triazaspiro[4.5]decan-4-one, its isomers, esters, ethers, salts, and salts of isomers, esters, and ethers (Other names: spirochlorphine; R-6890) | 9093",
+            "[39 FR 22141, June 20, 1974]",
+            "Editorial Note:For Federal Register citations affecting § 1308.11, see the List of CFR Sections Affected, which appears in the Finding Aids section of the printed volume and at www.govinfo.gov.",
+            "Effective Date Notes:1.At 83 FR 5191, Feb. 6, 2018, § 1308.11 was amended by adding paragraph (h)(30), effective Feb. 6, 2018, through Feb. 6, 2020. Effective Feb. 6, 2020, Congress extended the effective period for paragraph (h)(30) until May 6, 2021, by Public Law 116-114. Effective May 4, 2021, Congress extended the effective period for paragraph (h)(30) until October 22, 2021, by Public Law 117-12. Effective Sept. 30, 2021, Congress extended the effective period for paragraph (h)(30) until Jan. 28, 2022, by Public Law 117-43. Effective Jan. 13, 2022, Congress extended the effective period for paragraph (h)(30) until Feb. 18, 2022, by Public Law 117-70. Effective Feb. 18, 2022, Congress extended the effective period for paragraph (h)(30) until Mar. 11, 2022, by Public Law 117-86. Effective Mar. 11, 2022, Congress extended the effective period for paragraph (h)(30) until Mar. 15, 2022 by Public Law 117-95. Effective Mar. 15, 2022, Congress extended the effective period for paragraph (h)(30) until Dec. 31, 2022 by Public Law No. 117-103. Effective Dec. 29, 2022, Congress extended the effective period for paragraph (h)(30) until Dec. 31, 2024 by Public Law No. 117-328. Congress extended the effective period for paragraph (h)(30) until Mar. 31, 2025 by Public Law No. 116-114. Congress extended the effective period for (h)(30) until Sept. 30, 2025 by Public Law No. 119-4. 2. At 90 FR 48265, Oct. 15, 2025, § 1308.11 was amended by adding paragraphs (h)(79) through (85), effective Oct. 15, 2025, until Oct. 15, 2027. 3. At 91 FR 12508, Mar. 16, 2026, § 1308.11 was amended by adding paragraph (h)(86), effective from Mar. 16, 2026, until Mar. 16, 2028. 4. At 91 FR 30209, May 22, 2026, § 1308.11 was amended by adding paragraph (h)(87), effective May 22, 2026 through May 22, 2028. 5. At 91 FR 52017, Aug. 12, 2026, § 1308.11 was amended by adding paragraph (h)(88), effective Aug. 12, 2026, through Aug. 12, 2028. At 91 FR 64617, Oct. 9, 2026, § 1308.11 was amended by revising paragraph (h)(88), effective Oct. 9, 2026 through Aug. 12, 2028. 6. At 91 FR 54956, Aug. 26, 2026, § 1308.11 was amended by adding paragraphs (h)(89) through (h)(91), effective Aug. 26, 2026 through Aug. 26, 2028. 7. At 91 FR 55258, Aug. 27, 2026, § 1308.11 was amended by adding paragraphs (h)(92) through (h)(95), effective Aug. 27, 2026 through Aug. 27, 2028."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.11",
+      "versions": [
+        {
+          "id": 16763,
+          "version_date": "2026-11-06",
+          "citation": "21 CFR 1308.11 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4b93d3ed9d46cb7af0b170b8ca6d988ca799bdf49358eb294c4f1adbf9568cd1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[39 FR 22141, June 20, 1974]\", \"is_record_baseline\": false, \"issued_on\": \"2026-11-06\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.12",
+      "versions": [
+        {
+          "id": 16764,
+          "version_date": "2022-12-21",
+          "citation": "21 CFR 1308.12",
+          "heading": "§ 1308.12 Schedule II.",
+          "checksum": "sha256:7a892bc402b27b5041ac1b740ff19b6f03769b8ab4d5d5cbe0b1e8499855ad1c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Schedule II shall consist of the drugs and other substances, by whatever official name, common or usual name, chemical name, or brand name designated, listed in this section. Each drug or substance has been assigned the Controlled Substances Code Number set forth opposite it.",
+            "(b) Substances, vegetable origin or chemical synthesis. Unless specifically excepted or unless listed in another schedule, any of the following substances whether produced directly or indirectly by extraction from substances of vegetable origin, or independently by means of chemical synthesis, or by a combination of extraction and chemical synthesis:",
+            "(1) Opium and opiate, and any salt, compound, derivative, or preparation of opium or opiate excluding apomorphine, thebaine-derived butorphanol, dextrorphan, nalbuphine, naldemedine, nalmefene, naloxegol, naloxone, 6β-naltrexol, naltrexone, and samidorphan, and their respective salts, but including the following:",
+            "(i) Codeine | 9050",
+            "(ii) Dihydroetorphine | 9334",
+            "(iii) Ethylmorphine | 9190",
+            "(iv) Etorphine hydrochloride | 9059",
+            "(v) Granulated opium | 9640",
+            "(vi) Hydrocodone | 9193",
+            "(vii) Hydromorphone | 9150",
+            "(viii) Metopon | 9260",
+            "(ix) Morphine | 9300",
+            "(x) Noroxymorphone | 9668",
+            "(xi) Opium extracts | 9610",
+            "(xii) Opium fluid | 9620",
+            "(xiii) Oripavine | 9330",
+            "(xiv) Oxycodone | 9143",
+            "(xv) Oxymorphone | 9652",
+            "(xvi) Powdered opium | 9639",
+            "(xvii) Raw opium | 9600",
+            "(xviii) Thebaine | 9333",
+            "(xix) Tincture of opium | 9630",
+            "(2) Any salt, compound, derivative, or preparation thereof which is chemically equivalent or identical with any of the substances referred to in paragraph (b) (1) of this section, except that these substances shall not include the isoquinoline alkaloids of opium.",
+            "(3) Opium poppy and poppy straw.",
+            "(4) Coca leaves (9040) and any salt, compound, derivative or preparation of coca leaves (including cocaine (9041) and ecgonine (9180) and their salts, isomers, derivatives and salts of isomers and derivatives), and any salt, compound, derivative, or preparation thereof which is chemically equivalent or identical with any of these substances, except that the substances shall not include:",
+            "(i) Decocainized coca leaves or extraction of coca leaves, which extractions do not contain cocaine or ecgonine;",
+            "(ii) [ 123I]ioflupane; or",
+            "(iii) [ 18F]FP-CIT.",
+            "(5) Concentrate of poppy straw (the crude extract of poppy straw in either liquid, solid or powder form which contains the phenanthrene alkaloids of the opium poppy), 9670.",
+            "(c) Opiates. Unless specifically excepted or unless in another schedule any of the following opiates, including its isomers, esters, ethers, salts and salts of isomers, esters and ethers whenever the existence of such isomers, esters, ethers, and salts is possible within the specific chemical designation, dextrorphan and levopropoxyphene excepted:",
+            "(1) Alfentanil | 9737",
+            "(2) Alphaprodine | 9010",
+            "(3) Anileridine | 9020",
+            "(4) Bezitramide | 9800",
+            "(5) Bulk dextropropoxyphene (non-dosage forms) | 9273",
+            "(6) Carfentanil | 9743",
+            "(7) Dihydrocodeine | 9120",
+            "(8) Diphenoxylate | 9170",
+            "(9) Fentanyl | 9801",
+            "(10) Isomethadone | 9226",
+            "(11) Levo-alphacetylmethadol | 9648",
+            "[Some other names: levo-alpha-acetylmethadol, levomethadyl acetate, LAAM] | ",
+            "(12) Levomethorphan | 9210",
+            "(13) Levorphanol | 9220",
+            "(14) Metazocine | 9240",
+            "(15) Methadone | 9250",
+            "(16) Methadone-Intermediate, 4-cyano-2-dimethylamino-4,4-diphenyl butane | 9254",
+            "(17) Moramide-Intermediate, 2-methyl-3-morpholino-1, 1-diphenylpropane-carboxylic acid | 9802",
+            "(18) Oliceridine (N-[(3-methoxythiophen-2-yl)methyl]({2-[(9R)-9-(pyridin-2-yl)-6-oxaspiro[4.5]decan-9-yl]ethyl})amine) | 9245",
+            "(19) Pethidine (meperidine) | 9230",
+            "(20) Pethidine-Intermediate-A, 4-cyano-1-methyl-4-phenylpiperidine | 9232",
+            "(21) Pethidine-Intermediate-B, ethyl-4-phenylpiperidine-4-carboxylate | 9233",
+            "(22) Pethidine-Intermediate-C, 1-methyl-4-phenylpiperidine-4-carboxylic acid | 9234",
+            "(23) Phenazocine | 9715",
+            "(24) Piminodine | 9730",
+            "(25) Racemethorphan | 9732",
+            "(26) Racemorphan | 9733",
+            "(27) Remifentanil | 9739",
+            "(28) Sufentanil | 9740",
+            "(29) Tapentadol | 9780",
+            "(30) Thiafentanil | 9729",
+            "(d) Stimulants. Unless specifically excepted or unless listed in another schedule, any material, compound, mixture, or preparation which contains any quantity of the following substances having a stimulant effect on the central nervous system:",
+            "(1) Amphetamine, its salts, optical isomers, and salts of its optical isomers | 1100",
+            "(2) Methamphetamine, its salts, isomers, and salts of its isomers | 1105",
+            "(3) Phenmetrazine and its salts | 1631",
+            "(4) Methylphenidate | 1724",
+            "(5) Lisdexamfetamine, its salts, isomers, and salts of its isomers | 1205.",
+            "(e) Depressants. Unless specifically excepted or unless listed in another schedule, any material, compound, mixture, or preparation which contains any quantity of the following substances having a depressant effect on the central nervous system, including its salts, isomers, and salts of isomers whenever the existence of such salts, isomers, and salts of isomers is possible within the specific chemical designation:",
+            "(1) Amobarbital | 2125",
+            "(2) Glutethimide | 2550",
+            "(3) Pentobarbital | 2270",
+            "(4) Phencyclidine | 7471",
+            "(5) Secobarbital | 2315",
+            "(f) Hallucinogenic substances.",
+            "(1) Nabilone | 7379",
+            "[Another name for nabilone: (±)-trans-3-(1,1-dimethylheptyl)-6,6a,7,8,10,10a-hexahydro-1-hydroxy-6,6-dimethyl-9H-dibenzo[b,d]pyran-9-one] | ",
+            "(2) Dronabinol [(-)-delta-9-trans tetrahydrocannabinol] in an oral solution in a drug product approved for marketing by the U.S. Food and Drug Administration | (7365)",
+            "(g) Immediate precursors. Unless specifically excepted or unless listed in another schedule, any material, compound, mixture, or preparation which contains any quantity of the following substances:",
+            "(1) Immediate precursor to amphetamine and methamphetamine:",
+            "(i) Phenylacetone | 8501",
+            "Some trade or other names: phenyl-2-propanone; P2P; benzyl methyl ketone; methyl benzyl ketone; | ",
+            "(2) Immediate precursors to phencyclidine (PCP):",
+            "(i) 1-phenylcyclohexylamine | 7460",
+            "(ii) 1-piperidinocyclohexanecarbonitrile (PCC) | 8603",
+            "(3) Immediate precursor to fentanyl:",
+            "(i) 4-anilino-N-phenethylpiperidine (ANPP) | 8333",
+            "(ii) N-phenyl-N-(piperidin-4-yl)propionamide (norfentanyl) | 8366",
+            "[39 FR 22142, June 20, 1974]",
+            "Editorial Note:For Federal Register citations affecting § 1308.12, see the List of CFR Sections Affected, which appears in the Finding Aids section of the printed volume and at www.govinfo.gov."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.12",
+      "versions": [
+        {
+          "id": 16765,
+          "version_date": "2022-12-21",
+          "citation": "21 CFR 1308.12 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:698b76a2c2d3cc23e7a6d8c1f4e3b6143079612e1963d5183da4cb0ace03d757",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[39 FR 22142, June 20, 1974]\", \"is_record_baseline\": false, \"issued_on\": \"2026-10-21\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.13",
+      "versions": [
+        {
+          "id": 16766,
+          "version_date": "2026-10-30",
+          "citation": "21 CFR 1308.13",
+          "heading": "§ 1308.13 Schedule III.",
+          "checksum": "sha256:48422414a498a24967ca643a52a34a3b7b007ffb41044b09337939e4a712678a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Schedule III shall consist of the drugs and other substances, by whatever official name, common or usual name, chemical name, or brand name designated, listed in this section. Each drug or substance has been assigned the DEA Controlled Substances Code Number set forth opposite it.",
+            "(b) Stimulants. Unless specifically excepted or unless listed in another schedule, any material, compound, mixture, or preparation which contains any quantity of the following substances having a stimulant effect on the central nervous system, including its salts, isomers (whether optical, positional, or geometric), and salts of such isomers whenever the existence of such salts, isomers, and salts of isomers is possible within the specific chemical designation:",
+            "(1) Those compounds, mixtures, or preparations in dosage unit form containing any stimulant substances listed in schedule II which compounds, mixtures, or preparations were listed on August 25, 1971, as excepted compounds under § 1308.32, and any other drug of the quantitative composition shown in that list for those drugs or which is the same except that it contains a lesser quantity of controlled substances | 1405",
+            "(2) Benzphetamine | 1228",
+            "(3) Centanafadine | 1641",
+            "(4) Chlorphentermine | 1645",
+            "(5) Clortermine | 1647",
+            "(6) Phendimetrazine | 1615",
+            "(c) Depressants. Unless specifically excepted or unless listed in another schedule, any material, compound, mixture, or preparation which contains any quantity of the following substances having a depressant effect on the central nervous system:",
+            "(1) Any compound, mixture or preparation containing: | ",
+            "(i) Amobarbital | 2126",
+            "(ii) Secobarbital | 2316",
+            "(iii) Pentobarbital | 2271",
+            "or any salt thereof and one or more other active medicinal ingredients which are not listed in any schedule. | ",
+            "(2) Any suppository dosage form containing: | ",
+            "(i) Amobarbital | 2126",
+            "(ii) Secobarbital | 2316",
+            "(iii) Pentobarbital | 2271",
+            "or any salt of any of these drugs and approved by the Food and Drug Administration for marketing only as a suppository. | ",
+            "(3) Any substance which contains any quantity of a derivative of barbituric acid or any salt thereof | 2100",
+            "(4) Chlorhexadol | 2510",
+            "(5) Embutramide | 2020",
+            "(6) Any drug product containing gamma hydroxybutyric acid, including its salts, isomers, and salts of isomers, for which an application is approved under section 505 of the Federal Food, Drug, and Cosmetic Act | 2012",
+            "(7) Ketamine, its salts, isomers, and salts of isomers | 7285",
+            "[Some other names for ketamine: (±)-2-(2-chlorophenyl)-2-(methylamino)-cyclohexanone] | ",
+            "(8) Lysergic acid | 7300",
+            "(9) Lysergic acid amide | 7310",
+            "(10) Methyprylon | 2575",
+            "(11) Perampanel, and its salts, isomers, and salts of isomers | 2261",
+            "(12) Sulfondiethylmethane | 2600",
+            "(13) Sulfonethylmethane | 2605",
+            "(14) Sulfonmethane | 2610",
+            "(15) Tiletamine and zolazepam or any salt thereof | 7295",
+            "Some trade or other names for a tiletamine-zolazepam combination product: | ",
+            "Telazol | ",
+            "Some trade or other names for tiletamine: | ",
+            "2-(ethylamino)-2-(2-thienyl)-cyclohexanone | ",
+            "Some trade or other names for zolazepam: | ",
+            "4-(2-fluorophenyl)-6,8-dihydro-1,3,8-trimethylpyrazolo-[3,4-e] [1,4]-diazepin-7(1H)-one, flupyrazapon | ",
+            "(d) Nalorphine 9400.",
+            "(e) Narcotic drugs. Unless specifically excepted or unless listed in another schedule:",
+            "(1) Any material, compound, mixture, or preparation containing any of the following narcotic drugs, or their salts calculated as the free anhydrous base or alkaloid, in limited quantities as set forth below: | ",
+            "(i) Not more than 1.8 grams of codeine per 100 milliliters or not more than 90 milligrams per dosage unit, with an equal or greater quantity of an isoquinoline alkaloid of opium | 9803",
+            "(ii) Not more than 1.8 grams of codeine per 100 milliliters or not more than 90 milligrams per dosage unit, with one or more active, nonnarcotic ingredients in recognized therapeutic amounts | 9804",
+            "(iii) Not more than 1.8 grams of dihydrocodeine per 100 milliliters or not more than 90 milligrams per dosage unit, with one or more active nonnarcotic ingredients in recognized therapeutic amounts | 9807",
+            "(iv) Not more than 300 milligrams of ethylmorphine per 100 milliliters or not more than 15 milligrams per dosage unit, with one or more active, nonnarcotic ingredients in recognized therapeutic amounts | 9808",
+            "(v) Not more than 500 milligrams of opium per 100 milliliters or per 100 grams or not more than 25 milligrams per dosage unit, with one or more active, nonnarcotic ingredients in recognized therapeutic amounts | 9809",
+            "(vi) Not more than 50 milligrams of morphine per 100 milliliters or per 100 grams, with one or more active, nonnarcotic ingredients in recognized therapeutic amounts | 9810",
+            "(2) Any material, compound, mixture, or preparation containing any of the following narcotic drugs or their salts, as set forth below: | ",
+            "(i) Buprenorphine | 9064",
+            "(ii) [Reserved] | ",
+            "(f) Anabolic steroids. Unless specifically excepted or unless listed in another schedule, any substance meeting the definition of anabolic steroid as set forth in § 1300.01 of this chapter, including any material, compound, mixture or preparation containing any quantity of the following substances, including its salts, esters and ethers (4000):",
+            "(1) 5α-androstan-3,17-dione;",
+            "(2) 5α-androstan-3,6,17-trione;",
+            "(3) 1-androstenediol (3β,17β-dihydroxy-5α-androst-1-ene);",
+            "(4) 1-androstenediol (3α,17β-dihydroxy-5α-androst-1-ene);",
+            "(5) 4-androstenediol (3β,17β-dihydroxy-androst-4-ene);",
+            "(6) 5-androstenediol (3β,17β-dihydroxy-androst-5-ene);",
+            "(7) 1-androstenedione (5α-androst-1-en-3,17-dione);",
+            "(8) 4-androstenedione (androst-4-en-3,17-dione);",
+            "(9) 5-androstenedione (androst-5-en-3,17-dione);",
+            "(10) bolasterone (7α,17α-dimethyl-17β-hydroxyandrost-4-en-3-one);",
+            "(11) boldenone (17β-hydroxyandrost-1,4-diene-3-one);",
+            "(12) boldione (androsta-1,4-diene-3,17-dione);",
+            "(13) 6-bromo-androsta-1,4-diene-3,17-dione;",
+            "(14) 6-bromo-androstan-3,17-dione;",
+            "(15) calusterone (7β,17α-dimethyl-17β-hydroxyandrost-4-en-3-one);",
+            "(16) 4-chloro-17α-methyl-androsta-1,4-diene-3,17β-diol;",
+            "(17) 4-chloro-17α-methyl-androst-4-ene-3β,17β-diol;",
+            "(18) 4-chloro-17α-methyl-17β-hydroxy-androst-4-en-3-one;",
+            "(19) 4-chloro-17α-methyl-17β-hydroxy-androst-4-ene-3,11-dione;",
+            "(20) clostebol (4-chloro-17β-hydroxyandrost-4-en-3-one);",
+            "(21) dehydrochloromethyltestosterone (4-chloro-17β-hydroxy-17α-methyl-androst-1,4-dien-3-one);",
+            "(22) desoxymethyltestosterone (17α-methyl-5α-androst-2-en-17β-ol) (a.k.a. “madol”);",
+            "(23) 4-dihydrotestosterone (17β-hydroxy-androstan-3-one);",
+            "(24) Δ1-dihydrotestosterone (a.k.a. “1-testosterone”) (17β-hydroxy-5α-androst-1-en-3-one);",
+            "(25) 3β,17β-dihydroxy-5α-androstane;",
+            "(26) 3α,17β-dihydroxy-5α-androstane;",
+            "(27) 2α,17α-dimethyl-17β-hydroxy-5β-androstan-3-one;",
+            "(28) drostanolone (17β-hydroxy-2α-methyl-5α-androstan-3-one);",
+            "(29) 2α,3α-epithio-17α-methyl-5α-androstan-17β-ol;",
+            "(30) estra-4,9,11-triene-3,17-dione;",
+            "(31) 13β-ethyl-17β-hydroxygon-4-en-3-one;",
+            "(32) ethylestrenol (17α-ethyl-17β-hydroxyestr-4-ene);",
+            "(33) fluoxymesterone (9-fluoro-17α-methyl-11β,17β-dihydroxyandrost-4-en-3-one);",
+            "(34) formebolone (2-formyl-17α-methyl-11α,17β-dihydroxyandrost-1,4-dien-3-one);",
+            "(35) furazabol (17α-methyl-17β-hydroxyandrostano[2,3-c]furazan);",
+            "(36) [3,2-c]furazan-5α-androstan-17β-ol;",
+            "(37) 18a-homo-3-hydroxy-estra-2,5(10)-dien-17-one;",
+            "(38) 4-hydroxy-19-nortestosterone (4,17β-dihydroxy-estr-4-en-3-one);",
+            "(39) 4-hydroxy-androst-4-ene-3,17-dione;",
+            "(40) 17β-hydroxy-androstano[2,3-d]isoxazole;",
+            "(41) 17β-hydroxy-androstano[3,2-c]isoxazole;",
+            "(42) 3β-hydroxy-estra-4,9,11-trien-17-one;",
+            "(43) 4-hydroxytestosterone (4,17β-dihydroxy-androst-4-en-3-one);",
+            "(44) mestanolone (17α-methyl-17β-hydroxy-5α-androstan-3-one);",
+            "(45) mesterolone (1α-methyl-17β-hydroxy-5α-androstan-3-one);",
+            "(46) methandienone (17α-methyl-17β-hydroxyandrost-1,4-dien-3-one);",
+            "(47) methandriol (17α-methyl-3β,17β-dihydroxyandrost-5-ene);",
+            "(48) methasterone (2α,17α-dimethyl-5α-androstan-17β-ol-3-one or 2α,17α-dimethyl-17β-hydroxy-5α-androstan-3-one);",
+            "(49) methenolone (1-methyl-17β-hydroxy-5α-androst-1-en-3-one);",
+            "(50) 17α-methyl-androsta-1,4-diene-3,17β-diol;",
+            "(51) 17α-methyl-5α-androstan-17β-ol;",
+            "(52) 17α-methyl-androstan-3-hydroxyimine-17β-ol;",
+            "(53) 6α-methyl-androst-4-ene-3,17-dione;",
+            "(54) 17α-methyl-androst-2-ene-3,17β-diol;",
+            "(55) 17α-methyl-3β,17β-dihydroxy-5α-androstane;",
+            "(56) 17α-methyl-3α,17β-dihydroxy-5α-androstane;",
+            "(57) 17α-methyl-3β,17β-dihydroxyandrost-4-ene;",
+            "(58) 17α-methyl-4-hydroxynandrolone (17α-methyl-4-hydroxy-17β-hydroxyestr-4-en-3-one);",
+            "(59) methyldienolone (17α-methyl-17β-hydroxyestra-4,9(10)-dien-3-one);",
+            "(60) 17α-methyl-Δ1-dihydrotestosterone (17β-hydroxy-17α-methyl-5α-androst-1-en-3-one) (a.k.a. “17-α-methyl-1-testosterone”);",
+            "(61) methyltestosterone (17α-methyl-17β-hydroxyandrost-4-en-3-one);",
+            "(62) methyltrienolone (17α-methyl-17β-hydroxyestra-4,9,11-trien-3-one);",
+            "(63) mibolerone (7α,17α-dimethyl-17β-hydroxyestr-4-en-3-one);",
+            "(64) nandrolone (17β-hydroxyestr-4-en-3-one);",
+            "(65) 19-nor-4-androstenediol (3β,17β-dihydroxyestr-4-ene);",
+            "(66) 19-nor-4-androstenediol (3α,17β-dihydroxyestr-4-ene);",
+            "(67) 19-nor-5-androstenediol (3β,17β-dihydroxyestr-5-ene);",
+            "(68) 19-nor-5-androstenediol (3α,17β-dihydroxyestr-5-ene);",
+            "(69) 19-nor-4,9(10)-androstadienedione (estra-4,9(10)-diene-3,17-dione);",
+            "(70) 19-nor-4-androstenedione (estr-4-en-3,17-dione);",
+            "(71) 19-nor-5-androstenedione (estr-5-en-3,17-dione);",
+            "(72) norbolethone (13β,17α-diethyl-17β-hydroxygon-4-en-3-one);",
+            "(73) norclostebol (4-chloro-17β-hydroxyestr-4-en-3-one);",
+            "(74) norethandrolone (17α-ethyl-17β-hydroxyestr-4-en-3-one);",
+            "(75) normethandrolone (17α-methyl-17β-hydroxyestr-4-en-3-one);",
+            "(76) oxandrolone (17α-methyl-17β-hydroxy-2-oxa-5α-androstan-3-one);",
+            "(77) oxymesterone (17α-methyl-4,17β-dihydroxyandrost-4-en-3-one);",
+            "(78) oxymetholone (17α-methyl-2-hydroxymethylene-17β-hydroxy-5α-androstan-3-one);",
+            "(79) prostanozol (17β-hydroxy-5α-androstano[3,2-c]pyrazole or [3,2-c]pyrazole-5α-androstan-17β-ol);",
+            "(80) [3,2-c]pyrazole-androst-4-en-17β-ol;",
+            "(81) stanozolol (17α-methyl-17β-hydroxy-5α-androst-2-eno[3,2-c]-pyrazole);",
+            "(82) stenbolone (17β-hydroxy-2-methyl-5α-androst-1-en-3-one);",
+            "(83) testolactone (13-hydroxy-3-oxo-13,17-secoandrosta-1,4-dien-17-oic acid lactone);",
+            "(84) testosterone (17β-hydroxyandrost-4-en-3-one);",
+            "(85) tetrahydrogestrinone (13β,17α-diethyl-17β-hydroxygon-4,9,11-trien-3-one); and",
+            "(86) trenbolone (17β-hydroxyestr-4,9,11-trien-3-one).",
+            "(g) Hallucinogenic substances. (1) Dronabinol (synthetic) in sesame oil and encapsulated in a soft gelatin capsule in a U.S. Food and Drug Administration approved product—7369.",
+            "[Some other names for dronabinol: (6aR-trans)-6a,7,8,10a-tetrahydro-6,6,9-trimethyl-3-pentyl-6H-dibenzo [b,d]pyran-1-ol] or (-)-delta-9-(trans)-tetrahydrocannabinol]",
+            "(2) Marijuana, as defined in 21 U.S.C. 802(16), in a U.S. Food and Drug Administration approved product or subject to a state medical marijuana license—XXXX",
+            "(3) Marijuana extract, as defined in 21 CFR 1308.11(d)(58), in a U.S. Food and Drug Administration approved product or subject to a state medical marijuana license—XXXX",
+            "(4) Naturally derived delta-9-tetrahydrocannabinols in a U.S. Food and Drug Administration approved product or in marijuana subject to a state medical marijuana license—XXXX",
+            "(i) Naturally derived delta-9-tetrahydrocannabinols means those delta-9-tetrahydrocannabinols, except as in paragraphs (g)(2) and (3) of this section, that are naturally contained in a plant of the genus Cannabis (cannabis plant).",
+            "(ii) Naturally derived delta-9-tetrahydrocannabinols do not include any material, compound, mixture, or preparation that falls within the definition of hemp set forth in 7 U.S.C. 1639o.",
+            "(iii) Naturally derived delta-9-tetrahydrocannabinols do not include any delta-9-tetrahydrocannabinols contained in substances excluded from the definition of marijuana as set forth in 21 U.S.C. 802(16)(B)(ii).",
+            "(5) [Reserved]—XXXX",
+            "[39 FR 22142, June 20, 1974]",
+            "Editorial Note:For Federal Register citations affecting § 1308.13, see the List of CFR Sections Affected, which appears in the Finding Aids section of the printed volume and at www.govinfo.gov."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.13",
+      "versions": [
+        {
+          "id": 16767,
+          "version_date": "2026-10-30",
+          "citation": "21 CFR 1308.13 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:00dd73e06411e7e5f4e9c82862db0c1f7d12f33c7430f519d6d522486400f015",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[39 FR 22142, June 20, 1974]\", \"is_record_baseline\": false, \"issued_on\": \"2026-10-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.14",
+      "versions": [
+        {
+          "id": 16768,
+          "version_date": "2026-11-12",
+          "citation": "21 CFR 1308.14",
+          "heading": "§ 1308.14 Schedule IV.",
+          "checksum": "sha256:b0e6614fcc3731f46cce974d304832b7b135cc9b5b06e36ab5c2896a751138bf",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Schedule IV shall consist of the drugs and other substances, by whatever official name, common or usual name, chemical name, or brand name designated, listed in this section. Each drug or substance has been assigned the DEA Controlled Substances Code Number set forth opposite it.",
+            "(b) Narcotic drugs. Unless specifically excepted or unless listed in another schedule, any material, compound, mixture, or preparation containing any of the following narcotic drugs, or their salts calculated as the free anhydrous base or alkaloid, in limited quantities as set forth below:",
+            "(1) Not more than 1 milligram of difenoxin and not less than 25 micrograms of atropine sulfate per dosage unit | 9167",
+            "(2) Dextropropoxyphene (alpha-(+)-4-dimethylamino-1,2-diphenyl-3-methyl-2-propionoxybutane) | 9278",
+            "(3) 2-[(dimethylamino)methyl]-1-(3-methoxyphenyl)cyclohexanol, its salts, optical and geometric isomers and salts of these isomers (including tramadol) | 9752",
+            "(c) Depressants. Unless specifically excepted or unless listed in another schedule, any material, compound, mixture, or preparation which contains any quantity of the following substances, including its salts, isomers, and salts of isomers whenever the existence of such salts, isomers, and salts of isomers is possible within the specific chemical designation:",
+            "(1) Alfaxalone | 2731",
+            "(2) Alprazolam | 2882",
+            "(3) Barbital | 2145",
+            "(4) Brexanolone | 2400",
+            "(5) Bromazepam | 2748",
+            "(6) Camazepam | 2749",
+            "(7) Carisoprodol | 8192",
+            "(8) Chloral betaine | 2460",
+            "(9) Chloral hydrate | 2465",
+            "(10) Chlordiazepoxide | 2744",
+            "(11) Cipepofol | 2139",
+            "(12) Clobazam | 2751",
+            "(13) Clonazepam | 2737",
+            "(14) Clorazepate | 2768",
+            "(15) Clotiazepam | 2752",
+            "(16) Cloxazolam | 2753",
+            "(17) Daridorexant | 2410",
+            "(18) Delorazepam | 2754",
+            "(19) Diazepam | 2765",
+            "(20) Dichloralphenazone | 2467",
+            "(21) Estazolam | 2756",
+            "(22) Ethchlorvynol | 2540",
+            "(23) Ethinamate | 2545",
+            "(24) Ethyl loflazepate | 2758",
+            "(25) Fludiazepam | 2759",
+            "(26) Flunitrazepam | 2763",
+            "(27) Flurazepam | 2767",
+            "(28) Fospropofol | 2138",
+            "(29) Halazepam | 2762",
+            "(30) Haloxazolam | 2771",
+            "(31) Ketazolam | 2772",
+            "(32) Lemborexant | 2245",
+            "(33) Loprazolam | 2773",
+            "(34) Lorazepam | 2885",
+            "(35) Lormetazepam | 2774",
+            "(36) Mebutamate | 2800",
+            "(37) Medazepam | 2836",
+            "(38) Meprobamate | 2820",
+            "(39) Methohexital | 2264",
+            "(40) Methylphenobarbital (mephobarbital) | 2250",
+            "(41) Midazolam | 2884",
+            "(42) Nimetazepam | 2837",
+            "(43) Nitrazepam | 2834",
+            "(44) Nordiazepam | 2838",
+            "(45) Oxazepam | 2835",
+            "(46) Oxazolam | 2839",
+            "(47) Paraldehyde | 2585",
+            "(48) Petrichloral | 2591",
+            "(49) Phenobarbital | 2285",
+            "(50) Pinazepam | 2883",
+            "(51) Prazepam | 2764",
+            "(52) Quazepam | 2881",
+            "(53) Remimazolam | 2846",
+            "(54) Suvorexant | 2223",
+            "(55) Temazepam | 2925",
+            "(56) Tetrazepam | 2886",
+            "(57) Triazolam | 2887",
+            "(58) Zaleplon | 2781",
+            "(59) Zolpidem | 2783",
+            "(60) Zopiclone | 2784",
+            "(61) Zuranolone | 2420",
+            "(d) [Reserved]",
+            "(e) Lorcaserin. Any material, compound, mixture, or preparation which contains any quantity of the following substances, including its salts, isomers, and salts of such isomers, whenever the existence of such salts, isomers, and salts of isomers is possible:",
+            "(1) Lorcaserin | 1625",
+            "(f) Stimulants. Unless specifically excepted or unless listed in another schedule, any material, compound, mixture, or preparation which contains any quantity of the following substances having a stimulant effect on the central nervous system, including its salts, isomers and salts of isomers:",
+            "(1) Cathine ((+)-norpseudoephedrine) | 1230",
+            "(2) Diethylpropion | 1610",
+            "(3) Fencamfamin | 1760",
+            "(4) Fenproporex | 1575",
+            "(5) Mazindol | 1605",
+            "(6) Mefenorex | 1580",
+            "(7)Modafinil | 1680",
+            "(8) Oveporexton | 1775",
+            "(9) Pemoline (including organometallic complexes and chelates thereof) | 1530",
+            "(10) Phentermine | 1640",
+            "(11) Pipradrol | 1750",
+            "(12) Serdexmethylphenidate | 1729",
+            "(13) Sibutramine | 1675",
+            "(14) Solriamfetol (2-amino-3-phenylpropyl carbamate; benzenepropanol, beta-amino-, carbamate (ester)) | 1650",
+            "(15) SPA ((-)-1-dimethylamino- 1,2-diphenylethane) | 1635",
+            "(g) Other substances. Unless specifically excepted or unless listed in another schedule, any material, compound, mixture or preparation which contains any quantity of the following substances, including its salts:",
+            "(1) Pentazocine | 9709",
+            "(2) Butorphanol (including its optical isomers) | 9720",
+            "(3) Eluxadoline (5-[[[(2S)-2-amino-3-[4-aminocarbonyl)-2,6-dimethylphenyl]-1-oxopropyl][(1S)-1-(4-phenyl-1H-imidazol-2-yl)ethyl]amino]methyl]-2-methoxybenzoic acid) (including its optical isomers) and its salts, isomers, and salts of isomers (9725). | ",
+            "[39 FR 22143, June 20, 1974]",
+            "Editorial Note:For Federal Register citations affecting § 1308.14, see the List of CFR Sections Affected, which appears in the Finding Aids section of the printed volume and at www.govinfo.gov."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.14",
+      "versions": [
+        {
+          "id": 16769,
+          "version_date": "2026-11-12",
+          "citation": "21 CFR 1308.14 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:cf465497c6f576256b76bfb1b29badd936abbcf625ac03208fe8f458601db3af",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[39 FR 22143, June 20, 1974]\", \"is_record_baseline\": false, \"issued_on\": \"2026-11-12\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.15",
+      "versions": [
+        {
+          "id": 16770,
+          "version_date": "2022-06-01",
+          "citation": "21 CFR 1308.15",
+          "heading": "§ 1308.15 Schedule V.",
+          "checksum": "sha256:dd5e8875bbf79d6bd429889590a0649104d5123e26a337c4e9aaf782ca52219e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Schedule V shall consist of the drugs and other substances, by whatever official name, common or usual name, chemical name, or brand name designated, listed in this section.",
+            "(b) Narcotic drugs. Unless specifically excepted or unless listed in another schedule, any material, compound, mixture, or preparation containing any of the following narcotic drugs and their salts, as set forth below:",
+            "(1) [Reserved]",
+            "(2) [Reserved]",
+            "(c) Narcotic drugs containing non-narcotic active medicinal ingredients. Any compound, mixture, or preparation containing any of the following narcotic drugs, or their salts calculated as the free anhydrous base or alkaloid, in limited quantities as set forth below, which shall include one or more non-narcotic active medicinal ingredients in sufficient proportion to confer upon the compound, mixture, or preparation valuable medicinal qualities other than those possessed by narcotic drugs alone:",
+            "(1) Not more than 200 milligrams of codeine per 100 milliliters or per 100 grams.",
+            "(2) Not more than 100 milligrams of dihydrocodeine per 100 milliliters or per 100 grams.",
+            "(3) Not more than 100 milligrams of ethylmorphine per 100 milliliters or per 100 grams.",
+            "(4) Not more than 2.5 milligrams of diphenoxylate and not less than 25 micrograms of atropine sulfate per dosage unit.",
+            "(5) Not more than 100 milligrams of opium per 100 milliliters or per 100 grams.",
+            "(6) Not more than 0.5 milligram of difenoxin and not less than 25 micrograms of atropine sulfate per dosage unit.",
+            "(d) Stimulants. Unless specifically exempted or excluded or unless listed in another schedule, any material, compound, mixture, or preparation which contains any quantity of the following substances having a stimulant effect on the central nervous system, including its salts, isomers and salts of isomers:",
+            "(1) Pyrovalerone | 1485.",
+            "(2) [Reserved] | ",
+            "(e) Depressants. Unless specifically exempted or excluded or unless listed in another schedule, any material, compound, mixture, or preparation which contains any quantity of the following substances having a depressant effect on the central nervous system, including its salts:",
+            "(1) Brivaracetam ((2S)-2-[(4R)-2-oxo-4-propylpyrrolidin-1-yl] butanamide) (also referred to as BRV; UCB-34714; Briviact) (including its salts) | 2710",
+            "(2) Cenobamate ([(1R)-1-(2-chlorophenyl)-2-(tetrazol-2-yl)ethyl] carbamate; 2H-tetrazole-2-ethanol, alpha-(2-chlorophenyl)-, carbamate (ester), (alphaR)-; carbamic acid (R)-(+)-1-(2-chlorophenyl)-2-(2H-tetrazol-2-yl)ethyl ester) | 2720",
+            "(3) Ezogabine [N-[2-amino-4-(4-fluorobenzylamino)-phenyl]-carbamic acid ethyl ester] | 2779",
+            "(4) Ganaxolone (3α-hydroxy-3β-methyl-5α-pregnan-20-one) | 2401",
+            "(5) Lacosamide [(R)-2-acetoamido-N-benzyl-3-methoxy-propionamide] | 2746",
+            "(6) Lasmiditan [2,4,6-trifluoro-N-(6-(1-methylpiperidine-4-carbonyl)pyridine-2-yl-benzamide] | 2790",
+            "(7) Pregabalin [(S)-3-(aminomethyl)-5-methylhexanoic acid] | 2782",
+            "[39 FR 22143, June 20, 1974, as amended at 43 FR 38383, Aug. 28, 1978; 44 FR 40888, July 13, 1979; 47 FR 49841, Nov. 3, 1982; 50 FR 8108, Feb. 28, 1985; 52 FR 5952, Feb. 27, 1987; 53 FR 10870, Apr. 4, 1988; 56 FR 61372, Dec. 3, 1991; 67 FR 62370, Oct. 7, 2002; 70 FR 43635, July 28, 2005; 74 FR 23790, May 21, 2009; 76 FR 77899, Dec. 15, 2011; 81 FR 29491, May 12, 2016; 83 FR 48953, Sept 28, 2018; 85 FR 5562, Jan. 31, 2020; 85 FR 13746, Mar. 10, 2020; 85 FR 51645, Aug. 21, 2020; 87 FR 32996, June 1, 2022]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.15",
+      "versions": [
+        {
+          "id": 16771,
+          "version_date": "2022-06-01",
+          "citation": "21 CFR 1308.15 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:51eababfa7dbca2a86dd32ab317451465e6f49177f1d892d0332896cdcd3c0c0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[39 FR 22143, June 20, 1974, as amended at 43 FR 38383, Aug. 28, 1978; 44 FR 40888, July 13, 1979; 47 FR 49841, Nov. 3, 1982; 50 FR 8108, Feb. 28, 1985; 52 FR 5952, Feb. 27, 1987; 53 FR 10870, Apr. 4, 1988; 56 FR 61372, Dec. 3, 1991; 67 FR 62370, Oct. 7, 2002; 70 FR 43635, July 28, 2005; 74 FR 23790, May 21, 2009; 76 FR 77899, Dec. 15, 2011; 81 FR 29491, May 12, 2016; 83 FR 48953, Sept 28, 2018; 85 FR 5562, Jan. 31, 2020; 85 FR 13746, Mar. 10, 2020; 85 FR 51645, Aug. 21, 2020; 87 FR 32996, June 1, 2022]\", \"is_record_baseline\": false, \"issued_on\": \"2026-10-21\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.21",
+      "versions": [
+        {
+          "id": 16772,
+          "version_date": "2017-03-21",
+          "citation": "21 CFR 1308.21",
+          "heading": "§ 1308.21 Application for exclusion of a nonnarcotic substance.",
+          "checksum": "sha256:cae51b3717e21de47de2f68fd22665def9a7fcc0ddf7ba40dde7c84b8d36f7e0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Any person seeking to have any nonnarcotic drug that may, under the Federal Food, Drug, and Cosmetic Act (21 U.S.C. 301), be lawfully sold over the counter without a prescription, excluded from any schedule, pursuant to section 201(g)(1) of the Act (21 U.S.C. 811(g)(1)), may apply to the Drug and Chemical Evaluation Section, Diversion Control Division, Drug Enforcement Administration. See the Table of DEA Mailing Addresses in § 1321.01 of this chapter for the current mailing address.",
+            "(b) An application for an exclusion under this section shall contain the following information:",
+            "(1) The name and address of the applicant;",
+            "(2) The name of the substance for which exclusion is sought; and",
+            "(3) The complete quantitative composition of the substance.",
+            "(c) Within a reasonable period of time after the receipt of an application for an exclusion under this section, the Administrator shall notify the applicant of his acceptance or nonacceptance of his application, and if not accepted, the reason therefore. The Administrator need not accept an application for filing if any of the requirements prescribed in paragraph (b) of this section is lacking or is not set forth as to be readily understood. If the applicant desires, he may amend the application to meet the requirements of paragraph (b) of this section. If the application is accepted for filing, the Administrator shall issue and publish in the Federal Register his order on the application, which shall include a reference to the legal authority under which the order is issued and the findings of fact and conclusions of law upon which the order is based. This order shall specify the date on which it shall take effect. The Administrator shall permit any interested person to file written comments on or objections to the order within 60 days of the date of publication of his order in the Federal Register. If any such comments or objections raise significant issues regarding any finding of fact or conclusion of law upon which the order is based, the Administrator shall immediately suspend the effectiveness of the order until he may reconsider the application in light of the comments and objections filed. Thereafter, the Administrator shall reinstate, revoke, or amend his original order as he determines appropriate.",
+            "(d) The Administrator may at any time revoke any exclusion granted pursuant to section 201(g) of the Act (21 U.S.C. 811(g)) by following the procedures set forth in paragraph (c) of this section for handling an application for an exclusion which has been accepted for filing.",
+            "[38 FR 8254, Mar. 30, 1973, as amended at 70 FR 74657, Dec. 16, 2005; 75 FR 10678, Mar. 9, 2010; 81 FR 97021, Dec. 30, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.21",
+      "versions": [
+        {
+          "id": 16773,
+          "version_date": "2017-03-21",
+          "citation": "21 CFR 1308.21 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:ef17ccc97355794786f2c1dca8041f2cfa704101c5cd9e5f2080c9ddc5251595",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[38 FR 8254, Mar. 30, 1973, as amended at 70 FR 74657, Dec. 16, 2005; 75 FR 10678, Mar. 9, 2010; 81 FR 97021, Dec. 30, 2016]\", \"is_record_baseline\": false, \"issued_on\": \"2017-03-21\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.22",
+      "versions": [
+        {
+          "id": 16774,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.22",
+          "heading": "§ 1308.22 Excluded substances.",
+          "checksum": "sha256:8f55cfa793bd1542eb93d76951e0a109dd962213f86dfc46d676aab965c1fd4f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The following nonnarcotic substances which may, under the Federal Food, Drug, and Cosmetic Act (21 U.S.C. 301), be lawfully sold over the counter without a prescription, are excluded from all schedules pursuant to section 201(g) (1) of the Act (21 U.S.C. 811(g) (1)):",
+            "Excluded Nonnarcotic Products",
+            "Company | Trade name | NDC code | Form | Controlled substance | (mg or mg/ml)",
+            "Aphena Pharma Solutions—New York, LLC | Nasal Decongestant Inhaler/Vapor Inhaler |  | IN | Levmetamfetamine (l-Desoxyephedrine) | 50.00",
+            "Bioline Laboratories | Theophed | 00719-1945 | TB | Phenobarbital | 8.00",
+            "Goldline Laboratories | Guiaphed Elixir | 00182-1377 | EL | Phenobarbital | 4.00",
+            "Goldline Laboratories | Tedrigen Tablets | 00182-0134 | TB | Phenobarbital | 8.00",
+            "Hawthorne Products Inc | Choate's Leg Freeze |  | LQ | Chloral hydrate | 246.67",
+            "Parke-Davis & Co | Tedral | 00071-0230 | TB | Phenobarbital | 8.00",
+            "Parke-Davis & Co | Tedral Elixir | 00071-0242 | EX | Phenobarbital | 40.00",
+            "Parke-Davis & Co | Tedral S.A. | 00071-0231 | TB | Phenobarbital | 8.00",
+            "Parke-Davis & Co | Tedral Suspension | 00071-0237 | SU | Phenobarbital | 80.00",
+            "Parmed Pharmacy | Asma-Ese | 00349-2018 | TB | Phenobarbital | 8.10",
+            "Procter & Gamble Co., The | Vicks VapoInhaler | 37000-686-01 | IN | Levmetamfetamine (l-Desoxyephedrine) | 50.00",
+            "Rondex Labs | Azma-Aids | 00367-3153 | TB | Phenobarbital | 8.00",
+            "Smith Kline Consumer | Benzedrex | 49692-0928 | IN | Propylhexedrine | 250.00",
+            "Sterling Drug, Inc | Bronkolixir | 00057-1004 | EL | Phenobarbital | 0.80",
+            "Sterling Drug, Inc | Bronkotabs | 00057-1005 | TB | Phenobarbital | 8.00",
+            "White Hall Labs | Primatene (P-tablets) | 00573-2940 | TB | Phenobarbital | 8.00",
+            "[38 FR 8255, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973, and amended at 41 FR 16553, Apr. 20, 1976; 41 FR 53477, Dec. 7, 1976; 46 FR 51603, Oct. 21, 1981; 47 FR 45867, Oct. 14, 1982; 54 FR 2100, Jan. 19, 1989; 55 FR 12162, Mar. 30, 1990; 62 FR 13968, Mar. 24, 1997; 74 FR 44283, Aug. 28, 2009; 80 FR 65634, 65637, Oct. 27, 2015; 81 FR 6453, Feb. 8, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.22",
+      "versions": [
+        {
+          "id": 16775,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.22 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:b536103b4485d55c80f7fa9c2a57732dda7faa92639709129cae272622b0438c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[38 FR 8255, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973, and amended at 41 FR 16553, Apr. 20, 1976; 41 FR 53477, Dec. 7, 1976; 46 FR 51603, Oct. 21, 1981; 47 FR 45867, Oct. 14, 1982; 54 FR 2100, Jan. 19, 1989; 55 FR 12162, Mar. 30, 1990; 62 FR 13968, Mar. 24, 1997; 74 FR 44283, Aug. 28, 2009; 80 FR 65634, 65637, Oct. 27, 2015; 81 FR 6453, Feb. 8, 2016]\", \"is_record_baseline\": true, \"issued_on\": \"2026-10-21\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.23",
+      "versions": [
+        {
+          "id": 16776,
+          "version_date": "2017-05-05",
+          "citation": "21 CFR 1308.23",
+          "heading": "§ 1308.23 Exemption of certain chemical preparations; application.",
+          "checksum": "sha256:31211c20f96015cc27184aeffb34c36fe563d47112bc2bae699d891e66a9db2b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The Administrator may, by regulation, exempt from the application of all or any part of the Act any chemical preparation or mixture containing one or more controlled substances listed in any schedule, which preparation or mixture is intended for laboratory, industrial, educational, or special research purposes and not for general administration to a human being or other animal, if the preparation or mixture either:",
+            "(1) Contains no narcotic controlled substance and is packaged in such a form or concentration that the packaged quantity does not present any significant potential for abuse (the type of packaging and the history of abuse of the same or similar preparations may be considered in determining the potential for abuse of the preparation or mixture); or",
+            "(2) Contains either a narcotic or nonnarcotic controlled substance and one or more adulterating or denaturing agents in such a manner, combination, quantity, proportion, or concentration, that the preparation or mixture does not present any potential for abuse. If the preparation or mixture contains a narcotic controlled substance, the preparation or mixture must be formulated in such a manner that it incorporates methods of denaturing or other means so that the preparation or mixture is not liable to be abused or have ill effects, if abused, and so that the narcotic substance cannot in practice be removed.",
+            "(b) Any person seeking to have any preparation or mixture containing a controlled substance and one or more noncontrolled substances exempted from the application of all or any part of the Act, pursuant to paragraph (a) of this section, may apply to the Drug and Chemical Evaluation Section, Diversion Control Division, Drug Enforcement Administration. See the Table of DEA Mailing Addresses in § 1321.01 of this chapter for the current mailing address.",
+            "(c) An application for an exemption under this section shall contain the following information:",
+            "(1) The name, address, and registration number, if any, of the applicant;",
+            "(2) The name, address, and registration number, if any, of the manufacturer or importer of the preparation or mixture, if not the applicant;",
+            "(3) The exact trade name or other designation of the preparation or mixture;",
+            "(4) The complete qualitative and quantitative composition of the preparation or mixture (including all active and inactive ingredients and all controlled and noncontrolled substances);",
+            "(5) The form of the immediate container in which the preparation or mixture will be distributed with sufficient descriptive detail to identify the preparation or mixture (e.g., bottle, packet, vial, soft plastic pillow, agar gel plate, etc.);",
+            "(6) The dimensions or capacity of the immediate container of the preparation or mixture;",
+            "(7) The label and labeling, as defined in part 1300 of this chapter, of the immediate container and the commercial containers, if any, of the preparation or mixture;",
+            "(8) A brief statement of the facts which the applicant believes justify the granting of an exemption under this paragraph, including information on the use to which the preparation or mixture will be put;",
+            "(9) The date of the application; and",
+            "(10) Which of the information submitted on the application, if any, is deemed by the applicant to be a trade secret or otherwise confidential and entitled to protection under subsection 402(a)(8) of the Act (21 U.S.C. 842(a) (8)) or any other law restricting public disclosure of information.",
+            "(d) The Administrator may require the applicant to submit such documents or written statements of fact relevant to the application as he deems necessary to determine whether the application should be granted.",
+            "(e) Within a reasonable period of time after the receipt of an application for an exemption under this section, the Administrator shall notify the applicant of his acceptance or nonacceptance of his application, and if not accepted, the reason therefor. The Administrator need not accept an application for filing if any of the requirements prescribed in paragraph (c) or requested pursuant to paragraph (d) is lacking or is not set forth as to be readily understood. If the applicant desires, he may amend the application to meet the requirements of paragraphs (c) and (d) of this section. If the application is accepted for filing, the Administrator shall issue and publish in the Federal Register his order on the application, which shall include a reference to the legal authority under which the order is based. This order shall specify the date on which it shall take effect. The Administrator shall permit any interested person to file written comments on or objections to the order within 60 days of the date of publication of his order in the Federal Register. If any such comments or objections raise significant issues regarding any finding of fact or conclusion of law upon which the order is based, the Administrator shall immediately suspend the effectiveness of the order until he may reconsider the application in light of the comments and objections filed. Thereafter, the Administrator shall reinstate, revoke, or amend his original order as he determines appropriate.",
+            "(f) The Administrator may at any time revoke or modify any exemption granted pursuant to this section by following the procedures set forth in paragraph (e) of this section for handling an application for an exemption which has been accepted for filing. The Administrator may also modify or revoke the criteria by which exemptions are granted (and thereby modify or revoke all preparations and mixtures granted under the old criteria) and modify the scope of exemptions at any time.",
+            "[38 FR 8254, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973, and amended at 46 FR 28841, May 29, 1981; 62 FR 13968, Mar. 24, 1997; 75 FR 10678, Mar. 9, 2010; 81 FR 97021, Dec. 30, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.23",
+      "versions": [
+        {
+          "id": 16777,
+          "version_date": "2017-05-05",
+          "citation": "21 CFR 1308.23 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8278c8e105f02842f65e189eb55fe9b811c5a680c704c8a77311553d98caaa14",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[38 FR 8254, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973, and amended at 46 FR 28841, May 29, 1981; 62 FR 13968, Mar. 24, 1997; 75 FR 10678, Mar. 9, 2010; 81 FR 97021, Dec. 30, 2016]\", \"is_record_baseline\": false, \"issued_on\": \"2017-05-05\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.24",
+      "versions": [
+        {
+          "id": 16778,
+          "version_date": "2019-01-29",
+          "citation": "21 CFR 1308.24",
+          "heading": "§ 1308.24 Exempt chemical preparations.",
+          "checksum": "sha256:686845e2dba13f3aebd3860560a647ff5418428de065ca8986b8969443bfde8d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The chemical preparations and mixtures approved pursuant to § 1308.23 are exempt from application of sections 302, 303, 305, 306, 307, 308, 309, 1002, 1003 and 1004 of the Act (21 U.S.C. 822-823, 825-829, 952-954) and § 1301.74 of this chapter, to the extent described in paragraphs (b) to (h) of this section. Substances set forth in paragraph (j) of this section shall be exempt from the application of sections 305, 306, 307, 308, 309, 1002, 1003 and 1004 of the Act (21 U.S.C. 825-829, 952-954) and §§ 1301.71-1301.73 and 1301.74 (a), (b), (d), (e) and (f) of this chapter to the extent as hereinafter may be provided.",
+            "(b) Registration and security: Any person who manufactures an exempt chemical preparation or mixture must be registered under the Act and comply with all relevant security requirements regarding controlled substances being used in the manufacturing process until the preparation or mixture is in the form described in paragraph (i) of this section. Any other person who handles an exempt chemical preparation after it is in the form described in paragraph (i) of this section is not required to be registered under the Act to handle that preparation, and the preparation is not required to be stored in accordance with security requirements regarding controlled substances.",
+            "(c) Labeling: In lieu of the requirements set forth in part 1302 of this chapter, the label and the labeling of an exempt chemical preparation must be prominently marked with its full trade name or other description and the name of the manufacturer or supplier as set forth in paragraph (i) of this section, in such a way that the product can be readily identified as an exempt chemical preparation. The label and labeling must also include in a prominent manner the statement “For industrial use only” or “For chemical use only” or “For in vitro use only—not for human or animal use” or “Diagnostic reagent—for professional use only” or a comparable statement warning the person reading it that human or animal use is not intended. The symbol designating the schedule of the controlled substance is not required on either the label or the labeling of the exempt chemical preparation, nor is it necessary to list all ingredients of the preparation.",
+            "(d) Records and reports: Any person who manufactures an exempt chemical preparation or mixture must keep complete and accurate records and file all reports required under part 1304 of this chapter regarding all controlled substances being used in the manufacturing process until the preparation or mixture is in the form described in paragraph (i) of this section. In lieu of records and reports required under part 1304 of this chapter regarding exempt chemical preparations, the manufacturer need only record the name, address, and registration number, if any, of each person to whom the manufacturer distributes any exempt chemical preparation. Each importer or exporter of an exempt narcotic chemical preparation must submit a semiannual report of the total quantity of each substance imported or exported in each calendar half-year within 30 days of the close of the period to the Drug and Chemical Evaluation Section, Drug Enforcement Administration. See the Table of DEA Mailing Addresses in § 1321.01 of this chapter for the current mailing address. Any other person who handles an exempt chemical preparation after it is in the form described in paragraph (i) of this section is not required to maintain records or file reports.",
+            "(e) Quotas, order forms, prescriptions, import, export, and transshipment requirements: Once an exempt chemical preparation is in the form described in paragraph (i) of this section, the requirements regarding quotas, order forms, prescriptions, import permits and declarations, export permit and declarations, and transshipment and intransit permits and declarations do not apply. These requirements do apply, however, to any controlled substances used in manufacturing the exempt chemical preparation before it is in the form described in paragraph (i) of this section.",
+            "(f) Criminal penalties: No exemption granted pursuant to § 1308.23 affects the criminal liability for illegal manufacture, distribution, or possession of controlled substances contained in the exempt chemical preparation. Distribution, possession, and use of an exempt chemical preparation are lawful for registrants and nonregistrants only as long as such distribution, possession, or use is intended for laboratory, industrial, or educational purposes and not for immediate or subsequent administration to a human being or other animal.",
+            "(g) Bulk materials: For materials exempted in bulk quantities, the Administrator may prescribe requirements other than those set forth in paragraphs (b) through (e) of this section on a case-by-case basis.",
+            "(h) Changes in chemical preparations: Any change in the quantitative or qualitative composition of the preparation or mixture after the date of application, or change in the trade name or other designation of the preparation or mixture, set forth in paragraph (i) of this section, requires a new application for exemption.",
+            "(i) A listing of exempt chemical preparations may be obtained by submitting a written request to the Drug and Chemical Evaluation Section, Drug Enforcement Administration. See the Table of DEA Mailing Addresses in § 1321.01 of this chapter for the current mailing address.",
+            "(j) The following substances are designated as exempt chemical preparations for the purposes set forth in this section.",
+            "(1) Chloral. When packaged in a sealed, oxygen-free environment, under nitrogen pressure, safeguarded against exposure to the air.",
+            "(2) Emit R Phenobarbital Enzyme Reagent B. In one liter quantities each with a 5 ml. retention sample for repackaging as an exempt chemical preparation only.",
+            "[38 FR 8255, Mar. 30, 1973]",
+            "Editorial Note:For Federal Register citations affecting § 1308.24, see the List of CFR Sections Affected, which appears in the Finding Aids section of the printed volume and at www.govinfo.gov."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.24",
+      "versions": [
+        {
+          "id": 16779,
+          "version_date": "2019-01-29",
+          "citation": "21 CFR 1308.24 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:2253f92cf30d34f2058970c25f89f02aeef45da1564180c7caf3a32c53136f38",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[38 FR 8255, Mar. 30, 1973]\", \"is_record_baseline\": false, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.25",
+      "versions": [
+        {
+          "id": 16780,
+          "version_date": "2017-03-21",
+          "citation": "21 CFR 1308.25",
+          "heading": "§ 1308.25 Exclusion of a veterinary anabolic steroid implant product; application.",
+          "checksum": "sha256:91e5deba23ddc2add8e67243fcfaa0b753b6dd7c98c920694d364c6b0fdb912d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Any person seeking to have any anabolic steroid product, which is expressly intended for administration through implants to cattle or other nonhuman species and which has been approved by the Secretary of Health and Human Services for such administration, identified as being excluded from any schedule, pursuant to section 102(41)(B)(i) of the Act (21 U.S.C. 802(41)(B)(i)), may apply to the Drug and Chemical Evaluation Section, Diversion Control Division, Drug Enforcement Administration . See the Table of DEA Mailing Addresses in § 1321.01 of this chapter for the current mailing address.",
+            "(b) An application for any exclusion under this section shall be submitted in triplicate and contain the following information:",
+            "(1) The name and address of the applicant;",
+            "(2) The name of the product;",
+            "(3) The chemical structural formula or description for any anabolic steroid contained in the product;",
+            "(4) A complete description of dosage and quantitative composition of the dosage form;.",
+            "(5) The conditions of use including whether or not Federal law restricts this product to use by or on the order of a licensed veterinarian;",
+            "(6) A description of the delivery system in which the dosage form will be distributed with sufficient detail to identify the product (e.g. 20 cartridge brown plastic belt);",
+            "(7) The label and labeling of the immediate container and the commercial containers, if any, of the product;.",
+            "(8) The name and address of the manufacturer of the dosage form if different from that of the applicant; and",
+            "(9) Evidence that the product has been approved by the Secretary of Health and Human Services for administration through implant to cattle or other nonhuman species.",
+            "(c) Within a reasonable period of time after the receipt of an application for an exclusion under this section, the Administrator shall notify the applicant of his acceptance or nonacceptance of the application, and if not accepted, the reason therefore. The Administrator need not accept an application for filing if any of the requirements prescribed in paragraph (b) of this section is lacking or is not set forth as to be readily understood. The applicant may amend the application to meet the requirements of paragraph (b) of this section. If the application is accepted for filing, the Administrator shall issue and have published in the Federal Register his order on the application, which shall include a reference to the legal authority under which the order is issued and the findings of fact and conclusions of law upon which the order is based. This order shall specify the date on which it will take effect. The Administrator shall permit any interested person to file written comments on or objections to the order within 60 days of the date of publication in the Federal Register. If any such comments or objections raise significant issues regarding any finding of fact or conclusion of law upon which the order is based, the Administrator shall immediately suspend the effectiveness of the order until he may reconsider the application in light of the comments and objections filed. Thereafter, the Administrator shall reinstate, revoke, or amend his original order as he determines appropriate.",
+            "(d) The Administrator may at any time revoke or modify any designation of excluded status granted pursuant to this section by following the procedures set forth in paragraph (c) of this section for handling an application for an exclusion which has been accepted for filing.",
+            "[56 FR 42936, Aug. 30, 1991, as amended at 75 FR 10679, Mar. 9, 2010; 81 FR 97021, Dec. 30, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.25",
+      "versions": [
+        {
+          "id": 16781,
+          "version_date": "2017-03-21",
+          "citation": "21 CFR 1308.25 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:1e756f01692f82bf8ea886fc3f1865ad8e56f4b8fdb94b72a8f3ba9308ab6a65",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[56 FR 42936, Aug. 30, 1991, as amended at 75 FR 10679, Mar. 9, 2010; 81 FR 97021, Dec. 30, 2016]\", \"is_record_baseline\": false, \"issued_on\": \"2017-03-21\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.26",
+      "versions": [
+        {
+          "id": 16782,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.26",
+          "heading": "§ 1308.26 Excluded veterinary anabolic steroid implant products.",
+          "checksum": "sha256:fdd4df4603143df7cfba739d5dcd719f369e5617f95dd626002622adb353fd75",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Products containing an anabolic steroid, that are expressly intended for administration through implants to cattle or other nonhuman species and which have been approved by the Secretary of Health and Human Services for such administration are excluded from all schedules pursuant to section 102(41)(B)(i) of the Act (21 U.S.C. 802(41)(B)(i)). A listing of the excluded products may be obtained by submitting a written request to the Drug and Chemical Evaluation Section, Drug Enforcement Administration. See the Table of DEA Mailing Addresses in § 1321.01 of this chapter for the current mailing address.",
+            "(b) In accordance with section 102(41)(B)(ii) of the Act (21 U.S.C. 802(41)(B)(ii)) if any person prescribes, dispenses, or distributes a product listed in paragraph (a) of this section for human use, such person shall be considered to have prescribed, dispensed, or distributed an anabolic steroid within the meaning of section 102(41)(A) of the Act (21 U.S.C. 802(41)(A)).",
+            "[56 FR 42936, Aug. 30, 1991, as amended at 57 FR 19534, May 7, 1992; 58 FR 15088, Mar. 19, 1993; 62 FR 13967, Mar. 24, 1997; 75 FR 10679, Mar. 9, 2010]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.26",
+      "versions": [
+        {
+          "id": 16783,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.26 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:6351cc7a840408a3e169c182834fb48a97a7925652d0d837c334850a21dfe8e1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[56 FR 42936, Aug. 30, 1991, as amended at 57 FR 19534, May 7, 1992; 58 FR 15088, Mar. 19, 1993; 62 FR 13967, Mar. 24, 1997; 75 FR 10679, Mar. 9, 2010]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.31",
+      "versions": [
+        {
+          "id": 16784,
+          "version_date": "2017-03-21",
+          "citation": "21 CFR 1308.31",
+          "heading": "§ 1308.31 Application for exemption of a nonnarcotic prescription product.",
+          "checksum": "sha256:dfe9ce42f51150c943b11e983d97b7b68166ae863037f582484167047c0d339e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Any person seeking to have any compound, mixture, or preparation containing any nonnarcotic controlled substance listed in § 1308.12(e), or in § 1308.13(b) or (c), or in § 1308.14, or in § 1308.15, exempted from application of all or any part of the Act pursuant to section 201(g)(3)(A), of the Act (21 U.S.C. 811(g)(3)(A)) may apply to the Drug and Chemical Evaluation Section, Diversion Control Division, Drug Enforcement Administration. See the Table of DEA Mailing Addresses in § 1321.01 of this chapter for the current mailing address.",
+            "(b) An application for an exemption under this section shall contain the following information:",
+            "(1) The complete quantitative composition of the dosage form.",
+            "(2) Description of the unit dosage form together with complete labeling.",
+            "(3) A summary of the pharmacology of the product including animal investigations and clinical evaluations and studies, with emphasis on the psychic and/or physiological dependence liability (this must be done for each of the active ingredients separately and for the combination product).",
+            "(4) Details of synergisms and antagonisms among ingredients.",
+            "(5) Deterrent effects of the noncontrolled ingredients.",
+            "(6) Complete copies of all literature in support of claims.",
+            "(7) Reported instances of abuse.",
+            "(8) Reported and anticipated adverse effects.",
+            "(9) Number of dosage units produced for the past 2 years.",
+            "(c) Within a reasonable period of time after the receipt of an application for an exemption under this section, the Administrator shall notify the applicant of his acceptance or non-acceptance of the application, and if not accepted, the reason therefor. The Administrator need not accept an application for filing if any of the requirements prescribed in paragraph (b) of this section is lacking or is not set forth so as to be readily understood. If the applicant desires, he may amend the application to meet the requirements of paragraph (b) of this section. If accepted for filing, the Administrator shall publish in the Federal Register general notice of this proposed rulemaking in granting or denying the application. Such notice shall include a reference to the legal authority under which the rule is proposed, a statement of the proposed rule granting or denying an exemption, and, in the discretion of the Administrator, a summary of the subjects and issues involved. The Administrator shall permit any interested person to file written comments on or objections to the proposal and shall designate in the notice of proposed rule making the time during which such filings may be made. After consideration of the application and any comments on or objections to his proposed rulemaking, the Administrator shall issue and publish in the Federal Register his final order on the application, which shall set forth the findings of fact and conclusions of law upon which the order is based. This order shall specify the date on which it shall take effect, which shall not be less than 30 days from the date of publication in the Federal Register unless the Administrator finds that conditions of public health or safety necessitate an earlier effective date, in which event the Administrator shall specify in the order his findings as to such conditions.",
+            "(d) The Administrator may revoke any exemption granted pursuant to section 201(g)(3)(A) of the Act (21 U.S.C. 811(g)(3)(A)) by following the procedures set forth in paragraph (c) of this section for handling an application for an exemption which has been accepted for filing.",
+            "[38 FR 8254, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973, as amended at 44 FR 18968, Mar. 30, 1979; 52 FR 9803, Mar. 27, 1987; 75 FR 10679, Mar. 9, 2010; 81 FR 97021, Dec. 30, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.31",
+      "versions": [
+        {
+          "id": 16785,
+          "version_date": "2017-03-21",
+          "citation": "21 CFR 1308.31 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:39a0fc479cc5833e61538eac3532f641090b4b181325545a2bf9983698f9adf0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[38 FR 8254, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973, as amended at 44 FR 18968, Mar. 30, 1979; 52 FR 9803, Mar. 27, 1987; 75 FR 10679, Mar. 9, 2010; 81 FR 97021, Dec. 30, 2016]\", \"is_record_baseline\": false, \"issued_on\": \"2017-03-21\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.32",
+      "versions": [
+        {
+          "id": 16786,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.32",
+          "heading": "§ 1308.32 Exempted prescription products.",
+          "checksum": "sha256:1326160051978af1d76c01976cbebe7f7e63d10b5233f9f71bc07aa48f6fbf2e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The compounds, mixtures, or preparations that contain a nonnarcotic controlled substance listed in § 1308.12(e) or in § 1308.13(b) or (c) or in § 1308.14 or in § 1308.15 listed in the Table of Exempted Prescription Products have been exempted by the Administrator from the application of sections 302 through 305, 307 through 309, and 1002 through 1004 of the Act (21 U.S.C. 822-825, 827-829, and 952-954) and §§ 1301.13, 1301.22, and §§ 1301.71 through 1301.76 of this chapter for administrative purposes only. An exception to the above is that those products containing butalbital shall not be exempt from the requirement of 21 U.S.C. 952-954 concerning importation, exportation, transshipment and in-transit shipment of controlled substances. Any deviation from the quantitative composition of any of the listed drugs shall require a petition of exemption in order for the product to be exempted. A listing of the Exempted Prescription Products may be obtained by submitting a written request to the Drug and Chemical Evaluation Section, Drug Enforcement Administration. See the Table of DEA Mailing Addresses in § 1321.01 of this chapter for the current mailing address.",
+            "[75 FR 10679, Mar. 9, 2010]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.32",
+      "versions": [
+        {
+          "id": 16787,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.32 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:68fc7f973b85dfa70d72ee4bbe5ffab74ef26de7b6d611ab77c66025638e85c9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[75 FR 10679, Mar. 9, 2010]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.33",
+      "versions": [
+        {
+          "id": 16788,
+          "version_date": "2017-03-21",
+          "citation": "21 CFR 1308.33",
+          "heading": "§ 1308.33 Exemption of certain anabolic steroid products; application.",
+          "checksum": "sha256:802cd06409173cb9792e8f39b92841433dad024bdf623d8edd7a8ecc310f4965",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The Administrator, upon the recommendation of Secretary of Health and Human Services, may, by regulation, exempt from the application of all or any part of the Act any compound, mixture, or preparation containing an anabolic steroid as defined in part 1300 of this chapter, which is intended for administration to a human being or animal, if, because of its concentration, preparation, formulation, or delivery system, it has no significant potential for abuse.",
+            "(b) Any person seeking to have any compound, mixture, or preparation containing an anabolic steroid as defined in part 1300 of this chapter exempted from the application of all or any part of the Act, pursuant to paragraph (a) of this section, may apply to the Drug and Chemical Evaluation Section, Diversion Control Division, Drug Enforcement Administration. See the Table of DEA Mailing Addresses in § 1321.01 of this chapter for the current mailing address.",
+            "(c) An application for an exemption under this section shall be submitted in triplicate and contain the following information:",
+            "(1) The name and address of the applicant;",
+            "(2) The name of the product;",
+            "(3) The chemical structural formula or description for any anabolic steroid contained in the product;",
+            "(4) The complete description of dosage and quantitative composition of the dosage form;",
+            "(5) A description of the delivery system, if applicable;",
+            "(6) The indications and conditions for use in which species, including whether or not this product is a prescription drug;",
+            "(7) Information to facilitate identification of the dosage form, such as shape, color, coating, and scoring;",
+            "(8) The label and labeling of the immediate container and the commercial containers, if any, of the product;",
+            "(9) The units in which the dosage form is ordinarily available; and",
+            "(10) The facts which the applicant believes justify:",
+            "(i) A determination that the product has no significant potential for abuse and",
+            "(ii) a granting of an exemption under this section.",
+            "(d) Within a reasonable period of time after the receipt of the application for an exemption under this section, the Administrator shall notify the applicant of his acceptance or nonacceptance of the application, and if not accepted, the reason therefor. The Administrator need not accept an application for filing if any of the requirements prescribed in paragraph (c) of this section is lacking or is not set forth so as to be readily understood. The applicant may amend the application to meet the requirements of paragraph (c) of this section. If accepted for filing, the Administrator will request from the Secretary for Health and Human Services his recommendation, as to whether such product which contains an anabolic steroid should be considered for exemption from certain portions of the Controlled Substances Act. On receipt of the recommendation of the Secretary, the Administrator shall make a determination as to whether the evidence submitted or otherwise available sufficiently establishes that the product possesses no significant potential for abuse. The Administrator shall issue and publish in the Federal Register his order on the application, which shall include a reference to the legal authority under which the order is issued, and the findings of fact and conclusions of law upon which the order is based. This order shall specify the date on which it will take effect. The Administrator shall permit any interested person to file written comments on or objections to the order within 60 days of the date of publication of his order in the Federal Register. If any such comments or objections raise significant issues regarding any finding of fact or conclusion of law upon which the order is based, the Administrator shall immediately suspend the effectiveness of the order until he may reconsider the application in light of the comments and objections filed. Thereafter, the Administrator shall reinstate, revoke, or amend his original order as he determines appropriate.",
+            "(e) The Administrator may revoke any exemption granted pursuant to section 1903(a) of Public Law 101-647 by following the procedures set forth in paragraph (d) of this section for handling an application for an exemption which has been accepted for filing.",
+            "[56 FR 42936, Aug. 30, 1991; 57 FR 10815, Mar. 31, 1992, as amended at 62 FR 13968, Mar. 24, 1997; 70 FR 74657, Dec. 16, 2005; 75 FR 10679, Mar. 9, 2010; 81 FR 97021, Dec. 30, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.33",
+      "versions": [
+        {
+          "id": 16789,
+          "version_date": "2017-03-21",
+          "citation": "21 CFR 1308.33 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4e371e49a1e2a99783ddc598c38051d52d7cc0cff908024dded9b194d104adad",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[56 FR 42936, Aug. 30, 1991; 57 FR 10815, Mar. 31, 1992, as amended at 62 FR 13968, Mar. 24, 1997; 70 FR 74657, Dec. 16, 2005; 75 FR 10679, Mar. 9, 2010; 81 FR 97021, Dec. 30, 2016]\", \"is_record_baseline\": false, \"issued_on\": \"2017-03-21\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.34",
+      "versions": [
+        {
+          "id": 16790,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.34",
+          "heading": "§ 1308.34 Exempt anabolic steroid products.",
+          "checksum": "sha256:78964b175cdea92d734c69037f7727cb86bc06ad5633c6a80588918750b659fb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The list of compounds, mixtures, or preparations that contain an anabolic steroid that have been exempted by the Administrator from application of sections 302 through 309 and 1002 through 1004 of the Act (21 U.S.C. 822-829 and 952-954) and §§ 1301.13, 1301.22, and 1301.71 through 1301.76 of this chapter for administrative purposes only may be obtained by submitting a written request to the Drug and Chemical Evaluation Section, Drug Enforcement Administration. See the Table of DEA Mailing Addresses in § 1321.01 of this chapter for the current mailing address.",
+            "[75 FR 10679, Mar. 9, 2010]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.34",
+      "versions": [
+        {
+          "id": 16791,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.34 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:68fc7f973b85dfa70d72ee4bbe5ffab74ef26de7b6d611ab77c66025638e85c9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[75 FR 10679, Mar. 9, 2010]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.35",
+      "versions": [
+        {
+          "id": 16792,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.35",
+          "heading": "§ 1308.35 Exemption of certain cannabis plant material, and products made therefrom, that contain tetrahydrocannabinols.",
+          "checksum": "sha256:ba65b5479cfe60dc503ccd2a31b7c78e16f19c239fc72d163a837717515a7f07",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Any processed plant material or animal feed mixture containing any amount of tetrahydrocannabinols (THC) that is both:",
+            "(1) Made from any portion of a plant of the genus Cannabis excluded from the definition of marijuana under the Act [i.e., the mature stalks of such plant, fiber produced from such stalks, oil or cake made from the seeds of such plant, any other compound, manufacture, salt, derivative, mixture, or preparation of such mature stalks (except the resin extracted therefrom), fiber, oil, or cake, or the sterilized seed of such plant which is incapable of germination] and",
+            "(2) Not used, or intended for use, for human consumption, has been exempted by the Administrator from the application of the Act and this chapter.",
+            "(b) As used in this section, the following terms shall have the meanings specified:",
+            "(1) The term processed plant material means cannabis plant material that has been subject to industrial processes, or mixed with other ingredients, such that it cannot readily be converted into any form that can be used for human consumption.",
+            "(2) The term animal feed mixture means sterilized cannabis seeds mixed with other ingredients (not derived from the cannabis plant) in a formulation that is designed, marketed, and distributed for animal consumption (and not for human consumption).",
+            "(3) The term used for human consumption means either:",
+            "(i) Ingested orally or",
+            "(ii) Applied by any means such that THC enters the human body.",
+            "(4) The term intended for use for human consumption means any of the following:",
+            "(i) Designed by the manufacturer for human consumption;",
+            "(ii) Marketed for human consumption; or",
+            "(iii) Distributed, exported, or imported, with the intent that it be used for human consumption.",
+            "(c) In any proceeding arising under the Act or this chapter, the burden of going forward with the evidence that a material, compound, mixture, or preparation containing THC is exempt from control pursuant to this section shall be upon the person claiming such exemption, as set forth in section 515(a)(1) of the Act (21 U.S.C. 885(a)(1)). In order to meet this burden with respect to a product or plant material that has not been expressly exempted from control by the Administrator pursuant to § 1308.23, the person claiming the exemption must present rigorous scientific evidence, including well-documented scientific studies by experts trained and qualified to evaluate the effects of drugs on humans.",
+            "[66 FR 51544, Oct. 9, 2001]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.35",
+      "versions": [
+        {
+          "id": 16793,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.35 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e06375a69d00e891c50c29a40af1816cbc66c20d9ed9a74769cf47a17fe11fdd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[66 FR 51544, Oct. 9, 2001]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.41",
+      "versions": [
+        {
+          "id": 16794,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.41",
+          "heading": "§ 1308.41 Hearings generally.",
+          "checksum": "sha256:ed7a27a749bd4b26cfd92e7363426bb074f76c963a7defe6d3767f31fb88cbb9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "In any case where the Administrator shall hold a hearing on the issuance, amendment, or repeal of rules pursuant to section 201 of the Act, the procedures for such hearing and accompanying proceedings shall be governed generally by the rulemaking procedures set forth in the Administrative Procedure Act (5 U.S.C. 551-559) and specifically by section 201 of the Act (21 U.S.C. 811), by §§ 1308.42-1308.51, and by §§ 1316.41-1316.67 of this chapter."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.41",
+      "versions": [
+        {
+          "id": 16795,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.41 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.42",
+      "versions": [
+        {
+          "id": 16796,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.42",
+          "heading": "§ 1308.42 Purpose of hearing.",
+          "checksum": "sha256:0951df2793ce0fdce77f98ddbb54fe1fb576fcdc5354a7816db06a3ea86fc995",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "If requested by any interested person after proceedings are initiated pursuant to § 1308.43, the Administrator shall hold a hearing for the purpose of receiving factual evidence and expert opinion regarding the issues involved in the issuance, amendment or repeal of a rule issuable pursuant to section 201(a) of the Act (21 U.S.C. 811(a)). Extensive argument should not be offered into evidence but rather presented in opening or closing statements of counsel or in memoranda or proposed findings of fact and conclusions of law. Additional information relating to hearings to include waivers or modification of rules, request for hearing, burden of proof, time and place, and final order are set forth in part 1316 of this chapter.",
+            "[62 FR 13968, Mar. 24, 1997]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.42",
+      "versions": [
+        {
+          "id": 16797,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.42 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7da47af0ed3727bbd44d9f2aa21bb542694db0ba51b98494b8c5f89ee270748f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[62 FR 13968, Mar. 24, 1997]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.43",
+      "versions": [
+        {
+          "id": 16798,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.43",
+          "heading": "§ 1308.43 Initiation of proceedings for rulemaking.",
+          "checksum": "sha256:5854eeb058dda819d2802e1a74bc4acc534ea81fe49720a3e97a1e9f6ad1a04d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Any interested person may submit a petition to initiate proceedings for the issuance, amendment, or repeal of any rule or regulation issuable pursuant to the provisions of section 201 of the Act.",
+            "(b) Petitions shall be submitted in quintuplicate to the Administrator. See the Table of DEA Mailing Addresses in § 1321.01 of this chapter for the current mailing address. Petitions shall be in the following form:",
+            "__________ (Date) Administrator, Drug Enforcement Administration ______ (Mailing Address) Dear Sir: The undersigned ________ hereby petitions the Administrator to initiate proceedings for the issuance (amendment or repeal) of a rule or regulation pursuant to section 201 of the Controlled Substances Act. Attached hereto and constituting a part of this petition are the following: (A) The proposed rule in the form proposed by the petitioner. (If the petitioner seeks the amendment or repeal of an existing rule, the existing rule, together with a reference to the section in the Code of Federal Regulations where it appears, should be included.) (B) A statement of the grounds which the petitioner relies for the issuance (amendment or repeal) of the rule. (Such grounds shall include a reasonably concise statement of the facts relied upon by the petitioner, including a summary of any relevant medical or scientific evidence known to the petitioner.) All notices to be sent regarding this petition should be addressed to: __________ (Name) __________ (Street Address) __________ (City and State) Respectfully yours, __________ (Signature of petitioner)",
+            "(c) Within a reasonable period of time after the receipt of a petition, the Administrator shall notify the petitioner of his acceptance or nonacceptance of the petition, and if not accepted, the reason therefor. The Administrator need not accept a petition for filing if any of the requirements prescribed in paragraph (b) of this section is lacking or is not set forth so as to be readily understood. If the petitioner desires, he may amend the petition to meet the requirements of paragraph (b) of this section. If accepted for filing, a petition may be denied by the Administrator within a reasonable period of time thereafter if he finds the grounds upon which the petitioner relies are not sufficient to justify the initiation of proceedings.",
+            "(d) The Administrator shall, before initiating proceedings for the issuance, amendment, or repeal of any rule either to control a drug or other substance, or to transfer a drug or other substance from one schedule to another, or to remove a drug or other substance entirely from the schedules, and after gathering the necessary data, request from the Secretary a scientific and medical evaluation and the Secretary's recommendations as to whether such drug or other substance should be so controlled, transferred, or removed as a controlled substance. The recommendations of the Secretary to the Administrator shall be binding on the Administrator as to such scientific and medical matters, and if the Secretary recommends that a drug or other substance not be controlled, the Administrator shall not control that drug or other substance.",
+            "(e) If the Administrator determines that the scientific and medical evaluation and recommendations of the Secretary and all other relevant data constitute substantial evidence of potential for abuse such as to warrant control or additional control over the drug or other substance, or substantial evidence that the drug or other substances should be subjected to lesser control or removed entirely from the schedules, he shall initiate proceedings for control, transfer, or removal as the case may be.",
+            "(f) If and when the Administrator determines to initiate proceedings, he shall publish in the Federal Register general notice of any proposed rule making to issue, amend, or repeal any rule pursuant to section 201 of the Act. Such published notice shall include a statement of the time, place, and nature of any hearings on the proposal in the event a hearing is requested pursuant to § 1308.44. Such hearings may not be commenced until after the expiration of at least 30 days from the date the general notice is published in the Federal Register. Such published notice shall also include a reference to the legal authority under which the rule is proposed, a statement of the proposed rule, and, in the discretion of the Administrator, a summary of the subjects and issues involved.",
+            "(g) The Administrator may permit any interested persons to file written comments on or objections to the proposal and shall designate in the notice of proposed rule making the time during which such filings may be made.",
+            "[38 FR 8254, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973, and further redesignated and amended at 62 FR 13968, Mar. 24, 1997; 75 FR 10679, Mar. 9, 2010]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.43",
+      "versions": [
+        {
+          "id": 16799,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.43 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e0a2ff9bf78705b646bc10f7e6eef141f4b4ddc8e303cabda65597e4eb83518d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[38 FR 8254, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973, and further redesignated and amended at 62 FR 13968, Mar. 24, 1997; 75 FR 10679, Mar. 9, 2010]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.44",
+      "versions": [
+        {
+          "id": 16800,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.44",
+          "heading": "§ 1308.44 Request for hearing or appearance; waiver.",
+          "checksum": "sha256:0e7191d345620608857d9166d40ab4cc87713711d0ba9b3aec1fdc647d9a33f1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Any interested person desiring a hearing on a proposed rulemaking, shall, within 30 days after the date of publication of notice of the proposed rulemaking in the Federal Register, file with the Administrator a written request for a hearing in the form prescribed in § 1316.47 of this chapter.",
+            "(b) Any interested person desiring to participate in a hearing pursuant to § 1308.41 shall, within 30 days after the date of publication of the notice of hearing in the Federal Register, file with the Administrator a written notice of his intention to participate in such hearing in the form prescribed in § 1316.48 of this chapter. Any person filing a request for a hearing need not also file a notice of appearance; the request for a hearing shall be deemed to be a notice of appearance.",
+            "(c) Any interested person may, within the period permitted for filing a request for a hearing, file with the Administrator a waiver of an opportunity for a hearing or to participate in a hearing, together with a written statement regarding his position on the matters of fact and law involved in such hearing. Such statement, if admissible, shall be made a part of the record and shall be considered in light of the lack of opportunity for cross-examination in determining the weight to be attached to matters of fact asserted therein.",
+            "(d) If any interested person fails to file a request for a hearing; or if he so files and fails to appear at the hearing, he shall be deemed to have waived his opportunity for the hearing or to participate in the hearing, unless he shows good cause for such failure.",
+            "(e) If all interested persons waive or are deemed to waive their opportunity for the hearing or to participate in the hearing, the Administrator may cancel the hearing, if scheduled, and issue his final order pursuant to § 1308.45 without a hearing.",
+            "[38 FR 8254, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973, and further redesignated and amended at 62 FR 13968, Mar. 24, 1997]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.44",
+      "versions": [
+        {
+          "id": 16801,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.44 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:9bdfef7e670145582e0946eea062402509b965db0af1c28cd2117aebc38ee3be",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[38 FR 8254, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973, and further redesignated and amended at 62 FR 13968, Mar. 24, 1997]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.45",
+      "versions": [
+        {
+          "id": 16802,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.45",
+          "heading": "§ 1308.45 Final order.",
+          "checksum": "sha256:fe1b9ce4173a8307d494b4280c7ba3da04413aaab75e4cb99cdf1b2d5d620dcf",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "As soon as practicable after the presiding officer has certified the record to the Administrator, the Administrator shall cause to be published in the Federal Register his order in the proceeding, which shall set forth the final rule and the findings of fact and conclusions of law upon which the rule is based. This order shall specify the date on which it shall take effect, which shall not be less than 30 days from the date of publication in the Federal Register unless the Administrator finds that conditions of public health or safety necessitate an earlier effective date, in which event the Administrator shall specify in the order his findings as to such conditions.",
+            "[38 FR 8254, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973, and further redesignated at 62 FR 13968, Mar. 24, 1997]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.45",
+      "versions": [
+        {
+          "id": 16803,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.45 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8529191231ac6fb468d216434e43c2224f34ce6f48a27cb3c1b41211bb9e9c91",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[38 FR 8254, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973, and further redesignated at 62 FR 13968, Mar. 24, 1997]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.46",
+      "versions": [
+        {
+          "id": 16804,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.46",
+          "heading": "§ 1308.46 Control required under international treaty.",
+          "checksum": "sha256:feecaaf32e2b1c404ba1753ce0ec852344f30e29dabc840359abd9e0b08f7a2e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Pursuant to section 201(d) of the Act (21 U.S.C. 811(d)), where control of a substance is required by U.S. obligations under international treaties, conventions, or protocols in effect on May 1, 1971, the Administrator shall issue and publish in the Federal Register an order controlling such substance under the schedule he deems most appropriate to carry out obligations. Issuance of such an order shall be without regard to the findings required by subsections 201(a) or 202(b) of the Act (21 U.S.C. 811(a) or 812(b)) and without regard to the procedures prescribed by § 1308.41 or subsections 201 (a) and (b) of the Act (21 U.S.C. 811 (a) and (b)). An order controlling a substance shall become effective 30 days from the date of publication in the Federal Register, unless the Administrator finds that conditions of public health or safety necessitate an earlier effective date, in which event the Administrator shall specify in the order his findings as to such conditions.",
+            "[38 FR 8254, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973, and further redesignated at 62 FR 13968, Mar. 24, 1997]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.46",
+      "versions": [
+        {
+          "id": 16805,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.46 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8529191231ac6fb468d216434e43c2224f34ce6f48a27cb3c1b41211bb9e9c91",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[38 FR 8254, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973, and further redesignated at 62 FR 13968, Mar. 24, 1997]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.47",
+      "versions": [
+        {
+          "id": 16806,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.47",
+          "heading": "§ 1308.47 Control of immediate precursors.",
+          "checksum": "sha256:4e68d80db41b703ddf35401ebae23d58134364746516367cff0eabb3d2b1417d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Pursuant to section 201(e) of the Act (21 U.S.C. 811(e)), the Administrator may, without regard to the findings required by subsection 201(a) or 202 (b) of the Act (21 U.S.C. 811(a) or 812(b)) and without regard to the procedures prescribed by § 1308.41 or subsections 201 (a) and (b) of the Act (21 U.S.C. 811(a) and (b)), issue and publish in the Federal Register an order controlling an immediate precursor. The order shall designate the schedule in which the immediate precursor is to be placed, which shall be the same schedule in which the controlled substance of which it is an immediate precursor is placed or any other schedule with a higher numerical designation. An order controlling an immediate precursor shall become effective 30 days from the date of publication in the Federal Register, unless the Administrator finds that conditions of public health or safety necessitate an earlier effective date, in which event the Administrator shall specify in the order his findings as to such conditions.",
+            "[38 FR 8254, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973, and further redesignated at 62 FR 13968, Mar. 24, 1997]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.47",
+      "versions": [
+        {
+          "id": 16807,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 1308.47 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8529191231ac6fb468d216434e43c2224f34ce6f48a27cb3c1b41211bb9e9c91",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[38 FR 8254, Mar. 30, 1973. Redesignated at 38 FR 26609, Sept. 24, 1973, and further redesignated at 62 FR 13968, Mar. 24, 1997]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.49",
+      "versions": [
+        {
+          "id": 16808,
+          "version_date": "2017-03-21",
+          "citation": "21 CFR 1308.49",
+          "heading": "§ 1308.49 Temporary scheduling.",
+          "checksum": "sha256:ba83f3b2450808cc8fbe83556f60c80b7bcde1118b7d989e422f9dd59ccf23f6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Pursuant to 21 U.S.C. 811(h) and without regard to the requirements of 21 U.S.C. 811(b) relating to the scientific and medical evaluation of the Secretary of Health and Human Services, the Drug Enforcement Administration may place a substance into Schedule I on a temporary basis, if it determines that such action is necessary to avoid an imminent hazard to the public safety. An order issued under this section may not be effective before the expiration of 30 calendar days from:",
+            "(1) The date of publication by the Administration of a notice in the Federal Register of its intention to issue such order and the grounds upon which such order is to be issued; and",
+            "(2) The date the Administration has transmitted notification to the Secretary of Health and Human Services of the Administration's intention to issue such order.",
+            "(b) An order issued under this section will be vacated upon the conclusion of a subsequent rulemaking proceeding initiated under section 201(a) (21 U.S.C. 811(a)) with respect to such substance or at the end of two years from the effective date of the order scheduling the substance, except that during the pendency of proceedings under section 201(a) (21 U.S.C. 811(a)) with respect to the substance, the Administration may extend the temporary scheduling for up to one year.",
+            "[81 FR 97021, Dec. 30, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.49",
+      "versions": [
+        {
+          "id": 16809,
+          "version_date": "2017-03-21",
+          "citation": "21 CFR 1308.49 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:bd571d656215dbfdb409bfe62b1c310fd0223a5741361fcdd8be99ec0b0607bc",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[81 FR 97021, Dec. 30, 2016]\", \"is_record_baseline\": false, \"issued_on\": \"2017-11-14\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1308.50",
+      "versions": [
+        {
+          "id": 16810,
+          "version_date": "2023-08-01",
+          "citation": "21 CFR 1308.50",
+          "heading": "§ 1308.50 Temporary and permanent scheduling of recently emerged anabolic steroids.",
+          "checksum": "sha256:6d7ebceed2785e83e564ecd46b9c5f141e2ba62a680fa2e345ab85a6cb96dc49",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The Administrator may issue a temporary order adding a drug or other substance to the definition of anabolic steroids if the Administrator finds that—",
+            "(1) The drug or other substance satisfies the criteria for being considered an anabolic steroid under 21 U.S.C. 802(41) but is not listed in that section or by regulation of the Attorney General as being an anabolic steroid; and",
+            "(2) Adding such drug or other substance to the definition of anabolic steroids will assist in preventing abuse or misuse of the drug or other substance.",
+            "(b) An order issued under paragraph (a) of this section shall not take effect until 30 days after the date of the publication by the Administrator of a notice in the Federal Register of the intention to issue such order and the grounds upon which such order is to be issued. The order shall expire not later than 24 months after the date it becomes effective, except that the Administrator may, during the pendency of proceedings under paragraph (f) of this section, extend the temporary scheduling order for up to 6 months.",
+            "(c) The Administrator shall transmit notice of an order proposed to be issued under paragraph (a) of this section to the Secretary of Health and Human Services. In issuing an order under paragraph (a), the Administrator shall take into consideration any comments submitted by the Secretary in response to a notice transmitted pursuant to this paragraph (c).",
+            "(d) A temporary scheduling order issued under paragraph (a) of this section shall be vacated upon the issuance of a permanent scheduling order under paragraph (f) of this section.",
+            "(e) An order issued under paragraph (a) of this section is not subject to judicial review.",
+            "(f) The Administrator may, by rule, issue a permanent order adding a drug or other substance to the definition of anabolic steroids if such drug or other substance satisfies the criteria for being considered an anabolic steroid under 21 U.S.C. 802(41). Such rulemaking may be commenced simultaneously with the issuance of the temporary order issued under paragraph (a) of this section.",
+            "[88 FR 50041, Aug. 1, 2023]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1308.50",
+      "versions": [
+        {
+          "id": 16811,
+          "version_date": "2023-08-01",
+          "citation": "21 CFR 1308.50 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:70d67cdc2da799b16ca111a5648ba286dc776e4160830bb0c6877a6d06ab1231",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[88 FR 50041, Aug. 1, 2023]\", \"is_record_baseline\": false, \"issued_on\": \"2023-08-01\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

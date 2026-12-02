@@ -1,0 +1,179 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "328",
+  "records": [
+    {
+      "clause_id": "_part:328",
+      "versions": [
+        {
+          "id": 6735,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR Part 328",
+          "heading": "PART 328—OVER-THE-COUNTER DRUG PRODUCTS INTENDED FOR ORAL INGESTION THAT CONTAIN ALCOHOL",
+          "checksum": "sha256:d58f1d26bf7c9418653307a6e366806ea13e8f1c43629a1ebb4071fa6c0e6595",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 321, 331, 351, 352, 353, 355, 371.\", \"heading\": \"PART 328—OVER-THE-COUNTER DRUG PRODUCTS INTENDED FOR ORAL INGESTION THAT CONTAIN ALCOHOL\", \"sections\": [\"328.1\", \"328.3\", \"328.10\", \"328.50\"], \"source_note\": \"Source:60 FR 13595, Mar. 13, 1995, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "328.1",
+      "versions": [
+        {
+          "id": 6727,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 328.1",
+          "heading": "§ 328.1 Scope.",
+          "checksum": "sha256:3db6e3ac1f827fe6033981b5f022e55e9a34fc22453ba95eb1b2c768b9746d5d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Reference in this part to regulatory sections of the Code of Federal Regulations are to chapter I of title 21 unless otherwise noted."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:328.1",
+      "versions": [
+        {
+          "id": 6728,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 328.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "328.3",
+      "versions": [
+        {
+          "id": 6729,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 328.3",
+          "heading": "§ 328.3 Definitions.",
+          "checksum": "sha256:f7c984bf60327b6ecc257ba43e4d379f86b1163adab9146bafc097092f1f9a25",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "As used in this part:",
+            "(a) Alcohol means the substance known as ethanol, ethyl alcohol, or Alcohol, USP.",
+            "(b) Inactive ingredient means any component of a product other than an active ingredient as defined in § 210.3(b)(7) of this chapter."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:328.3",
+      "versions": [
+        {
+          "id": 6730,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 328.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "328.10",
+      "versions": [
+        {
+          "id": 6731,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 328.10",
+          "heading": "§ 328.10 Alcohol.",
+          "checksum": "sha256:b99165eabfc69159736c7a1955fb395f364e11c5c5a54b4a034112fbb42e0265",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Any over-the-counter (OTC) drug product intended for oral ingestion shall not contain alcohol as an inactive ingredient in concentrations that exceed those established in this part, unless a specific exemption, as provided in paragraph (e) or (f) of this section, has been approved.",
+            "(b) For any OTC drug product intended for oral ingestion and labeled for use by adults and children 12 years of age and over, the amount of alcohol in the product shall not exceed 10 percent.",
+            "(c) For any OTC drug product intended for oral ingestion and labeled for use by children 6 to under 12 years of age, the amount of alcohol in the product shall not exceed 5 percent.",
+            "(d) For any OTC drug product intended for oral ingestion and labeled for use by children under 6 years of age, the amount of alcohol in the product shall not exceed 0.5 percent.",
+            "(e) The Food and Drug Administration will grant an exemption from paragraphs (b), (c), and (d) of this section where appropriate, upon petition under the provisions of § 10.30 of this chapter. Appropriate cause, such as a specific solubility or manufacturing problem, must be adequately documented in the petition. Decisions with respect to requests for exemption shall be maintained in a permanent file for public review by the Dockets Management Staff (HFA-305), Food and Drug Administration, 5630 Fishers Lane, rm. 1061, Rockville, MD 20852.",
+            "(f) Ipecac syrup is exempt from the provisions of paragraph (d) of this section.",
+            "(g) The following drugs are temporarily exempt from the provisions of paragraphs (b), (c), and (d) of this section:",
+            "(1) Aromatic Cascara Fluidextract.",
+            "(2) Cascara Sagrada Fluidextract.",
+            "(3) Orally ingested homeopathic drug products.",
+            "[60 FR 13595, Mar. 13, 1995, as amended at 61 FR 58630, Nov. 18, 1996; 68 FR 24879, May 9, 2003; 88 FR 45066, July 14, 2023]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:328.10",
+      "versions": [
+        {
+          "id": 6732,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 328.10 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:416530bb59cb0999dba8b91b9ee49221b4afde8f271d794894023e6aec3f2b23",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[60 FR 13595, Mar. 13, 1995, as amended at 61 FR 58630, Nov. 18, 1996; 68 FR 24879, May 9, 2003; 88 FR 45066, July 14, 2023]\", \"is_record_baseline\": false, \"issued_on\": \"2023-07-14\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Ingredients\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "328.50",
+      "versions": [
+        {
+          "id": 6733,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 328.50",
+          "heading": "§ 328.50 Principal display panel of all OTC drug products intended for oral ingestion that contain alcohol.",
+          "checksum": "sha256:7b31d68fe00b336e8b761afce423c0b7360138e77971832fc6bf7945050f5f2c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The amount (percentage) of alcohol present in a product shall be stated in terms of percent volume of absolute alcohol at 60 °F (15.56 °C) in accordance with § 201.10(d)(2) of this chapter.",
+            "(b) A statement expressing the amount (percentage) of alcohol present in a product shall appear prominently and conspicuously on the “principal display panel,” as defined in § 201.60 of this chapter. For products whose principal display panel is on the immediate container label and that are not marketed in another retail package (e.g., an outer box), the statement of the percentage of alcohol present in the product shall appear prominently and conspicuously on the “principal display panel” of the immediate container label.",
+            "(c) For products whose principal display panel is on the retail package and the retail package is not the immediate container, the statement of the percentage of alcohol present in the product shall also appear on the immediate container label; it may appear anywhere on that label in accord with section 502(e) of the Federal Food, Drug, and Cosmetic Act.",
+            "(d) The statement expressing the amount (percentage) of alcohol present in the product shall be in a size reasonably related to the most prominent printed matter on the panel or label on which it appears, and shall be in lines generally parallel to the base on which the package rests as it is designed to be displayed.",
+            "(e) For a product to state in its labeling that it is “alcohol free,” it must contain no alcohol (0 percent).",
+            "(f) For any OTC drug product intended for oral ingestion containing over 5 percent alcohol and labeled for use by adults and children 12 years of age and over, the labeling shall contain the following statement in the directions section: “Consult a physician for use in children under 12 years of age.”",
+            "(g) For any OTC drug product intended for oral ingestion containing over 0.5 percent alcohol and labeled for use by children ages 6 to under 12 years of age, the labeling shall contain the following statement in the directions section: “Consult a physician for use in children under 6 years of age.”",
+            "(h) When the direction regarding age in paragraph (e) or (f) of this section differs from an age-limiting direction contained in any OTC drug monograph in this chapter, the direction containing the more stringent age limitation shall be used."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:328.50",
+      "versions": [
+        {
+          "id": 6734,
+          "version_date": "2016-12-23",
+          "citation": "21 CFR 328.50 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8e1529ff7289d7cebf5294789ad64223184a0cbc4dec4e7eda6810f6601941dd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Labeling\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

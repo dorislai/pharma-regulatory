@@ -198,6 +198,7 @@ def create_app(
             "accepted_extensions": list(ACCEPTED_EXTENSIONS),
             "max_document_characters": MAX_DOCUMENT_CHARACTERS,
             "max_note_characters": MAX_NOTE_CHARACTERS,
+            "max_clauses": None,  # 本機不設一次比對的條文上限（設定頁面會提醒範圍太大的後果）
             "agencies": [{"code": code, "name": agency.name} for code, agency in (settings.agencies.items() if settings else [])],
             "settings": None if settings is None else {
                 "using": "override" if store.exists() else "default",

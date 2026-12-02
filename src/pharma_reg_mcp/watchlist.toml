@@ -1,0 +1,72 @@
+# 關心清單
+#
+# 每日同步發現條文有變更時，只有這份清單裡的範圍會開 Issue 通知（GitHub 會寄 email）。
+# 不在清單裡的變更照樣收錄，照樣寫進變更清單、執行摘要與提交訊息，只是不另外通知。
+# 理由：21 CFR 的 Title 21 幾乎天天有修訂，多半是食品與醫療器材；每一筆都通知，信箱會被洗版。
+#
+# 不受這份清單影響的通知：「來源連續多天連不上」與「抓到的資料可疑、需要人工確認」。
+#
+# 寫法：每個法源一段，scopes 是要關心的範圍。
+#   21 CFR：寫 Part 編號，例如 "211"。
+#   其他法源（整部法規就是一個範圍）：寫 ["*"]。
+# 沒有列在這裡的法源，變更時不通知。改完請一併更新 version。
+
+version = "2026-12-02.1"
+
+[sources.us-21cfr]
+# 11 電子紀錄與電子簽章｜203、205 處方藥行銷與批發｜210、211、212 藥品 cGMP（212 是正子藥品）
+# 312 臨床試驗用新藥｜314 新藥上市申請｜320 生體可用率與生體相等性｜600、601 生物製劑
+# 1301–1308 管制藥品（DEA）
+scopes = [
+    "11", "203", "205", "210", "211", "212", "312", "314", "320", "600", "601",
+    "1301", "1302", "1303", "1304", "1305", "1306", "1307", "1308",
+]
+
+# 台灣的 16 部法規：全部關心
+[sources.tw-pharmaceutical-affairs-act]
+scopes = ["*"]
+
+[sources.tw-drug-gmp-regulations]
+scopes = ["*"]
+
+[sources.tw-controlled-drugs-act]
+scopes = ["*"]
+
+[sources.tw-drug-injury-relief-act]
+scopes = ["*"]
+
+[sources.tw-pharmaceutical-affairs-act-enforcement-rules]
+scopes = ["*"]
+
+[sources.tw-controlled-drugs-act-enforcement-rules]
+scopes = ["*"]
+
+[sources.tw-drug-registration-review-regulations]
+scopes = ["*"]
+
+[sources.tw-good-clinical-practice-regulations]
+scopes = ["*"]
+
+[sources.tw-western-pharmaceuticals-gdp-regulations]
+scopes = ["*"]
+
+[sources.tw-regenerative-products-registration-regulations]
+scopes = ["*"]
+
+[sources.tw-regenerative-products-safety-surveillance-regulations]
+scopes = ["*"]
+
+[sources.tw-regenerative-products-traceability-regulations]
+scopes = ["*"]
+
+[sources.tw-regenerative-products-donor-eligibility-regulations]
+scopes = ["*"]
+
+[sources.tw-drug-manufacturer-inspection-regulations]
+scopes = ["*"]
+
+[sources.tw-bioavailability-bioequivalence-regulations]
+scopes = ["*"]
+
+[sources.tw-drug-injury-relief-review-regulations]
+scopes = ["*"]

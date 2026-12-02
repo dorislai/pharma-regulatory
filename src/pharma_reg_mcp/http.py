@@ -11,10 +11,15 @@ from __future__ import annotations
 import json
 import logging
 import time
+from collections.abc import Callable
+
+from urllib.parse import urlsplit
 
 import httpx
 
-from .config import HTTP_TIMEOUT_SECONDS, USER_AGENT
+from .config import (
+    HTTP_RETRIES, HTTP_TIMEOUT_SECONDS, MAX_RETRY_WAIT_SECONDS, MIN_SECONDS_BETWEEN_REQUESTS, USER_AGENT,
+)
 
 # 每一次對外連線都記一行（寫到 stderr），出問題時看得到「連了哪裡、花了多久」。
 logger = logging.getLogger("pharma_reg_mcp.http")
@@ -34,9 +39,19 @@ class NotFound(Exception):
 class HttpClient:
     """只做一件事：GET 一個網址，拿回原始內容（bytes）。"""
 
-    def __init__(self, timeout: float = HTTP_TIMEOUT_SECONDS, retries: int = 2) -> None:
+    def __init__(
+        self,
+        timeout: float = HTTP_TIMEOUT_SECONDS,
+        retries: int = HTTP_RETRIES,
+        min_interval: float = MIN_SECONDS_BETWEEN_REQUESTS,
+        sleep: Callable[[float], None] = time.sleep,
+        clock: Callable[[], float] = time.monotonic,
+    ) -> None:
         self._timeout = timeout
         self._retries = retries
+        self._min_interval = min_interval
+        self._sleep, self._clock = sleep, clock  # 測試時可以換成假的，不必真的等
+        self._last_request: dict[str, float] = {}  # 每個網站上一次發出請求的時間
         # follow_redirects=False：被轉址（例如被導到驗證頁）就視為失敗，
         # 避免把「不是法規的網頁」誤當成法規內容。
         # httpx 預設會帶 Accept-Encoding（壓縮傳輸），eCFR 的全文端點要求必須如此。
@@ -47,8 +62,11 @@ class HttpClient:
 
     def get(self, url: str, timeout: float | None = None) -> bytes:
         last_error = "未知錯誤"
+        host = urlsplit(url).netloc
         for attempt in range(self._retries + 1):
+            self._wait_for_turn(host)
             started = time.monotonic()
+            asked_to_wait: float | None = None
             try:
                 response = self._client.get(url, timeout=timeout or self._timeout)
             except httpx.HTTPError as exc:
@@ -66,12 +84,30 @@ class HttpClient:
                 last_error = f"來源回應 HTTP {response.status_code}"
                 if response.status_code not in _RETRYABLE:
                     break
+                asked_to_wait = _retry_after(response)
             if attempt < self._retries:
-                time.sleep(1.5 * (attempt + 1))
+                # 退讓：每次多等一倍（2、4、8 秒…）；來源有說要等多久就照它說的，但不超過上限
+                wait = 2.0 * (2 ** attempt) if asked_to_wait is None else asked_to_wait
+                self._sleep(min(wait, MAX_RETRY_WAIT_SECONDS))
         raise SourceUnavailable(f"{last_error}：{url}")
+
+    def _wait_for_turn(self, host: str) -> None:
+        """對同一個網站的兩次請求之間留一點間隔，不連著打。"""
+        last = self._last_request.get(host)
+        if last is not None and self._min_interval > 0:
+            remaining = self._min_interval - (self._clock() - last)
+            if remaining > 0:
+                self._sleep(remaining)
+        self._last_request[host] = self._clock()
 
     def close(self) -> None:
         self._client.close()
+
+
+def _retry_after(response: httpx.Response) -> float | None:
+    """來源在回應裡說「請等幾秒再試」（Retry-After，秒數）。沒說、或寫的不是秒數，就回傳 None。"""
+    raw = (response.headers.get("retry-after") or "").strip()
+    return float(raw) if raw.isdigit() else None
 
 
 def _error_message(response: httpx.Response) -> str:

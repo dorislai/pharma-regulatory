@@ -112,12 +112,23 @@ class TwLaw:
     bulk_update_date: str | None  # 整包資料本身的更新日期
     source_url: str
     articles: list[TwArticle] = field(default_factory=list)
+    # 附件（表格、附表）：官方開放資料只給檔名與下載連結，內容是 PDF，不在條文裡。每一項是（檔名, 連結）
+    attachments: list[tuple[str, str]] = field(default_factory=list)
 
 
-def fetch_law(http: HttpClient, kind: str, pcode: str) -> TwLaw | None:
-    """下載整包資料並取出指定法規；整包裡沒有這部法規時回傳 None。"""
+def fetch_law(http: HttpClient, kind: str, pcode: str, cache: dict[str, bytes] | None = None) -> TwLaw | None:
+    """下載整包資料並取出指定法規；整包裡沒有這部法規時回傳 None。
+
+    整包資料很大（法律那包約 6 MB、命令那包約 26 MB），而且一包裡有全部的法規。
+    整批同步時傳入同一個 cache，同一包就只下載一次，不會每一部法規都重新下載。
+    """
     url = BULK_URLS[kind]
-    raw = read_bulk_json(http.get(url, timeout=BULK_TIMEOUT_SECONDS))
+    if cache is not None and kind in cache:
+        raw = cache[kind]
+    else:
+        raw = read_bulk_json(http.get(url, timeout=BULK_TIMEOUT_SECONDS))
+        if cache is not None:
+            cache[kind] = raw
     law = extract_law(raw, pcode)
     if law is None:
         return None
@@ -191,6 +202,10 @@ def parse_law(
         bulk_update_date=bulk_update_date,
         source_url=source_url,
     )
+    # 附件清單（官方欄位名稱就是 LawAttachements）：只有檔名與下載連結
+    for item in law.get("LawAttachements") or []:
+        if isinstance(item, dict) and item.get("FileName"):
+            result.attachments.append((str(item["FileName"]).strip(), str(item.get("FileURL") or "").strip()))
     # ArticleType：'C' 是編／章／節的標題，'A' 才是條文。
     # 用標題前面的縮排深淺，記住「目前在哪一編、哪一章、哪一節」。
     chapter_stack: list[tuple[int, str]] = []

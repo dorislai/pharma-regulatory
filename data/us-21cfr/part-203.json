@@ -1,0 +1,957 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "203",
+  "records": [
+    {
+      "clause_id": "_part:203",
+      "versions": [
+        {
+          "id": 5891,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR Part 203",
+          "heading": "PART 203—PRESCRIPTION DRUG MARKETING",
+          "checksum": "sha256:b5872129f9ce0735dacf27508150e828fa211d83667518fb1d4fad04558929bd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 331, 333, 351, 352, 353, 360, 371, 374, 381.\", \"heading\": \"PART 203—PRESCRIPTION DRUG MARKETING\", \"sections\": [\"203.1\", \"203.2\", \"203.3\", \"203.10\", \"203.11\", \"203.12\", \"203.20\", \"203.22\", \"203.23\", \"203.30\", \"203.31\", \"203.32\", \"203.33\", \"203.34\", \"203.35\", \"203.36\", \"203.37\", \"203.38\", \"203.39\", \"203.50\", \"203.60\", \"203.70\"], \"source_note\": \"Source:64 FR 67756, Dec. 3, 1999, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.1",
+      "versions": [
+        {
+          "id": 5847,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.1",
+          "heading": "§ 203.1 Scope.",
+          "checksum": "sha256:2956681ba48728c7de8eafbb8ea93c1ae73f76ed267b9e0162ead67e8995a504",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "This part sets forth procedures and requirements pertaining to the reimportation and wholesale distribution of prescription drugs, including both bulk drug substances and finished dosage forms; the sale, purchase, or trade of (or the offer to sell, purchase, or trade) prescription drugs, including bulk drug substances, that were purchased by hospitals or health care entities, or donated to charitable organizations; and the distribution of prescription drug samples. Blood and blood components intended for transfusion are excluded from the restrictions in and the requirements of the Prescription Drug Marketing Act of 1987 and the Prescription Drug Amendments of 1992."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.1",
+      "versions": [
+        {
+          "id": 5848,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.2",
+      "versions": [
+        {
+          "id": 5849,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.2",
+          "heading": "§ 203.2 Purpose.",
+          "checksum": "sha256:f6098f78170f71a47a34e83a8828b59768e434c02c02f302209df97ac19509fa",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The purpose of this part is to implement the Prescription Drug Marketing Act of 1987 and the Prescription Drug Amendments of 1992, except for those sections relating to State licensing of wholesale distributors (see part 205 of this chapter), to protect the public health, and to protect the public against drug diversion by establishing procedures, requirements, and minimum standards for the distribution of prescription drugs and prescription drug samples."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.2",
+      "versions": [
+        {
+          "id": 5850,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.2 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.3",
+      "versions": [
+        {
+          "id": 5851,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.3",
+          "heading": "§ 203.3 Definitions.",
+          "checksum": "sha256:890517c67531eb4dcb8bbd25965889930fd7b8465ea30729a03110bbcf4ba50a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The act means the Federal Food, Drug, and Cosmetic Act, as amended (21 U.S.C. 301 et seq.).",
+            "(b) Authorized distributor of record means a distributor with whom a manufacturer has established an ongoing relationship to distribute such manufacturer's products.",
+            "(c) Blood means whole blood collected from a single donor and processed either for transfusion or further manufacturing.",
+            "(d) Blood component means that part of a single-donor unit of blood separated by physical or mechanical means.",
+            "(e) Bulk drug substance means any substance that is represented for use in a drug and that, when used in the manufacturing, processing, or packaging of a drug, becomes an active ingredient or a finished dosage form of the drug, but the term does not include intermediates used in the synthesis of such substances.",
+            "(f) Charitable institution or charitable organization means a nonprofit hospital, health care entity, organization, institution, foundation, association, or corporation that has been granted an exemption under section 501(c)(3) of the Internal Revenue Code of 1954, as amended.",
+            "(g) Common control means the power to direct or cause the direction of the management and policies of a person or an organization, whether by ownership of stock, voting rights, by contract, or otherwise.",
+            "(h) Distribute means to sell, offer to sell, deliver, or offer to deliver a drug to a recipient, except that the term “distribute” does not include:",
+            "(1) Delivering or offering to deliver a drug by a common carrier in the usual course of business as a common carrier; or",
+            "(2) Providing of a drug sample to a patient by:",
+            "(i) A practitioner licensed to prescribe such drug;",
+            "(ii) A health care professional acting at the direction and under the supervision of such a practitioner; or",
+            "(iii) The pharmacy of a hospital or of another health care entity that is acting at the direction of such a practitioner and that received such sample in accordance with the act and regulations.",
+            "(i) Drug sample means a unit of a prescription drug that is not intended to be sold and is intended to promote the sale of the drug.",
+            "(j) Drug coupon means a form that may be redeemed, at no cost or at reduced cost, for a drug that is prescribed in accordance with section 503(b) of the act.",
+            "(k) Electronic record means any combination of text, graphics, data, audio, pictorial, or other information representation in digital form that is created, modified, maintained, archived, retrieved, or distributed by a computer system.",
+            "(l) Electronic signature means any computer data compilation of any symbol or series of symbols executed, adopted, or authorized by an individual to be the legally binding equivalent of the individual's handwritten signature.",
+            "(m) Emergency medical reasons include, but are not limited to, transfers of a prescription drug between health care entities or from a health care entity to a retail pharmacy to alleviate a temporary shortage of a prescription drug arising from delays in or interruption of regular distribution schedules; sales to nearby emergency medical services, i.e., ambulance companies and fire fighting organizations in the same State or same marketing or service area, or nearby licensed practitioners, of drugs for use in the treatment of acutely ill or injured persons; provision of minimal emergency supplies of drugs to nearby nursing homes for use in emergencies or during hours of the day when necessary drugs cannot be obtained; and transfers of prescription drugs by a retail pharmacy to another retail pharmacy to alleviate a temporary shortage; but do not include regular and systematic sales to licensed practitioners of prescription drugs that will be used for routine office procedures.",
+            "(n) FDA means the U.S. Food and Drug Administration.",
+            "(o) Group purchasing organization means any entity established, maintained, and operated for the purchase of prescription drugs for distribution exclusively to its members with such membership consisting solely of hospitals and health care entities bound by written contract with the entity.",
+            "(p) Handwritten signature means the scripted name or legal mark of an individual handwritten by that individual and executed or adopted with the present intention to authenticate a writing in a permanent form. The act of signing with a writing or marking instrument such as a pen or stylus is preserved. The scripted name or legal mark, while conventionally applied to paper, may also be applied to other devices that capture the name or mark.",
+            "(q) Health care entity means any person that provides diagnostic, medical, surgical, or dental treatment, or chronic or rehabilitative care, but does not include any retail pharmacy or any wholesale distributor. Except as provided in § 203.22(h) and (i), a person cannot simultaneously be a “health care entity” and a retail pharmacy or wholesale distributor.",
+            "(r) Licensed practitioner means any person licensed or authorized by State law to prescribe drugs.",
+            "(s) Manufacturer means any person who is a manufacturer as defined by § 201.1 of this chapter.",
+            "(t) Nonprofit affiliate means any not-for-profit organization that is either associated with or a subsidiary of a charitable organization as defined in section 501(c)(3) of the Internal Revenue Code of 1954.",
+            "(u) Ongoing relationship means an association that exists when a manufacturer and a distributor enter into a written agreement under which the distributor is authorized to distribute the manufacturer's products for a period of time or for a number of shipments. If the distributor is not authorized to distribute a manufacturer's entire product line, the agreement must identify the specific drug products that the distributor is authorized to distribute.",
+            "(v) PDA means the Prescription Drug Amendments of 1992.",
+            "(w) PDMA means the Prescription Drug Marketing Act of 1987.",
+            "(x) Person includes any individual, partnership, corporation, or association.",
+            "(y) Prescription drug means any drug (including any biological product, except for blood and blood components intended for transfusion or biological products that are also medical devices) required by Federal law (including Federal regulation) to be dispensed only by a prescription, including finished dosage forms and bulk drug substances subject to section 503(b) of the act.",
+            "(z) Representative means an employee or agent of a drug manufacturer or distributor who promotes the sale of prescription drugs to licensed practitioners and who may solicit or receive written requests for the delivery of drug samples. A detailer is a representative.",
+            "(aa) Sample unit means a packet, card, blister pack, bottle, container, or other single package comprised of one or more dosage units of a prescription drug sample, intended by the manufacturer or distributor to be provided by a licensed practitioner to a patient in an unbroken or unopened condition.",
+            "(bb) Unauthorized distributor means a distributor who does not have an ongoing relationship with a manufacturer to sell or distribute its products.",
+            "(cc) Wholesale distribution means distribution of prescription drugs to persons other than a consumer or patient, but does not include:",
+            "(1) Intracompany sales;",
+            "(2) The purchase or other acquisition by a hospital or other health care entity that is a member of a group purchasing organization of a drug for its own use from the group purchasing organization or from other hospitals or health care entities that are members of such organizations;",
+            "(3) The sale, purchase, or trade of a drug or an offer to sell, purchase, or trade a drug by a charitable organization to a nonprofit affiliate of the organization to the extent otherwise permitted by law;",
+            "(4) The sale, purchase, or trade of a drug or an offer to sell, purchase, or trade a drug among hospitals or other health care entities that are under common control;",
+            "(5) The sale, purchase, or trade of a drug or an offer to sell, purchase, or trade a drug for emergency medical reasons;",
+            "(6) The sale, purchase, or trade of a drug, an offer to sell, purchase, or trade a drug, or the dispensing of a drug under a prescription executed in accordance with section 503(b) of the act;",
+            "(7) The distribution of drug samples by manufacturers' and authorized distributors' representatives;",
+            "(8) The sale, purchase, or trade of blood or blood components intended for transfusion;",
+            "(9) Drug returns, when conducted by a hospital, health care entity, or charitable institution in accordance with § 203.23; or",
+            "(10) The sale of minimal quantities of drugs by retail pharmacies to licensed practitioners for office use.",
+            "(dd) Wholesale distributor means any person engaged in wholesale distribution of prescription drugs, including, but not limited to, manufacturers; repackers; own-label distributors; private-label distributors; jobbers; brokers; warehouses, including manufacturers' and distributors' warehouses, chain drug warehouses, and wholesale drug warehouses; independent wholesale drug traders; and retail pharmacies that conduct wholesale distributions.",
+            "[64 FR 67756, Dec. 3, 1999, as amended at 73 FR 59500, Oct. 9, 2008]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.3",
+      "versions": [
+        {
+          "id": 5852,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7bff969b2f4761e512e9e7e961272972fdcc99710aa0b135142915d9be7d1e5f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[64 FR 67756, Dec. 3, 1999, as amended at 73 FR 59500, Oct. 9, 2008]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.10",
+      "versions": [
+        {
+          "id": 5853,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.10",
+          "heading": "§ 203.10 Restrictions on reimportation.",
+          "checksum": "sha256:b69c3a0707b80336150b3721eb1f58db181157b9d8218ee45e36a0d5bf310442",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "No prescription drug or drug composed wholly or partly of insulin that was manufactured in a State and exported from the United States may be reimported by anyone other than its manufacturer, except that FDA may grant permission to a person other than the manufacturer to reimport a prescription drug or insulin-containing drug if it determines that such reimportation is required for emergency medical care."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.10",
+      "versions": [
+        {
+          "id": 5854,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.10 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:16dc52e5c738a2e2ccf0e6a3f3ecc92049d760a6a11dc14dad9b09fe1557e24b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Reimportation\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.11",
+      "versions": [
+        {
+          "id": 5855,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.11",
+          "heading": "§ 203.11 Applications for reimportation to provide emergency medical care.",
+          "checksum": "sha256:1bec082c082704883bad69bce293ed614e256b49043a572a0327eb109e953e84",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Applications for reimportation for emergency medical care shall be submitted to the director of the FDA District Office in the district where reimportation is sought (addresses found in part 5, subpart M of this chapter).",
+            "(b) Applications for reimportation to provide emergency medical care shall be reviewed and approved or disapproved by each district office.",
+            "[64 FR 67756, Dec. 3, 1999, as amended at 69 FR 17292, Apr. 2, 2004]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.11",
+      "versions": [
+        {
+          "id": 5856,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.11 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:2e14ed8100d45ed6b88ecdefe6bcba062ed8bf3783684728e4b6f95c461c9e1c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[64 FR 67756, Dec. 3, 1999, as amended at 69 FR 17292, Apr. 2, 2004]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Reimportation\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.12",
+      "versions": [
+        {
+          "id": 5857,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.12",
+          "heading": "§ 203.12 An appeal from an adverse decision by the district office.",
+          "checksum": "sha256:b2c379a9e5b04fdef23c95223a84e7b596f8984fb74602798ba16b4d73530325",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "An appeal from an adverse decision by the district office involving insulin-containing drugs or human prescription drugs or biological products regulated by the Center for Drug Evaluation and Research may be made to the Office of Compliance, Center for Drug Evaluation and Research, Food and Drug Administration, 10903 New Hampshire Ave., Silver Spring, MD 20993-0002. An appeal from an adverse decision by the district office involving human prescription biological products regulated by the Center for Biologics Evaluation and Research may be made to the Food and Drug Administration, Center for Biologics Evaluation and Research, Document Control Center, 10903 New Hampshire Ave., Bldg. 71, Rm. G112, Silver Spring, MD 20993-0002.",
+            "[80 FR 18090, Apr. 3, 2015]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.12",
+      "versions": [
+        {
+          "id": 5858,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.12 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5b0f5fa33fe3ad83e55aced7cbf8b9a81a3c3b53bed2b864b5b23f25bf8b86f7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[80 FR 18090, Apr. 3, 2015]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Reimportation\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.20",
+      "versions": [
+        {
+          "id": 5859,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.20",
+          "heading": "§ 203.20 Sales restrictions.",
+          "checksum": "sha256:8e33c39e2dadaef8ed3d49b3ccc32e5db24850bd74e4100852ce5e3252dfd030",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Except as provided in § 203.22 or § 203.23, no person may sell, purchase, or trade, or offer to sell, purchase, or trade any prescription drug that was:",
+            "(a) Purchased by a public or private hospital or other health care entity; or",
+            "(b) Donated or supplied at a reduced price to a charitable organization."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.20",
+      "versions": [
+        {
+          "id": 5860,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.20 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:6a7a35ce0124172531b33cae58fe85cbadf73d9163cee153945870eff539588f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Sales Restrictions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.22",
+      "versions": [
+        {
+          "id": 5861,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.22",
+          "heading": "§ 203.22 Exclusions.",
+          "checksum": "sha256:7d1d61ebae1bb77683bdd836a8097afe1bfb95d25cc189b2458b85b9080aee5f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Section 203.20 does not apply to:",
+            "(a) The purchase or other acquisition of a drug for its own use by a hospital or other health care entity that is a member of a group purchasing organization from the group purchasing organization or from other hospitals or health care entities that are members of the organization.",
+            "(b) The sale, purchase, or trade of a drug or an offer to sell, purchase, or trade a drug by a charitable organization to a nonprofit affiliate of the organization to the extent otherwise permitted by law.",
+            "(c) The sale, purchase, or trade of a drug or an offer to sell, purchase, or trade a drug among hospitals or other health care entities that are under common control.",
+            "(d) The sale, purchase, or trade of a drug or an offer to sell, purchase, or trade a drug for emergency medical reasons.",
+            "(e) The sale, purchase, or trade of a drug, an offer to sell, purchase, or trade a drug, or the dispensing of a drug under a valid prescription.",
+            "(f) The sale, purchase, or trade of a drug or the offer to sell, purchase, or trade a drug by hospitals or health care entities owned or operated by Federal, State, or local governmental units to other hospitals or health care entities owned or operated by Federal, State, or local governmental units.",
+            "(g) The sale, purchase, or trade of, or the offer to sell, purchase, or trade blood or blood components intended for transfusion.",
+            "(h) The sale, purchase, or trade of, or the offer to sell, purchase, or trade, by a registered blood establishment that qualifies as a health care entity any:",
+            "(1) Drug indicated for a bleeding or clotting disorder, or anemia;",
+            "(2) Blood collection container approved under section 505 of the act; or",
+            "(3) Drug that is a blood derivative (or a recombinant or synthetic form of a blood derivative); as long as all of the health care services that the establishment provides are related to its activities as a registered blood establishment or the health care services consist of collecting, processing, storing, or administering human hematopoietic stem/progenitor cells or performing diagnostic testing of specimens provided that these specimens are tested together with specimens undergoing routine donor testing. Blood establishments relying on the exclusion in this paragraph must satisfy all other requirements of the act and this part applicable to a wholesale distributor or retail pharmacy.",
+            "(i) The sale, purchase, or trade of, or the offer to sell, purchase, or trade, by a comprehensive hemophilia diagnostic treatment center that is receiving a grant under section 501(a)(2) of the Social Security Act and that qualifies as a health care entity, any drug indicated for a bleeding or clotting disorder, or anemia, or any drug that is a blood derivative (or a recombinant or synthetic form of a blood derivative). Comprehensive hemophilia diagnostic treatment centers relying on the exclusion in this paragraph must satisfy all other requirements of the act and this part applicable to a wholesale distributor or retail pharmacy.",
+            "[64 FR 67756, Dec. 3, 1999, as amended at 73 FR 59500, Oct. 9, 2008]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.22",
+      "versions": [
+        {
+          "id": 5862,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.22 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:acd3478236ddc25f0a0c07ca2a4ca132a575f28fd52a255a4345361b9320a65e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[64 FR 67756, Dec. 3, 1999, as amended at 73 FR 59500, Oct. 9, 2008]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Sales Restrictions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.23",
+      "versions": [
+        {
+          "id": 5863,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.23",
+          "heading": "§ 203.23 Returns.",
+          "checksum": "sha256:c6b3f1662bdb513aa20c37b4c2e85b3a52ee022a791dcc0822a98934c2551fb3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The return of a prescription drug purchased by a hospital or health care entity or acquired at a reduced price by or donated to a charitable institution is exempt from the prohibitions in § 203.20, provided that:",
+            "(a) The hospital, health care entity, or charitable institution documents the return by filling out a credit memo specifying:",
+            "(1) The name and address of the hospital, health care entity, or charitable institution;",
+            "(2) The name and address of the manufacturer or wholesale distributor from which it was acquired;",
+            "(3) The product name and lot or control number;",
+            "(4) The quantity returned; and",
+            "(5) The date of the return.",
+            "(b) The hospital, health care entity, or charitable institution forwards a copy of each credit memo to the manufacturer and retains a copy of each credit memo for its records;",
+            "(c) Any drugs returned to a manufacturer or wholesale distributor are kept under proper conditions for storage, handling, and shipping, and written documentation showing that proper conditions were maintained is provided to the manufacturer or wholesale distributor to which the drugs are returned."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.23",
+      "versions": [
+        {
+          "id": 5864,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.23 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:6a7a35ce0124172531b33cae58fe85cbadf73d9163cee153945870eff539588f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Sales Restrictions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.30",
+      "versions": [
+        {
+          "id": 5865,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.30",
+          "heading": "§ 203.30 Sample distribution by mail or common carrier.",
+          "checksum": "sha256:986eae24970afbce36ef4a0dab9dec1b475805893de50959be8c64f595797fb7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Requirements for drug sample distribution by mail or common carrier. A manufacturer or authorized distributor of record may distribute a drug sample to a practitioner licensed to prescribe the drug that is to be sampled or, at the written request of a licensed practitioner, to the pharmacy of a hospital or other health care entity, by mail or common carrier, provided that:",
+            "(1) The licensed practitioner executes and submits a written request to the manufacturer or authorized distributor of record, as set forth in paragraph (b) of this section, before the delivery of the drug sample;",
+            "(2) The manufacturer or authorized distributor of record verifies with the appropriate State authority that the practitioner requesting the drug sample is licensed or authorized under State law to prescribe the drug product;",
+            "(3) The recipient executes a written receipt, as set forth in paragraph (c) of this section, when the drug sample is delivered; and",
+            "(4) The receipt is returned to the manufacturer or distributor from which the drug sample was received.",
+            "(b) Contents of the written request form for delivery of samples by mail or common carrier. (1) A written request for a drug sample to be delivered by mail or common carrier to a licensed practitioner is required to contain the following:",
+            "(i) The name, address, professional title, and signature of the practitioner making the request;",
+            "(ii) The practitioner's State license or authorization number or, where a scheduled drug product is requested, the practitioner's Drug Enforcement Administration number.",
+            "(iii) The proprietary or established name and the strength of the drug sample requested;",
+            "(iv) The quantity requested;",
+            "(v) The name of the manufacturer and the authorized distributor of record, if the drug sample is requested from an authorized distributor of record; and",
+            "(vi) The date of the request.",
+            "(2) A written request for a drug sample to be delivered by mail or common carrier to the pharmacy of a hospital or other health care entity is required to contain, in addition to all of the information in paragraph (b)(l) of this section, the name and address of the pharmacy of the hospital or other health care entity to which the drug sample is to be delivered.",
+            "(c) Contents of the receipt to be completed upon delivery of a drug sample. The receipt is to be on a form designated by the manufacturer or distributor, and is required to contain the following:",
+            "(1) If the drug sample is delivered to the licensed practitioner who requested it, the receipt is required to contain the name, address, professional title, and signature of the practitioner or the practitioner's designee who acknowledges delivery of the drug sample; the proprietary or established name and strength of the drug sample and the quantity of the drug sample delivered; and the date of the delivery.",
+            "(2) If the drug sample is delivered to the pharmacy of a hospital or other health care entity at the request of a licensed practitioner, the receipt is required to contain the name and address of the requesting licensed practitioner; the name and address of the hospital or health care entity pharmacy designated to receive the drug sample; the name, address, professional title, and signature of the person acknowledging delivery of the drug sample; the proprietary or established name and strength of the drug sample; the quantity of the drug sample delivered; and the date of the delivery."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.30",
+      "versions": [
+        {
+          "id": 5866,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.30 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f4a8f164e1f54f90d53476be12e5d28300d9bb97d5b03d23bd987897415cb708",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Samples\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.31",
+      "versions": [
+        {
+          "id": 5867,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.31",
+          "heading": "§ 203.31 Sample distribution by means other than mail or common carrier (direct delivery by a representative or detailer).",
+          "checksum": "sha256:da41f96c6814d3d161387acbbc6e54c2e3f8871920511932061a85d832b5538a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Requirements for drug sample distribution by means other than mail or common carrier. A manufacturer or authorized distributor of record may distribute by means other than mail or common carrier, by a representative or detailer, a drug sample to a practitioner licensed to prescribe the drug to be sampled or, at the written request of such a licensed practitioner, to the pharmacy of a hospital or other health care entity, provided that:",
+            "(1) The manufacturer or authorized distributor of record receives from the licensed practitioner a written request signed by the licensed practitioner before the delivery of the drug sample;",
+            "(2) The manufacturer or authorized distributor of record verifies with the appropriate State authority that the practitioner requesting the drug sample is licensed or authorized under State law to prescribe the drug product;",
+            "(3) A receipt is signed by the recipient, as set forth in paragraph (c) of this section, when the drug sample is delivered;",
+            "(4) The receipt is returned to the manufacturer or distributor; and",
+            "(5) The requirements of paragraphs (d) through (e) of this section are met.",
+            "(b) Contents of the written request forms for delivery of samples by a representative. (1) A written request for delivery of a drug sample by a representative to a licensed practitioner is required to contain the following:",
+            "(i) The name, address, professional title, and signature of the practitioner making the request;",
+            "(ii) The practitioner's State license or authorization number, or, where a scheduled drug product is requested, the practitioner's Drug Enforcement Administration number;",
+            "(iii) The proprietary or established name and the strength of the drug sample requested;",
+            "(iv) The quantity requested;",
+            "(v) The name of the manufacturer and the authorized distributor of record, if the drug sample is requested from an authorized distributor of record; and",
+            "(vi) The date of the request.",
+            "(2) A written request for delivery of a drug sample by a representative to the pharmacy of a hospital or other health care entity is required to contain, in addition to all of the information in paragraph (b) of this section, the name and address of the pharmacy of the hospital or other health care entity to which the drug sample is to be delivered.",
+            "(c) Contents of the receipt to be completed upon delivery of a drug sample. The receipt is to be on a form designated by the manufacturer or distributor, and is required to contain the following:",
+            "(1) If the drug sample is received at the address of the licensed practitioner who requested it, the receipt is required to contain the name, address, professional title, and signature of the practitioner or the practitioner's designee who acknowledges delivery of the drug sample; the proprietary or established name and strength of the drug sample; the quantity of the drug sample delivered; and the date of the delivery.",
+            "(2) If the drug sample is received by the pharmacy of a hospital or other health care entity at the request of a licensed practitioner, the receipt is required to contain the name and address of the requesting licensed practitioner; the name and address of the hospital or health care entity pharmacy designated to receive the drug sample; the name, address, professional title, and signature of the person acknowledging delivery of the drug sample; the proprietary or established name and strength of the drug sample; the quantity of the drug sample delivered; and the date of the delivery.",
+            "(d) Inventory and reconciliation of drug samples of manufacturers' and distributors' representatives. Each drug manufacturer or authorized distributor of record that distributes drug samples by means of representatives shall conduct, at least annually, a complete and accurate physical inventory of all drug samples. All drug samples in the possession or control of each manufacturer's and distributor's representatives are required to be inventoried and the results of the inventory are required to be recorded in an inventory record, as specified in paragraph (d)(1) of this section. In addition, manufacturers and distributors shall reconcile the results of the physical inventory with the most recently completed prior physical inventory and create a report documenting the reconciliation process, as specified in paragraph (d)(2) of this section.",
+            "(1) The inventory record is required to identify all drug samples in a representative's stock by the proprietary or established name, dosage strength, and number of units.",
+            "(2) The reconciliation report is required to include:",
+            "(i) The inventory record for the most recently completed prior inventory;",
+            "(ii) A record of each drug sample shipment received since the most recently completed prior inventory, including the sender and date of the shipment, and the proprietary or established name, dosage strength, and number of sample units received;",
+            "(iii) A record of drug sample distributions since the most recently completed inventory showing the name and address of each recipient of each sample unit shipped, the date of the shipment, and the proprietary or established name, dosage strength, and number of sample units shipped. For the purposes of this paragraph and paragraph (d)(2)(v) of this section, “distributions” includes distributions to health care practitioners or designated hospital or health care entity pharmacies, transfers or exchanges with other firm representatives, returns to the manufacturer or authorized distributor, destruction of drug samples by a sales representative, and other types of drug sample dispositions. The specific type of distribution must be specified in the record;",
+            "(iv) A record of drug sample thefts or significant losses reported by the representative since the most recently completed prior inventory, including the approximate date of the occurrence and the proprietary or established name, dosage strength, and number of sample units stolen or lost; and",
+            "(v) A record summarizing the information required by paragraphs (d)(2)(ii) through (d)(2)(iv) of this section. The record must show, for each type of sample unit (i.e., sample units having the same established or proprietary name and dosage strength), the total number of sample units received, distributed, lost, or stolen since the most recently completed prior inventory. For example, a typical entry in this record may read “50 units risperidone (1 mg) returned to manufacturer” or simply “Risperidone (1 mg)/50/returned to manufacturer.”",
+            "(3) Each drug manufacturer or authorized distributor of record shall take appropriate internal control measures to guard against error and possible fraud in the conduct of the physical inventory and reconciliation, and in the preparation of the inventory record and reconciliation report.",
+            "(4) A manufacturer or authorized distributor of record shall carefully evaluate any apparent discrepancy or significant loss revealed through the inventory and reconciliation process and shall fully investigate any such discrepancy or significant loss that cannot be justified.",
+            "(e) Lists of manufacturers' and distributors' representatives. Each drug manufacturer or authorized distributor of record who distributes drug samples by means of representatives shall maintain a list of the names and addresses of its representatives who distribute drug samples and of the sites where drug samples are stored."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.31",
+      "versions": [
+        {
+          "id": 5868,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.31 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f4a8f164e1f54f90d53476be12e5d28300d9bb97d5b03d23bd987897415cb708",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Samples\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.32",
+      "versions": [
+        {
+          "id": 5869,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.32",
+          "heading": "§ 203.32 Drug sample storage and handling requirements.",
+          "checksum": "sha256:318db461ab37312bde98d17b05ef36279f00f6203d00fb3e20f2db9c0cc2bf38",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Storage and handling conditions. Manufacturers, authorized distributors of record, and their representatives shall store and handle all drug samples under conditions that will maintain their stability, integrity, and effectiveness and ensure that the drug samples are free of contamination, deterioration, and adulteration.",
+            "(b) Compliance with compendial and labeling requirements. Manufacturers, authorized distributors of record, and their representatives can generally comply with this section by following the compendial and labeling requirements for storage and handling of a particular prescription drug in handling samples of that drug."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.32",
+      "versions": [
+        {
+          "id": 5870,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.32 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f4a8f164e1f54f90d53476be12e5d28300d9bb97d5b03d23bd987897415cb708",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Samples\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.33",
+      "versions": [
+        {
+          "id": 5871,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.33",
+          "heading": "§ 203.33 Drug sample forms.",
+          "checksum": "sha256:9179ab2e603f6c3624c6577e7704971491090db33b0443dcedd8d785ed671748",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A sample request or receipt form may be delivered by mail, common carrier, or private courier or may be transmitted photographically or electronically (i.e., by telephoto, wirephoto, radiophoto, facsimile transmission (FAX), xerography, or electronic data transfer) or by any other system, provided that the method for transmission meets the security requirements set forth in § 203.60(c)."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.33",
+      "versions": [
+        {
+          "id": 5872,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.33 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f4a8f164e1f54f90d53476be12e5d28300d9bb97d5b03d23bd987897415cb708",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Samples\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.34",
+      "versions": [
+        {
+          "id": 5873,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.34",
+          "heading": "§ 203.34 Policies and procedures; administrative systems.",
+          "checksum": "sha256:ce1d2f161f3a3af63e55a5ee3dcdff06168712de86d8f5312386f59c7b71802b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Each manufacturer or authorized distributor of record that distributes drug samples shall establish, maintain, and adhere to written policies and procedures describing its administrative systems for the following:",
+            "(a) Distributing drug samples by mail or common carrier, including methodology for reconciliation of requests and receipts;",
+            "(b) Distributing drug samples by means other than mail or common carrier including the methodology for:",
+            "(1) Reconciling requests and receipts, identifying patterns of nonresponse, and the manufacturer's or distributor's response when such patterns are found;",
+            "(2) Conducting the annual physical inventory and preparation of the reconciliation report;",
+            "(3) Implementing a sample distribution security and audit system, including conducting random and for-cause audits of sales representatives by personnel independent of the sales force; and",
+            "(4) Storage of drug samples by representatives;",
+            "(c) Identifying any significant loss of drug samples and notifying FDA of the loss; and",
+            "(d) Monitoring any loss or theft of drug samples."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.34",
+      "versions": [
+        {
+          "id": 5874,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.34 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f4a8f164e1f54f90d53476be12e5d28300d9bb97d5b03d23bd987897415cb708",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Samples\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.35",
+      "versions": [
+        {
+          "id": 5875,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.35",
+          "heading": "§ 203.35 Standing requests.",
+          "checksum": "sha256:55bb00b5abab2a608dfbb814a669c30981209e0d5a28c9589d45ae961d28adfe",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Manufacturers or authorized distributors of record shall not distribute drug samples on the basis of open-ended or standing requests, but shall require separate written requests for each drug sample or group of samples. An arrangement by which a licensed practitioner requests in writing that a specified number of drug samples be delivered over a period of not more than 6 months, with the actual delivery dates for parts of the order to be set by subsequent oral communication or electronic transmission, is not considered to be a standing request."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.35",
+      "versions": [
+        {
+          "id": 5876,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.35 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f4a8f164e1f54f90d53476be12e5d28300d9bb97d5b03d23bd987897415cb708",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Samples\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.36",
+      "versions": [
+        {
+          "id": 5877,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.36",
+          "heading": "§ 203.36 Fulfillment houses, shipping and mailing services, comarketing agreements, and third-party recordkeeping.",
+          "checksum": "sha256:e3494d0c62a1e522371e92c9b289a69e76e85c49f258c9365e0695a0cd9ad0f7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Responsibility for creating and maintaining forms, reports, and records. Any manufacturer or authorized distributor of record that uses a fulfillment house, shipping or mailing service, or other third party, or engages in a comarketing agreement with another manufacturer or distributor to distribute drug samples or to meet any of the requirements of PDMA, PDA, or this part, remains responsible for creating and maintaining all requests, receipts, forms, reports, and records required under PDMA, PDA, and this part.",
+            "(b) Responsibility for producing requested forms, reports, or records. A manufacturer or authorized distributor of record that contracts with a third party to maintain some or all of its records shall produce requested forms, reports, records, or other required documents within 2 business days of a request by an authorized representative of FDA or another Federal, State, or local regulatory or law enforcement official."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.36",
+      "versions": [
+        {
+          "id": 5878,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.36 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f4a8f164e1f54f90d53476be12e5d28300d9bb97d5b03d23bd987897415cb708",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Samples\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.37",
+      "versions": [
+        {
+          "id": 5879,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.37",
+          "heading": "§ 203.37 Investigation and notification requirements.",
+          "checksum": "sha256:b7c4bfb4572d632509d4128e9aa47c0614b3daca4c4f4399e6d840bb1e545de2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Investigation of falsification of drug sample records. A manufacturer or authorized distributor of record that has reason to believe that any person has falsified drug sample requests, receipts, or records, or is diverting drug samples, shall:",
+            "(1) Notify FDA, by telephone or in writing, within 5 working days;",
+            "(2) Immediately initiate an investigation; and",
+            "(3) Provide FDA with a complete written report, including the reason for and the results of the investigation, not later than 30 days after the date of the initial notification in paragraph (a)(1) of this section.",
+            "(b) Significant loss or known theft of drug samples. A manufacturer or authorized distributor of record that distributes drug samples or a charitable institution that receives donated drug samples from a licensed practitioner shall:",
+            "(1) Notify FDA, by telephone or in writing, within 5 working days of becoming aware of a significant loss or known theft;",
+            "(2) Immediately initiate an investigation into the significant loss or known theft; and",
+            "(3) Provide FDA with a complete written report, including the reason for and the results of the investigation, not later than 30 days after the date of the initial notification in paragraph (b)(1) of this section.",
+            "(c) Conviction of a representative. (1) A manufacturer or authorized distributor of record that distributes drug samples shall notify FDA, by telephone or in writing, within 30 days of becoming aware of the conviction of one or more of its representatives for a violation of section 503(c)(1) of the act or any State law involving the sale, purchase, or trade of a drug sample or the offer to sell, purchase, or trade a drug sample.",
+            "(2) A manufacturer or authorized distributor of record shall provide FDA with a complete written report not later than 30 days after the date of the initial notification.",
+            "(d) Selection of individual responsible for drug sample information. A manufacturer or authorized distributor of record that distributes drug samples shall inform FDA in writing within 30 days of selecting the individual responsible for responding to a request for information about drug samples of that individual's name, business address, and telephone number.",
+            "(e) Whom to notify at FDA. Notifications and reports concerning human prescription drugs or biological products regulated by the Center for Drug Evaluation and Research shall be made to the Division of Compliance Risk Management and Surveillance, Office of Compliance, Center for Drug Evaluation and Research, Food and Drug Administration, 10903 New Hampshire Ave., Silver Spring, MD 20993-0002. Notifications and reports concerning human prescription biological products regulated by the Center for Biologics Evaluation and Research shall be made to the Food and Drug Administration, Center for Biologics Evaluation and Research, Document Control Center, 10903 New Hampshire Ave., Bldg. 71, Rm. G112, Silver Spring, MD 20993-0002.",
+            "[64 FR 67756, Dec. 3, 1999, as amended at 69 FR 48775, Aug. 11, 2004; 70 FR 14981, Mar. 24, 2005; 74 FR 13112, Mar. 26, 2009; 80 FR 18090, Apr. 3, 2015]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.37",
+      "versions": [
+        {
+          "id": 5880,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.37 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:35deab445d2b4754db76483732aa761754249291a2f9a5ffac3362a1028516ab",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[64 FR 67756, Dec. 3, 1999, as amended at 69 FR 48775, Aug. 11, 2004; 70 FR 14981, Mar. 24, 2005; 74 FR 13112, Mar. 26, 2009; 80 FR 18090, Apr. 3, 2015]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Samples\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.38",
+      "versions": [
+        {
+          "id": 5881,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.38",
+          "heading": "§ 203.38 Sample lot or control numbers; labeling of sample units.",
+          "checksum": "sha256:a5365c77b1fb252be94885b549a07b4bfa44f588f3bd792b55dd9cd9f0f7d566",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Lot or control number required on drug sample labeling and sample unit label. The manufacturer or authorized distributor of record of a drug sample shall include on the label of the sample unit and on the outside container or packaging of the sample unit, if any, an identifying lot or control number that will permit the tracking of the distribution of each drug sample unit.",
+            "(b) Records containing lot or control numbers required for all drug samples distributed. A manufacturer or authorized distributor of record shall maintain for all samples distributed records of drug sample distribution containing lot or control numbers that are sufficient to permit the tracking of sample units to the point of the licensed practitioner.",
+            "(c) Labels of sample units. Each sample unit shall bear a label that clearly denotes its status as a drug sample, e.g., “sample,” “not for sale,” “professional courtesy package.”",
+            "(1) A drug that is labeled as a drug sample is deemed to be a drug sample within the meaning of the act.",
+            "(2) A drug product dosage unit that bears an imprint identifying the dosage form as a drug sample is deemed to be a drug sample within the meaning of the act.",
+            "(3) Notwithstanding paragraphs (c)(1) and (c)(2) of this section, any article that is a drug sample as defined in section 503(c)(1) of the act and § 203.3(i) that fails to bear the label required in this paragraph (c) is a drug sample."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.38",
+      "versions": [
+        {
+          "id": 5882,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.38 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f4a8f164e1f54f90d53476be12e5d28300d9bb97d5b03d23bd987897415cb708",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Samples\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.39",
+      "versions": [
+        {
+          "id": 5883,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.39",
+          "heading": "§ 203.39 Donation of drug samples to charitable institutions.",
+          "checksum": "sha256:4010f0352b5bccdccc8a306574985f4b11c3e02f52206de08d676654868882eb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A charitable institution may receive a drug sample donated by a licensed practitioner or another charitable institution for dispensing to a patient of the charitable institution, or donate a drug sample to another charitable institution for dispensing to its patients, provided that the following requirements are met:",
+            "(a) A drug sample donated by a licensed practitioner or donating charitable institution shall be received by a charitable institution in its original, unopened packaging with its labeling intact.",
+            "(b) Delivery of a donated drug sample to a recipient charitable institution shall be completed by mail or common carrier, collection by an authorized agent or employee of the recipient charitable institution, or personal delivery by a licensed practitioner or an agent or employee of the donating charitable institution. Donated drug samples shall be placed by the donor in a sealed carton for delivery to or collection by the recipient charitable institution.",
+            "(c) A donated drug sample shall not be dispensed to a patient or be distributed to another charitable institution until it has been examined by a licensed practitioner or registered pharmacist at the recipient charitable institution to confirm that the donation record accurately describes the drug sample delivered and that no drug sample is adulterated or misbranded for any reason, including, but not limited to, the following:",
+            "(1) The drug sample is out of date;",
+            "(2) The labeling has become mutilated, obscured, or detached from the drug sample packaging;",
+            "(3) The drug sample shows evidence of having been stored or shipped under conditions that might adversely affect its stability, integrity, or effectiveness;",
+            "(4) The drug sample is for a prescription drug product that has been recalled or is no longer marketed; or",
+            "(5) The drug sample is otherwise possibly contaminated, deteriorated, or adulterated.",
+            "(d) The recipient charitable institution shall dispose of any drug sample found to be unsuitable by destroying it or by returning it to the manufacturer. The charitable institution shall maintain complete records of the disposition of all destroyed or returned drug samples.",
+            "(e) The recipient charitable institution shall prepare at the time of collection or delivery of a drug sample a complete and accurate donation record, a copy of which shall be retained by the recipient charitable institution for at least 3 years, containing the following information:",
+            "(1) The name, address, and telephone number of the licensed practitioner (or donating charitable institution);",
+            "(2) The manufacturer, brand name, quantity, and lot or control number of the drug sample donated; and",
+            "(3) The date of the donation.",
+            "(f) Each recipient charitable institution shall maintain complete and accurate records of donation, receipt, inspection, inventory, dispensing, redistribution, destruction, and returns sufficient for complete accountability and auditing of drug sample stocks.",
+            "(g) Each recipient charitable institution shall conduct, at least annually, an inventory of prescription drug sample stocks and shall prepare a report reconciling the results of each inventory with the most recent prior inventory. Drug sample inventory discrepancies and reconciliation problems shall be investigated by the charitable institution and reported to FDA.",
+            "(h) A recipient charitable institution shall store drug samples under conditions that will maintain the sample's stability, integrity, and effectiveness, and will ensure that the drug samples will be free of contamination, deterioration, and adulteration.",
+            "(i) A charitable institution shall notify FDA within 5 working days of becoming aware of a significant loss or known theft of prescription drug samples."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.39",
+      "versions": [
+        {
+          "id": 5884,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.39 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f4a8f164e1f54f90d53476be12e5d28300d9bb97d5b03d23bd987897415cb708",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Samples\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.50",
+      "versions": [
+        {
+          "id": 5885,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.50",
+          "heading": "§ 203.50 Requirements for wholesale distribution of prescription drugs.",
+          "checksum": "sha256:5b45f40773f8bdf12dce1e40cd6122afcbe4ec103b5a5ee45e9e0dbfa74de8aa",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identifying statement for sales by unauthorized distributors. Before the completion of any wholesale distribution by a wholesale distributor of a prescription drug for which the seller is not an authorized distributor of record to another wholesale distributor or retail pharmacy, the seller shall provide to the purchaser a statement identifying each prior sale, purchase, or trade of such drug. This identifying statement shall include:",
+            "(1) The proprietary and established name of the drug;",
+            "(2) Dosage;",
+            "(3) Container size;",
+            "(4) Number of containers;",
+            "(5) The drug's lot or control number(s);",
+            "(6) The business name and address of all parties to each prior transaction involving the drug, starting with the manufacturer; and",
+            "(7) The date of each previous transaction.",
+            "(b) The drug origin statement is subject to the record retention requirements of § 203.60 and must be retained by all wholesale distributors involved in the distribution of the drug product, whether authorized or unauthorized, for 3 years.",
+            "(c) Identifying statement not required when additional manufacturing processes are completed. A manufacturer that subjects a drug to any additional manufacturing processes to produce a different drug is not required to provide to a purchaser a statement identifying the previous sales of the component drug or drugs.",
+            "(d) List of authorized distributors of record. Each manufacturer shall maintain at the corporate offices a current written list of all authorized distributors of record.",
+            "(1) Each manufacturer's list of authorized distributors of record shall specify whether each distributor listed thereon is authorized to distribute the manufacturer's full product line or only particular, specified products.",
+            "(2) Each manufacturer shall update its list of authorized distributors of record on a continuing basis.",
+            "(3) Each manufacturer shall make its list of authorized distributors of record available on request to the public for inspection or copying. A manufacturer may impose reasonable copying charges for such requests from members of the public."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.50",
+      "versions": [
+        {
+          "id": 5886,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.50 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8122c5e303b54557961eabbac4650b1caba6c86835ab1354f959ba02e6380941",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Wholesale Distribution\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.60",
+      "versions": [
+        {
+          "id": 5887,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.60",
+          "heading": "§ 203.60 Request and receipt forms, reports, and records.",
+          "checksum": "sha256:71a7fee7294336aaa4f3a463dd7c5d9d01710ff8803f6ec256dc18de6d38aec6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Use of electronic records, electronic signatures, and handwritten signatures executed to electronic records. (1) Provided the requirements of part 11 of this chapter are met, electronic records, electronic signatures, and handwritten signatures executed to electronic records may be used as an alternative to paper records and handwritten signatures executed on paper to meet any of the record and signature requirements of PDMA, PDA, or this part.",
+            "(2) Combinations of paper records and electronic records, electronic records and handwritten signatures executed on paper, or paper records and electronic signatures or handwritten signatures executed to electronic records, may be used to meet any of the record and signature requirements of PDMA, PDA, or this part, provided that:",
+            "(i) The requirements of part 11 of this chapter are met for the electronic records, electronic signatures, or handwritten signatures executed to electronic records; and",
+            "(ii) A reasonably secure link between the paper-based and electronic components exists such that the combined records and signatures are trustworthy and reliable, and to ensure that the signer cannot readily repudiate the signed records as not genuine.",
+            "(3) For the purposes of this paragraph (a), the phrase “record and signature requirements of PDMA, PDA, or this part” includes drug sample request and receipt forms, reports, records, and other documents, and their associated signatures required by PDMA, PDA, and this part.",
+            "(b) Maintenance of request and receipt forms, reports, records, and other documents created on paper. Request and receipt forms, reports, records, and other documents created on paper may be maintained on paper or by photographic imaging (i.e., photocopies or microfiche), provided that the security and authentication requirements described in paragraph (c) of this section are followed. Where a required document is created on paper and electronically scanned into a computer, the resulting record is an electronic record that must meet the requirements of part 11 of this chapter.",
+            "(c) Security and authentication requirements for request and receipt forms, reports, records, and other documents created on paper. A request or receipt form, report, record, or other document, and any signature appearing thereon, that is created on paper and that is maintained by photographic imaging, or transmitted electronically (i.e., by facsimile) shall be maintained or transmitted in a form that provides reasonable assurance of being:",
+            "(1) Resistant to tampering, revision, modification, fraud, unauthorized use, or alteration;",
+            "(2) Preserved in accessible and retrievable fashion; and",
+            "(3) Available to permit copying for purposes of review, analysis, verification, authentication, and reproduction by the person who executed the form or created the record, by the manufacturer or distributor, and by authorized personnel of FDA and other regulatory and law enforcement agencies.",
+            "(d) Retention of request and receipt forms, reports, lists, records, and other documents. Any person required to create or maintain reports, lists, or other records under PDMA, PDA, or this part, including records relating to the distribution of drug samples, shall retain them for at least 3 years after the date of their creation.",
+            "(e) Availability of request and receipt forms, reports, lists, and records. Any person required to create or maintain request and receipt forms, reports, lists, or other records under PDMA, PDA, or this part shall make them available, upon request, in a form that permits copying or other means of duplication, to FDA or other Federal, State, or local regulatory and law enforcement officials for review and reproduction. The records shall be made available within 2 business days of a request."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.60",
+      "versions": [
+        {
+          "id": 5888,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.60 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:15813379b1e897cc5125b9c1c2761d2e590ff59fcfb1e3985c8cf4e9d9e52e42",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Request and Receipt Forms, Reports, and Records\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "203.70",
+      "versions": [
+        {
+          "id": 5889,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.70",
+          "heading": "§ 203.70 Application for a reward.",
+          "checksum": "sha256:fcc107bbae133eead258bcf215e3458d8073d91d35f4c70274985800cdcb6759",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Reward for providing information leading to the institution of a criminal proceeding against, and conviction of, a person for the sale, purchase, or trade of a drug sample. A person who provides information leading to the institution of a criminal proceeding against, and conviction of, a person for the sale, purchase, or trade of a drug sample, or the offer to sell, purchase, or trade a drug sample, in violation of section 503(c)(1) of the act, is entitled to one-half the criminal fine imposed and collected for such violation, but not more than $125,000.",
+            "(b) Procedure for making application for a reward for providing information leading to the institution of a criminal proceeding against, and conviction of, a person for the sale, purchase, or trade of a drug sample. A person who provides information leading to the institution of a criminal proceeding against, and conviction of, a person for the sale, purchase, or trade of a drug sample, or the offer to sell, purchase, or trade a drug sample, in violation of section 503(c)(1) of the act, may apply for a reward by making written application to:",
+            "(1) Director, Office of Compliance, Center for Drug Evaluation and Research, Food and Drug Administration, 10903 New Hampshire Ave., Silver Spring, MD 20993-0002; or",
+            "(2) Food and Drug Administration, Center for Biologics Evaluation and Research, Office of Compliance and Biologics Quality (ATTN: Director), Document Control Center, 10903 New Hampshire Ave., Bldg. 71, Rm. G112, Silver Spring, MD 20993-0002, as appropriate.",
+            "[64 FR 67756, Dec. 3, 1999, as amended at 69 FR 48775, Aug. 11, 2004; 74 FR 13112, Mar. 26, 2009; 80 FR 18091, Apr. 3, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:203.70",
+      "versions": [
+        {
+          "id": 5890,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 203.70 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:9f3bad83a199b19392059819e99abd0ef7fb01d246f25c188576d1f082470e58",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[64 FR 67756, Dec. 3, 1999, as amended at 69 FR 48775, Aug. 11, 2004; 74 FR 13112, Mar. 26, 2009; 80 FR 18091, Apr. 3, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Rewards\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

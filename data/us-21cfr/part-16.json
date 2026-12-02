@@ -1,0 +1,650 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "16",
+  "records": [
+    {
+      "clause_id": "_part:16",
+      "versions": [
+        {
+          "id": 1353,
+          "version_date": "2025-12-18",
+          "citation": "21 CFR Part 16",
+          "heading": "PART 16—REGULATORY HEARING BEFORE THE FOOD AND DRUG ADMINISTRATION",
+          "checksum": "sha256:f43510b6eafb384f71ca8b64c46665526094ca5febf1e62030230cef46a50989",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:15 U.S.C. 1451-1461; 21 U.S.C. 141-149, 321-394, 467f, 679, 821, 1034; 28 U.S.C. 2112; 42 U.S.C. 201-262, 263b, 364.\", \"heading\": \"PART 16—REGULATORY HEARING BEFORE THE FOOD AND DRUG ADMINISTRATION\", \"sections\": [\"16.1\", \"16.5\", \"16.22\", \"16.24\", \"16.26\", \"16.40\", \"16.42\", \"16.44\", \"16.60\", \"16.62\", \"16.80\", \"16.85\", \"16.95\", \"16.119\", \"16.120\"], \"source_note\": \"Source:44 FR 22367, Apr. 13, 1979, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "16.1",
+      "versions": [
+        {
+          "id": 1323,
+          "version_date": "2025-12-18",
+          "citation": "21 CFR 16.1",
+          "heading": "§ 16.1 Scope.",
+          "checksum": "sha256:34b4d87171eddd6e1d46370ce398bbbf78cd5033e79157b2b7e6c7e7b87871d7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The procedures in this part apply when:",
+            "(a) The Commissioner is considering any regulatory action, including a refusal to act, and concludes, as a matter of discretion, on the Commissioner's initiative or at the suggestion of any person, to offer an opportunity for a regulatory hearing to obtain additional information before making a decision or taking action.",
+            "(b) The act or a regulation provides a person with an opportunity for a hearing on a regulatory action, including proposed action, and the act or a regulation either specifically provides an opportunity for a regulatory hearing under this part or provides an opportunity for a hearing for which no procedures are specified by regulation. Listed below are the statutory and regulatory provisions under which regulatory hearings are available:",
+            "(1) Statutory provisions:",
+            "Section 304(g) of the act relating to the administrative detention of devices and drugs (see §§ 800.55(g) and 1.980(g) of this chapter).",
+            "Section 304(h) of the act relating to the administrative detention of food for human or animal consumption (see part 1, subpart k of this chapter).",
+            "Section 419(c)(2)(D) of the Federal Food, Drug, and Cosmetic Act relating to the modification or revocation of a variance from the requirements of section 419 (see part 112, subpart P of this chapter).",
+            "Section 515(e)(1) of the act relating to the proposed withdrawal of approval of a device premarket approval application.",
+            "Section 515(e)(3) of the act relating to the temporary suspension of approval of a premarket approval application.",
+            "Section 515(f)(6) of the act relating to a proposed order revoking a device product development protocol or declaring a protocol not completed.",
+            "Section 515(f)(7) of the act relating to revocation of a notice of completion of a product development protocol.",
+            "Section 516(b) of the act regarding a proposed regulation to ban a medical device with a special effective date.",
+            "Section 518(b) of the act relating to a determination that a device is subject to a repair, replacement, or refund order or that a correction plan, or revised correction plan, submitted by a manufacturer, importer, or distributor is inadequate.",
+            "Section 518(e) of the act relating to a cease distribution and notification order or mandatory recall order concerning a medical device for human use.",
+            "Section 520(f)(2)(D) of the act relating to exemptions or variances from device current good manufacturing practice requirements (see § 820.1(d)).",
+            "Section 520(g)(4) and (g)(5) of the act relating to disapproval and withdrawal of approval of an application from an investigational device exemption (see §§ 812.19(c), 812.30(c), 813.30(d), and 813.35(c) of this chapter).",
+            "Section 903(a)(8)(B)(ii) of the Federal Food, Drug, and Cosmetic Act relating to the misbranding of tobacco products.",
+            "Section 906(e)(1)(B) of the Federal Food, Drug, and Cosmetic Act relating to the establishment of good manufacturing practice requirements for tobacco products.",
+            "Section 910(d)(1) of the Federal Food, Drug, and Cosmetic Act relating to the withdrawal of an order allowing a new tobacco product to be introduced or delivered for introduction into interstate commerce.",
+            "Section 911(j) of the Federal Food, Drug, and Cosmetic Act relating to the withdrawal of an order allowing a modified risk tobacco product to be introduced or delivered for introduction into interstate commerce.",
+            "(2) The regulatory provisions are as follows:",
+            "Table 1 to Paragraph (b)(2)",
+            "Sections 1.634 and 1.664, relating to revocation of recognition of an accreditation body and withdrawal of accreditation of third-party certification bodies that conduct food safety audits of eligible entities in the food import supply chain and issue food and facility certifications.",
+            "Section 1.1173, relating to the revocation of recognition of an accreditation body, and the disqualification of a laboratory, with respect to food testing conducted under part 1, subpart R of this chapter.",
+            "Section 1.1174, relating to the issuance of a directed food laboratory order by FDA pursuant to § 1.1108.",
+            "Section 56.121(a), relating to disqualifying an institutional review board or an institution.",
+            "Section 58.204(b), relating to disqualifying a testing facility.",
+            "Section 71.37(a), relating to use of food containing a color additive.",
+            "Section 80.31(b), relating to refusal to certify a batch of a color additive.",
+            "Section 80.34(b), relating to suspension of certification service for a color additive.",
+            "Section 99.401(c), relating to a due diligence determination concerning the conduct of studies necessary for a supplemental application for a new use of a drug or device.",
+            "Sections 112.201 through 112.213, (see part 112, subpart R of this chapter), relating to withdrawal of a qualified exemption.",
+            "Sections 117.251 through 117.287 (part 117, subpart E of this chapter), relating to withdrawal of a qualified facility exemption.",
+            "Section 130.17(1), relating to a temporary permit to vary from a food standard.",
+            "Section 170.17(b), relating to use of food containing an investigational food additive.",
+            "Section 202.1(j)(5), relating to approval of prescription drug advertisements.",
+            "Section 230.150(b), relating to revocation of the grant of a certification for a designated medical gas.",
+            "Section 312.70, relating to whether an investigator is eligible to receive test articles under part 312 of this chapter and eligible to conduct any clinical investigation that supports an application for a research or marketing permit for products regulated by FDA, including drugs, biologics, devices, new animal drugs, foods, including dietary supplements, that bear a nutrient content claim or a health claim, infant formulas, food and color additives, and tobacco products.",
+            "Sections 312.70(d) and 312.44, relating to termination of an IND for a sponsor.",
+            "Section 312.160(b), relating to termination of an IND for tests in vitro and in laboratory research animals for a sponsor.",
+            "Section 507.60 through 507.85 (part 507, subpart D of this chapter) relating to withdrawal of a qualified facility exemption.",
+            "Section 511.1(b)(5), relating to use of food containing an investigational new animal drug.",
+            "Section 511.1(c)(1), relating to whether an investigator is eligible to receive test articles under part 511 of this chapter and eligible to conduct any clinical investigation that supports an application for a research or marketing permit for products regulated by FDA including drugs, biologics, devices, new animal drugs, foods, including dietary supplements, that bear a nutrient content claim or a health claim, infant formulas, food and color additives, and tobacco products; and any nonclinical laboratory study intended to support an application for a research or marketing permit for a new animal drug.",
+            "Section 511.1(c)(4) and (d), relating to termination of an INAD for a sponsor.",
+            "Section 812.119, relating to whether an investigator is eligible to receive test articles under part 812 of this chapter and eligible to conduct any clinical investigation that supports an application for a research or marketing permit for products regulated by FDA including drugs, biologics, devices, new animal drugs, foods, including dietary supplements, that bear a nutrient content claim or a health claim, infant formulas, food and color additives, and tobacco products.",
+            "Section 814.46(c) relating to withdrawal of approval of a device premarket approval application.",
+            "Section 822.7(a)(3), relating to an order to conduct postmarket surveillance of a medical device under section 522 of the act.",
+            "Section 830.130, relating to suspension or revocation of the accreditation of an issuing agency.",
+            "Section 895.30(c), regarding a proposed regulation to ban a medical device with a special effective date.",
+            "Section 900.7, relating to approval, reapproval, or withdrawal of approval of mammography accreditation bodies or rejection of a proposed fee for accreditation.",
+            "Section 900.14, relating to suspension or revocation of a mammography certificate.",
+            "Section 900.25, relating to approval or withdrawal of approval of certification agencies.",
+            "Section 1003.11(a)(3), relating to the failure of an electronic product to comply with an applicable standard or to a defect in an electronic product.",
+            "Section 1003.31(d), relating to denial of an exemption from notification requirements for an electronic product which fails to comply with an applicable standard or has a defect.",
+            "Section 1004.6, relating to plan for repurchase, repair, or replacement of an electronic product.",
+            "Section 1107.1(d), relating to rescission of an exemption from the requirement of demonstrating substantial equivalence for a tobacco product.",
+            "Section 1107.50, relating to rescission of an order finding a tobacco product substantially equivalent.",
+            "Section 1210.30, relating to denial, suspension, or revocation of a permit under the Federal Import Milk Act.",
+            "Section 1270.43(e), relating to the retention, recall, and destruction of human tissue.",
+            "Section 1271.440(e) relating to the retention, recall, and destruction of human cells, tissues, and cellular and tissue-based products (HCT/Ps), and/or the cessation of manufacturing HCT/Ps.",
+            "[44 FR 22367, Apr. 13, 1979]",
+            "Editorial Note:For Federal Register citations affecting § 16.1, see the List of CFR Sections Affected, which appears in the Finding Aids section of the printed volume and at www.govinfo.gov."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:16.1",
+      "versions": [
+        {
+          "id": 1324,
+          "version_date": "2025-12-18",
+          "citation": "21 CFR 16.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:02b087202d25277c559e1bdb6f2032c2220f5d0f8c0214f8398517394f0e15fc",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[44 FR 22367, Apr. 13, 1979]\", \"is_record_baseline\": false, \"issued_on\": \"2026-10-23\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "16.5",
+      "versions": [
+        {
+          "id": 1325,
+          "version_date": "2025-02-03",
+          "citation": "21 CFR 16.5",
+          "heading": "§ 16.5 Inapplicability and limited applicability.",
+          "checksum": "sha256:0a460c9722f7ac5f5d44d0eefd146563b185da83b58fece1f2cd34cf4f6546cc",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) This part does not apply to the following:",
+            "(1) Informal presentation of views before reporting a criminal violation under section 305 of the act and section 5 of the Federal Import Milk Act and § 1210.31.",
+            "(2) A hearing on a refusal of admission of a food, drug, device, or cosmetic under section 801(a) of the act and § 1.94, or of an electronic product under section 360(a) of the Public Health Service Act and § 1005.20.",
+            "(3) Factory inspections, recalls (except mandatory recalls of medical devices intended for human use), regulatory letters, and similar compliance activities related to law enforcement.",
+            "(4) A hearing on an order for relabeling, diversion, or destruction of shell eggs under section 361 of the Public Health Service Act (42 U.S.C. 264) and §§ 101.17(h) and 115.50 of this chapter.",
+            "(5) A hearing on an order for diversion or destruction of shell eggs under section 361 of the Public Health Service Act (42 U.S.C. 264), and § 118.12 of this chapter.",
+            "(b) If a regulation provides a person with an opportunity for hearing and specifies some procedures for the hearing but not a comprehensive set of procedures, the procedures in this part apply to the extent that they are supplementary and not in conflict with the other procedures specified for the hearing. Thus, the procedures in subpart A of part 108 relating to emergency permit control are supplemented by the nonconflicting procedures in this part, e.g., the right to counsel, public notice of the hearing, reconsideration and stay, and judicial review.",
+            "[44 FR 22367, Apr. 13, 1979, as amended at 57 FR 58403, Dec. 10, 1992; 65 FR 76110, Dec. 5, 2000; 74 FR 33095, July 9, 2009; 89 FR 83781, Oct. 18, 2024]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:16.5",
+      "versions": [
+        {
+          "id": 1326,
+          "version_date": "2025-02-03",
+          "citation": "21 CFR 16.5 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:1f5a5ddda6f0a76f646eb975d759348ca206b36871cd5f244e2bbdf6355bb528",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[44 FR 22367, Apr. 13, 1979, as amended at 57 FR 58403, Dec. 10, 1992; 65 FR 76110, Dec. 5, 2000; 74 FR 33095, July 9, 2009; 89 FR 83781, Oct. 18, 2024]\", \"is_record_baseline\": false, \"issued_on\": \"2025-02-03\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "16.22",
+      "versions": [
+        {
+          "id": 1327,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.22",
+          "heading": "§ 16.22 Initiation of regulatory hearing.",
+          "checksum": "sha256:ab81d79370cc353de6e3b4431d1cf4543d81b7be60aa7a3dcce30ceb68c8f897",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A regulatory hearing is initiated by a notice of opportunity for hearing from FDA. The notice will—",
+            "(1) Be sent by mail, telegram, telex, personal delivery, or any other mode of written communication;",
+            "(2) Specify the facts and the action that are the subject of the opportunity for a hearing;",
+            "(3) State that the notice of opportunity for hearing and the hearing are governed by this part; and",
+            "(4) State the time within which a hearing may be requested, and state the name, address, and telephone number of the FDA employee to whom any request for hearing is to be addressed.",
+            "(5) Refer to FDA's guideline on electronic media coverage of its administrative proceedings (21 CFR part 10, subpart C).",
+            "(b) A person offered an opportunity for a hearing has the amount of time specified in the notice, which may not be less than 3 working days after receipt of the notice, within which to request a hearing. The request may be filed by mail, telegram, telex, personal delivery, or any other mode of written communication, addressed to the designated FDA employee. If no response is filed within that time, the offer is deemed to have been refused and no hearing will be held.",
+            "(c) If a hearing is requested, the Commissioner will designate a presiding officer, and the hearing will take place at a time and location agreed upon by the party requesting the hearing, the FDA, and the presiding officer or, if agreement cannot be reached, at a reasonable time and location designated by the presiding officer.",
+            "(d) A notice of opportunity for hearing under this section will not operate to delay or stay any administrative action, including enforcement action by the agency unless the Commissioner, as a matter of discretion, determines that delay or a stay is in the public interest.",
+            "[44 FR 22367, Apr. 13, 1979, as amended at 49 FR 32173, Aug. 13, 1984]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:16.22",
+      "versions": [
+        {
+          "id": 1328,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.22 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:75e746ac0f257a62ece1a87757e6461ab310d04d6a4976b90e7ababe7b336d58",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[44 FR 22367, Apr. 13, 1979, as amended at 49 FR 32173, Aug. 13, 1984]\", \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Initiation of Proceedings\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "16.24",
+      "versions": [
+        {
+          "id": 1329,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.24",
+          "heading": "§ 16.24 Regulatory hearing required by the act or a regulation.",
+          "checksum": "sha256:397711b0d626fa174c6737f4d1c8d24ae260bb8d5eace941e6d6f12460bab42c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A regulatory hearing required by the act or a regulation under § 16.1(b) will be initiated in the same manner as other regulatory hearings subject to the additional procedures in this section.",
+            "(b) [Reserved]",
+            "(c) The notice will state whether any action concerning the matter that is the subject of the opportunity for hearing is or is not being taken pending the hearing under paragraph (d) of this section.",
+            "(d) The Commissioner may take such action pending a hearing under this section as the Commissioner concludes is necessary to protect the public health, except where expressly prohibited by statute or regulation. A hearing to consider action already taken, and not stayed by the Commissioner, will be conducted on an expedited basis.",
+            "(e) The hearing may not be required to be held at a time less than 2 working days after receipt of the request for hearing.",
+            "(f) Before the hearing, FDA will give to the party requesting the hearing reasonable notice of the matters to be considered at the hearing, including a comprehensive statement of the basis for the decision or action taken or proposed that is the subject of the hearing and a general summary of the information that will be presented by FDA at the hearing in support of the decision or action. This information may be given orally or in writing, in the discretion of FDA.",
+            "(g) FDA and the party requesting the hearing will, if feasible, at least 1 day before the hearing provide to each other written notice of any published articles or written information to be presented at or relied on at the hearing. A copy will also be provided in advance if the other participant could not reasonably be expected to have or be able to obtain a copy. If written notice or a copy is not provided, the presiding officer may, if time permits, allow the party who did not receive the notice or copy additional time after the close of the hearing to make a submission concerning the article or information.",
+            "[44 FR 22367, Apr. 13, 1979, as amended at 47 FR 26375, June 18, 1982; 54 FR 9037, Mar. 3, 1989]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:16.24",
+      "versions": [
+        {
+          "id": 1330,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.24 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:875395598c731a5e8ca752ec1f8e0d0438da1a3caf3c37a8fa09ccd8c9932443",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[44 FR 22367, Apr. 13, 1979, as amended at 47 FR 26375, June 18, 1982; 54 FR 9037, Mar. 3, 1989]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Initiation of Proceedings\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "16.26",
+      "versions": [
+        {
+          "id": 1331,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.26",
+          "heading": "§ 16.26 Denial of hearing and summary decision.",
+          "checksum": "sha256:0780be688636480a70d9b2a6506e134c8d2268a3e94c889a1bf8acaec9475ae2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A request for a hearing may be denied, in whole or in part, if the Commissioner or the FDA official to whom authority is delegated to make the final decision on the matter determines that no genuine and substantial issue of fact has been raised by the material submitted. If the Commissioner or his or her delegate determines that a hearing is not justified, written notice of the determination will be given to the parties explaining the reason for denial.",
+            "(b) After a hearing commences, the presiding officer may issue a summary decision on any issue in the hearing if the presiding officer determines from the material submitted in connection with the hearing, or from matters officially noticed, that there is no genuine and substantial issue of fact respecting that issue. For the purpose of this paragraph, a hearing commences upon the receipt by FDA of a request for hearing submitted under § 16.22(b).",
+            "(c) The Commissioner or his or her delegate may review any summary decision of the presiding officer issued under paragraph (b) of this section at the request of a party or on the Commissioner's or his or her delegate's own initiative.",
+            "[53 FR 4615, Feb. 17, 1988, as amended at 69 FR 17290, Apr. 2, 2004]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:16.26",
+      "versions": [
+        {
+          "id": 1332,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.26 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7d478ef6db2e36068324c66f5208dd11b3276cc4997fb61d0a8aaf4da288733d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[53 FR 4615, Feb. 17, 1988, as amended at 69 FR 17290, Apr. 2, 2004]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Initiation of Proceedings\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "16.40",
+      "versions": [
+        {
+          "id": 1333,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.40",
+          "heading": "§ 16.40 Commissioner.",
+          "checksum": "sha256:09db220edfae07c118d2e18a5de186acbaddfb5f2cd5d931bccaa1268cbe3902",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Whenever the Commissioner has delegated authority on a matter for which a regulatory hearing is available under this part, the functions of the Commissioner under this part may be performed by any of the officials to whom the authority has been delegated, e.g., a center director.",
+            "[69 FR 17290, Apr. 2, 2004]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:16.40",
+      "versions": [
+        {
+          "id": 1334,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.40 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3639df620cf791ad5d330c526ea6ed3dcaff47474a0a68b5e803da71c229df79",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[69 FR 17290, Apr. 2, 2004]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Commissioner and Presiding Officer\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "16.42",
+      "versions": [
+        {
+          "id": 1335,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.42",
+          "heading": "§ 16.42 Presiding officer.",
+          "checksum": "sha256:4bd6180a71414d51f53541ed88b1e618340cd699565baa980d960fbdc98beafd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) An FDA employee to whom the Commissioner delegates such authority, or any other agency employee designated by an employee to whom such authority is delegated, or, consistent with 5 CFR 930.209(b) or (c), an administrative law judge to whom such authority is delegated, may serve as the presiding officer and conduct a regulatory hearing under this part.",
+            "(b) In a regulatory hearing required by the act or a regulation, the presiding officer is to be free from bias or prejudice and may not have participated in the investigation or action that is the subject of the hearing or be subordinate to a person, other than the Commissioner, who has participated in such investigation or action.",
+            "(c)(1) The Commissioner or the delegate under § 16.40 is not precluded by this section from prior participation in the investigation or action that is the subject of the hearing. If there has been prior participation, the Commissioner or the delegate should, if feasible, designate a presiding officer for the hearing who is not a subordinate. Thus, if the Commissioner's authority to make a final decision has been delegated to a center director, the presiding officer may be an official in another center or the office of the Commissioner. The exercise of general supervisory responsibility, or the designation of the presiding officer, does not constitute prior participation in the investigation or action that is the subject of the hearing so as to preclude the Commissioner or delegate from designating a subordinate as the presiding officer.",
+            "(2) The party requesting a hearing may make a written request to have the Commissioner or the delegate under § 16.40 be the presiding officer, notwithstanding paragraph (c)(1) of this section. If accepted, as a matter of discretion, by the Commissioner or the delegate, the request is binding upon the party making the request.",
+            "(3) A different presiding officer may be substituted for the one originally designated under § 16.22 without notice to the parties.",
+            "[44 FR 22367, Apr. 13, 1979, as amended at 54 FR 9037, Mar. 3, 1989; 67 FR 53306, Aug. 15, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:16.42",
+      "versions": [
+        {
+          "id": 1336,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.42 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:1cc354feaf11019747bc9c9210d1244a34de1e1a48f04a859f3f438b71910d37",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[44 FR 22367, Apr. 13, 1979, as amended at 54 FR 9037, Mar. 3, 1989; 67 FR 53306, Aug. 15, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Commissioner and Presiding Officer\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "16.44",
+      "versions": [
+        {
+          "id": 1337,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.44",
+          "heading": "§ 16.44 Communication to presiding officer and Commissioner.",
+          "checksum": "sha256:c987887862bfc55932554ba62d56637e6a8dbe93ea1a262053b11fa92e88664e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Regulatory hearings are not subject to the separation of functions rules in § 10.55.",
+            "(b) Those persons who are directly involved in the investigation or presentation of the position of FDA or any party at a regulatory hearing that is required by the act or a regulation should avoid any off-the-record communication on the matter to the presiding officer or the Commissioner or their advisors if the communication is inconsistent with the requirement of § 16.95(b)(1) that the administrative record be the exclusive record for decision. If any communication of this type occurs, it is to be reduced to writing and made part of the record, and the other party provided an opportunity to respond.",
+            "(c) A copy of any letter or memorandum of meeting between a participant in the hearing and the presiding officer or the Commissioner, e.g., a response by the presiding officer to a request for a change in the time of the hearing, is to be sent to all participants by the person writing the letter or the memorandum."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:16.44",
+      "versions": [
+        {
+          "id": 1338,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.44 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:d908a58aacdbed0bc0034dfdeb63e26498cdcc8eb094fb20a6d4a1512eee98a8",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Commissioner and Presiding Officer\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "16.60",
+      "versions": [
+        {
+          "id": 1339,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.60",
+          "heading": "§ 16.60 Hearing procedure.",
+          "checksum": "sha256:dfe14d3e0bc2be12283aafb22f6449279ea5bbc55eb0a9c7b87c83aa61423cd9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A regulatory hearing is public, except when the Commissioner determines that all or part of a hearing should be closed to prevent a clearly unwarranted invasion of personal privacy; to prevent the disclosure of a trade secret or confidential commercial or financial information that is not available for public disclosure under § 20.61; or to protect investigatory records complied for law enforcement purposes that are not available for public disclosure under § 20.64.",
+            "(1) The Commissioner may determine that a regulatory hearing is closed either on the Commissioner's initiative or on a request by the party asking for a regulatory hearing, in the request for the hearing.",
+            "(2) If the hearing is a private hearing, no persons other than the party requesting the hearing, counsel and witnesses, and an employee or consultant or other person subject to a commercial arrangement as defined in § 20.81(a) and FDA representatives with a direct professional interest in the subject matter of the proceeding are entitled to attend.",
+            "(b) A regulatory hearing will be conducted by a presiding officer. Employees of FDA will first give a full and complete statement of the action which is the subject of the hearing, together with the information and reasons supporting it, and may present any oral or written information relevant to the hearing. The party requesting the hearing may then present any oral or written information relevant to the hearing. All parties may confront and conduct reasonable cross-examination of any person (except for the presiding officer and counsel for the parties) who makes any statement on the matter at the hearing.",
+            "(c) The hearing is informal in nature, and the rules of evidence do not apply. No motions or objections relating to the admissibility of information and views will be made or considered, but any other party may comment upon or rebut all such data, information, and views.",
+            "(d) The presiding officer may order the hearing to be transcribed. The party requesting the hearing may have the hearing transcribed, at the party's expense, in which case a copy of the transcript is to be furnished to FDA. Any transcript of the hearing will be included with the presiding officer's report of the hearing.",
+            "(e) The presiding officer shall prepare a written report of the hearing. All written material presented at the hearing will be attached to the report. Whenever time permits, the parties to the hearing will be given the opportunity to review and comment on the presiding officer's report of the hearing.",
+            "(f) The presiding officer shall include as part of the report of the hearing a finding on the credibility of witnesses (other than expert witnesses) whenever credibility is a material issue, and shall include a recommended decision, with a statement of reasons, unless the Commissioner directs otherwise.",
+            "(g) The presiding officer has the power to take such actions and make such rulings as are necessary or appropriate to maintain order and to conduct a fair, expeditious, and impartial hearing, and to enforce the requirements of this part concerning the conduct of hearings. The presiding officer may direct that the hearing be conducted in any suitable manner permitted by law and these regulations.",
+            "(h) The Commissioner or the presiding officer has the power under § 10.19 to suspend, modify, or waive any provision of this part.",
+            "[44 FR 22367, Apr. 13, 1979, as amended at 66 FR 6469, Jan. 22, 2001; 66 FR 12850, Mar. 1, 2001]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:16.60",
+      "versions": [
+        {
+          "id": 1340,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.60 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e707438efc98289de0c7148c8e8015d36465fb6ebbe3ceee069dcb7a89037d1e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[44 FR 22367, Apr. 13, 1979, as amended at 66 FR 6469, Jan. 22, 2001; 66 FR 12850, Mar. 1, 2001]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Procedures for Regulatory Hearing\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "16.62",
+      "versions": [
+        {
+          "id": 1341,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.62",
+          "heading": "§ 16.62 Right to counsel.",
+          "checksum": "sha256:bc1e794926c07a8c7157f51da404aea2dc93b38ebbaf251b7d46eb8673978702",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Any party to a hearing under this part has the right at all times to be advised and accompanied by counsel."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:16.62",
+      "versions": [
+        {
+          "id": 1342,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.62 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:2559ee73c3cbab25c01e1388fdd49911cb97ad38d8d19ceb8e95a09b3caf6b0f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Procedures for Regulatory Hearing\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "16.80",
+      "versions": [
+        {
+          "id": 1343,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.80",
+          "heading": "§ 16.80 Administrative record of a regulatory hearing.",
+          "checksum": "sha256:19c994eb4f647aef7164ca316e1b3ff9a244da87af41ef43e20b1d9d8329b129",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The administrative record of the regulatory hearing consists of the following:",
+            "(1) The notice of opportunity for hearing and the response.",
+            "(2) All written information and views submitted to the presiding officer at the hearing or after if specifically permitted by the presiding officer.",
+            "(3) Any transcript of the hearing.",
+            "(4) The presiding officer's report of the hearing and comments on the report under § 16.60(e).",
+            "(5) All letters and memoranda of meetings or communications between participants and the presiding officer or the Commissioner referred to in § 16.44(c).",
+            "(b) The record of the regulatory hearing is closed to the submission of information and views, at the close of the hearing, unless the presiding officer specifically permits additional time for a further submission."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:16.80",
+      "versions": [
+        {
+          "id": 1344,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.80 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:eefcb8da40cf6421d05ad4ee952fa0b8508958bb2decbf667ec23315ecf0dba4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Administrative Record and Decision\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "16.85",
+      "versions": [
+        {
+          "id": 1345,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.85",
+          "heading": "§ 16.85 Examination of administrative record.",
+          "checksum": "sha256:1f0783a689655be3c1624bad494c2c234f7a0e3013fab33949ff5b8a26203f15",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Part 20 governs the availability for public disclosure of each document that is a part of the administrative record of a regulatory hearing."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:16.85",
+      "versions": [
+        {
+          "id": 1346,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.85 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:eefcb8da40cf6421d05ad4ee952fa0b8508958bb2decbf667ec23315ecf0dba4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Administrative Record and Decision\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "16.95",
+      "versions": [
+        {
+          "id": 1347,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.95",
+          "heading": "§ 16.95 Administrative decision and record for decision.",
+          "checksum": "sha256:b73b08efb287846371f6d4e8361c1373c80b23d72f4b277385dec20ec291d782",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) With respect to a regulatory hearing at the Commissioner's initiative under § 16.1(a), the Commissioner shall consider the administrative record of the hearing specified in § 16.80(a) together with all other relevant information and views available to FDA in determining whether regulatory action should be taken and, if so, in what form.",
+            "(b) With respect to a regulatory hearing required by the act or a regulation under § 16.1(b)—",
+            "(1) The administrative record of the hearing specified in § 16.80(a) constitutes the exclusive record for decision;",
+            "(2) On the basis of the administrative record of the hearing, the Commissioner shall issue a written decision stating the reasons for the Commissioner's administrative action and the basis in the record; and",
+            "(3) For purposes of judicial review under § 10.45, the record of the administrative proceeding consists of the record of the hearing and the Commissioner's decision."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:16.95",
+      "versions": [
+        {
+          "id": 1348,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.95 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:42428c61f4a899edb1fbd3cdee8ac75c63364a4df997ba656b9b51b292e072fb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Administrative Record and Decision\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "16.119",
+      "versions": [
+        {
+          "id": 1349,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.119",
+          "heading": "§ 16.119 Reconsideration and stay of action.",
+          "checksum": "sha256:cb598e5b24744336f8c9eae7ceebbce83d7d3e8f6bc7039af8b1bdd395313bbd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "After any final administrative action that is the subject of a hearing under this part, any party may petition the Commissioner for reconsideration of any part or all of the decision or action under § 10.33 or may petition for a stay of the decision or action under § 10.35.",
+            "[44 FR 22367, Apr. 13, 1979, as amended at 54 FR 9037, Mar. 3, 1989]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:16.119",
+      "versions": [
+        {
+          "id": 1350,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.119 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:193be19bba018a523de1fc2a46a81a993d7c2db7505d4938537c2bc468a705eb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[44 FR 22367, Apr. 13, 1979, as amended at 54 FR 9037, Mar. 3, 1989]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Reconsideration and Stay\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "16.120",
+      "versions": [
+        {
+          "id": 1351,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.120",
+          "heading": "§ 16.120 Judicial review.",
+          "checksum": "sha256:951a5e67bceb7ddaf561d6be4a453b9e26c9d76f637380299d70bf539cfc5a32",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Section 10.45 governs the availability of judicial review concerning any regulatory action which is the subject of a hearing under this part"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:16.120",
+      "versions": [
+        {
+          "id": 1352,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 16.120 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8b29557211d7e644cbcfd56dc41b6cc4a823ce12e92b4670d3e0b9adb30b2fb0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Judicial Review\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

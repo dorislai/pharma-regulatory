@@ -8,7 +8,7 @@
     uv run python scripts/smoke_test.py
 
 每次執行都用全新的暫存資料夾當本機資料庫，所以也會測到「第一次使用」的流程
-（要下載 21 CFR 三個 Part 的全文與台灣的官方整包資料，整個測試約需 1 分鐘）。
+（要下載 21 CFR 整個 Title 21 的全文與台灣的官方整包資料，整個測試約需 1 分鐘）。
 """
 
 from __future__ import annotations
@@ -131,7 +131,10 @@ async def exercise(session: ClientSession) -> None:
     listed = await call(session, "list_sources")
     for src in listed["sources"]:
         print(f"   {src['source_id']}：{src['name']}｜最後檢查 {src['last_checked_at']}")
-    check(len(listed["sources"]) == 3, "登錄了 3 個法源（21 CFR、藥事法、藥物優良製造準則）")
+    check(
+        {US, ACT, GMP} <= {s["source_id"] for s in listed["sources"]},
+        f"登錄了 {len(listed['sources'])} 個法源，其中有 21 CFR、藥事法、藥物優良製造準則",
+    )
     check(all(s["last_checked_at"] is None for s in listed["sources"]), "全新資料庫：都還沒檢查過")
 
     by_authority = await call(session, "list_sources", authority="FDA")
@@ -240,21 +243,23 @@ async def exercise(session: ClientSession) -> None:
     print(f"   {too_early.get('message', '')}")
     check(too_early["status"] == "not_found" and "text" not in too_early, "回報 not_found，沒有拿現行版充數")
 
-    title("步驟 9｜sync_source：把 21 CFR 預設範圍整批抓進資料庫，並記下每一條是哪一版")
+    title("步驟 9｜sync_source：把 21 CFR 整個 Title 21 整批抓進資料庫，並記下每一條是哪一版")
     synced = await call(session, "sync_source", source_id=US)
     print(f"   {synced['message']}")
-    scopes = synced["results"][0].get("scopes", []) if synced.get("results") else []
-    for scope in scopes:
-        print(f"   - Part {scope['scope']}：{scope['message']}")
-    check(synced["status"] == "ok" and len(scopes) == 3, "三個預設的 Part（11、210、211）都同步成功")
-    check(sum(s.get("clauses_total", 0) for s in scopes) >= 70, "資料庫裡有三個 Part 的全部條文")
+    whole = synced["results"][0] if synced.get("results") else {}
+    print(f"   {whole.get('message', '')[:160]}")
+    check(synced["status"] == "ok" and whole.get("parts_checked", 0) >= 200, "整個 Title 21 的每一個 Part 都檢查過")
+    check(whole.get("clauses_total", 0) >= 8000, "資料庫裡有整個 Title 的條文")
+    check(
+        all(len(s.get("added", [])) <= 10 for s in whole.get("scopes", [])) and len(whole.get("scopes", [])) <= 30,
+        "交給 AI 助理的結果是摘要：每個 Part 最多列 10 個條號、最多列 30 個 Part",
+    )
 
     again = await call(session, "sync_source", source_id=US)
     print(f"   {again['message']}")
-    again_scopes = again["results"][0].get("scopes", []) if again.get("results") else []
+    second = again["results"][0] if again.get("results") else {}
     check(
-        again["status"] == "ok" and all(not s["added"] and not s["changed"] for s in again_scopes)
-        and all(s["downloaded_full_text"] is False for s in again_scopes),
+        again["status"] == "ok" and not second.get("scopes") and second.get("full_text_requests") == 0,
         "再同步一次：沒有新增或變更，也沒有重新下載全文",
     )
 
@@ -341,17 +346,19 @@ async def exercise(session: ClientSession) -> None:
     prompt = await session.get_prompt("compare_document", {})
     check(text in prompt.messages[0].content.text, "MCP prompt 給的是同一份程序")
 
-    title("步驟 14｜list_sources：現在每個法源都有檢查紀錄了")
+    title("步驟 14｜list_sources：這次用到的法源都有檢查紀錄了")
     listed = await call(session, "list_sources")
-    for src in listed["sources"]:
+    used = [src for src in listed["sources"] if src["source_id"] in (US, ACT, GMP)]
+    print(f"   已登錄 {len(listed['sources'])} 個法源；這次測試用到其中 {len(used)} 個：")
+    for src in used:
         print(
             f"   {src['source_id']}\n"
             f"     最後檢查：{src['last_checked_at']}（成功：{src['last_check_ok']}）\n"
             f"     來源最後修訂日：{src['source_last_amended_on']}\n"
             f"     本機紀錄：{src['checks_recorded']} 次檢查、{src['versions_stored']} 筆條文版本"
         )
-    check(all(s["last_checked_at"] and s["last_check_ok"] for s in listed["sources"]), "三個法源都有成功的檢查紀錄")
-    check(all(s["source_last_amended_on"] for s in listed["sources"]), "都記下了來源的最後修訂日")
+    check(len(used) == 3 and all(s["last_checked_at"] and s["last_check_ok"] for s in used), "用到的三個法源都有成功的檢查紀錄")
+    check(all(s["source_last_amended_on"] for s in used), "都記下了來源的最後修訂日")
 
 
 def inspect_database(home: Path) -> None:

@@ -1,0 +1,1382 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "17",
+  "records": [
+    {
+      "clause_id": "_part:17",
+      "versions": [
+        {
+          "id": 1422,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR Part 17",
+          "heading": "PART 17—CIVIL MONEY PENALTIES HEARINGS",
+          "checksum": "sha256:15534c6ebf9da16f8368a7910682fe7eaed8e010b2ec76cb9e9273cbd6139e70",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:15 U.S.C. 1451-1461; 21 U.S.C. 141-149, 321-394, 467f, 679, 821, 1034; 28 U.S.C. 2112; 42 U.S.C. 201-262, 263b, 364.\", \"heading\": \"PART 17—CIVIL MONEY PENALTIES HEARINGS\", \"sections\": [\"17.1\", \"17.2\", \"17.3\", \"17.5\", \"17.7\", \"17.9\", \"17.11\", \"17.13\", \"17.15\", \"17.17\", \"17.18\", \"17.19\", \"17.20\", \"17.21\", \"17.23\", \"17.25\", \"17.27\", \"17.28\", \"17.29\", \"17.30\", \"17.31\", \"17.32\", \"17.33\", \"17.34\", \"17.35\", \"17.37\", \"17.39\", \"17.41\", \"17.43\", \"17.45\", \"17.47\", \"17.48\", \"17.51\", \"17.54\"], \"source_note\": \"Source:60 FR 38626, July 27, 1995, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.1",
+      "versions": [
+        {
+          "id": 1354,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.1",
+          "heading": "§ 17.1 Scope.",
+          "checksum": "sha256:e92f6f52b6275c34d583359fa09743e3bd5c4d2ae62d27e2c4b68192220e122c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "This part sets forth practices and procedures for hearings concerning the administrative imposition of civil money penalties by FDA. Listed below are the statutory provisions that authorize civil money penalties that are governed by these procedures.",
+            "(a) Section 303(b)(2) and (b)(3) of the Federal Food, Drug, and Cosmetic Act (the act) authorizing civil money penalties for certain violations of the act that relate to prescription drug marketing practices.",
+            "(b) Section 303(f)(1) of the act authorizing civil money penalties for certain violations of the act that relate to medical devices and section 303(f)(2) of the act authorizing civil money penalties for certain violations of the act that relate to pesticide residues.",
+            "(c) Section 303(f)(3) of the act authorizing civil money penalties for certain violations relating to the submission of certifications and/or clinical trial information to the clinical trial data bank and section 303(f)(4) of the act authorizing civil money penalties for certain violations of the act relating to postmarket studies, clinical trial requirements, and risk evaluation and mitigation strategies for drugs.",
+            "(d) Section 303(g)(1) of the act authorizing civil money penalties for certain violations of the act that relate to dissemination of direct-to-consumer advertisements for approved drugs or biological products.",
+            "(e) Section 307 of the act authorizing civil money penalties for certain actions in connection with an abbreviated new drug application or certain actions in connection with a person or individual debarred under section 306 of the act.",
+            "(f) Section 539(b)(1) of the act authorizing civil money penalties for certain violations of the act that relate to electronic products.",
+            "(g) Section 351(d)(2) of the Public Health Service Act (the PHS Act) authorizing civil money penalties for violations of biologic recall orders.",
+            "(h) Section 354(h)(3) of the PHS Act, as amended by the Mammography Quality Standards Act of 1992 and the Mammography Quality Standards Act of 1998, authorizing civil money penalties for failure to obtain a certificate and failure to comply with established standards, among other things.",
+            "(i) Section 2128(b)(1) of the PHS Act authorizing civil money penalties for intentionally destroying, altering, falsifying, or concealing any record or report required to be prepared, maintained, or submitted by vaccine manufacturers under section 2128 of the PHS Act.",
+            "(j) Section 303(f) of the act authorizing civil money penalties for any person who violates a requirement of the Family Smoking Prevention and Tobacco Control Act which relates to tobacco products.",
+            "[60 FR 38626, July 27, 1995, as amended at 69 FR 43301, July 20, 2004; 73 FR 66752, Nov. 12, 2008; 75 FR 73953, Nov. 30, 2010]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.1",
+      "versions": [
+        {
+          "id": 1355,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:0dc39e105615575c88748d34264d169a6638fe9bfdd8ec87dd3f08cfebafaca8",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[60 FR 38626, July 27, 1995, as amended at 69 FR 43301, July 20, 2004; 73 FR 66752, Nov. 12, 2008; 75 FR 73953, Nov. 30, 2010]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.2",
+      "versions": [
+        {
+          "id": 1356,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.2",
+          "heading": "§ 17.2 Maximum penalty amounts.",
+          "checksum": "sha256:b46f93c4877b777c452825bf1c0d33fe325e902cbe948ca3f7e667d23efada5d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The maximum civil money penalties associated with the statutory provisions authorizing civil money penalties under the Federal Food, Drug, and Cosmetic Act or the Public Health Service Act can be found at 45 CFR part 102. The table of these maximum civil money penalties can be found at 45 CFR 102.3.",
+            "[81 FR 62358, Sept. 9, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.2",
+      "versions": [
+        {
+          "id": 1357,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.2 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:0b3258a5589f04c69c734bcc37a385a0be32ec92ef82ee905246123fd603aa21",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[81 FR 62358, Sept. 9, 2016]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.3",
+      "versions": [
+        {
+          "id": 1358,
+          "version_date": "2017-07-25",
+          "citation": "21 CFR 17.3",
+          "heading": "§ 17.3 Definitions.",
+          "checksum": "sha256:ea770fb5614fae5b7b12d18d68c2ce3e75c2f1a968718794ebc021f5b47c89c0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The following definitions are applicable in this part:",
+            "(a) For specific acts giving rise to civil money penalty actions brought under 21 U.S.C. 333(f)(1):",
+            "(1) Significant departure, for the purpose of interpreting 21 U.S.C. 333(f)(1)(B)(i), means a departure from requirements that is either a single major incident or a series of incidents that collectively are consequential.",
+            "(2) Knowing departure, for the purposes of interpreting 21 U.S.C. 333(f)(1)(B)(i), means a departure from a requirement taken:",
+            "(i) With actual knowledge that the action is such a departure; or",
+            "(ii) In deliberate ignorance of a requirement; or",
+            "(ii) In reckless disregard of a requirement.",
+            "(3) Minor violations, for the purposes of interpreting 21 U.S.C. 333(f)(1)(B)(ii), means departures from requirements that do not rise to a level of a single major incident or a series of incidents that are collectively consequential.",
+            "(4) Defective, for the purposes of interpreting 21 U.S.C. 333(f)(1)(B)(iii), includes any defect in performance, manufacture, construction, components, materials, specifications, design, installation, maintenance, or service of a device, or any defect in mechanical, physical, or chemical properties of a device.",
+            "(b) Person or respondent includes an individual, partnership, corporation, association, scientific or academic establishment, government agency or organizational unit thereof, or other legal entity, or as may be defined in the act or regulation pertinent to the civil penalty action being brought.",
+            "(c) Presiding officer means an administrative law judge qualified under 5 U.S.C. 3105.",
+            "(d) Any term that is defined in the act has the same definition for civil money penalty actions that may be brought under that act.",
+            "(e) Any term that is defined in Title 21 of the Code of Federal Regulations has the same definition for civil money penalty actions that may arise from the application of the regulation(s).",
+            "(f) Any term that is defined in the PHS Act has the same definition for civil money penalty actions that may be brought under that act.",
+            "(g) Departmental Appeals Board (DAB) means the Departmental Appeals Board of the Department of Health and Human Services.",
+            "[60 FR 38626, July 27, 1995, as amended at 82 FR 34402, July 25, 2017]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.3",
+      "versions": [
+        {
+          "id": 1359,
+          "version_date": "2017-07-25",
+          "citation": "21 CFR 17.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5da35727724f7751151623c6668a3b3edf73e400240c09336cbb381c6a56785b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[60 FR 38626, July 27, 1995, as amended at 82 FR 34402, July 25, 2017]\", \"is_record_baseline\": false, \"issued_on\": \"2017-07-25\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.5",
+      "versions": [
+        {
+          "id": 1360,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 17.5",
+          "heading": "§ 17.5 Complaint.",
+          "checksum": "sha256:afa00de3eae0a76e558c8198625966a17ce4a7d4195ac9df2769117ecb4d7ec2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The Center with principal jurisdiction over the matter involved shall begin all administrative civil money penalty actions by serving on the respondent(s) a complaint signed by the Office of the Chief Counsel attorney for the Center and by filing a copy of the complaint with the Dockets Management Staff (HFA-305), Food and Drug Administration, 5630 Fishers Lane, Rm. 1061, Rockville, MD 20852. For a civil money penalty action against retailers of tobacco products, the complaint may be signed by any Agency employee designated by the Chief Counsel.",
+            "(b) The complaint shall state:",
+            "(1) The allegations of liability against the respondent, including the statutory basis for liability, the identification of violations that are the basis for the alleged liability, and the reasons that the respondent is responsible for the violations;",
+            "(2) The amount of penalties and assessments that the Center is seeking;",
+            "(3) Instructions for filing an answer to request a hearing, including a specific statement of the respondent's right to request a hearing by filing an answer and to retain counsel to represent the respondent; and",
+            "(4) That failure to file an answer within 30 days of service of the complaint will result in the imposition of the proposed amount of penalties and assessments, as provided in § 17.11.",
+            "(c) The Center may, on motion, subsequently amend its complaint to conform with the evidence adduced during the administrative process, as justice may require.",
+            "(d) The presiding officer will be assigned to the case upon the filing of the complaint under this part.",
+            "[60 FR 38626, July 27, 1995, as amended at 79 FR 6091, Feb. 3, 2014]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.5",
+      "versions": [
+        {
+          "id": 1361,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 17.5 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4e6aa61e9ef05b6bbdb69516e92cce69f5ccd6a96a95c302b2776e9297621820",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[60 FR 38626, July 27, 1995, as amended at 79 FR 6091, Feb. 3, 2014]\", \"is_record_baseline\": false, \"issued_on\": \"2023-07-14\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.7",
+      "versions": [
+        {
+          "id": 1362,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.7",
+          "heading": "§ 17.7 Service of complaint.",
+          "checksum": "sha256:37b3046f131d54d5f85c5ceffdcb27b9003dd904ffc25b4d144b272673e44233",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Service of a complaint may be made by:",
+            "(1) Certified or registered mail or similar mail delivery service with a return receipt record reflecting receipt; or",
+            "(2) Delivery in person to:",
+            "(i) An individual respondent; or",
+            "(ii) An officer or managing or general agent in the case of a corporation or unincorporated business.",
+            "(b) Proof of service, stating the name and address of the person on whom the complaint was served, and the manner and date of service, may be made by:",
+            "(1) Affidavit or declaration under penalty of perjury of the individual serving the complaint by personal delivery;",
+            "(2) A United States Postal Service or similar mail delivery service return receipt record reflecting receipt; or",
+            "(3) Written acknowledgment of receipt by the respondent or by the respondent's counsel or authorized representative or agent."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.7",
+      "versions": [
+        {
+          "id": 1363,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.7 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.9",
+      "versions": [
+        {
+          "id": 1364,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 17.9",
+          "heading": "§ 17.9 Answer.",
+          "checksum": "sha256:45b6db7ac92a683f6711b0923a6f28655b15429ce26c200540aa2ba4ccb6d435",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The respondent may request a hearing by filing an answer with the Dockets Management Staff (HFA-305), Food and Drug Administration, 5630 Fishers Lane, rm. 1061, Rockville, MD 20852, within 30 days of service of the complaint. Unless stated otherwise, an answer shall be deemed to be a request for hearing.",
+            "(b) In the answer, the respondent:",
+            "(1) Shall admit or deny each of the allegations of liability made in the complaint; allegations not specifically denied in an answer are deemed admitted;",
+            "(2) Shall state all defenses on which the respondent intends to rely;",
+            "(3) Shall state all reasons why the respondent contends that the penalties and assessments should be less than the requested amount; and",
+            "(4) Shall state the name, address, and telephone number of the respondent's counsel, if any.",
+            "(c) If the respondent is unable to file an answer meeting the requirements of paragraph (b) of this section within the time provided, the respondent shall, before the expiration of 30 days from service of the complaint, file a request for an extension of time within which to file an answer that meets the requirements of paragraph (b) of this section. The presiding officer may, for good cause shown, grant the respondent up to 30 additional days within which to file an answer that meets the requirements of paragraph (b) of this section.",
+            "(d) The respondent may, on motion, amend its answer to conform with the evidence as justice may require."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.9",
+      "versions": [
+        {
+          "id": 1365,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 17.9 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:db016ef31f92e40ffbd87f90f250fb14be48841e3009f944ef0cdebcf8e1a5e8",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": false, \"issued_on\": \"2023-07-14\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.11",
+      "versions": [
+        {
+          "id": 1366,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.11",
+          "heading": "§ 17.11 Default upon failure to file an answer.",
+          "checksum": "sha256:3b46299570cc97ef342213499cd5428cb86241733cd2bbadad38a025a37b6dfb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) If the respondent does not file an answer within the time prescribed in § 17.9 and if service has been effected as provided in § 17.7, the presiding officer shall assume the facts alleged in the complaint to be true, and, if such facts establish liability under the relevant statute, the presiding officer shall issue an initial decision within 30 days of the time the answer was due, imposing:",
+            "(1) The maximum amount of penalties provided for by law for the violations alleged; or",
+            "(2) The amount asked for in the complaint, whichever amount is smaller.",
+            "(b) Except as otherwise provided in this section, by failing to file a timely answer, the respondent waives any right to a hearing and to contest the amount of the penalties and assessments imposed under paragraph (a) of this section, and the initial decision shall become final and binding upon the parties 30 days after it is issued.",
+            "(c) If, before such a decision becomes final, the respondent files a motion seeking to reopen on the grounds that extraordinary circumstances prevented the respondent from filing an answer, the initial decision shall be stayed pending a decision on the motion.",
+            "(d) If, on such motion, the respondent can demonstrate extraordinary circumstances excusing the failure to file an answer in a timely manner, the presiding officer may withdraw the decision under paragraph (a) of this section, if such a decision has been issued, and shall grant the respondent an opportunity to answer the complaint as provided in § 17.9(a).",
+            "(e) If the presiding officer decides that the respondent's failure to file an answer in a timely manner is not excused, he or she shall affirm the decision under paragraph (a) of this section, and the decision shall become final and binding upon the parties 30 days after the presiding officer issues the decision on the respondent's motion filed under paragraph (c) of this section."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.11",
+      "versions": [
+        {
+          "id": 1367,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.11 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.13",
+      "versions": [
+        {
+          "id": 1368,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.13",
+          "heading": "§ 17.13 Notice of hearing.",
+          "checksum": "sha256:3f7a947c07fdd209e9aa922c9dad9ce989ce11f59ef93b634edbafac7bbcd5a6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "After an answer has been filed, the Center shall serve a notice of hearing on the respondent. Such notice shall include:",
+            "(a) The date, time, and place of a prehearing conference, if any, or the date, time, and place of the hearing if there is not to be a prehearing conference;",
+            "(b) The nature of the hearing and the legal authority and jurisdiction under which the hearing is to be held;",
+            "(c) A description of the procedures for the conduct of the hearing;",
+            "(d) The names, addresses, and telephone numbers of the representatives of the government and of the respondent, if any; and",
+            "(e) Such other matters as the Center or the presiding officer deems appropriate."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.13",
+      "versions": [
+        {
+          "id": 1369,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.13 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.15",
+      "versions": [
+        {
+          "id": 1370,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.15",
+          "heading": "§ 17.15 Parties to the hearing.",
+          "checksum": "sha256:e8bf70a62c772a53fa1645f3eb4f9f6f76d060a933097b7178654761a841d5b3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The parties to the hearing shall be the respondent and the Center(s) with jurisdiction over the matter at issue. No other person may participate.",
+            "(b) The parties may at any time prior to a final decision by the entity deciding any appeal agree to a settlement of all or a part of the matter. The settlement agreement shall be filed in the docket and shall constitute complete or partial resolution of the administrative case as so designated by the settlement agreement. The settlement document shall be effective upon filing in the docket and need not be ratified by the presiding officer or the Commissioner of Food and Drugs.",
+            "(c) The parties may be represented by counsel, who may be present at the hearing."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.15",
+      "versions": [
+        {
+          "id": 1371,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.15 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.17",
+      "versions": [
+        {
+          "id": 1372,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.17",
+          "heading": "§ 17.17 Summary decisions.",
+          "checksum": "sha256:6cab8ed67e37733ae5e3b31aeebf03aa22abcf68042356c80d34ca2c9bc3fd0e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) At any time after the filing of a complaint, a party may move, with or without supporting affidavits (which, for purposes of this part, shall include declarations under penalty of perjury), for a summary decision on any issue in the hearing. The other party may, within 30 days after service of the motion, which may be extended for an additional 10 days for good cause, serve opposing affidavits or countermove for summary decision.",
+            "The presiding officer may set the matter for argument and call for the submission of briefs.",
+            "(b) The presiding officer shall grant the motion if the pleadings, affidavits, and other material filed in the record, or matters officially noticed, show that there is no genuine issue as to any material fact and that the party is entitled to summary decision as a matter of law.",
+            "(c) Affidavits shall set forth only such facts as would be admissible in evidence and shall show affirmatively that the affiant is competent to testify to the matters stated. When a motion for summary decision is made and supported as provided in this regulation, a party opposing the motion may not rest on mere allegations or denials or general descriptions of positions and contentions; affidavits or other responses must set forth specific facts showing that there is a genuine issue of material fact for the hearing.",
+            "(d) If, on motion under this section, a summary decision is not rendered on all issues or for all the relief asked, and if additional facts need to be developed, the presiding officer will issue an order specifying the facts that appear without substantial controversy and directing further evidentiary proceedings on facts still at issue. The facts specified not to be at issue shall be deemed established.",
+            "(e) Except as provided in § 17.18, a party may not obtain interlocutory review by the entity deciding the appeal (currently the DAB) of a partial summary decision of the presiding officer. A review of final summary decisions on all issues may be had through the procedure set forth in § 17.47."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.17",
+      "versions": [
+        {
+          "id": 1373,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.17 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.18",
+      "versions": [
+        {
+          "id": 1374,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.18",
+          "heading": "§ 17.18 Interlocutory appeal from ruling of presiding officer.",
+          "checksum": "sha256:b8ee3e385c3269623aeb941d26881bb23f59c5104b01e6436dddd449527009df",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Except as provided in paragraph (b) of this section, rulings of the presiding officer may not be appealed before consideration on appeal of the entire record of the hearing.",
+            "(b) A ruling of the presiding officer is subject to interlocutory appeal to the entity deciding the appeal (currently the DAB) if the presiding officer certifies on the record or in writing that immediate review is necessary to prevent exceptional delay, expense, or prejudice to any participant, or substantial harm to the public interest.",
+            "(c) When an interlocutory appeal is made, a participant may file a brief on the appeal only if specifically authorized by the presiding officer or the entity deciding the appeal (currently the DAB), and if such authorization is granted, only within the period allowed by the presiding officer or the entity deciding the appeal. If a participant is authorized to file a brief, any other participant may file a brief in opposition, within the period allowed by the entity deciding the appeal (currently the DAB). The deadline for filing an interlocutory appeal is subject to the discretion of the presiding officer."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.18",
+      "versions": [
+        {
+          "id": 1375,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.18 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.19",
+      "versions": [
+        {
+          "id": 1376,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.19",
+          "heading": "§ 17.19 Authority of the presiding officer.",
+          "checksum": "sha256:44f3d226a761ca7c63345ce1b0b5709cfc9ef05100c5b081ee478b771bc94032",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The presiding officer shall conduct a fair and impartial hearing, avoid delay, maintain order, and assure that a record of the proceeding is made.",
+            "(b) The presiding officer has the authority to:",
+            "(1) Set and change the date, time, and place of the hearing on reasonable notice to the parties;",
+            "(2) Continue or recess the hearing in whole or in part for a reasonable time;",
+            "(3) Require parties to attend conferences for settlement, to identify or simplify the issues, or to consider other matters that may aid in the expeditious disposition of the proceeding;",
+            "(4) Administer oaths and affirmations;",
+            "(5) Issue subpoenas requiring the attendance and testimony of witnesses and the production of evidence that relates to the matter under investigation;",
+            "(6) Rule on motions and other procedural matters;",
+            "(7) Regulate the scope and timing of discovery consistent with § 17.23;",
+            "(8) Regulate the course of the hearing and the conduct of the parties;",
+            "(9) Examine witnesses;",
+            "(10) Upon motion of a party for good cause shown, the presiding officer may allow a witness to be recalled for additional testimony;",
+            "(11) Receive, rule on, exclude, or limit evidence;",
+            "(12) Upon motion of a party or on the presiding officer's own motion, take official notice of facts;",
+            "(13) Upon motion of a party, decide cases, in whole or in part, by summary decision when there is no genuine issue of material fact;",
+            "(14) Conduct any conference, argument, or hearing on motions in person or by telephone;",
+            "(15) Consolidate related or similar proceedings or sever unrelated matters;",
+            "(16) Limit the length of pleadings;",
+            "(17) Waive, suspend, or modify any rule in this part if the presiding officer determines that no party will be prejudiced, the ends of justice will be served, and the action is in accordance with law;",
+            "(18) Issue protective orders pursuant to § 17.28; and",
+            "(19) Exercise such other authority as is necessary to carry out the responsibilities of the presiding officer under this part.",
+            "(c) The presiding officer does not have the authority to find Federal statutes or regulations invalid."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.19",
+      "versions": [
+        {
+          "id": 1377,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.19 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.20",
+      "versions": [
+        {
+          "id": 1378,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.20",
+          "heading": "§ 17.20 Ex parte contacts.",
+          "checksum": "sha256:fbafd90195bcd1d940887477d816e30f766bd32a4a5bd40ea5449cafbd819a1c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "No party or person (except employees of the presiding officer's office) shall communicate in any way with the presiding officer on any matter at issue in a case, unless on notice and opportunity for all parties to participate. This provision does not prohibit a person or party from inquiring about the status of a case or asking routine questions concerning administrative functions or procedures."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.20",
+      "versions": [
+        {
+          "id": 1379,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.20 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.21",
+      "versions": [
+        {
+          "id": 1380,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.21",
+          "heading": "§ 17.21 Prehearing conferences.",
+          "checksum": "sha256:20d8e071ce172f938d0fb22dc3ff5544bba6387ac0a0177cc31397381d658a19",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The presiding officer may schedule prehearing conferences as appropriate.",
+            "(b) Upon the motion of any party, the presiding officer shall schedule at least one prehearing conference at a reasonable time in advance of the hearing.",
+            "(c) The presiding officer may use a prehearing conference to discuss the following:",
+            "(1) Simplification of the issues;",
+            "(2) The necessity or desirability of amendments to the pleadings, including the need for a more definite statement;",
+            "(3) Stipulations and admissions of fact as to the contents and authenticity of documents;",
+            "(4) Whether the parties can agree to submission of the case on a stipulated record;",
+            "(5) Whether a party chooses to waive appearance at an oral hearing and to submit only documentary evidence (subject to the objection of the other party) and written argument;",
+            "(6) Limitation of the number of witnesses;",
+            "(7) Scheduling dates for the exchange of witness lists and of proposed exhibits;",
+            "(8) Discovery and scheduling dates for completion of discovery;",
+            "(9) The date, time, and place for the hearing; and",
+            "(10) Such other matters as may tend to expedite the fair and just disposition of the proceedings.",
+            "(d) The presiding officer shall issue an order containing all matters agreed upon by the parties or ordered by the presiding officer at a prehearing conference."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.21",
+      "versions": [
+        {
+          "id": 1381,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.21 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.23",
+      "versions": [
+        {
+          "id": 1382,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.23",
+          "heading": "§ 17.23 Discovery.",
+          "checksum": "sha256:82ad837b4a07ac2b58725f0457311b7916694c6011c3976324363afb55d369ce",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) No later than 60 days prior to the hearing, unless otherwise ordered by the presiding officer, a party may make a request to another party for production, inspection, and copying of documents that are relevant to the issues before the presiding officer. Documents must be provided no later than 30 days after the request has been made.",
+            "(b) For the purpose of this part, the term documents includes information, reports, answers, records, accounts, papers and other data and documentary evidence. Nothing contained in this section may be interpreted to require the creation of a document, except that requested data stored in an electronic data storage system must be produced in a form readily accessible to the requesting party.",
+            "(c) Requests for documents, requests for admissions, written interrogatories, depositions, and any forms of discovery, other than those permitted under paragraphs (a) and (e) of this section, are not authorized.",
+            "(d)(1) Within 10 days of service of a request for production of documents, a party may file a motion for a protective order.",
+            "(2) The presiding officer may grant a motion for a protective order, in whole or in part, if he or she finds that the discovery sought:",
+            "(i) Is unduly costly or burdensome,",
+            "(ii) Will unduly delay the proceeding, or",
+            "(iii) Seeks privileged information.",
+            "(3) The burden of showing that a protective order is necessary shall be on the party seeking the order.",
+            "(4) The burden of showing that documents should be produced is on the party seeking their production.",
+            "(e) The presiding officer shall order depositions upon oral questions only upon a showing that:",
+            "(1) The information sought cannot be obtained by alternative methods, and",
+            "(2) There is a substantial reason to believe that relevant and probative evidence may otherwise not be preserved for presentation by a witness at the hearing."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.23",
+      "versions": [
+        {
+          "id": 1383,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.23 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.25",
+      "versions": [
+        {
+          "id": 1384,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.25",
+          "heading": "§ 17.25 Exchange of witness lists, witness statements, and exhibits.",
+          "checksum": "sha256:b4bfb15993f3e49380812ddad03aceb0140be5bdcd28e7aacbcbe24d1667e35a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) At least 30 days before the hearing, or by such other time as is specified by the presiding officer, the parties shall exchange witness lists, copies of prior written statements of proposed witnesses, and copies of proposed hearing exhibits, including written testimony.",
+            "(b)(1) If a party objects to the proposed admission of evidence not exchanged in accordance with paragraph (a) of this section, the presiding officer will exclude such evidence if he or she determines that the failure to comply with paragraph (a) of this section should result in its exclusion.",
+            "(2) Unless the presiding officer finds that extraordinary circumstances justified the failure to make a timely exchange of witness lists under paragraph (a) of this section, he or she must exclude from the party's hearing evidence the testimony of any witness whose name does not appear on the witness list.",
+            "(3) If the presiding officer finds that extraordinary circumstances existed, the presiding officer must then determine whether the admission of the testimony of any witness whose name does not appear on the witness lists exchanged under paragraph (a) of this section would cause substantial prejudice to the objecting party. If the presiding officer finds that there is not substantial prejudice, the evidence may be admitted. If the presiding officer finds that there is substantial prejudice, the presiding officer may exclude the evidence, or at his or her discretion, may postpone the hearing for such time as is necessary for the objecting party to prepare and respond to the evidence.",
+            "(c) Unless a party objects within 5 days prior to the hearing, documents exchanged in accordance with paragraph (a) of this section will be deemed to be authentic for the purpose of admissibility at the hearing."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.25",
+      "versions": [
+        {
+          "id": 1385,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.25 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.27",
+      "versions": [
+        {
+          "id": 1386,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.27",
+          "heading": "§ 17.27 Hearing subpoenas.",
+          "checksum": "sha256:642d140068d460fdf7623654f870c6b6fa049ae146c5731d83d52e9c9679b2c8",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A party wishing to procure the appearance and testimony of any individual at the hearing may, when authorized by law, request that the presiding officer issue a subpoena.",
+            "(b) A subpoena requiring the attendance and testimony of an individual may also require the individual to produce documents at the hearing.",
+            "(c) A party seeking a subpoena shall file a written request therefor not less than 20 days before the date fixed for the hearing unless otherwise allowed by the presiding officer, upon a showing by the party of good cause. Such request shall specify any documents to be produced and shall designate the witnesses and describe the address and location thereof with sufficient particularity to permit such witnesses to be found.",
+            "(d) The subpoena shall specify the time and place at which the witness is to appear and any documents the witness is to produce.",
+            "(e) The party seeking the subpoena shall serve it in the manner prescribed for service of a complaint in § 17.7.",
+            "(f) If a party or the individual to whom the subpoena is directed believes a subpoena to be unreasonable, oppressive, excessive in scope, or unduly burdensome, or if it wishes to raise any other objection or privilege recognized by law, the party or individual may file a motion to quash the subpoena within 10 days after service or on or before the time specified in the subpoena for compliance if it is less than 10 days after service. Such a filing will state the basis for the motion to quash. The presiding officer may quash or modify the subpoena or order it implemented, as justice may require."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.27",
+      "versions": [
+        {
+          "id": 1387,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.27 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.28",
+      "versions": [
+        {
+          "id": 1388,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.28",
+          "heading": "§ 17.28 Protective order.",
+          "checksum": "sha256:64b036f17f7dd47a96e90fd08e835bb48f06220e74e0b75cdb8c64ed7bd47b06",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A party or a prospective witness may file a motion for a protective order with respect to discovery sought by a party or with respect to the hearing, seeking to limit the availability or disclosure of evidence.",
+            "(b) When issuing a protective order, the presiding officer may make any order which justice requires to protect a party or person from oppression or undue burden or expense, or to protect trade secrets or confidential commercial information, as defined in § 20.61 of this chapter, information the disclosure of which would constitute a clearly unwarranted invasion of personal privacy, or other information that would be withheld from public disclosure under 21 CFR part 20. Such orders may include, but are not limited to, one or more of the following:",
+            "(1) That the discovery not be had;",
+            "(2) That the discovery may be had only on specified terms and conditions, including a designation of the time or place;",
+            "(3) That the discovery may be had only through a method of discovery provided for by this part other than that requested;",
+            "(4) That certain matters not be inquired into, or that the scope of discovery be limited to certain matters;",
+            "(5) That the contents of discovery or evidence be sealed;",
+            "(6) That the information not be disclosed to the public or be disclosed only in a designated way; or",
+            "(7) That the parties simultaneously file specified documents or information enclosed in sealed envelopes to be opened as directed by the presiding officer."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.28",
+      "versions": [
+        {
+          "id": 1389,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.28 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.29",
+      "versions": [
+        {
+          "id": 1390,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.29",
+          "heading": "§ 17.29 Fees.",
+          "checksum": "sha256:13eb1ee85df12cda219d29e51d339dc547688561318aaad4d1e708d57647115e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The party requesting a subpoena shall pay the cost of the fees and mileage of any witness subpoenaed in the amounts that would be payable to a witness in a proceeding in a United States District Court. A check for witness fees and mileage shall accompany the subpoena when served."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.29",
+      "versions": [
+        {
+          "id": 1391,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.29 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.30",
+      "versions": [
+        {
+          "id": 1392,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.30",
+          "heading": "§ 17.30 Computation of time.",
+          "checksum": "sha256:7cadeddb264e79cc2d8dde40e4dde2ad4878fc422f7dd063a79471f761470d5a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) In computing any period of time under this part or in an order issued thereunder, the time begins with the day following the act or event, and includes the last day of the period, unless either such day is a Saturday, Sunday, or Federal holiday, in which event the time includes the next business day.",
+            "(b) When the period of time allowed is less than 7 days, intermediate Saturdays, Sundays, and Federal holidays shall be excluded from the computation.",
+            "(c) When a document has been served or issued by placing it in the mail, an additional 5 days will be added to the time permitted for any response."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.30",
+      "versions": [
+        {
+          "id": 1393,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.30 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.31",
+      "versions": [
+        {
+          "id": 1394,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 17.31",
+          "heading": "§ 17.31 Form, filing, and service of papers.",
+          "checksum": "sha256:f46fa51fb2f0265398da33cdc63718bb360322aa16aa3df21efadc74235d1cc3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Form. (1) Documents filed with Dockets Management Staff (HFA-305), Food and Drug Administration, 5630 Fishers Lane, Rm. 1061, Rockville, MD 20852, shall include two copies (original and redacted version) for confidential petitions. Otherwise, only one copy is necessary.",
+            "(2) The first page of every pleading and paper filed in the proceeding shall contain a caption setting forth the title of the action, the case number assigned by the Office of the Chief Counsel, and designation of the pleading or paper (e.g., “motion to quash subpoena”).",
+            "(3) Every pleading shall be signed by, and shall contain the address and telephone number of, the party or the person on whose behalf the pleading was filed, or his or her counsel.",
+            "(4) Pleadings or papers are considered filed when they are received by the Dockets Management Staff.",
+            "(b) Service. A party filing a document with the Dockets Management Staff under this part shall, no later than the time of filing, serve a copy of such document on every other party. Service upon any party of any document, other than service of a complaint, shall be made by delivering a copy personally or by placing a copy of the document in the United States mail or express delivery service, postage prepaid and addressed, to the party's last known address. When a party is represented by counsel, service shall be made on such counsel in lieu of the actual party.",
+            "(c) Proof of service. A certificate of the individual serving the document by personal delivery or by mail, setting forth the time and manner of service, shall be proof of service.",
+            "[60 FR 38626, July 27, 1995, as amended at 88 FR 45065, July 14, 2023]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.31",
+      "versions": [
+        {
+          "id": 1395,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 17.31 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:9dda8330e7a9c09acc4c39c0efcdfe2e80260714db476e1c7d31a1ca48fa9647",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[60 FR 38626, July 27, 1995, as amended at 88 FR 45065, July 14, 2023]\", \"is_record_baseline\": false, \"issued_on\": \"2023-07-14\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.32",
+      "versions": [
+        {
+          "id": 1396,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 17.32",
+          "heading": "§ 17.32 Motions.",
+          "checksum": "sha256:5b1e4857c98cc13dea8f7e5c65ed434fbed6a353b48d0fc6ddab37c72186cd55",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Any application to the presiding officer for an order or ruling shall be by motion. Motions shall state the relief sought, the authority relied upon, and the facts alleged, and shall be filed with the Dockets Management Staff (HFA-305), Food and Drug Administration, 5630 Fishers Lane, rm. 1061, Rockville, MD 20852, delivered to the presiding officer, and served on all other parties.",
+            "(b) Except for motions made during a prehearing conference or at the hearing, all motions shall be in writing. The presiding officer may require that oral motions be reduced to writing.",
+            "(c) Within 15 days after a written motion is served, or such other time as may be fixed by the presiding officer, any party may file a response to such motion.",
+            "(d) The presiding officer may not grant a written motion before the time for filing responses thereto has expired, except upon consent of the parties or following a hearing on the motion, but may overrule or deny such motion without awaiting a response."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.32",
+      "versions": [
+        {
+          "id": 1397,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 17.32 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:db016ef31f92e40ffbd87f90f250fb14be48841e3009f944ef0cdebcf8e1a5e8",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": false, \"issued_on\": \"2023-07-14\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.33",
+      "versions": [
+        {
+          "id": 1398,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.33",
+          "heading": "§ 17.33 The hearing and burden of proof.",
+          "checksum": "sha256:cd81bf000d21fb6ec43b4e6378e705032e5a8029cbefe69dc8efb31f02f19bcc",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The presiding officer shall conduct a hearing on the record to determine whether the respondent is liable for a civil money penalty and, if so, the appropriate amount of any such civil money penalty considering any aggravating or mitigating factors.",
+            "(b) In order to prevail, the Center must prove respondent's liability and the appropriateness of the penalty under the applicable statute by a preponderance of the evidence.",
+            "(c) The respondent must prove any affirmative defenses and any mitigating factors by a preponderance of the evidence.",
+            "(d) The hearing shall be open to the public unless otherwise ordered by the presiding officer, who may order closure only to protect trade secrets or confidential commercial information, as defined in § 20.61 of this chapter, information the disclosure of which would constitute a clearly unwarranted invasion of personal privacy, or other information that would be withheld from public disclosure under part 20 of this chapter."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.33",
+      "versions": [
+        {
+          "id": 1399,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.33 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.34",
+      "versions": [
+        {
+          "id": 1400,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.34",
+          "heading": "§ 17.34 Determining the amount of penalties and assessments.",
+          "checksum": "sha256:5b9655d953c755e7333bb8e012d8045034d199393ec8a2809ba62c9c6c588d0a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) When determining an appropriate amount of civil money penalties and assessments, the presiding officer and the Commissioner of Food and Drugs or entity designated by the Commissioner to decide the appeal (currently the DAB) shall evaluate any circumstances that mitigate or aggravate the violation and shall articulate in their opinions the reasons that support the penalties and assessments imposed.",
+            "(b) The presiding officer and the entity deciding the appeal shall refer to the factors identified in the statute under which the penalty is assessed for purposes of determining the amount of penalty.",
+            "(c) Nothing in this section shall be construed to limit the presiding officer or the entity deciding the appeal from considering any other factors that in any given case may mitigate or aggravate the offense for which penalties and assessments are imposed."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.34",
+      "versions": [
+        {
+          "id": 1401,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.34 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.35",
+      "versions": [
+        {
+          "id": 1402,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.35",
+          "heading": "§ 17.35 Sanctions.",
+          "checksum": "sha256:eae39caeeff2a48f6e9257b981e30251c28e9b7801ae2414ea4722b4cbaf5c28",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The presiding officer may sanction a person, including any party or counsel for:",
+            "(1) Failing to comply with an order, subpoena, rule, or procedure governing the proceeding;",
+            "(2) Failing to prosecute or defend an action; or",
+            "(3) Engaging in other misconduct that interferes with the speedy, orderly, or fair conduct of the hearing.",
+            "(b) Any such sanction, including, but not limited to, those listed in paragraphs (c), (d), and (e) of this section, shall reasonably relate to the severity and nature of the failure or misconduct.",
+            "(c) When a party fails to comply with a discovery order, including discovery and subpoena provisions of this part, the presiding officer may:",
+            "(1) Draw an inference in favor of the requesting party with regard to the information sought;",
+            "(2) Prohibit the party failing to comply with such order from introducing evidence concerning, or otherwise relying upon, testimony relating to the information sought; and",
+            "(3) Strike any part of the pleadings or other submissions of the party failing to comply with such request.",
+            "(d) The presiding officer may exclude from participation in the hearing any legal counsel, party, or witness who refuses to obey an order of the presiding officer. In the case of repeated refusal, the presiding officer may grant judgment to the opposing party.",
+            "(e) If a party fails to prosecute or defend an action under this part after service of a notice of hearing, the presiding officer may dismiss the action or may issue an initial decision imposing penalties and assessments.",
+            "(f) The presiding officer may refuse to consider any motion, request, response, brief, or other document that is not filed in a timely fashion or in compliance with the rules of this part.",
+            "(g) Sanctions imposed under this section may be the subject of an interlocutory appeal as allowed in § 17.18(b), provided that no such appeal will stay or delay a proceeding."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.35",
+      "versions": [
+        {
+          "id": 1403,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.35 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.37",
+      "versions": [
+        {
+          "id": 1404,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.37",
+          "heading": "§ 17.37 Witnesses.",
+          "checksum": "sha256:fcb3a8d6fc8272bba03e8410e349ddf86e43ab61055c695aa9d4d6e846bb4b1d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Except as provided in paragraph (b) of this section, testimony at the hearing shall be given orally by witnesses under oath or affirmation.",
+            "(b) Direct testimony shall be admitted in the form of a written declaration submitted under penalty of perjury. Any such written declaration must be provided to all other parties along with the last known address of the witness. Any prior written statements of witnesses proposed to testify at the hearing shall be exchanged as provided in § 17.25(a).",
+            "(c) The presiding officer shall exercise reasonable control over the manner and order of questioning witnesses and presenting evidence so as to:",
+            "(1) Make the examination and presentation effective for the ascertainment of the truth;",
+            "(2) Avoid undue consumption of time; and",
+            "(3) Protect witnesses from harassment or undue embarrassment.",
+            "(d) The presiding officer shall permit the parties to conduct such cross-examination as may be required for a full disclosure of the facts.",
+            "(e) At the discretion of the presiding officer, a witness may be cross-examined on relevant matters without regard to the scope of his or her direct examination. To the extent permitted by the presiding officer, a witness may be cross-examined on relevant matters with regard to the scope of his or her direct examination. To the extent permitted by the presiding officer, cross-examination on matters outside the scope of direct examination shall be conducted in the manner of direct examination and may proceed by leading questions only if the witness is a hostile witness, an adverse party, or a witness identified with an adverse party.",
+            "(f) Upon motion of any party, the presiding officer may order witnesses excluded so that they cannot hear the testimony of the other witnesses. This rule does not authorize exclusion of:",
+            "(1) A party who is an individual;",
+            "(2) In the case of a party that is not an individual, an officer or employee of the party designated to be the party's sole representative for purposes of the hearing; or",
+            "(3) An individual whose presence is shown by a party to be essential to the presentation of its case, including an individual employed by a party engaged in assisting counsel for the party.",
+            "(g) If a witness' testimony is submitted in writing prior to cross-examination, the cross-examining party need not subpoena the witness or pay for his or her travel to the hearing. The sponsoring party is responsible for producing the witness at its own expense, and failure to do so shall result in the striking of the witness' testimony."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.37",
+      "versions": [
+        {
+          "id": 1405,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.37 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.39",
+      "versions": [
+        {
+          "id": 1406,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.39",
+          "heading": "§ 17.39 Evidence.",
+          "checksum": "sha256:1a53322589ed3504e24a26da11fb6a4949f3164a5175d9e71b4f7594b802a944",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The presiding officer shall determine the admissibility of evidence.",
+            "(b) Except as provided in this part, the presiding officer shall not be bound by the “Federal Rules of Evidence.” However, the presiding officer may apply the “Federal Rules of Evidence” when appropriate, e.g., to exclude unreliable evidence.",
+            "(c) The presiding officer shall exclude evidence that is not relevant or material.",
+            "(d) Relevant evidence may be excluded if its probative value is substantially outweighed by the danger of unfair prejudice, confusion of the issues, or by considerations of undue delay or needless presentation of cumulative evidence.",
+            "(e) Relevant evidence may be excluded if it is privileged under Federal law.",
+            "(f) Evidence of furnishing or offering or promising to furnish, or accepting or offering or promising to accept, a valuable consideration in settling or attempting to settle a civil money penalty assessment which was disputed as to either validity or amount, is not admissible to prove liability for or invalidity of the civil money penalty or its amount. Evidence of conduct or statements made in settlement negotiations is likewise not admissible. This rule does not require the exclusion of any evidence otherwise discoverable merely because it is presented in the course of settlement negotiations. This rule also does not require exclusion when the evidence is offered for another purpose, such as proving bias or prejudice of a witness or opposing a contention of undue delay.",
+            "(g) The presiding officer may in his or her discretion permit the parties to introduce rebuttal witnesses and evidence.",
+            "(h) All documents and other evidence offered or taken for the record shall be open to examination by all parties, unless otherwise ordered by the presiding officer pursuant to § 17.28."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.39",
+      "versions": [
+        {
+          "id": 1407,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.39 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.41",
+      "versions": [
+        {
+          "id": 1408,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 17.41",
+          "heading": "§ 17.41 The administrative record.",
+          "checksum": "sha256:5fc6a1b3785d0ef5dc9493ecda21a00b7ba203b9164ecf9f663485d1747f9472",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The hearing will be recorded and transcribed. Witnesses, participants, and counsel have 30 days from the time the transcript becomes available to propose corrections in the transcript of oral testimony. Corrections are permitted only for transcription errors. The presiding officer shall promptly order justified corrections. Transcripts may be obtained following the hearing from the Dockets Management Staff at a cost not to exceed the actual cost of duplication.",
+            "(b) The transcript of testimony, exhibits, and other evidence admitted at the hearing and all papers and requests filed in the proceeding constitute the administrative record for the decision by the presiding officer and the entity designated by the Commissioner of Food and Drugs to decide the appeal, currently the DAB.",
+            "(c) The administrative record may be inspected and copied (upon payment of a reasonable fee) by anyone unless otherwise ordered by the presiding officer, who shall upon motion of any party order otherwise when necessary to protect trade secrets or confidential commercial information, as defined in § 20.61 of this chapter, information the disclosure of which would constitute a clearly unwarranted invasion of personal privacy, or other information that would be withheld from public disclosure under part 20."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.41",
+      "versions": [
+        {
+          "id": 1409,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 17.41 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:db016ef31f92e40ffbd87f90f250fb14be48841e3009f944ef0cdebcf8e1a5e8",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": false, \"issued_on\": \"2023-07-14\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.43",
+      "versions": [
+        {
+          "id": 1410,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.43",
+          "heading": "§ 17.43 Posthearing briefs.",
+          "checksum": "sha256:656a07d55729d17803b36fc02dd4ef1b12d81cdaee4bf723cf5cfd362d3f8b86",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Any party may file a posthearing brief. The presiding officer shall fix the time for filing such briefs (which shall be filed simultaneously), which shall not exceed 60 days from the date the parties received the transcript of the hearing or, if applicable, the stipulated record. Such briefs may be accompanied by proposed findings of fact and conclusions of law. The presiding officer may permit the parties to file responsive briefs. No brief may exceed 30 pages (exclusive of proposed findings and conclusions) unless the presiding officer has previously found that the issues in the proceeding are so complex, or the administrative record is so voluminous, as to justify longer briefs, in which case the presiding officer may set a longer page limit. Proposed findings of fact and conclusions of law shall not exceed 30 pages unless the presiding officer has previously found that the issues in the proceeding are so complex, or the administrative record is so voluminous, as to justify longer proposed findings and conclusions, in which case the presiding officer may set a longer page limit."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.43",
+      "versions": [
+        {
+          "id": 1411,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.43 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.45",
+      "versions": [
+        {
+          "id": 1412,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.45",
+          "heading": "§ 17.45 Initial decision.",
+          "checksum": "sha256:d03f6622a80dcdc6f9579dab48961222e4350cb9e405ead7cf06729df4d8a9c3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The presiding officer shall issue an initial decision based only on the administrative record. The decision shall contain findings of fact, conclusions of law, and the amount of any penalties and assessments imposed.",
+            "(b) The findings of fact shall include a finding on each of the following issues:",
+            "(1) Whether the allegations in the complaint are true, and, if so, whether respondent's actions identified in the complaint violated the law;",
+            "(2) Whether any affirmative defenses are meritorious; and",
+            "(3) If the respondent is liable for penalties or assessments, the appropriate amount of any such penalties or assessments, considering any mitigating or aggravating factors that he or she finds in the case.",
+            "(c) The presiding officer shall serve the initial decision or the decision granting summary decision on all parties within 90 days after the time for submission of posthearing briefs and responsive briefs (if permitted) has expired. If the presiding officer believes that he or she cannot meet the 90-day deadline, he or she shall notify the Commissioner of Food and Drugs or other entity designated by the Commissioner to decide the appeal of the reason(s) therefor, and the Commissioner or that entity may then set a new deadline.",
+            "(d) Unless the initial decision or the decision granting summary decision of the presiding officer is timely appealed, the initial decision or the decision granting summary decision shall constitute the final decision of FDA and shall be final and binding on the parties 30 days after it is issued by the presiding officer."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.45",
+      "versions": [
+        {
+          "id": 1413,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.45 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.47",
+      "versions": [
+        {
+          "id": 1414,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 17.47",
+          "heading": "§ 17.47 Appeals.",
+          "checksum": "sha256:9bd9a40a18142c808f5792f4e9cdad3d4887edbf40206bd90d02f5b5fc8ed683",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Either the Center or any respondent may appeal an initial decision, including a decision not to withdraw a default judgment, or a decision granting summary decision to the Commissioner of Food and Drugs or other entity the Commissioner designates to decide the appeal. The Commissioner has currently designated the Departmental Appeals Board (DAB) to decide appeals under this part. Parties may appeal to the DAB by filing a notice of appeal with the DAB, Appellate Division MS6127, Departmental Appeals Board, United States Department of Health and Human Services, 330 Independence Ave. SW., Cohen Bldg., rm. G-644, Washington, DC 20201, and the Dockets Management Staff (HFA-305), Food and Drug Administration, 5630 Fishers Lane, rm. 1061, Rockville, MD 20852, in accordance with this section.",
+            "(b)(1) A notice of appeal may be filed at any time within 30 days after the presiding officer issues an initial decision or decision granting summary decision.",
+            "(2) The Commissioner or the entity designated by the Commissioner to hear appeals may, within his or her discretion, extend the initial 30-day period for an additional period of time if the Center or any respondent files a request for an extension within the initial 30-day period and shows good cause.",
+            "(c) A notice of appeal shall be accompanied by a written brief of no greater length than that allowed for the posthearing brief. The notice must identify specific exceptions to the initial decision, must support each exception with citations to the record, and must explain the basis for each exception.",
+            "(d) The opposing party may file a brief of no greater length than that allowed for the posthearing brief in opposition to exceptions within 30 days of receiving the notice of appeal and accompanying brief, unless such time period is extended by the Commissioner or the entity designated by the Commissioner to hear appeals on request of the opposing party for good cause shown. Any brief in opposition to exceptions shall be filed with the Dockets Management Staff and the DAB (addresses above).",
+            "(e) The appellant may file a reply brief not more than 10 pages in length within 10 days of being served with appellee's brief.",
+            "(f) There is no right to appear personally before the Commissioner of Food and Drugs or other entity deciding the appeal (currently the DAB).",
+            "(g) The entity deciding the appeal will consider only those issues raised before the presiding officer, except that the appellee may make any argument based on the record in support of the initial decision or decision granting summary decision.",
+            "(h) If on appeal the entity deciding the appeal considers issues not adequately briefed by the parties, the entity may ask for additional briefing. However, no such additional briefs will be considered unless so requested.",
+            "(i) If any party demonstrates to the satisfaction of the entity deciding the appeal (currently the DAB) that additional evidence not presented at the hearing is relevant and material and that there were reasonable grounds for the failure to adduce such evidence at the hearing, the entity deciding the appeal may remand the matter to the presiding officer for consideration of the additional evidence.",
+            "(j) The Commissioner of Food and Drugs or other entity deciding the appeal (currently the DAB) will issue a decision on the appeal within 60 days, if practicable, of the due date for submission of the appellee's brief. In the decision, the entity deciding the appeal may decline to review the case, affirm the initial decision or decision granting summary decision (with or without an opinion), or reverse the initial decision or decision granting summary decision, or increase, reduce, reverse, or remand any civil money penalty determined by the presiding officer in the initial decision. If the entity deciding the appeal declines to review the case, the initial decision or the decision granting summary decision shall constitute the final decision of FDA and shall be final and binding on the parties 30 days after the declination by the entity deciding the appeal.",
+            "(k) The standard of review on a disputed issue of fact is whether the initial decision is supported by substantial evidence on the whole record. The standard of review on a disputed issue of law is whether the initial decision is erroneous.",
+            "[60 FR 38626, July 27, 1995, as amended at 71 FR 5979, Feb. 6, 2006]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.47",
+      "versions": [
+        {
+          "id": 1415,
+          "version_date": "2023-07-14",
+          "citation": "21 CFR 17.47 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:00a63566dfee3c63e2572bad3ce2d4421746c7e595d4d482ce106b33eae3a82c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[60 FR 38626, July 27, 1995, as amended at 71 FR 5979, Feb. 6, 2006]\", \"is_record_baseline\": false, \"issued_on\": \"2023-07-14\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.48",
+      "versions": [
+        {
+          "id": 1416,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.48",
+          "heading": "§ 17.48 Harmless error.",
+          "checksum": "sha256:ccea0d321dd71ba8bf1f26583c5358218d3b25ae3af92bdab4fced5b2577eeaf",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "No error in either the admission or the exclusion of evidence, and no error or defect in any ruling or order or in any act done or omitted by the presiding officer or by any of the parties is grounds for vacating, modifying, or otherwise disturbing an otherwise appropriate ruling or order or act, unless refusal to take such action appears to the presiding officer or the Commissioner of Food and Drugs or other entity deciding the appeal (currently the DAB) to be inconsistent with substantial justice. The presiding officer and the entity deciding the appeal at every stage of the proceeding will disregard any error or defect in the proceeding that does not affect the substantial rights of the parties."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.48",
+      "versions": [
+        {
+          "id": 1417,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.48 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.51",
+      "versions": [
+        {
+          "id": 1418,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.51",
+          "heading": "§ 17.51 Judicial review.",
+          "checksum": "sha256:0fd49a3d4896965e7ff0868bb5c165cfd0cb41c4d89a39dce0507223b68341c3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The final decision of the Commissioner of Food and Drugs or other entity deciding the appeal (currently the DAB) constitutes final agency action from which a respondent may petition for judicial review under the statutes governing the matter involved. Although the filing of a petition for judicial review does not stay a decision under this part, a respondent may file a petition for stay of such decision under § 10.35 of this chapter.",
+            "(b) The Chief Counsel of FDA has been designated by the Secretary of Health and Human Services as the officer on whom copies of petitions for judicial review are to be served. This officer is responsible for filing the record on which the final decision is based. The record of the proceeding is certified by the entity deciding the appeal (currently the DAB).",
+            "(c) Exhaustion of an appeal to the entity deciding the appeal (currently the DAB) is a jurisdictional prerequisite to judicial review."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.51",
+      "versions": [
+        {
+          "id": 1419,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.51 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "17.54",
+      "versions": [
+        {
+          "id": 1420,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.54",
+          "heading": "§ 17.54 Deposit in the Treasury of the United States.",
+          "checksum": "sha256:79ff57bb183f7f230006bf8ff822514b8c47aed63e57c29f985623a7e3c0fe9f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "All amounts assessed pursuant to this part shall be delivered to the Director, Division of Financial Management (HFA-100), Food and Drug Administration, rm. 11-61, 5600 Fishers Lane, Rockville, MD 20857, and shall be deposited as miscellaneous receipts in the Treasury of the United States."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:17.54",
+      "versions": [
+        {
+          "id": 1421,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 17.54 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36138a64d7f77044946b107b36fd7723fa99688142b5404c8c15fa267930222c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

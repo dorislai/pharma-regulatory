@@ -1,0 +1,146 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "579",
+  "records": [
+    {
+      "clause_id": "_part:579",
+      "versions": [
+        {
+          "id": 9513,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR Part 579",
+          "heading": "PART 579—IRRADIATION IN THE PRODUCTION, PROCESSING, AND HANDLING OF ANIMAL FEED AND PET FOOD",
+          "checksum": "sha256:80563abff86adc79639800c325e5b259f43e4be7f29feefe4993ad55fbca08b3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 321, 342, 343, 348, 371.\", \"heading\": \"PART 579—IRRADIATION IN THE PRODUCTION, PROCESSING, AND HANDLING OF ANIMAL FEED AND PET FOOD\", \"sections\": [\"579.12\", \"579.22\", \"579.40\"], \"source_note\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "579.12",
+      "versions": [
+        {
+          "id": 9507,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR 579.12",
+          "heading": "§ 579.12 Incorporation of regulations in part 179.",
+          "checksum": "sha256:41d8e727d9ad37348401d31c64e8364d44811a21b8ece9d18829c839115ec9f5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Regulations providing for irradiation in the production, processing, and handling of food in part 179 of this chapter are incorporated in subchapter E as applicable to use in the production, processing, handling, and labeling of animal feed and pet food, except where specifically provided for in this part. Any facility that treats animal feed and pet food with ionizing radiation must comply with the requirements of part 507 of this chapter and other applicable regulations.",
+            "[51 FR 5993, Feb. 19, 1986, as amended at 80 FR 56356, Sept. 17, 2015]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:579.12",
+      "versions": [
+        {
+          "id": 9508,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR 579.12 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:c8f8da84b6e6ca8be3bbf46182142e567f84fb6b6619ad916f056a5eef2b6b5d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 5993, Feb. 19, 1986, as amended at 80 FR 56356, Sept. 17, 2015]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "579.22",
+      "versions": [
+        {
+          "id": 9509,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR 579.22",
+          "heading": "§ 579.22 Ionizing radiation for treatment of animal diets.",
+          "checksum": "sha256:76c45c3f67579942389d47e12e57b1f7dfe36d719917f59a965980c632e920d4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Ionizing radiation for treatment of complete diets for animals may be safely used under the following conditions:",
+            "(a) Energy sources. Ionizing radiation is limited to:",
+            "(1) Gamma rays for sealed units of the radionuclides cobalt-60 or cesium-137.",
+            "(2) Electrons generated from machine sources at energy levels not to exceed 10 million electron volts.",
+            "(b) Uses. (1) The ionizing radiation is used or intended for use in single treatment as follows:",
+            "Food for irradiation | Limitations | Use",
+            "Bagged complete diets, packaged feeds, feed ingredients, bulk feeds, animal treats and chews | Absorbed dose: Not to exceed 50 kiloGrays. Feeds and feed ingredients treated by irradiation should be formulated to account for nutritional loss | Microbial disinfection, control or elimination",
+            "(2) If an irradiated feed ingredient is less than 5 percent of the final product, the final product can be irradiated without being considered to be re-irradiated.",
+            "[51 FR 5993, Feb. 19, 1986; 51 FR 8315, Mar. 11, 1986, as amended at 58 FR 18148, Apr. 8, 1993; 66 FR 18540, Apr. 10, 2001]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:579.22",
+      "versions": [
+        {
+          "id": 9510,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR 579.22 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:32fd69ace817759d22d6210907618bcd786970e8e2830d6d702ac12b222879f7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 5993, Feb. 19, 1986; 51 FR 8315, Mar. 11, 1986, as amended at 58 FR 18148, Apr. 8, 1993; 66 FR 18540, Apr. 10, 2001]\", \"is_record_baseline\": true, \"issued_on\": \"2026-10-27\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Radiation and Radiation Sources\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "579.40",
+      "versions": [
+        {
+          "id": 9511,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR 579.40",
+          "heading": "§ 579.40 Ionizing radiation for the treatment of poultry feed and poultry feed ingredients.",
+          "checksum": "sha256:cd0f488b60d8a7e907f97bcd4a45a45abeb16efb1fc53f09b7fa88e05c1729f8",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Ionizing radiation for the treatment of complete poultry diets and poultry feed ingredients may be safely used as follows:",
+            "(a) Energy sources. Ionizing radiation is limited to:",
+            "(1) Gamma rays from sealed units of cobalt-60 or cesium-137;",
+            "(2) Electrons generated from machine sources at energy levels not to exceed 10 million electron volts (MeV);",
+            "(3) X-rays generated from machine sources at energies not to exceed 5 MeV, except as permitted by § 179.26(a)(4) of this chapter; or",
+            "(4) X-rays generated from machine sources using tantalum or gold as the target material and using energies not to exceed 7.5 MeV.",
+            "(b) Limitation. The ionizing radiation is used for feed or feed ingredients that do not contain drugs.",
+            "(c) Use. Ionizing radiation is used as a single treatment for rendering complete poultry diets or poultry feed ingredients salmonella negative as follows:",
+            "(1) Minimum dose 2.0 kiloGrays (kGy) (0.2 megarad (Mrad)); maximum dose 25 kGy (2.5 megarads Mrad). The absorbed dose of irradiation is to be based on initial concentration of salmonella using the relationship that 1.0 kGy (0.1 Mrad) reduces salmonella concentration by one log cycle (one decimal reduction).",
+            "(2) Feeds treated by irradiation should be formulated to account for nutritional loss.",
+            "(3) If an irradiated feed ingredient is less than 5 percent of the final product, the final product can be irradiated without being considered to be reirradiated.",
+            "[60 FR 50099, Sept. 28, 1995, as amended at 78 FR 27304, May 10, 2013; 78 FR 34565, June 10, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:579.40",
+      "versions": [
+        {
+          "id": 9512,
+          "version_date": "2016-12-31",
+          "citation": "21 CFR 579.40 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e169cebe9ade4913ad9eaeeb937cd75f38ddcb34e26cbd56250799e196e2f513",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[60 FR 50099, Sept. 28, 1995, as amended at 78 FR 27304, May 10, 2013; 78 FR 34565, June 10, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Radiation and Radiation Sources\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

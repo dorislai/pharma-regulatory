@@ -1,0 +1,785 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "225",
+  "records": [
+    {
+      "clause_id": "_part:225",
+      "versions": [
+        {
+          "id": 6140,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR Part 225",
+          "heading": "PART 225—CURRENT GOOD MANUFACTURING PRACTICE FOR MEDICATED FEEDS",
+          "checksum": "sha256:ddb73539ef94607d1e8b621b0bd0417166fff8ec4dca20441021edd8a2c334f0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 351, 352, 360b, 371, 374.\", \"heading\": \"PART 225—CURRENT GOOD MANUFACTURING PRACTICE FOR MEDICATED FEEDS\", \"sections\": [\"225.1\", \"225.10\", \"225.20\", \"225.30\", \"225.35\", \"225.42\", \"225.58\", \"225.65\", \"225.80\", \"225.102\", \"225.110\", \"225.115\", \"225.120\", \"225.130\", \"225.135\", \"225.142\", \"225.158\", \"225.165\", \"225.180\", \"225.202\"], \"source_note\": \"Source:41 FR 52618, Nov. 30, 1976, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.1",
+      "versions": [
+        {
+          "id": 6100,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.1",
+          "heading": "§ 225.1 Current good manufacturing practice.",
+          "checksum": "sha256:5f91a24f95dc66ae514a9288a4fd628d770424d128140b97e55c647113dc1e10",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Section 501(a)(2)(B) of the Federal Food, Drug, and Cosmetic Act provides that a drug (including a drug contained in a medicated feed) shall be deemed to be adulterated if the methods used in, or the facilities or controls used for, its manufacture, processing, packing, or holding do not conform to or are not operated or administered in conformity with current good manufacturing practice to assure that such drug meets the requirement of the act as to safety and has the identity and strength, and meets the quality and purity characteristics, which it purports or is represented to possess.",
+            "(b)(1) The provisions of this part set forth the criteria for determining whether the manufacture of a medicated feed is in compliance with current good manufacturing practice. These regulations shall apply to all types of facilities and equipment used in the production of medicated feeds, and they shall also govern those instances in which failure to adhere to the regulations has caused nonmedicated feeds that are manufactured, processed, packed, or held to be adulterated. In such cases, the medicated feed shall be deemed to be adulterated within the meaning of section 501(a)(2)(B) of the act, and the nonmedicated feed shall be deemed to be adulterated within the meaning of section 402(a)(2)(C)(ii) of the act.",
+            "(2) The regulations in §§ 225.10 through 225.115 apply to facilities manufacturing one or more medicated feeds for which an approved medicated feed mill license is required. The regulations in §§ 225.120 through 225.202 apply to facilities manufacturing solely medicated feeds for which an approved license is not required.",
+            "(c) In addition to the recordkeeping requirements in this part, Type B and Type C medicated feeds made from Type A articles or Type B feeds under approved NADAs or indexed listings and a medicated feed mill license are subject to the requirements of § 510.301 of this chapter.",
+            "[41 FR 52618, Nov. 30, 1976, as amended at 51 FR 7389, Mar. 3, 1986; 64 FR 63203, Nov. 19, 1999; 72 FR 69120, Dec. 6, 2007; 79 FR 3739, Jan. 23, 2014]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.1",
+      "versions": [
+        {
+          "id": 6101,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:752fe85d376fe1e0baf31b4d88fd433bc114c9834548e41962a6c3ed7e0d2a50",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[41 FR 52618, Nov. 30, 1976, as amended at 51 FR 7389, Mar. 3, 1986; 64 FR 63203, Nov. 19, 1999; 72 FR 69120, Dec. 6, 2007; 79 FR 3739, Jan. 23, 2014]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.10",
+      "versions": [
+        {
+          "id": 6102,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.10",
+          "heading": "§ 225.10 Personnel.",
+          "checksum": "sha256:431030d3d85555a8e02093aff97bebb2a399b22975e65de4be84ca81292347ed",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Qualified personnel and adequate personnel training and supervision are essential for the proper formulation, manufacture, and control of medicated feeds. Training and experience leads to proper use of equipment, maintenance of accurate records, and detection and prevention of possible deviations from current good manufacturing practices.",
+            "(b)(1) All employees involved in the manufacture of medicated feeds shall have an understanding of the manufacturing or control operation(s) which they perform, including the location and proper use of equipment.",
+            "(2) The manufacturer shall provide an on-going program of evaluation and supervision of employees in the manufacture of medicated feeds.",
+            "[41 FR 52618, Nov. 30, 1976, as amended at 42 FR 12426, Mar. 4, 1977]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.10",
+      "versions": [
+        {
+          "id": 6103,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.10 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:388571947987fc30d70c358a7c9477aeb9956e75cd0822d19fdda10f5070c21b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[41 FR 52618, Nov. 30, 1976, as amended at 42 FR 12426, Mar. 4, 1977]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.20",
+      "versions": [
+        {
+          "id": 6104,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.20",
+          "heading": "§ 225.20 Buildings.",
+          "checksum": "sha256:f5c2ea1d96d3b8fc23dde5fb1f6c5986aa17e4f4935c70e639342ae65be62f4c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The location, design, construction, and physical size of the buildings and other production facilities are factors important to the manufacture of medicated feed. The features of facilities necessary for the proper manufacture of medicated feed include provision for ease of access to structures and equipment in need of routine maintenance; ease of cleaning of equipment and work areas; facilities to promote personnel hygiene; structural conditions for control and prevention of vermin and pest infestation; adequate space for the orderly receipt and storage of drugs and feed ingredients and the controlled flow of these materials through the processing and manufacturing operations; and the equipment for the accurate packaging and delivery of a medicated feed of specified labeling and composition.",
+            "(b) The construction and maintenance of buildings in which medicated feeds are manufactured, processed, packaged, labeled, or held shall conform to the following:",
+            "(1) The building grounds shall be adequately drained and routinely maintained so that they are reasonably free from litter, waste, refuse, uncut weeds or grass, standing water, and improperly stored equipment.",
+            "(2) The building(s) shall be maintained in a reasonably clean and orderly manner.",
+            "(3) The building(s) shall be of suitable construction to minimize access by rodents, birds, insects, and other pests.",
+            "(4) The buildings shall provide adequate space and lighting for the proper performance of the following medicated feed manufacturing operations:",
+            "(i) The receipt, control, and storage of components.",
+            "(ii) Component processing.",
+            "(iii) Medicated feed manufacturing.",
+            "(iv) Packaging and labeling.",
+            "(v) Storage of containers, packaging materials, labeling and finished products.",
+            "(vi) Routine maintenance of equipment."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.20",
+      "versions": [
+        {
+          "id": 6105,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.20 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:08be3a85f229e8d98a11c03df6186751b924f85c57bff664dd01c2d7e46b642d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Construction and Maintenance of Facilities and Equipment\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.30",
+      "versions": [
+        {
+          "id": 6106,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.30",
+          "heading": "§ 225.30 Equipment.",
+          "checksum": "sha256:468ec43f089cfa876282ab305b5b7fac7c3cd79f30f75ea7de61141af10dec7f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Equipment which is designed to perform its intended function and is properly installed and used is essential to the manufacture of medicated feeds. Such equipment permits production of feeds of uniform quality, facilitates cleaning, and minimizes spillage of drug components and finished product.",
+            "(b)(1) All equipment shall possess the capability to produce a medicated feed of intended potency, safety, and purity.",
+            "(2) All equipment shall be maintained in a reasonably clean and orderly manner.",
+            "(3) All equipment, including scales and liquid metering devices, shall be of suitable size, design, construction, precision, and accuracy for its intended purpose.",
+            "(4) All scales and metering devices shall be tested for accuracy upon installation and at least once a year thereafter, or more frequently as may be necessary to insure their accuracy.",
+            "(5) All equipment shall be so constructed and maintained as to prevent lubricants and coolants from becoming unsafe additives in feed components or medicated feed.",
+            "(6) All equipment shall be designed, constructed, installed and maintained so as to facilitate inspection and use of cleanout procedure(s)."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.30",
+      "versions": [
+        {
+          "id": 6107,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.30 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:08be3a85f229e8d98a11c03df6186751b924f85c57bff664dd01c2d7e46b642d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Construction and Maintenance of Facilities and Equipment\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.35",
+      "versions": [
+        {
+          "id": 6108,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.35",
+          "heading": "§ 225.35 Use of work areas, equipment, and storage areas for other manufacturing and storage purpose.",
+          "checksum": "sha256:b1d994a9e5a33cbb3b18576f9a2bc14cf5c45060fdc73623214eb985c7ed7208",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Many manufacturers of medicated feeds are also involved in the manufacture, storage, or handling of products which are not intended for animal feed use, such as fertilizers, herbicides, insecticides, fungicides, rodenticides, and other pesticides. Manufacturing, storage, or handling of nonfeed and feed products in the same facilities may cause adulteration of feed products with toxic or otherwise unapproved feed additives.",
+            "(b) Work areas and equipment used for the manufacture or storage of medicated feeds or components thereof shall not be used for, and shall be physically separated from, work areas and equipment used for the manufacture of fertilizers, herbicides, insecticides, fungicides, rodenticides, and other pesticides unless such articles are approved drugs, indexed drugs, or approved food additives intended for use in the manufacture of medicated feed.",
+            "[41 FR 52618, Nov. 30, 1976, as amended at 72 FR 69120, Dec. 6, 2007]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.35",
+      "versions": [
+        {
+          "id": 6109,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.35 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7830f2aaaf49b0b776abab7293357eacb24788bf96d3983c46100516d394bd15",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[41 FR 52618, Nov. 30, 1976, as amended at 72 FR 69120, Dec. 6, 2007]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Construction and Maintenance of Facilities and Equipment\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.42",
+      "versions": [
+        {
+          "id": 6110,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.42",
+          "heading": "§ 225.42 Components.",
+          "checksum": "sha256:13c234a9dc9e82942fa58222994c8771f27b8348ed91fb2675ac853c1df99da5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A medicated feed, in addition to providing nutrients, is a vehicle for the administration of a drug, or drugs, to animals. To ensure proper safety and effectiveness, such medicated feeds must contain the labeled amounts of drugs. It is necessary that adequate procedures be established for the receipt, storage, and inventory control for all such drugs to aid in assuring their identity, strength, quality, and purity when incorporated into products.",
+            "(b) The receipt, storage, and inventory of drugs, including undiluted drug components, medicated premixes, and semiprocessed (i.e., intermediate premixes, inplant premixes and concentrates) intermediate mixes containing drugs, which are used in the manufacture and processing of medicated feeds shall conform to the following:",
+            "(1) Incoming shipments of drugs shall be visually examined for identity and damage. Drugs which have been subjected to conditions which may have adversely affected their identity, strength, quality, or purity shall not be accepted for use.",
+            "(2) Packaged drugs in the storage areas shall be stored in their original closed containers.",
+            "(3) Bulk drugs shall be identified and stored in a manner such that their identity, strength, quality, and purity will be maintained.",
+            "(4) Drugs in the mixing areas shall be properly identified, stored, handled, and controlled to maintain their integrity and identity. Sufficient space shall be provided for the location of each drug.",
+            "(5) A receipt record shall be prepared and maintained for each lot of drug received. The receipt record shall accurately indicate the identity and quantity of the drug, the name of the supplier, the supplier's lot number or an identifying number assigned by the feed manufacturer upon receipt which relates to the particular shipment, the date of receipt, the condition of the drug when received, and the return of any damaged drugs.",
+            "(6) A daily inventory record for each drug used shall be maintained and shall list by manufacturer's lot number or the feed manufacturer's shipment identification number at least the following information:",
+            "(i) The quantity of drug on hand at the beginning and end of the work day (the beginning amount being the same as the previous day's closing inventory if this amount has been established to be correct); the quantity shall be determined by weighing, counting, or measuring, as appropriate.",
+            "(ii) The amount of each drug used, sold, or otherwise disposed of.",
+            "(iii) The batches or production runs of medicated feed in which each drug was used.",
+            "(iv) When the drug is used in the preparation of a semiprocessed intermediate mix intended for use in the manufacture of medicated feed, any additional information which may be required for the purpose of paragraph (b)(7) of this section.",
+            "(v) Action taken to reconcile any discrepancies in the daily inventory record.",
+            "(7) Drug inventory shall be maintained of each lot or shipment of drug by means of a daily comparison of the actual amount of drug used with the theoretical drug usage in terms of the semiprocessed, intermediate and finished medicated feeds manufactured. Any significant discrepancy shall be investigated and corrective action taken. The medicated feed(s) remaining on the premises which are affected by this discrepancy shall be detained until the discrepancy is reconciled.",
+            "(8) All records required by this section shall be maintained on the premises for at least one year after complete use of a drug component of a specific lot number or feed manufacturer's shipment identification number."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.42",
+      "versions": [
+        {
+          "id": 6111,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.42 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:0578a6dba4b4136649df9c33c2f98b08cd05e026d00724f3b269a55d72232846",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Product Quality Control\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.58",
+      "versions": [
+        {
+          "id": 6112,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.58",
+          "heading": "§ 225.58 Laboratory controls.",
+          "checksum": "sha256:c474ea2987545e1971aaba83c09233f8cdf61e537bc548bdd83df4c2ef14bbd3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The periodic assay of medicated feeds for drug components provides a measure of performance of the manufacturing process in manufacturing a uniform product of intended potency.",
+            "(b) The following assay requirements shall apply to medicated feeds:",
+            "(1) For feeds requiring a medicated feed mill license (Form FDA 3448) for their manufacture and marketing, at least three representative samples of medicated feed containing each drug or drug combination used in the establishment shall be collected and assayed by approved official methods, at periodic intervals during the calendar year, unless otherwise specified in this chapter. At least one of these assays shall be performed on the first batch using the drug. If a medicated feed contains a combination of drugs, only one of the drugs need be subject to analysis each time, provided the one tested is different from the one(s) previously tested.",
+            "(2) [Reserved]",
+            "(c) The originals or copies of all results of assays, including those from State feed control officials and any other governmental agency, shall be maintained on the premises for a period of not less than 1 year after distribution of the medicated feed. The results of assays performed by State feed control officials may be considered toward fulfillment of the periodic assay requirements of this section.",
+            "(d) Where the results of assays indicate that the medicated feed is not in accord with label specifications or is not within permissible assay limits as specified in this chapter, investigation and corrective action shall be implemented and an original or copy of the record of such action maintained on the premises.",
+            "(e) Corrective action shall include provisions for discontinuing distribution where the medicated feed fails to meet the labeled drug potency. Distribution of subsequent production of the particular feed shall not begin until it has been determined that proper control procedures have been established.",
+            "[41 FR 52618, Nov. 30, 1976, as amended at 51 FR 7390, Mar. 3, 1986; 55 FR 11577, Mar. 29, 1990; 64 FR 63203, Nov. 19, 1999]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.58",
+      "versions": [
+        {
+          "id": 6113,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.58 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8111000fd26e44fd06f1675eaacfb2aa0ccabdb3a988ca2ecfd28f49eced50c8",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[41 FR 52618, Nov. 30, 1976, as amended at 51 FR 7390, Mar. 3, 1986; 55 FR 11577, Mar. 29, 1990; 64 FR 63203, Nov. 19, 1999]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Product Quality Control\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.65",
+      "versions": [
+        {
+          "id": 6114,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.65",
+          "heading": "§ 225.65 Equipment cleanout procedures.",
+          "checksum": "sha256:c7b87e2de41d734c75a3da3263d463414d5b538edf86592f1eac5813c63d757b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Adequate cleanout procedures for all equipment used in the manufacture and distribution of medicated feeds are essential to maintain proper drug potency and avoid unsafe contamination of feeds with drugs. Such procedures may consist of cleaning by physical means, e.g., vacuuming, sweeping, washing, etc. Alternatively, flushing or sequencing or other equally effective techniques may be used whereby the equipment is cleaned either through use of a feed containing the same drug(s) or through use of drug free feedstuffs.",
+            "(b) All equipment, including that used for storage, processing, mixing, conveying, and distribution that comes in contact with the active drug component, feeds in process, or finished medicated feed shall be subject to all reasonable and effective procedures to prevent unsafe contamination of manufactured feed. The steps used to prevent unsafe contamination of feeds shall include one or more of the following, or other equally effective procedures:",
+            "(1) Such procedures shall, where appropriate, consist of physical means (vacuuming, sweeping, or washing), flushing, and/or sequential production of feeds.",
+            "(2) If flushing is utilized, the flush material shall be properly identified, stored, and used in a manner to prevent unsafe contamination of other feeds.",
+            "(3) If sequential production of medicated feeds is utilized, it shall be on a predetermined basis designed to prevent unsafe contamination of feeds with residual drugs."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.65",
+      "versions": [
+        {
+          "id": 6115,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.65 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:0578a6dba4b4136649df9c33c2f98b08cd05e026d00724f3b269a55d72232846",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Product Quality Control\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.80",
+      "versions": [
+        {
+          "id": 6116,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.80",
+          "heading": "§ 225.80 Labeling.",
+          "checksum": "sha256:a0e0332066f98800354832fde2ac14ab0c9f7f25861f56da0970e68cb3853ec1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Appropriate labeling identifies the medicated feed, and provides the user with directions for use which, if adhered to, will assure that the article is safe and effective for its intended purposes.",
+            "(b)(1) Labels and labeling, including placards, shall be received, handled, and stored in a manner that prevents labeling mixups and assures that correct labeling is employed for the medicated feed.",
+            "(2) Labels and labeling, including placards, upon receipt from the printer shall be proofread against the Master Record File to verify their suitability and accuracy. The proofread label shall be dated, initialed by a responsible individual, and kept for 1 year after all the labels from that batch have been used.",
+            "(3) In those instances where medicated feeds are distributed in bulk, complete labeling shall accompany the shipment and be supplied to the consignee at the time of delivery. Such labeling may consist of a placard or other labels attached to the invoice or delivery ticket, or manufacturer's invoice that identifies the medicated feed and includes adequate information for the safe and effective use of the medicated feed.",
+            "(4) Label stock shall be reviewed periodically and discontinued labels shall be discarded."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.80",
+      "versions": [
+        {
+          "id": 6117,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.80 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:186e330a49ba0326fa2c2ec422e2644fd5a82581009a3f7bf36f438bcf7e82b2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Packaging and Labeling\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.102",
+      "versions": [
+        {
+          "id": 6118,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.102",
+          "heading": "§ 225.102 Master record file and production records.",
+          "checksum": "sha256:d85a0713b229d316e4d53a45746d11895e1c9f246b389b2013b1ba7ddb8cef30",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The Master Record File provides the complete procedure for manufacturing a specific product, setting forth the formulation, theoretical yield, manufacturing procedures, assay requirements, and labeling of batches or production runs. The production record(s) includes the complete history of a batch or production run. This record includes the amounts of drugs used, the amount of medicated feed manufactured, and provides a check for the daily inventory record of drug components.",
+            "(b) The Master Record File and production records shall comply with the following provisions:",
+            "(1) A Master Record File shall be prepared, checked, dated, and signed or initialed by a qualified person and shall be retained for not less than 1 year after production of the last batch or production run of medicated feed to which it pertains. The Master Record File or card shall include at least the following:",
+            "(i) The name of the medicated feed.",
+            "(ii) The name and weight percentage or measure of each drug or drug combination and each nondrug ingredient to be used in manufacturing a stated weight of the medicated feed.",
+            "(iii) A copy or description of the label or labeling that will accompany the medicated feed.",
+            "(iv) Manufacturing instructions or reference thereto that have been determined to yield a properly mixed medicated feed of the specified formula for each medicated feed produced on a batch or continuous operation basis, including mixing steps, mixing times and, in the case of medicated feeds produced by continuous production run, any additional manufacturing directions including, when indicated, the settings of equipment.",
+            "(v) Appropriate control directions or reference thereto, including the manner and frequency of collecting the required number of samples for specified laboratory assay.",
+            "(2) The original production record or copy thereof shall be prepared by qualified personnel for each batch or run of medicated feed produced and shall be retained on the premises for not less than 1 year. The production record shall include at least the following:",
+            "(i) Product identification, date of production, and a written endorsement in the form of a signature or initials by a responsible individual.",
+            "(ii) The quantity and name of drug components used.",
+            "(iii) The theoretical quantity of medicated feed to be produced.",
+            "(iv) The actual quantity of medicated feed produced. In those instances where the finished feed is stored in bulk and actual yield cannot be accurately determined, the firm shall estimate the quantity produced and provide the basis for such estimate in the Master Record File.",
+            "(3) In the case of a custom formula feed made to the specifications of a customer, the Master Record File and production records required by this section shall consist either of such records or of copies of the customer's purchase orders and the manufacturer's invoices bearing the information required by this section. When a custom order is received by telephone, the manufacturer shall prepare the required production records.",
+            "(4) Batch production records shall be checked by a responsible individual at the end of the working day in which the product was manufactured to determine whether all required production steps have been performed. If significant discrepancies are noted, an investigation shall be instituted immediately, and the production record shall describe the corrective action taken.",
+            "(5) Each batch or production run of medicated feed shall be identified with its own individual batch or production run number, code, date, or other suitable identification applied to the label, package, invoice or shipping document. This identification shall permit the tracing of the complete and accurate manufacturing history of the product by the manufacturer."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.102",
+      "versions": [
+        {
+          "id": 6119,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.102 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:dc1de5939e542960b6c96c5be2de0c9d4418762e8f34b4bd1dd3d3e748ac9a4c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Records and Reports\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.110",
+      "versions": [
+        {
+          "id": 6120,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.110",
+          "heading": "§ 225.110 Distribution records.",
+          "checksum": "sha256:ff05f1b803db8c896b1e5adf29512052a6efd2e878069fb2478dfc58d7dc4985",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Distribution records permit the manufacturer to relate complaints to specific batches and/or production runs of medicated feed. This information may be helpful in instituting a recall.",
+            "(b) Distribution records for each shipment of a medicated feed shall comply with the following provisions:",
+            "(1) Each distribution record shall include the date of shipment, the name and address of purchaser, the quantity shipped, and the name of the medicated feed. A lot or control number, or date of manufacture or other suitable identification shall appear on the distribution record or the label issued with each shipment.",
+            "(2) The originals or copies of the distribution records shall be retained on the premises for not less than one year after the date of shipment of the medicated feed."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.110",
+      "versions": [
+        {
+          "id": 6121,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.110 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:dc1de5939e542960b6c96c5be2de0c9d4418762e8f34b4bd1dd3d3e748ac9a4c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Records and Reports\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.115",
+      "versions": [
+        {
+          "id": 6122,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.115",
+          "heading": "§ 225.115 Complaint files.",
+          "checksum": "sha256:55615ccadb2fcdf4446313a2576c3721c67d8bcd3464f366820a7abc03f88028",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Complaints and reports of experiences of product defects relative to the drug's efficacy or safety may provide an indicator as to whether or not medicated feeds have been manufactured in conformity with current good manufacturing practices. These complaints and experiences may reveal the existence of manufacturing problems not otherwise detected through the normal quality control procedures. Timely and appropriate follow-up action can serve to correct a problem and minimize future problems.",
+            "(b) The medicated feed manufacturer shall maintain on the premises a file which contains the following information:",
+            "(1) The original or copy of a record of each oral and written complaint received relating to the safety and effectiveness of the product produced. The record shall include the date of the complaint, the complainant's name and address, name and lot or control number or date of manufacture of the medicated feed involved, and the specific details of the complaint. This record shall also include all correspondence from the complainant and/or memoranda of conversations with the complainant, and a description of all investigations made by the manufacturer and of the method of disposition of the complaint.",
+            "(2) For medicated feeds whose manufacture require a medicated feed mill license (Form FDA 3448), records and reports of clinical and other experience with the drug shall be maintained and reported, under § 510.301 of this chapter.",
+            "[41 FR 52618, Nov. 30, 1976, as amended at 51 FR 7390, Mar. 3, 1986; 57 FR 6475, Feb. 25, 1992; 64 FR 63203, Nov. 19, 1999]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.115",
+      "versions": [
+        {
+          "id": 6123,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.115 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:78fa23bf66834efeea66225b3e65796dad6bbefc4f7f8ac2ed9d8dd22610c6e0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[41 FR 52618, Nov. 30, 1976, as amended at 51 FR 7390, Mar. 3, 1986; 57 FR 6475, Feb. 25, 1992; 64 FR 63203, Nov. 19, 1999]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Records and Reports\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.120",
+      "versions": [
+        {
+          "id": 6124,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.120",
+          "heading": "§ 225.120 Buildings and grounds.",
+          "checksum": "sha256:e8a2391f14214af9f609bc04a2bacc3afbe66e326c5f599e84247c587828ea65",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Buildings used for production of medicated feed shall provide adequate space for equipment, processing, and orderly receipt and storage of medicated feed. Areas shall include access for routine maintenance and cleaning of equipment. Buildings and grounds shall be constructed and maintained in a manner to minimize vermin and pest infestation."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.120",
+      "versions": [
+        {
+          "id": 6125,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.120 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8b9cc8f23c7e66aadc1fde7f8ba09bf3bb5482bdb461a1773a33a4c044734862",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Facilities and Equipment\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.130",
+      "versions": [
+        {
+          "id": 6126,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.130",
+          "heading": "§ 225.130 Equipment.",
+          "checksum": "sha256:9484e6d7ba121a9d3740fa6176647bdff192c64b846391c665a53b1cc536d0ec",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Equipment shall be capable of producing a medicated feed of intended potency and purity, and shall be maintained in a reasonably clean and orderly manner. Scales and liquid metering devices shall be accurate and of suitable size, design, construction, precision, and accuracy for their intended purposes. All equipment shall be designed, constructed, installed, and maintained so as to facilitate inspection and use of cleanout procedure(s)."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.130",
+      "versions": [
+        {
+          "id": 6127,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.130 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8b9cc8f23c7e66aadc1fde7f8ba09bf3bb5482bdb461a1773a33a4c044734862",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Facilities and Equipment\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.135",
+      "versions": [
+        {
+          "id": 6128,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.135",
+          "heading": "§ 225.135 Work and storage areas.",
+          "checksum": "sha256:b45f90ce8437f1a62e7423dfb24bcb12f643e3470a956d7d21acf05758a44d3d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Work areas and equipment used for the production or storage of medicated feeds or components thereof shall not be used for, and shall be physically separated from, work areas and equipment used for the manufacture and storage of fertilizers, herbicides, insecticides, fungicides, rodenticides, and other pesticides unless such articles are approved or index listed for use in the manufacture of animal feed.",
+            "[72 FR 69120, Dec. 6, 2007]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.135",
+      "versions": [
+        {
+          "id": 6129,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.135 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:ae5558501e9d27e47175f70e4c08eef556e30c1ea9cd8fae89554bd0325ec2ac",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[72 FR 69120, Dec. 6, 2007]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Facilities and Equipment\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.142",
+      "versions": [
+        {
+          "id": 6130,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.142",
+          "heading": "§ 225.142 Components.",
+          "checksum": "sha256:0a07793674634963466c244f4ed9007afaff45a60fbe0d3a3954fd071cf0fc8c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Adequate procedures shall be established and maintained for the identification, storage, and inventory control (receipt and use) of all Type A medicated articles and Type B medicated feeds intended for use in the manufacture of medicated feeds to aid in assuring the identity, strength, quality, and purity of these drug sources. Packaged Type A medicated articles and Type B medicated feeds shall be stored in designated areas in their original closed containers. Bulk Type A medicated articles and bulk Type B medicated feeds shall be identified and stored in a manner such that their identity, strength, quality, and purity will be maintained. All Type A medicated articles and Type B medicated feeds shall be used in accordance with their labeled mixing directions."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.142",
+      "versions": [
+        {
+          "id": 6131,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.142 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:59e1a3ee4d8022464b42144951637261e969c74132701c5050985c79f5306177",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Product Quality Assurance\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.158",
+      "versions": [
+        {
+          "id": 6132,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.158",
+          "heading": "§ 225.158 Laboratory assays.",
+          "checksum": "sha256:906afa047edb4ede9bb0eec219f9ccdabdb72dc10f8554200cffd68d7f3d605d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Where the results of laboratory assays of drug components, including assays by State feed control officials, indicate that the medicated feed is not in accord with the permissible limits specified in this chapter, investigation and corrective action shall be implemented immediately by the firm and such records shall be maintained on the premises for a period of 1 year."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.158",
+      "versions": [
+        {
+          "id": 6133,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.158 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:59e1a3ee4d8022464b42144951637261e969c74132701c5050985c79f5306177",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Product Quality Assurance\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.165",
+      "versions": [
+        {
+          "id": 6134,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.165",
+          "heading": "§ 225.165 Equipment cleanout procedures.",
+          "checksum": "sha256:0204512a473cd5d6031341386c9adb7c272d861a27e16f8a8897dbef3a017ca3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Adequate procedures shall be established and used for all equipment used in the production and distribution of medicated feeds to avoid unsafe contamination of medicated and nonmedicated feeds."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.165",
+      "versions": [
+        {
+          "id": 6135,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.165 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:59e1a3ee4d8022464b42144951637261e969c74132701c5050985c79f5306177",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"G\", \"subpart_heading\": \"Subpart G—Product Quality Assurance\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.180",
+      "versions": [
+        {
+          "id": 6136,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.180",
+          "heading": "§ 225.180 Labeling.",
+          "checksum": "sha256:11c7b2b9f84edbf2026b970d37350877e91a84105fc2689a3845aa8895b9e875",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Labels shall be received, handled, and stored in a manner that prevents label mixups and assures that the correct labels are used for the medicated feed. All deliveries of medicated feeds, whether bagged or in bulk, shall be adequately labeled to assure that the feed can be properly used.",
+            "[51 FR 7390, Mar. 3, 1986]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.180",
+      "versions": [
+        {
+          "id": 6137,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.180 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a116735e2a0b13b0c0551c127f4843bb0c0da1252335efa1e1d22e528255b4a2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 7390, Mar. 3, 1986]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"H\", \"subpart_heading\": \"Subpart H—Labeling\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "225.202",
+      "versions": [
+        {
+          "id": 6138,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.202",
+          "heading": "§ 225.202 Formula, production, and distribution records.",
+          "checksum": "sha256:8d76eb0a327c14f57f9cf961359da519e719c6dbc9775a078c3b7747ed202153",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Records shall be maintained identifying the formulation, date of mixing, and if not for own use, date of shipment. The records shall be adequate to facilitate the recall of specific batches of medicated feed that have been distributed. Such records shall be retained on the premises for 1 year following the date of last distribution.",
+            "(Approved by the Office of Management and Budget under control number 0910-0152)",
+            "[51 FR 7390, Mar. 3, 1986]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:225.202",
+      "versions": [
+        {
+          "id": 6139,
+          "version_date": "2016-11-29",
+          "citation": "21 CFR 225.202 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:c6825980774f84c54418cbb383f2b660f568135d3dcaaa86afa418eeb643c685",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 7390, Mar. 3, 1986]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"I\", \"subpart_heading\": \"Subpart I—Records\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

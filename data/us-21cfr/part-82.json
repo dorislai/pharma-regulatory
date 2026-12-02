@@ -1,0 +1,1426 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "82",
+  "records": [
+    {
+      "clause_id": "_part:82",
+      "versions": [
+        {
+          "id": 2488,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR Part 82",
+          "heading": "PART 82—LISTING OF CERTIFIED PROVISIONALLY LISTED COLORS AND SPECIFICATIONS",
+          "checksum": "sha256:2fcb3d53cf5b6303588844f3bbb756f2c0d5ff8bd99d73e830aa8608edd6f63c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 371, 379e, 379e note.\", \"heading\": \"PART 82—LISTING OF CERTIFIED PROVISIONALLY LISTED COLORS AND SPECIFICATIONS\", \"sections\": [\"82.3\", \"82.5\", \"82.6\", \"82.50\", \"82.51\", \"82.101\", \"82.102\", \"82.203\", \"82.304\", \"82.705\", \"82.706\", \"82.1050\", \"82.1051\", \"82.1104\", \"82.1205\", \"82.1206\", \"82.1254\", \"82.1255\", \"82.1260\", \"82.1261\", \"82.1306\", \"82.1307\", \"82.1317\", \"82.1321\", \"82.1322\", \"82.1327\", \"82.1328\", \"82.1330\", \"82.1331\", \"82.1333\", \"82.1334\", \"82.1336\", \"82.1602\", \"82.1707\", \"82.1708\", \"82.1710\", \"82.2050\", \"82.2051\", \"82.2707a\"], \"source_note\": \"Source:42 FR 15669, Mar. 22, 1977, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.3",
+      "versions": [
+        {
+          "id": 2410,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.3",
+          "heading": "§ 82.3 Definitions.",
+          "checksum": "sha256:da1d85e9625157bd51fe44a60f22714e356d3da0f3e1e481a814f41615f831fa",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "For the purposes of this part:",
+            "(a)-(f) [Reserved]",
+            "(g) The term alumina means a suspension in water of precipitated aluminum hydroxide.",
+            "(h) The term blanc fixe means a suspension in water of precipitated barium sulfate.",
+            "(i) The term gloss white means a suspension in water of co-precipitated aluminum hydroxide and barium sulfate.",
+            "(j) The term mixed oxides means the sum of the quantities of aluminum, iron, calcium, and magnesium (in whatever combination they may exist in a coal-tar color) calculated as aluminum trioxide, ferric oxide, calcium oxide, and magnesium oxide.",
+            "(k)-(m) [Reserved]",
+            "(n) The term externally applied drugs and cosmetics means drugs and cosmetics which are applied only to external parts of the body and not to the lips or any body surface covered by mucous membrane.",
+            "(o)-(p) [Reserved]",
+            "(q) The definitions and interpretations of terms contained in section 201 of the Federal Food, Drug, and Cosmetic Act shall be applicable also to such terms when used in this part."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.3",
+      "versions": [
+        {
+          "id": 2411,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.5",
+      "versions": [
+        {
+          "id": 2412,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.5",
+          "heading": "§ 82.5 General specifications for straight colors.",
+          "checksum": "sha256:f3fced992e2a778d02f40810a1be0b255b311736ca2404333fd8b4813fea361a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "No batch of a straight color listed in subpart B, C, or D shall be certified under this part unless:",
+            "(a) It is free from all impurities (other than those named in paragraph (b) of this section or in the specifications set forth in such paragraph for such color) to the extent that such impurities can be avoided by good manufacturing practice.",
+            "(b) It conforms to the following specifications:",
+            "(1) In the case of a straight color listed in subpart B:",
+            "(i) Lead (as Pb), not more than 0.001 percent.",
+            "(ii) Arsenic (as As2O3), not more than 0.00014 percent.",
+            "(iii) Heavy metals (except Pb and As) (by precipitation as sulfides), not more than trace.",
+            "(2) In the case of a straight color listed in subpart C or D:",
+            "(i) Lead (as Pb), not more than 0.002 percent.",
+            "(ii) Arsenic (as As2O3), not more than 0.0002 percent.",
+            "(iii) Heavy metals (except Pb and As) (by precipitation as sulfides), not more than 0.003 percent.",
+            "(3) In the case of a straight color which contains a barium salt listed in subpart C or D—soluble barium (in dilute HCl) (as BaCl2), not more than 0.05 percent."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.5",
+      "versions": [
+        {
+          "id": 2413,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.5 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:34ef366f739040f0af74cff82a0bb907b806466c0e19b8dd4fded680a2fee8f1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.6",
+      "versions": [
+        {
+          "id": 2414,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.6",
+          "heading": "§ 82.6 Certifiable mixtures.",
+          "checksum": "sha256:05dea328dd12b93314b7a566a2d5a17acf69a49b11cdd72975ae71b13c54d44d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) A batch of a mixture which contains no straight color listed in subpart C or D may be certified for use in food, drugs and cosmetics, if:",
+            "(1) Each coal-tar color used as an ingredient in mixing such batch is from a previously certified batch and such color has not changed in composition in any manner whatever since such previous certification, except by mixing into such batch of mixture;",
+            "(2) Each diluent in such batch of mixture is harmless and suitable for use therein; and",
+            "(3) No diluent (except resins, natural gum, pectin and, in the case of mixtures which are aqueous solutions or aqueous pastes, sodium benzoate in a quantity of not more than 1/10 of 1 percent) in such mixture is a nonnutritive substance, unless such mixture is for external application to shell eggs, or for use in coloring a food specified in the requests for certification of such batch submitted in accordance with § 80.21 of this chapter, and such diluent, in the usual process of manufacturing such food, is removed and does not become a component of such food.",
+            "(b) A batch of a mixture which contains no straight color listed in subpart D, or which contains a diluent not permitted by paragraph (a)(3) of this section, may be certified in accordance with the provisions of this part, for use only in drugs and cosmetics, if:",
+            "(1) Each coal-tar color used as an ingredient in mixing such batch is from a previously certified batch and such color has not changed in composition in any manner whatever since such previous certification, except by mixing into such batch of mixture.",
+            "(2) Each diluent in such batch of mixture is harmless and suitable for use therein.",
+            "(c) A batch of a mixture which contains a straight color listed in subpart D may be certified in accordance with the provisions of this part, for use only in externally applied drugs and cosmetics, if:",
+            "(1) Each coal-tar color used as an ingredient in mixing such batch is from a previously certified batch and such color has not changed in composition in any manner whatever since such previous certification, except by mixing into such batch of mixture; and",
+            "(2) Each diluent in such batch of mixture is harmless and suitable for use therein."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.6",
+      "versions": [
+        {
+          "id": 2415,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.6 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.50",
+      "versions": [
+        {
+          "id": 2416,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.50",
+          "heading": "§ 82.50 General.",
+          "checksum": "sha256:db6937d3701c9d4b5c90a2d4bdc35b020dd785b57bdeaa162d7bb92ee9253364",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A batch of a straight color listed in this subpart may be certified, in accordance with the provisions of the regulations in this part, for use in food, drugs, and cosmetics, if such batch conforms to the requirements of § 82.5 and to the specifications in this subpart set forth for such color."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.50",
+      "versions": [
+        {
+          "id": 2417,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.50 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f749419839c23bd4f9b7f8d51d57ae4b5086fb27290a61f093eb0c39803a969e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Foods, Drugs, and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.51",
+      "versions": [
+        {
+          "id": 2418,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.51",
+          "heading": "§ 82.51 Lakes (FD&C).",
+          "checksum": "sha256:bd4caaf30875de3540b9fc93a0b27dfe3bd89bca467d7be5a2f007a43d759d93",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a)(1) General. Any lake made by extending on a substratum of alumina, a salt prepared from one of the certified water-soluble straight colors hereinbefore listed in this subpart by combining such color with the basic radical aluminum or calcium.",
+            "(2) Specifications. Prepared from previously certified colors listed in this subpart.",
+            "Soluble chlorides and sulfates (as sodium salts), not more than 2.0 percent. Inorganic matter, insoluble HCl, not more than 0.5 percent.",
+            "(b) Each lake made as prescribed in paragraph (a) of this section shall be considered to be a straight color and to be listed therein under the name which is formed as follows:",
+            "(1) The listed name of the color from which the lake is prepared;",
+            "(2) The name of the basic radical combined in such color; and",
+            "(3) The word “Lake”.",
+            "(For example, the name of a lake prepared by extending the aluminum salt prepared from FD&C Blue No. 1 upon the substratum would be FD&C Blue No. 1—Aluminum Lake.)"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.51",
+      "versions": [
+        {
+          "id": 2419,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.51 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:36529081e89563f79cb2f4dba07ff92069b9f8a6737f24ea42841d71b796b895",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Foods, Drugs, and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.101",
+      "versions": [
+        {
+          "id": 2420,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.101",
+          "heading": "§ 82.101 FD&C Blue No. 1.",
+          "checksum": "sha256:1a428308e791ffa1e57bdc57a4c2674bda23a57651a8918b7cb2c45b4fd6bde3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive FD&C Blue No. 1 shall conform in identity and specifications to the requirements of § 74.101(a)(1) and (b) of this chapter."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.101",
+      "versions": [
+        {
+          "id": 2421,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.101 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f749419839c23bd4f9b7f8d51d57ae4b5086fb27290a61f093eb0c39803a969e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Foods, Drugs, and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.102",
+      "versions": [
+        {
+          "id": 2422,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.102",
+          "heading": "§ 82.102 FD&C Blue No. 2.",
+          "checksum": "sha256:7f08d950761b62f152e9a45b0944f84401c03ccdd2411d17de94fb574a1e7cd2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive FD&C Blue No. 2 shall conform in identity and specifications to the requirements of § 74.102(a)(1) and (b) of this chapter.",
+            "[48 FR 5261, Feb. 4, 1983]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.102",
+      "versions": [
+        {
+          "id": 2423,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.102 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5faf93fba2bc95c3badebdf86e3889ce7639b687d7b364aca76c507800e8f41c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[48 FR 5261, Feb. 4, 1983]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Foods, Drugs, and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.203",
+      "versions": [
+        {
+          "id": 2424,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.203",
+          "heading": "§ 82.203 FD&C Green No. 3.",
+          "checksum": "sha256:82a6505a46c1b2688d5c14e370931738a50b245622a3ad2ae5d071349f650803",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive FD&C Green No. 3 shall conform in identity and specifications to the requirements of § 74.203(a)(1) and (b) of this chapter.",
+            "[47 FR 52144, Nov. 19, 1982]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.203",
+      "versions": [
+        {
+          "id": 2425,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.203 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:46f73942526aa6df2912fdcd3fdf5d2525cb394b6bdd666b6d2855de2cd9d53e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[47 FR 52144, Nov. 19, 1982]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Foods, Drugs, and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.304",
+      "versions": [
+        {
+          "id": 2426,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.304",
+          "heading": "§ 82.304 FD&C Red No. 4.",
+          "checksum": "sha256:772f46311c42a88f46d871cacf0f354fc897a52bdd6399857e6054bb9a2a8fb6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive FD&C Red No. 4 shall conform in identity and specifications to the requirements of § 74.1304(a)(1) and (b) of this chapter. FD&C Red No. 4 is restricted to use in externally applied drugs and cosmetics."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.304",
+      "versions": [
+        {
+          "id": 2427,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.304 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f749419839c23bd4f9b7f8d51d57ae4b5086fb27290a61f093eb0c39803a969e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Foods, Drugs, and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.705",
+      "versions": [
+        {
+          "id": 2428,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.705",
+          "heading": "§ 82.705 FD&C Yellow No. 5.",
+          "checksum": "sha256:f4f644943eccf4ee663a29ce40f328f0a05412ae0caad474dbabda6d9fbfa53f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive FD&C Yellow No. 5 shall conform in identity and specifications to the requirements of § 74.705 (a)(1) and (b) of this chapter.",
+            "[51 FR 24519, July 7, 1986]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.705",
+      "versions": [
+        {
+          "id": 2429,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.705 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:c8efd1cc1e9fb233eaa102d6cbce74e4917597dfe091ebed066c03e0c88eb97d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 24519, July 7, 1986]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Foods, Drugs, and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.706",
+      "versions": [
+        {
+          "id": 2430,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.706",
+          "heading": "§ 82.706 FD&C Yellow No. 6.",
+          "checksum": "sha256:23f4e875a12fde9ab92c57498423565af87b99870a5d9d48b1ed5d30d8974b1d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The color additive FD&C Yellow No. 6 shall conform in identity and specifications to the requirements of § 74.706 (a)(1) and (b) of this chapter.",
+            "(b) All lakes including current D&C external and D&C lakes of FD&C Yellow No. 6 shall be manufactured from previously certified batches of the straight color additive.",
+            "[52 FR 21509, June 8, 1987]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.706",
+      "versions": [
+        {
+          "id": 2431,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.706 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:6db6488c81276650f7a320b240589dc2e0bf988cf42892678307fee8ba0c2086",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[52 FR 21509, June 8, 1987]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Foods, Drugs, and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1050",
+      "versions": [
+        {
+          "id": 2432,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1050",
+          "heading": "§ 82.1050 General.",
+          "checksum": "sha256:017c5dfb5ee4fe00dc8bb37a43e9cc10176c672109f836cf83fabfa9414d6e39",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A batch of a straight color listed in this subpart may be certified, in accordance with the provisions of this part, for use only in drugs and cosmetics, if such batch conforms to the requirements of § 82.5 and to the specifications set forth in this subpart for such color."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1050",
+      "versions": [
+        {
+          "id": 2433,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1050 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5a310358f3cbcc914bebf680ff1ef4bf1b0e174ade1051d54f3edc61b2f64868",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1051",
+      "versions": [
+        {
+          "id": 2434,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1051",
+          "heading": "§ 82.1051 Lakes (D&C).",
+          "checksum": "sha256:f6b246cc0c71962f04913f8bd28449025e8ffb18af733fdebac68fa3db72162d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a)(1) General. Any lake, other than those listed in subpart B, made by extending on a substratum of alumina, blanc fixe, gloss white, clay, titanium dioxide, zinc oxide, talc, rosin, aluminum benzoate, calcium carbonate, or any combination of two or more of these, (i) one of the straight colors (except lakes) listed in subpart B or hereinbefore listed in this subpart, which color is a salt in which is combined the basic radical sodium, potassium, aluminum, barium, calcium, strontium, or zirconium; or (ii) a salt prepared from one of the straight colors (except lakes) listed in subpart B, or hereinbefore listed in this subpart, by combining such color with the basic radical sodium, potassium, aluminum, barium, calcium, strontium, or zirconium.",
+            "(2) Specifications.",
+            "Ether extracts, not more than 0.5 percent. Soluble chlorides and sulfates (as sodium salts), not more than 3.0 percent. Intermediates, not more than 0.2 percent.",
+            "(b) Each lake made as prescribed in paragraph (a) of this section shall be considered to be a straight color and to be listed therein under the name which is formed as follows:",
+            "(1) The listed name of the color from which the lake is prepared, except that if such name contains the symbol “FD&C” such symbol shall be changed to “D&C”;",
+            "(2) The name of the basic radical combined in such color; and",
+            "(3) The word “Lake.”",
+            "(For example, the name of a lake prepared by extending the color D&C Red No. 9 upon a substratum is “D&C Red No. 9—Barium Lake”, and a lake prepared by extending the aluminum salt prepared from FD&C Green No. 1 upon a substratum other than alumina is “D&C Green No. 1—Aluminum Lake”.)"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1051",
+      "versions": [
+        {
+          "id": 2435,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1051 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:1285b3874846ceb04cbf5e3a678e9ddec498eed8a76c645adce80b98320577ee",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1104",
+      "versions": [
+        {
+          "id": 2436,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1104",
+          "heading": "§ 82.1104 D&C Blue No. 4.",
+          "checksum": "sha256:01a8764f2927ef4bb6202837805c74678a2dc8387b524b69d8dc703e97fc2891",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Blue No. 4 shall conform in identity and specifications to the requirements of § 74.1104(a)(1) and (b) of this chapter. D&C Blue No. 4 is restricted to use in externally applied drugs and cosmetics."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1104",
+      "versions": [
+        {
+          "id": 2437,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1104 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5a310358f3cbcc914bebf680ff1ef4bf1b0e174ade1051d54f3edc61b2f64868",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1205",
+      "versions": [
+        {
+          "id": 2438,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1205",
+          "heading": "§ 82.1205 D&C Green No. 5.",
+          "checksum": "sha256:71d3d473d82670c6ee164fcd3cbb8ff3279611f5df0b6a589d6c8a039e448cba",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Green No. 5 shall conform in identity and specifications to the requirements of § 74.1205(a)(1) and (b)(2) of this chapter.",
+            "[47 FR 24285, June 4, 1982]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1205",
+      "versions": [
+        {
+          "id": 2439,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1205 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:cb62e9d1f1c4c41be61f6ceea9102ed62bae922ffe6d2a3bdac87dca66f630fb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[47 FR 24285, June 4, 1982]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1206",
+      "versions": [
+        {
+          "id": 2440,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1206",
+          "heading": "§ 82.1206 D&C Green No. 6.",
+          "checksum": "sha256:02c3a14c77c98c5d4cf14ae1da4f6cb666a1623021b792d62a5a3a04682993c0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Green No. 6 shall conform in identity and specifications to the requirements of § 74.1206 (a) and (b) of this chapter. D&C Green No. 6 is restricted to use in externally applied drugs and cosmetics.",
+            "[47 FR 14147, Apr. 2, 1982, as amended at 51 FR 9785, Mar. 21, 1986]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1206",
+      "versions": [
+        {
+          "id": 2441,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1206 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:ed82cec4d048461a26a55b2753f272dbf495cf22f63317fd10afcc3470816648",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[47 FR 14147, Apr. 2, 1982, as amended at 51 FR 9785, Mar. 21, 1986]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1254",
+      "versions": [
+        {
+          "id": 2442,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1254",
+          "heading": "§ 82.1254 D&C Orange No. 4.",
+          "checksum": "sha256:302396747445d1628701ae297e51f96c3072efae6c9353591ea1dc75794aa9e0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Orange No. 4 shall conform in identity and specifications to the requirements of § 74.1254(a)(1) and (b) of this chapter. D&C Orange No. 4 is restricted to use in externally applied drugs and cosmetics.",
+            "[42 FR 52396, Sept. 30, 1977]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1254",
+      "versions": [
+        {
+          "id": 2443,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1254 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:ac70d6095aafd76070db28556abf2850dea75e56f7f9923d73f7cd51b409c39a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[42 FR 52396, Sept. 30, 1977]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1255",
+      "versions": [
+        {
+          "id": 2444,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1255",
+          "heading": "§ 82.1255 D&C Orange No. 5.",
+          "checksum": "sha256:05f6b960cfd72fff20332a1a533bc25404216fb31d465e4b023e1c72c908a6f7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The color additive D&C Orange No. 5 shall conform in identity and specifications to the requirements of § 74.1255(a)(1) and (b) of this chapter. D&C Orange No. 5 is restricted to the uses described in this section.",
+            "(b) The color additive D&C Orange No. 5. may be safely used for coloring externally applied drugs in amounts not exceeding 5 milligrams per daily dose of the drug. The color additive D&C Orange No. 5 may be safely used for coloring lipsticks and other cosmetics intended to be applied to the lips in amounts not exceeding 5.0 percent by weight of the finished cosmetic products, and for coloring mouthwashes, dentifrices, and externally applied cosmetics in amounts consistent with current good manufacturing practice.",
+            "[49 FR 13343, Apr. 4, 1984]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1255",
+      "versions": [
+        {
+          "id": 2445,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1255 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:90060634ab44b4f64f92b3cd6acc89d8b5a5627d8869b4ed0ca812023cc4e396",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[49 FR 13343, Apr. 4, 1984]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1260",
+      "versions": [
+        {
+          "id": 2446,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1260",
+          "heading": "§ 82.1260 D&C Orange No. 10.",
+          "checksum": "sha256:ed3bd451309cdd8fa0a470b00c73a3a2ac06dea2c30e84bf1f1b1ea2ed4bf75d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Orange No. 10 shall conform in identity and specifications to the requirements to § 74.1260(a)(1) and (b) of this chapter. D&C Orange No. 10 is restricted to use in externally applied drugs and cosmetics.",
+            "[46 FR 18954, Mar. 27, 1981]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1260",
+      "versions": [
+        {
+          "id": 2447,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1260 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:474003367223bb30800fb0f8f924f597346600405c5bb56476acc622bea83651",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[46 FR 18954, Mar. 27, 1981]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1261",
+      "versions": [
+        {
+          "id": 2448,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1261",
+          "heading": "§ 82.1261 D&C Orange No. 11.",
+          "checksum": "sha256:7e7c3cee31a9ec3c7839c855cb3d485020e3e1ece4053c8308a34c373e949ce6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Orange No. 11 shall conform in identity and specifications to the requirements of § 74.1261(a)(1) and (b) of this chapter. D&C Orange No. 11 is restricted to use in externally applied drugs and cosmetics.",
+            "[46 FR 18954, Mar. 27, 1981]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1261",
+      "versions": [
+        {
+          "id": 2449,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1261 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:474003367223bb30800fb0f8f924f597346600405c5bb56476acc622bea83651",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[46 FR 18954, Mar. 27, 1981]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1306",
+      "versions": [
+        {
+          "id": 2450,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1306",
+          "heading": "§ 82.1306 D&C Red No. 6.",
+          "checksum": "sha256:12837c97c0f0fc801f87d9deef0062151fa7c4bb6c0b0454512b9dd9ea065473",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The color additive D&C Red No. 6 shall conform in identity and specifications to the requirements of § 74.1306 (a)(1) and (b) of this chapter.",
+            "(b) The color additive D&C Red No. 6 may be safely used for coloring drugs such that the combined total of D&C Red No. 6 and D&C Red No. 7 does not exceed 5 milligrams per daily dose of the drug.",
+            "[47 FR 57691, Dec. 28, 1982]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1306",
+      "versions": [
+        {
+          "id": 2451,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1306 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f230c44fedc0697c7861e7db54114b3e22b17d0694a6b58daf0dae6e669bd99f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[47 FR 57691, Dec. 28, 1982]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1307",
+      "versions": [
+        {
+          "id": 2452,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1307",
+          "heading": "§ 82.1307 D&C Red No. 7.",
+          "checksum": "sha256:8a4c448b15a4cc77ffe768c2e0fc327477e8726ca1e0e03ca7442daa196cc1fe",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The color additive D&C Red No. 7 shall conform in identity and specifications to the requirements of § 74.1307 (a)(1) and (b) of this chapter.",
+            "(b) The color additive D&C Red No. 7 may be safely used for coloring drugs such that the combined total of D&C Red No. 6 and D&C Red No. 7 does not exceed 5 milligrams per daily dose of the drug.",
+            "[47 FR 57691, Dec. 28, 1982]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1307",
+      "versions": [
+        {
+          "id": 2453,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1307 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f230c44fedc0697c7861e7db54114b3e22b17d0694a6b58daf0dae6e669bd99f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[47 FR 57691, Dec. 28, 1982]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1317",
+      "versions": [
+        {
+          "id": 2454,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1317",
+          "heading": "§ 82.1317 D&C Red No. 17.",
+          "checksum": "sha256:b590e08ceabaec28c5b84ca4c0eee18c3b86f13f4d22d113257ff57c326b9518",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Red No. 17 shall conform in identity and specifications to the requirements of § 74.1317 (a)(1) and (b) of this chapter. D&C Red No. 17 is restricted to use in externally applied drugs and cosmetics."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1317",
+      "versions": [
+        {
+          "id": 2455,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1317 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5a310358f3cbcc914bebf680ff1ef4bf1b0e174ade1051d54f3edc61b2f64868",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1321",
+      "versions": [
+        {
+          "id": 2456,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1321",
+          "heading": "§ 82.1321 D&C Red No. 21.",
+          "checksum": "sha256:545b692180cf54750113205ee249b2af1ca3b4b7503bd73d6814078a43165448",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Red No. 21 shall conform in identity and specifications to the requirements of § 74.1321 (a)(1) and (b) of this chapter.",
+            "[47 FR 53847, Nov. 30, 1982]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1321",
+      "versions": [
+        {
+          "id": 2457,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1321 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:826dd31b0a789d2470852f9a88f0c50d833b32954eae601336c8336e7b646618",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[47 FR 53847, Nov. 30, 1982]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1322",
+      "versions": [
+        {
+          "id": 2458,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1322",
+          "heading": "§ 82.1322 D&C Red No. 22.",
+          "checksum": "sha256:0816a88a6a8ccec4a6c57e00754d575c5e220dc361fd2dd014de4490c0ce0809",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Red No. 22 shall conform in identity and specifications to the requirements of § 74.1322 (a)(1) and (b) of this chapter.",
+            "[47 FR 53847, Nov. 30, 1982]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1322",
+      "versions": [
+        {
+          "id": 2459,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1322 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:826dd31b0a789d2470852f9a88f0c50d833b32954eae601336c8336e7b646618",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[47 FR 53847, Nov. 30, 1982]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1327",
+      "versions": [
+        {
+          "id": 2460,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1327",
+          "heading": "§ 82.1327 D&C Red No. 27.",
+          "checksum": "sha256:60a88c68417af77a927ab5913d68f81ceaf8a0bedc624c54503f12a74dacac7f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Red No. 27 shall conform in identity and specifications to the requirements of § 74.1327 (a)(1) and (b) of this chapter.",
+            "[47 FR 42568, Sept. 28, 1982]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1327",
+      "versions": [
+        {
+          "id": 2461,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1327 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:394c395eb26195fe57e514f68d91f8bd4b7b59f66908bcbf7e434af18f9cf3f2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[47 FR 42568, Sept. 28, 1982]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1328",
+      "versions": [
+        {
+          "id": 2462,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1328",
+          "heading": "§ 82.1328 D&C Red No. 28.",
+          "checksum": "sha256:cc9400dc5b35f7e314cb0f2252daded0183602f7e8b08ca1bde5b247539c9362",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Red No. 28 shall conform in identity and specifications to the requirements of § 74.1328 (a)(1) and (b) of this chapter.",
+            "[47 FR 42568, Sept. 28, 1982]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1328",
+      "versions": [
+        {
+          "id": 2463,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1328 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:394c395eb26195fe57e514f68d91f8bd4b7b59f66908bcbf7e434af18f9cf3f2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[47 FR 42568, Sept. 28, 1982]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1330",
+      "versions": [
+        {
+          "id": 2464,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1330",
+          "heading": "§ 82.1330 D&C Red No. 30.",
+          "checksum": "sha256:f3c1b1f73394eb2b10b27b30610ce3dce838145127c4460404968c790237b05f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Red No. 30 shall conform in identity and specifications to the requirements of § 74.1330 (a)(1) and (b) of this chapter.",
+            "[47 FR 22511, May 25, 1982]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1330",
+      "versions": [
+        {
+          "id": 2465,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1330 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:d6ad099bc7b64f46160081f67c2739804c5bd66ceb336a47073faa29ead6789a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[47 FR 22511, May 25, 1982]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1331",
+      "versions": [
+        {
+          "id": 2466,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1331",
+          "heading": "§ 82.1331 D&C Red No. 31.",
+          "checksum": "sha256:a914c477589e5795098e0ec1c22bf46144e313af6a289a24acec244f87f744c6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Red No. 31 shall conform in identity and specifications to the requirements of § 74.1331(a)(1) and (b) of this chapter. D&C Red No. 31 is restricted to use in externally applied drugs and cosmetics."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1331",
+      "versions": [
+        {
+          "id": 2467,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1331 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5a310358f3cbcc914bebf680ff1ef4bf1b0e174ade1051d54f3edc61b2f64868",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1333",
+      "versions": [
+        {
+          "id": 2468,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1333",
+          "heading": "§ 82.1333 D&C Red No. 33.",
+          "checksum": "sha256:27039ce3e92d232ac678860fc4132ece81abf2ec0ef5e9618401046bb8f4778f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The color additive D&C Red. No. 33 shall conform in identity and specifications to the requirements of § 74.1333(a) (1) and (b) of this chapter.",
+            "(b) All lakes of D&C Red. No. 33 shall be manufactured from previously certified batches of the straight color additive.",
+            "[53 FR 33121, Aug. 30, 1988]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1333",
+      "versions": [
+        {
+          "id": 2469,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1333 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8a2fa50f3baba5f2d3888a165824e86b4ca6f3b3923e510a9c7805f635ea0d1e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[53 FR 33121, Aug. 30, 1988]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1334",
+      "versions": [
+        {
+          "id": 2470,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1334",
+          "heading": "§ 82.1334 D&C Red No. 34.",
+          "checksum": "sha256:b34799c4256b89c0e98839a7d5cbf8e50bffca47b741584bcaa1cfa1ad268b47",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "Calcium salt of 3-hydroxy-4-[(1-sulfo-2 -naphthalenyl)azol-2-naphthalenecarboxylic acid.",
+            "Sum of volatile matter (at 135 °C) and chlorides and sulfates (calculated as sodium salts), not more than 15 percent. 2-Amino-1-naphthalenesulfonic acid, calcium salt, not more than 0.2 percent. 3-Hydroxy-2-naphthoic acid, not more than 0.4 percent. Subsidiary colors, not more than 4 percent. Total color not less than 85 percent."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1334",
+      "versions": [
+        {
+          "id": 2471,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1334 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5a310358f3cbcc914bebf680ff1ef4bf1b0e174ade1051d54f3edc61b2f64868",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1336",
+      "versions": [
+        {
+          "id": 2472,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1336",
+          "heading": "§ 82.1336 D&C Red No. 36.",
+          "checksum": "sha256:f06613c9b46d65a9abdb38eebe24c803886096041335053669d53cafcd467e92",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) The color additive D&C Red No. 36 shall conform in identity and specifications to the requirements of § 74.1336 (a)(1) and (b) of this chapter.",
+            "(b) All lakes of D&C Red No. 36 shall be manufactured from previously certified batches of the straight color additive.",
+            "[53 FR 29031, Aug. 2, 1988]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1336",
+      "versions": [
+        {
+          "id": 2473,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1336 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:773df327d4c4876dc06a3626cc1fcecbceb1abecbd439647805c80ab2af61ced",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[53 FR 29031, Aug. 2, 1988]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1602",
+      "versions": [
+        {
+          "id": 2474,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1602",
+          "heading": "§ 82.1602 D&C Violet No. 2.",
+          "checksum": "sha256:0d8f8b4e6b64a5ced50aca7d44bb34359dcc8e9af2f3f8803f09d03835432f0c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Violet No. 2 shall conform in identity and specifications to the requirements of § 74.1602(a)(1) and (b) of this chapter."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1602",
+      "versions": [
+        {
+          "id": 2475,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1602 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5a310358f3cbcc914bebf680ff1ef4bf1b0e174ade1051d54f3edc61b2f64868",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1707",
+      "versions": [
+        {
+          "id": 2476,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1707",
+          "heading": "§ 82.1707 D&C Yellow No. 7.",
+          "checksum": "sha256:43b3802dff2afa8d1e35ecf26038f5b46607f6f38f1dc9e8af851afc2ea8ada1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Yellow No. 7 shall conform in identity and specifications to the requirements of § 74.1707(a)(1) and (b) of this chapter. D&C Yellow No. 7 is restricted to use in externally applied drugs and cosmetics."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1707",
+      "versions": [
+        {
+          "id": 2477,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1707 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5a310358f3cbcc914bebf680ff1ef4bf1b0e174ade1051d54f3edc61b2f64868",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1708",
+      "versions": [
+        {
+          "id": 2478,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1708",
+          "heading": "§ 82.1708 D&C Yellow No. 8.",
+          "checksum": "sha256:dd4ac366ec608fbed7fe3e1c8fcb8473ba6287c56ba9ee9f8e428d266ecf3026",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Yellow No. 8 shall conform in identity and specifications to the requirements of § 74.1707(a)(1) and (b) of this chapter. D&C Yellow No. 8 is restricted to use in externally applied drugs and cosmetics."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1708",
+      "versions": [
+        {
+          "id": 2479,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1708 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5a310358f3cbcc914bebf680ff1ef4bf1b0e174ade1051d54f3edc61b2f64868",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.1710",
+      "versions": [
+        {
+          "id": 2480,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1710",
+          "heading": "§ 82.1710 D&C Yellow No. 10.",
+          "checksum": "sha256:0a9db758ab57b9d48d399bec39a75d4f69c080c6e4bf242814c48416b1948e5d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive D&C Yellow No. 10 shall conform in identity and specifications to the requirements of § 74.1710(a)(1) and (b) of this chapter.",
+            "[48 FR 39220, Aug. 30, 1983]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.1710",
+      "versions": [
+        {
+          "id": 2481,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.1710 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:dbb0b44a068954cbd7daba177670e475230d665dfc218e5ed11eec49d8792999",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[48 FR 39220, Aug. 30, 1983]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"C\", \"subpart_heading\": \"Subpart C—Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.2050",
+      "versions": [
+        {
+          "id": 2482,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.2050",
+          "heading": "§ 82.2050 General.",
+          "checksum": "sha256:7fe67484b5e8d479ef3e954f703081662ef991f0df538aa87cc3d054c5645eed",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A batch of a straight color listed in this subpart may be certified, in accordance with the provisions of this part, for use in externally applied drugs and cosmetics, if such batch conforms to the requirements of § 82.5 and to the specifications set forth in this subpart for such color."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.2050",
+      "versions": [
+        {
+          "id": 2483,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.2050 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:9b479eb802be9120c25f900cf4b3a944259fd5faa19c5005b70993656553a632",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Externally Applied Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.2051",
+      "versions": [
+        {
+          "id": 2484,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.2051",
+          "heading": "§ 82.2051 Lakes (Ext. D&C).",
+          "checksum": "sha256:037f86d3221389164093e282968a2247b0223d74c106c5a442ca990df44cdeb4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a)(1) General. Any lake made by extending on a substratum of alumina, blanc fixe, gloss white, clay, titanium dioxide, zinc oxide, talc, rosin, aluminum benzoate, calcium carbonate, or on any combination of two or more of these (i) one of the straight colors hereinbefore listed in this subpart, which color is a salt in which is combined the basic radical sodium, potassium, barium, or calcium; or (ii) a salt prepared from one of the straight colors hereinbefore listed in this subpart by combining such color with the basic radical sodium, potassium, aluminum, barium, calcium, strontium, or zirconium.",
+            "(2) Specifications.",
+            "Ether extracts, not more than 0.5 percent. Soluble chlorides and sulfates (as sodium salts), not more than 3.0 percent. Intermediates, not more than 0.2 percent.",
+            "(b) Each lake made as prescribed in paragraph (a) of this section shall be considered to be a straight color and to be listed therein under the name which is formed as follows:",
+            "(1) The listed name of the color from which the lake is prepared;",
+            "(2) The name of the basic radical combined in such color; and",
+            "(3) The word “Lake.” (For example, the name of a lake prepared by extending the color Ext. D&C Yellow No. 2 upon a substratum is “Ext. D&C Yellow No. 2—Calcium Lake,” and a lake prepared by extending the barium salt prepared from Ext. D&C Red No. 2 upon the substratum is “Ext. D&C Red No. 2—Barium Lake.”)"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.2051",
+      "versions": [
+        {
+          "id": 2485,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.2051 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:b0099d08882f258d99023e1db4a37ce99fa6c1825f0bfd72ab060776a5b70a5a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2023-03-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Externally Applied Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "82.2707a",
+      "versions": [
+        {
+          "id": 2486,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.2707a",
+          "heading": "§ 82.2707a Ext. D&C Yellow No. 7.",
+          "checksum": "sha256:645afd7e536bb61bd5d187fa4f70b5079e0de2c4466e60278c69989d40f6e8bd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The color additive Ext. D&C Yellow No. 7 shall conform in identity with specifications to the requirements of § 74.1707a(a)(1) and (b) of this chapter. Ext. D&C Yellow No. 7 is restricted to use in externally applied drugs and cosmetics."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:82.2707a",
+      "versions": [
+        {
+          "id": 2487,
+          "version_date": "2016-12-29",
+          "citation": "21 CFR 82.2707a 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:9b479eb802be9120c25f900cf4b3a944259fd5faa19c5005b70993656553a632",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Externally Applied Drugs and Cosmetics\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}

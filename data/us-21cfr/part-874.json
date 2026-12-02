@@ -1,0 +1,2788 @@
+{
+  "format": "pharma-reg-mcp/clauses/1",
+  "source_id": "us-21cfr",
+  "scope": "874",
+  "records": [
+    {
+      "clause_id": "_part:874",
+      "versions": [
+        {
+          "id": 13597,
+          "version_date": "2026-11-06",
+          "citation": "21 CFR Part 874",
+          "heading": "PART 874—EAR, NOSE, AND THROAT DEVICES",
+          "checksum": "sha256:1162ba0f06acae2491298600103d474891571bd3cdf357747bd137461b4f9c55",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 351, 360, 360c, 360e, 360j, 360l, 371.\", \"heading\": \"PART 874—EAR, NOSE, AND THROAT DEVICES\", \"sections\": [\"874.1\", \"874.3\", \"874.9\", \"874.1050\", \"874.1060\", \"874.1070\", \"874.1080\", \"874.1090\", \"874.1100\", \"874.1120\", \"874.1325\", \"874.1500\", \"874.1600\", \"874.1800\", \"874.1820\", \"874.1925\", \"874.3300\", \"874.3302\", \"874.3305\", \"874.3310\", \"874.3315\", \"874.3320\", \"874.3325\", \"874.3330\", \"874.3340\", \"874.3375\", \"874.3400\", \"874.3410\", \"874.3430\", \"874.3450\", \"874.3495\", \"874.3540\", \"874.3620\", \"874.3695\", \"874.3730\", \"874.3760\", \"874.3820\", \"874.3850\", \"874.3880\", \"874.3900\", \"874.3930\", \"874.3950\", \"874.4100\", \"874.4140\", \"874.4175\", \"874.4180\", \"874.4250\", \"874.4350\", \"874.4420\", \"874.4450\", \"874.4460\", \"874.4490\", \"874.4500\", \"874.4680\", \"874.4710\", \"874.4720\", \"874.4750\", \"874.4760\", \"874.4770\", \"874.4780\", \"874.4800\", \"874.5220\", \"874.5300\", \"874.5350\", \"874.5370\", \"874.5550\", \"874.5800\", \"874.5840\", \"874.5900\", \"874.5950\", \"874.6000\", \"874.6010\"], \"source_note\": \"Source:51 FR 40389, Nov. 6, 1986, unless otherwise noted.\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.1",
+      "versions": [
+        {
+          "id": 13453,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1",
+          "heading": "§ 874.1 Scope.",
+          "checksum": "sha256:383c9de6046000c7f1cf057a70b54f6ae5f9b84281d7f4f5bf5171fd1ead8251",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) This part sets forth the classification of ear, nose, and throat devices intended for human use that are in commercial distribution.",
+            "(b) The identification of a device in a regulation in this part is not a precise description of every device that is, or will be, subject to the regulation. A manufacturer who submits a premarket notification submission for a device under part 807 cannot show merely that the device is accurately described by the section title and identification provision of a regulation in this part, but shall state why the device is substantially equivalent to other devices, as required by § 807.87.",
+            "(c) To avoid duplicative listings, an ear, nose, and throat device that has two or more types of uses (e.g., used both as a diagnostic device and as a therapeutic device) is listed in one subpart only.",
+            "(d) References in this part to regulatory sections of the Code of Federal Regulations are to chapter I of title 21 unless otherwise noted.",
+            "(e) Guidance documents referenced in this part are available on the Internet at http://www.fda.gov/MedicalDevices/DeviceRegulationandGuidance/GuidanceDocuments/default.htm..",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 67 FR 67790, Nov. 7, 2002; 78 FR 18233, Mar. 26, 2013]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.1",
+      "versions": [
+        {
+          "id": 13454,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:38d6da0c8e71b9c77426e4b97fa51ffd7c2fcbf2af1b8afa6b2eeb950346936a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 67 FR 67790, Nov. 7, 2002; 78 FR 18233, Mar. 26, 2013]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3",
+      "versions": [
+        {
+          "id": 13455,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3",
+          "heading": "§ 874.3 Effective dates of requirement for premarket approval.",
+          "checksum": "sha256:e399925f9c1fa36856183b57e3c6546713320ad27aa5928b3ca10aa45961f5a6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "A device included in this part that is classified into class III (premarket approval) shall not be commercially distributed after the date shown in the regulation classifying the device unless the manufacturer has an approval under section 515 of the act (unless an exemption has been granted under section 520(g)(2) of the act). An approval under section 515 of the act consists of FDA's issuance of an order approving an application for premarket approval (PMA) for the device or declaring completed a product development protocol (PDP) for the device.",
+            "(a) Before FDA requires that a device commercially distributed before the enactment date of the amendments, or a device that has been found substantially equivalent to such a device, has an approval under section 515 of the act FDA must promulgate a regulation under section 515(b) of the act requiring such approval, except as provided in paragraph (b) of this section. Such a regulation under section 515(b) of the act shall not be effective during the grace period ending on the 90th day after its promulgation or on the last day of the 30th full calendar month after the regulation that classifies the device into class III is effective, whichever is later. See section 501(f)(2)(B) of the act. Accordingly, unless an effective date of the requirement for premarket approval is shown in the regulation for a device classified into class III in this part, the device may be commercially distributed without FDA's issuance of an order approving a PMA declaring completed a PDP for the device. If FDA promulgates a regulation under section 515(b) of the act requiring premarket approval for a device, section 501(f)(1)(A) of the act applies to the device.",
+            "(b) Any new, not substantially equivalent, device introduced into commercial distribution on or after May 28, 1976, including a device formerly marketed that has been substantially altered, is classified by statute (section 513(f) of the act) into class III without any grace period and FDA must have issued an order approving a PMA or declaring completed a PDP for the device before the device is commercially distributed unless it is reclassified. If FDA knows that a device being commercially distributed may be a “new” device as defined in this section because of any new intended use or other reasons, FDA may codify the statutory classification of the device into class III for such new use. Accordingly, the regulation for such a class III device states that as of the enactment date of the amendments, May 28, 1976, the device must have an approval under section 515 of the act before commercial distribution."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3",
+      "versions": [
+        {
+          "id": 13456,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e98e4bf84b74ee925e90d57626cac09b9da996531c940eb4afc998abcf0b8f82",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.9",
+      "versions": [
+        {
+          "id": 13457,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.9",
+          "heading": "§ 874.9 Limitations of exemptions from section 510(k) of the Federal Food, Drug, and Cosmetic Act (the act).",
+          "checksum": "sha256:ee809e311883535a5c99884f357b99e3ebbe34dd66575d7cca882e9c35193cdf",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "The exemption from the requirement of premarket notification (section 510(k) of the act) for a generic type of class I or II device is only to the extent that the device has existing or reasonably foreseeable characteristics of commercially distributed devices within that generic type or, in the case of in vitro diagnostic devices, only to the extent that misdiagnosis as a result of using the device would not be associated with high morbidity or mortality. Accordingly, manufacturers of any commercially distributed class I or II device for which FDA has granted an exemption from the requirement of premarket notification must still submit a premarket notification to FDA before introducing or delivering for introduction into interstate commerce for commercial distribution the device when:",
+            "(a) The device is intended for a use different from the intended use of a legally marketed device in that generic type of device; e.g., the device is intended for a different medical purpose, or the device is intended for lay use where the former intended use was by health care professionals only;",
+            "(b) The modified device operates using a different fundamental scientific technology than a legally marketed device in that generic type of device; e.g., a surgical instrument cuts tissue with a laser beam rather than with a sharpened metal blade, or an in vitro diagnostic device detects or identifies infectious agents by using deoxyribonucleic acid (DNA) probe or nucleic acid hybridization technology rather than culture or immunoassay technology; or",
+            "(c) The device is an in vitro device that is intended:",
+            "(1) For use in the diagnosis, monitoring, or screening of neoplastic diseases with the exception of immunohistochemical devices;",
+            "(2) For use in screening or diagnosis of familial or acquired genetic disorders, including inborn errors of metabolism;",
+            "(3) For measuring an analyte that serves as a surrogate marker for screening, diagnosis, or monitoring life-threatening diseases such as acquired immune deficiency syndrome (AIDS), chronic or active hepatitis, tuberculosis, or myocardial infarction or to monitor therapy;",
+            "(4) For assessing the risk of cardiovascular diseases;",
+            "(5) For use in diabetes management;",
+            "(6) For identifying or inferring the identity of a microorganism directly from clinical material;",
+            "(7) For detection of antibodies to microorganisms other than immunoglobulin G (IgG) or IgG assays when the results are not qualitative, or are used to determine immunity, or the assay is intended for use in matrices other than serum or plasma;",
+            "(8) For noninvasive testing as defined in § 812.3(k) of this chapter; and",
+            "(9) For near patient testing (point of care).",
+            "[65 FR 2315, Jan. 14, 2000]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.9",
+      "versions": [
+        {
+          "id": 13458,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.9 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:dfcf6a20fc2ea8b1e2f9aaa172ba4215b72b028217352550ff3b364ef3388757",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[65 FR 2315, Jan. 14, 2000]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"A\", \"subpart_heading\": \"Subpart A—General Provisions\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.1050",
+      "versions": [
+        {
+          "id": 13459,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1050",
+          "heading": "§ 874.1050 Audiometer.",
+          "checksum": "sha256:3cd0d541f88ee95087bfe5482bf67a43de79203e877d6bc92009abddf27c0a78",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An audiometer or automated audiometer is an electroacoustic device that produces controlled levels of test tones and signals intended for use in conducting diagnostic hearing evaluations and assisting in the diagnosis of possible otologic disorders.",
+            "(b) Classification. Class II. Except for the otoacoustic emission device, the device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter, if it is in compliance with American National Standard Institute S3.6-1996, “Specification for Audiometers,” and subject to the limitations in § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 64 FR 14831, Mar. 29, 1999]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.1050",
+      "versions": [
+        {
+          "id": 13460,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1050 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:c9cb3cf097e668bc21abf998e849d6be5f0f7dfab0c61d156859e925a08611e0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 64 FR 14831, Mar. 29, 1999]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Diagnostic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.1060",
+      "versions": [
+        {
+          "id": 13461,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1060",
+          "heading": "§ 874.1060 Acoustic chamber for audiometric testing.",
+          "checksum": "sha256:cdecdd15d2ce498fc77d2bff1f8027ff14ae2ed9c78a01a38a946f08eb28dd58",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An acoustic chamber for audiometric testing is a room that is intended for use in conducting diagnostic hearing evaluations and that eliminates sound reflections and provides isolation from outside sounds.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 61 FR 1121, Jan. 16, 1996; 66 FR 38800, July 25, 2001]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.1060",
+      "versions": [
+        {
+          "id": 13462,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1060 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:2605a4a5b1b483c3f10e0e7cb0ee7c5981f3032006036daa1c1379a40052a3bd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 61 FR 1121, Jan. 16, 1996; 66 FR 38800, July 25, 2001]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Diagnostic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.1070",
+      "versions": [
+        {
+          "id": 13463,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1070",
+          "heading": "§ 874.1070 Short increment sensitivity index (SISI) adapter.",
+          "checksum": "sha256:27fdf73b0ead55cb1f94c9f9a466303fa408592760d88e4061efa94ec21d5944",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A short increment sensitivity index (SISI) adapter is a device used with an audiometer in diagnostic hearing evaluations. A SISI adapter provides short periodic sound pulses in specific small decibel increments that are intended to be superimposed on the audiometer's output tone frequency.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to § 874.9.",
+            "[55 FR 48440, Nov. 20, 1990, as amended at 65 FR 2315, Jan. 14, 2000]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.1070",
+      "versions": [
+        {
+          "id": 13464,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1070 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3fa5b8c5ec3495e0d341f031213e50607988ed115842bb4ef90afb1607cf8fce",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[55 FR 48440, Nov. 20, 1990, as amended at 65 FR 2315, Jan. 14, 2000]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Diagnostic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.1080",
+      "versions": [
+        {
+          "id": 13465,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1080",
+          "heading": "§ 874.1080 Audiometer calibration set.",
+          "checksum": "sha256:4b03e9fa531645bffe843de79fb4b8bcb7618fc6ae3be54a314f2f2814cae736",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An audiometer calibration set is an electronic reference device that is intended to calibrate an audiometer. It measures the sound frequency and intensity characteristics that emanate from an audiometer earphone. The device consists of an acoustic cavity of known volume, a sound level meter, a microphone with calibration traceable to the National Bureau of Standards, oscillators, frequency counters, microphone amplifiers, and a recorder. The device can measure selected audiometer test frequencies at a given intensity level, and selectable audiometer attenuation settings at a given test frequency.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 61 FR 1121, Jan. 16, 1996; 66 FR 38800, July 25, 2001]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.1080",
+      "versions": [
+        {
+          "id": 13466,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1080 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:2605a4a5b1b483c3f10e0e7cb0ee7c5981f3032006036daa1c1379a40052a3bd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 61 FR 1121, Jan. 16, 1996; 66 FR 38800, July 25, 2001]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Diagnostic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.1090",
+      "versions": [
+        {
+          "id": 13467,
+          "version_date": "2019-12-30",
+          "citation": "21 CFR 874.1090",
+          "heading": "§ 874.1090 Auditory impedance tester.",
+          "checksum": "sha256:b41362f1ad0a995febfcf0adedbc875c65d04dee8302ffcec3bcbdf48d0c626c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An auditory impedance tester is a device that is intended to change the air pressure in the external auditory canal and measure and graph the mobility characteristics of the tympanic membrane to evaluate the functional condition of the middle ear. The device is used to determine abnormalities in the mobility of the tympanic membrane due to stiffness, flaccidity, or the presence of fluid in the middle ear cavity. The device is also used to measure the acoustic reflex threshold from contractions of the stapedial muscle, to monitor healing of tympanic membrane grafts or stapedectomies, or to monitor followup treatment for inflammation of the middle ear.",
+            "(b) Classification. Class II (special controls). The device, when it is a tympanometer or auditory impedance tester that complies with FDA-recognized consensus standard ANSI S3.39, is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 84 FR 71813, Dec. 30, 2019]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.1090",
+      "versions": [
+        {
+          "id": 13468,
+          "version_date": "2019-12-30",
+          "citation": "21 CFR 874.1090 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:ed69f0fc260082fef323f2d4a76968ff0d8a4de9a5f80a8334c1e54a50932510",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 84 FR 71813, Dec. 30, 2019]\", \"is_record_baseline\": false, \"issued_on\": \"2019-12-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Diagnostic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.1100",
+      "versions": [
+        {
+          "id": 13469,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1100",
+          "heading": "§ 874.1100 Earphone cushion for audiometric testing.",
+          "checksum": "sha256:ea58c14e1006e6c5f90676142697775cbbb9100e18b6aab91e3926e77eb822b2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An earphone cushion for audiometric testing is a device that is used to cover an audiometer earphone during audiometric testing to provide an acoustic coupling (sound connection path) between the audiometer earphone and the patient's ear.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to § 874.9.",
+            "[51 FR 40389, Nov. 9, 1986; 52 FR 18495, May 15, 1987, as amended at 52 FR 32111, Aug. 25, 1987; 65 FR 2315, Jan. 14, 2000]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.1100",
+      "versions": [
+        {
+          "id": 13470,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1100 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:03f0711b936078773be4f5cf44f3819147bd86d50aa7bc3c30f125b65396f298",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 9, 1986; 52 FR 18495, May 15, 1987, as amended at 52 FR 32111, Aug. 25, 1987; 65 FR 2315, Jan. 14, 2000]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Diagnostic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.1120",
+      "versions": [
+        {
+          "id": 13471,
+          "version_date": "2019-12-30",
+          "citation": "21 CFR 874.1120",
+          "heading": "§ 874.1120 Electronic noise generator for audiometric testing.",
+          "checksum": "sha256:7c0febeeb02b8f0852f7ea8626beaffa2a47e6db6e1e77cb4a21cb42d04fb0c8",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An electronic noise generator for audiometric testing is a device that consists of a swept frequency generator, an amplifier, and an earphone. It is intended to introduce a masking noise into the non-test ear during an audiometric evaluation. The device minimizes the non-test ear's sensing of test tones and signals being generated for the ear being tested.",
+            "(b) Classification. Class II (special controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 84 FR 71813, Dec. 30, 2019]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.1120",
+      "versions": [
+        {
+          "id": 13472,
+          "version_date": "2019-12-30",
+          "citation": "21 CFR 874.1120 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:ed69f0fc260082fef323f2d4a76968ff0d8a4de9a5f80a8334c1e54a50932510",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 84 FR 71813, Dec. 30, 2019]\", \"is_record_baseline\": false, \"issued_on\": \"2019-12-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Diagnostic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.1325",
+      "versions": [
+        {
+          "id": 13473,
+          "version_date": "2019-12-30",
+          "citation": "21 CFR 874.1325",
+          "heading": "§ 874.1325 Electroglottograph.",
+          "checksum": "sha256:89399725db3665c92c7b803d59d01b6012b6dc974e20229ab8a914e467988198",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An electroglottograph is an AC-powered device that employs a pair of electrodes that are placed in contact with the skin on both sides of the larynx and held in place by a collar. It is intended to measure the electrical impedance of the larynx to aid in assessing the degree of closure of the vocal cords, confirm larygeal diagnosis, aid behavioral treatment of voice disorders, and aid research concerning the laryngeal mechanism.",
+            "(b) Classification. Class II (special controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 84 FR 71813, Dec. 30, 2019]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.1325",
+      "versions": [
+        {
+          "id": 13474,
+          "version_date": "2019-12-30",
+          "citation": "21 CFR 874.1325 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:ed69f0fc260082fef323f2d4a76968ff0d8a4de9a5f80a8334c1e54a50932510",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 84 FR 71813, Dec. 30, 2019]\", \"is_record_baseline\": false, \"issued_on\": \"2019-12-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Diagnostic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.1500",
+      "versions": [
+        {
+          "id": 13475,
+          "version_date": "2026-02-02",
+          "citation": "21 CFR 874.1500",
+          "heading": "§ 874.1500 Gustometer.",
+          "checksum": "sha256:dda48a26d5a9dd06a93165cf8a9219f524d3e36b081324b171b4451ee03fc67b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A gustometer is a battery-powered device that consists of two electrodes that are intended to be placed on both sides of the tongue at different taste centers and that provides a galvanic stimulus resulting in taste sensation. It is used for assessing the sense of taste.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to § 874.9. If the device is not labeled or otherwise represented as sterile, it is exempt from the current good manufacturing practice requirements of the quality management system regulation in part 820 of this chapter, except for requirements concerning records and complaint files under § 820.35 of this chapter.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 65 FR 2316, Jan. 14, 2000; 90 FR 55985, Dec. 4, 2025]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.1500",
+      "versions": [
+        {
+          "id": 13476,
+          "version_date": "2026-02-02",
+          "citation": "21 CFR 874.1500 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:62b847fdcd21c766364ea794437e51c6aa5e046cbc2dc55fe52a1b2728766267",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 65 FR 2316, Jan. 14, 2000; 90 FR 55985, Dec. 4, 2025]\", \"is_record_baseline\": false, \"issued_on\": \"2026-02-02\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Diagnostic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.1600",
+      "versions": [
+        {
+          "id": 13477,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1600",
+          "heading": "§ 874.1600 Olfactory test device.",
+          "checksum": "sha256:035d03d9c4163e667fd6e9cea12556df80b1f30371995a71c334f1f7d8ffd846",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An olfactory test device is used to determine whether an olfactory loss is present. The device includes one or more odorants that are presented to the patient's nose to subjectively assess the patient's ability to perceive odors.",
+            "(b) Classification. Class II (special controls). The special control for these devices is the FDA guidance document entitled “Class II Special Controls Guidance Document: Olfactory Test Device.” For the availability of this guidance document, see § 874.1(e). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9. When indicated for the screening or diagnosis of diseases or conditions other than the loss of olfactory function, the device is not exempt from premarket notification procedures.",
+            "[71 FR 32835, June 7, 2006]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.1600",
+      "versions": [
+        {
+          "id": 13478,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1600 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:14029235b1acbac4b33329a2157e58aa68e598574689147bda2d29335fbe2527",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[71 FR 32835, June 7, 2006]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Diagnostic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.1800",
+      "versions": [
+        {
+          "id": 13479,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1800",
+          "heading": "§ 874.1800 Air or water caloric stimulator.",
+          "checksum": "sha256:b300ea9ad7ad2cdd98e37b159acc2f3e921189d90f2e997ff955b7979c7ec195",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An air or water caloric stimulator is a device that delivers a stream of air or water to the ear canal at controlled rates of flow and temperature and that is intended for vestibular function testing of a patient's body balance system. The vestibular stimulation of the semicircular canals produce involuntary eye movements that are measured and recorded by a nystagmograph.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to § 874.9.",
+            "[55 FR 48440, Nov. 20, 1990, as amended at 65 FR 2316, Jan. 14, 2000]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.1800",
+      "versions": [
+        {
+          "id": 13480,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1800 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:7334d0c6a057d894a7b444c1a5c235340edf5fd0d588fac860286fdccba91bd3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[55 FR 48440, Nov. 20, 1990, as amended at 65 FR 2316, Jan. 14, 2000]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Diagnostic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.1820",
+      "versions": [
+        {
+          "id": 13481,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1820",
+          "heading": "§ 874.1820 Surgical nerve stimulator/locator.",
+          "checksum": "sha256:dc558a96b56080ce7c8423420cbf3cf2768c7dbf07ca266ff0798fff38e7b8b8",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A surgical nerve stimulator/locator is a device that is intended to provide electrical stimulation to the body to locate and identify nerves and to test their excitability.",
+            "(b) Classification. Class II."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.1820",
+      "versions": [
+        {
+          "id": 13482,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1820 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:8455d7c26b454d7a1f6057652d241c33f3657cb23dca145b3f245c746d87f62f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Diagnostic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.1925",
+      "versions": [
+        {
+          "id": 13483,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1925",
+          "heading": "§ 874.1925 Toynbee diagnostic tube.",
+          "checksum": "sha256:4392feb55271e25b9eef6d22ea7ef7b8ac83ccc59c490407e6caff93c664e4f1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. The toynbee diagnostic tube is a listening device intended to determine the degree of openness of the eustachian tube.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 65 FR 2316, Jan. 14, 2000]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.1925",
+      "versions": [
+        {
+          "id": 13484,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.1925 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:0a737abaa0130b7357f737006599a3a360a880e690166a9e711bd8a62afc7f47",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 65 FR 2316, Jan. 14, 2000]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"B\", \"subpart_heading\": \"Subpart B—Diagnostic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3300",
+      "versions": [
+        {
+          "id": 13485,
+          "version_date": "2022-10-17",
+          "citation": "21 CFR 874.3300",
+          "heading": "§ 874.3300 Air-conduction hearing aid.",
+          "checksum": "sha256:4c2a8c3abcba03233d8cce5b46d461d9b9ca684673914e42136187a82bc96b8e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An air-conduction hearing aid is a wearable sound-amplifying device intended to compensate for impaired hearing that conducts sound to the ear through the air. An air-conduction hearing aid is subject to the requirements in § 800.30 or § 801.422 of this chapter, as applicable. The air-conduction hearing aid generic type excludes the group hearing aid or group auditory trainer, master hearing aid, and the tinnitus masker, regulated under §§ 874.3320, 874.3330, and 874.3400, respectively.",
+            "(b) Classification. Class I (general controls). This device is exempt from premarket notification procedures in subpart E of part 807 of this chapter, subject to the limitations in § 874.9.",
+            "[87 FR 50762, Aug. 17, 2022]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3300",
+      "versions": [
+        {
+          "id": 13486,
+          "version_date": "2022-10-17",
+          "citation": "21 CFR 874.3300 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:dee5e58e70c7bcdf717f7619413fdba77b45ac94ba91d0c579a66dec89024639",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[87 FR 50762, Aug. 17, 2022]\", \"is_record_baseline\": false, \"issued_on\": \"2022-10-17\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3302",
+      "versions": [
+        {
+          "id": 13487,
+          "version_date": "2022-10-17",
+          "citation": "21 CFR 874.3302",
+          "heading": "§ 874.3302 Bone-conduction hearing aid.",
+          "checksum": "sha256:66c1747eb1647755cc382f1d77ce1e82eea10ad57b187504816d8e453adc2239",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A bone-conduction hearing aid is a wearable sound-amplifying device intended to compensate for impaired hearing and that conducts sound to the inner ear through the skull. The non-implantable components of a bone-conduction hearing aid, such as the external sound processor, are subject to the requirements in § 801.422 of this chapter.",
+            "(b) Classification. Class II.",
+            "[87 FR 50762, Aug. 17, 2022]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3302",
+      "versions": [
+        {
+          "id": 13488,
+          "version_date": "2022-10-17",
+          "citation": "21 CFR 874.3302 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:dee5e58e70c7bcdf717f7619413fdba77b45ac94ba91d0c579a66dec89024639",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[87 FR 50762, Aug. 17, 2022]\", \"is_record_baseline\": false, \"issued_on\": \"2022-10-17\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3305",
+      "versions": [
+        {
+          "id": 13489,
+          "version_date": "2022-10-17",
+          "citation": "21 CFR 874.3305",
+          "heading": "§ 874.3305 Wireless air-conduction hearing aid.",
+          "checksum": "sha256:6067765d385280d1dadffd7649496006a14d8451f04bfc712eeaf4484cb1dbc1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A wireless air-conduction hearing aid is a wearable sound-amplifying device, intended to compensate for impaired hearing that incorporates wireless technology in its programming or use. A wireless air-conduction hearing aid is subject to the requirements in § 800.30 or § 801.422 of this chapter, as applicable.",
+            "(b) Classification. Class II (special controls). The special controls for this device are:",
+            "(1) Performance data must demonstrate the electromagnetic compatibility (EMC), electrical safety, and thermal safety of the device;",
+            "(2) Performance testing must validate safety of exposure to non-ionizing radiation; and",
+            "(3) Performance data must validate wireless technology functions.",
+            "(c) Premarket notification. The wireless air-conduction hearing aid is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to § 874.9.",
+            "[76 FR 34846, June 15, 2011, as amended at 87 FR 50762, Aug. 17, 2022]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3305",
+      "versions": [
+        {
+          "id": 13490,
+          "version_date": "2022-10-17",
+          "citation": "21 CFR 874.3305 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:30b1aab50d895204715ac8f5085dbc902c4a7bc50c88f8862d4bba3f7215b832",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[76 FR 34846, June 15, 2011, as amended at 87 FR 50762, Aug. 17, 2022]\", \"is_record_baseline\": false, \"issued_on\": \"2022-10-17\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3310",
+      "versions": [
+        {
+          "id": 13491,
+          "version_date": "2019-12-30",
+          "citation": "21 CFR 874.3310",
+          "heading": "§ 874.3310 Hearing aid calibrator and analysis system.",
+          "checksum": "sha256:af8ce0410e71b8735963a546318bf0c081fa7b6cb278f07672412c950c338d04",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A hearing aid calibrator and analysis system is an electronic reference device intended to calibrate and assess the electroacoustic frequency and sound intensity characteristics emanating from a hearing aid, master hearing aid, group hearing aid or group auditory trainer. The device consists of an acoustic complex of known cavity volume, a sound level meter, a microphone, oscillators, frequency counters, microphone amplifiers, a distoration analyzer, a chart recorder, and a hearing aid test box.",
+            "(b) Classification. Class II (special controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 84 FR 71813, Dec. 30, 2019]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3310",
+      "versions": [
+        {
+          "id": 13492,
+          "version_date": "2019-12-30",
+          "citation": "21 CFR 874.3310 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:b67a9cd93090a2242861ed5e05e4e50520b375acbc441b93d4926ab6b4d0bee5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 84 FR 71813, Dec. 30, 2019]\", \"is_record_baseline\": false, \"issued_on\": \"2019-12-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3315",
+      "versions": [
+        {
+          "id": 13493,
+          "version_date": "2022-10-17",
+          "citation": "21 CFR 874.3315",
+          "heading": "§ 874.3315 Tympanic membrane contact hearing aid.",
+          "checksum": "sha256:71e45ce13fcbafa9c891745c97d0aaa00bb4a19c576e9332e846232990da01f4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A tympanic membrane contact hearing aid is a prescription wearable device that compensates for impaired hearing. Amplified sound is transmitted by vibrating the tympanic membrane through a transducer that is in direct contact with the tympanic membrane. A tympanic membrane contact hearing aid is subject to the requirements in § 801.422 of this chapter.",
+            "(b) Classification. Class II (special controls). The special controls for this device are:",
+            "(1) The patient contacting components must be demonstrated to be biocompatible.",
+            "(2) Non-clinical performance testing must demonstrate that the device performs as intended under anticipated conditions of use, and must include:",
+            "(i) Mechanical integrity testing;",
+            "(ii) Electrical and thermal safety testing;",
+            "(iii) Software verification, validation, and hazard analysis;",
+            "(iv) Reliability testing consistent with expected device life;",
+            "(v) Electromagnetic compatibility testing; and",
+            "(vi) Validation testing of device output and mechanical force applied to the tympanic membrane in a clinically appropriate model.",
+            "(3) Clinical performance testing must characterize any adverse events observed during clinical use, and demonstrate that the device performs as intended under anticipated conditions of use.",
+            "(4) Professional training must include the ear impression procedure, correct placement, fitting, monitoring, care, and maintenance of the device.",
+            "(5) Labeling must include the following:",
+            "(i) A detailed summary of the adverse events and effectiveness outcomes from the clinical performance testing;",
+            "(ii) Detailed instructions on how to fit the device to the patient;",
+            "(iii) Instructions for periodic cleaning of any reusable components;",
+            "(iv) Information related to electromagnetic compatibility; and",
+            "(v) Patient labeling that includes:",
+            "(A) A patient card that identifies if a patient has been fitted with any non-self- removable components of the device and provides relevant information in cases of emergency;",
+            "(B) Information on how to correctly use and maintain the device;",
+            "(C) The potential risks and benefits associated with the use of the device; and",
+            "(D) Alternative treatments.",
+            "[81 FR 3326, Jan. 21, 2015, as amended at 87 FR 50762, Aug. 17, 2022]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3315",
+      "versions": [
+        {
+          "id": 13494,
+          "version_date": "2022-10-17",
+          "citation": "21 CFR 874.3315 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:eec4663d575321352bc0ea11b344275bfe30937f772ca930fec9b716d92019f4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[81 FR 3326, Jan. 21, 2015, as amended at 87 FR 50762, Aug. 17, 2022]\", \"is_record_baseline\": false, \"issued_on\": \"2022-10-17\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3320",
+      "versions": [
+        {
+          "id": 13495,
+          "version_date": "2019-12-30",
+          "citation": "21 CFR 874.3320",
+          "heading": "§ 874.3320 Group hearing aid or group auditory trainer.",
+          "checksum": "sha256:b39a14ee732c7baf79b52236e8b75d7c272be67d2ce2da3fd3369015c7121b52",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A group hearing aid or group auditory trainer is a hearing aid that is intended for use in communicating simultaneously with one or more listeners having hearing impairment. The device is used with an associated transmitter microphone. It may be either monaural or binaural, and it provides coupling to the ear through either earphones or earmolds. The generic type of device includes three types of applications: hardwire systems, inductance loop systems, and wireless systems.",
+            "(b) Classification. Class II (special controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 84 FR 71813, Dec. 30, 2019]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3320",
+      "versions": [
+        {
+          "id": 13496,
+          "version_date": "2019-12-30",
+          "citation": "21 CFR 874.3320 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:b67a9cd93090a2242861ed5e05e4e50520b375acbc441b93d4926ab6b4d0bee5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 84 FR 71813, Dec. 30, 2019]\", \"is_record_baseline\": false, \"issued_on\": \"2019-12-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3325",
+      "versions": [
+        {
+          "id": 13497,
+          "version_date": "2022-10-17",
+          "citation": "21 CFR 874.3325",
+          "heading": "§ 874.3325 Self-fitting air-conduction hearing aid.",
+          "checksum": "sha256:bb10e83a84131248486784e83842ea96f372b3a1e96e41aabc52ec4ce1a8d58b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A self-fitting air-conduction hearing aid is a wearable sound amplifying device that is intended to compensate for impaired hearing and incorporates technology, including software, that allows users to program their hearing aids. This technology integrates user input with a self-fitting strategy and enables users to independently derive and customize their hearing aid fitting and settings. A self-fitting air-conduction hearing aid is subject to the requirements in § 800.30 or § 801.422 of this chapter, as applicable.",
+            "(b) Classification. Class II (special controls). The special controls for this device are:",
+            "(1) Clinical data must evaluate the effectiveness of the self-fitting strategy.",
+            "(2) Electroacoustic parameters, including maximum output limits, distortion levels, self-generated noise levels, latency, and frequency response, must be specified and tested.",
+            "(3) Performance data must demonstrate the electromagnetic compatibility (EMC), electrical safety, and thermal safety of the device.",
+            "(4) Software verification, validation, and hazard analysis must be performed.",
+            "(5) If the device incorporates wireless technology:",
+            "(i) Performance testing must validate safety of exposure to non-ionizing radiation; and",
+            "(ii) Performance data must validate wireless technology functions.",
+            "(6) Usability testing must demonstrate that users can correctly use the device as intended under anticipated conditions of use.",
+            "[84 FR 57612, Oct. 28, 2019, as amended at 87 FR 50762, Aug. 17, 2022]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3325",
+      "versions": [
+        {
+          "id": 13498,
+          "version_date": "2022-10-17",
+          "citation": "21 CFR 874.3325 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:54914287075b5a2186249cff576b85aaee10c7584ab4fbf24625417578b6a6bb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[84 FR 57612, Oct. 28, 2019, as amended at 87 FR 50762, Aug. 17, 2022]\", \"is_record_baseline\": false, \"issued_on\": \"2022-10-17\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3330",
+      "versions": [
+        {
+          "id": 13499,
+          "version_date": "2019-12-30",
+          "citation": "21 CFR 874.3330",
+          "heading": "§ 874.3330 Master hearing aid.",
+          "checksum": "sha256:4384e4cdd68c2710a42400ba05fbdc5cbd00306ad5c62f05cdbb5d4eac47cde9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A master hearing aid is an electronic device intended to simulate a hearing aid during audiometric testing. It has adjustable acoustic output levels, such as those for gain, output, and frequency response. The device is used to select and adjust a person's wearable hearing aid.",
+            "(b) Classification. Class II (special controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 84 FR 71813, Dec. 30, 2019]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3330",
+      "versions": [
+        {
+          "id": 13500,
+          "version_date": "2019-12-30",
+          "citation": "21 CFR 874.3330 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:b67a9cd93090a2242861ed5e05e4e50520b375acbc441b93d4926ab6b4d0bee5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 84 FR 71813, Dec. 30, 2019]\", \"is_record_baseline\": false, \"issued_on\": \"2019-12-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3340",
+      "versions": [
+        {
+          "id": 13501,
+          "version_date": "2018-10-26",
+          "citation": "21 CFR 874.3340",
+          "heading": "§ 874.3340 Active implantable bone conduction hearing system.",
+          "checksum": "sha256:2571df3297cf3748f2133808698e3a48a433333756a22509a4f7ca6fc120e1f3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An active implantable bone conduction hearing system is a prescription device consisting of an implanted transducer, implanted electronics components, and an audio processor. The active implantable bone conduction hearing system is intended to compensate for conductive or mixed hearing losses by conveying amplified acoustic signals to the cochlea via mechanical vibrations on the skull bone.",
+            "(b) Classification. Class II (special controls). The special controls for this device are:",
+            "(1) Clinical performance testing must characterize any adverse events observed during implantation and clinical use, and must also demonstrate that the device performs as intended under anticipated conditions of use.",
+            "(2) Non-clinical performance testing must demonstrate that the device performs as intended under anticipated conditions of use, including the following:",
+            "(i) Performance data must validate force output in a clinically relevant model.",
+            "(ii) Impact testing in a clinically relevant anatomic model must be performed.",
+            "(iii) Mechanical integrity testing must be performed.",
+            "(iv) Reliability testing consistent with expected device life must be performed.",
+            "(3) The patient-contacting components of the device must be demonstrated to be biocompatible.",
+            "(4) Performance data must demonstrate the sterility of the patient-contacting components of the device.",
+            "(5) Performance data must support the shelf life of the device by demonstrating continued sterility, package integrity, and device functionality over the identified shelf life.",
+            "(6) Performance data must demonstrate the wireless compatibility, electromagnetic compatibility, and electrical safety of the device.",
+            "(7) Software verification, validation, and hazard analysis must be performed.",
+            "(8) Labeling must include:",
+            "(i) A summary of clinical testing conducted with the device that includes a summary of device-related complications and adverse events;",
+            "(ii) Instructions for use;",
+            "(iii) A surgical guide for implantation, which includes instructions for imaging to assess bone dimensions;",
+            "(iv) A shelf life, for device components provided sterile;",
+            "(v) A patient identification card; and",
+            "(vi) A patient user manual.",
+            "[83 FR 54009, Oct. 26, 2018]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3340",
+      "versions": [
+        {
+          "id": 13502,
+          "version_date": "2018-10-26",
+          "citation": "21 CFR 874.3340 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:bd992512ad5d1e68d2b0f35d93d845242f7a67555797703426ae38c1bfd64e25",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[83 FR 54009, Oct. 26, 2018]\", \"is_record_baseline\": false, \"issued_on\": \"2018-10-26\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3375",
+      "versions": [
+        {
+          "id": 13503,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3375",
+          "heading": "§ 874.3375 Battery-powered artificial larynx.",
+          "checksum": "sha256:2574bc7664b8327a725c5228b50ff4c47caeb952de6bb479e18ef0860f98c170",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A battery-powered artificial larynx is an externally applied device intended for use in the absence of the larynx to produce sound. When held against the skin in the area of the voicebox, the device generates mechanical vibrations which resonate in the oral and nasal cavities and can be modulated by the tongue and lips in a normal manner, thereby allowing the production of speech.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 59 FR 63009, Dec. 7, 1994; 66 FR 38800, July 25, 2001]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3375",
+      "versions": [
+        {
+          "id": 13504,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3375 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:0d4422b9e34d76fffaa817e148e6c18053ed42e3bcb3f289b08355da1cfaceb9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 59 FR 63009, Dec. 7, 1994; 66 FR 38800, July 25, 2001]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3400",
+      "versions": [
+        {
+          "id": 13505,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3400",
+          "heading": "§ 874.3400 Tinnitus masker.",
+          "checksum": "sha256:809cee15d4a5ee9eb26ea4f78824ec9381c4b377cd6d6ae39deadbb2cc881053",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A tinnitus masker is an electronic device intended to generate noise of sufficient intensity and bandwidth to mask ringing in the ears or internal head noises. Because the device is able to mask internal noises, it is also used as an aid in hearing external noises and speech.",
+            "(b) Classification. Class II. The special control for this device is patient labeling regarding:",
+            "(1) Hearing health care professional diagnosis, fitting of the device, and followup care,",
+            "(2) Risks,",
+            "(3) Benefits,",
+            "(4) Warnings for safe use, and",
+            "(5) Specifications.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 65 FR 17145, Mar. 31, 2000]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3400",
+      "versions": [
+        {
+          "id": 13506,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3400 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a719f155410edf469cc65afaab129210f7f1263d4921637e6e5410d28d4c88bd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 65 FR 17145, Mar. 31, 2000]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3410",
+      "versions": [
+        {
+          "id": 13507,
+          "version_date": "2026-06-10",
+          "citation": "21 CFR 874.3410",
+          "heading": "§ 874.3410 Combined acoustic and electrical external stimulation device for the relief of tinnitus.",
+          "checksum": "sha256:c60d159626ca4c60fc84381577774d71e0b4eb2896bb89931964d1a937f04c48",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A combined acoustic and electrical external stimulation device for the relief of tinnitus is a device that provides acoustic stimulation in the ear and external, electrical stimulation of sensory nerves to relieve tinnitus.",
+            "(b) Classification. Class II (special controls). The special controls for this device are:",
+            "(1) Clinical performance testing must demonstrate performance as intended under anticipated conditions for use including the following:",
+            "(i) Evaluation of tinnitus symptoms using a validated method; and",
+            "(ii) Evaluation of all adverse events.",
+            "(2) Non-clinical performance testing must demonstrate that the device performs as intended under anticipated conditions of use, including the following:",
+            "(i) Verification of specified electrical stimulation parameters; and",
+            "(ii) Verification of specified acoustic stimulation parameters, including maximum output limits, distortion levels, and frequency response.",
+            "(3) Performance data must demonstrate the electromagnetic compatibility, battery safety, and electrical safety of the device.",
+            "(4) Software verification, validation, and hazard analysis must be performed.",
+            "(5) The patient-contacting components of the device must be demonstrated to be biocompatible.",
+            "(6) Human factors testing must demonstrate that users can successfully use the device in the intended use environment based solely on its labeling and instructions for use.",
+            "(7) Labeling must include the following:",
+            "(i) A statement that the device is intended to be prescribed by a healthcare professional with expertise in the evaluation and management of tinnitus;",
+            "(ii) Information regarding emotional, psychological, and physical considerations for patient selection; and",
+            "(iii) Device specifications, including the materials of patient-contacting components of the device, electrical output waveform, stimulation peak voltage and current, pulse duration, frequency, maximum current density, maximum phase charge, and power source.",
+            "[91 FR 35140, June 10, 2026]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3410",
+      "versions": [
+        {
+          "id": 13508,
+          "version_date": "2026-06-10",
+          "citation": "21 CFR 874.3410 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:641238193238b455b60855439bcc5a7777962ba5560fecb49d2dc9aeac661b0f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[91 FR 35140, June 10, 2026]\", \"is_record_baseline\": false, \"issued_on\": \"2026-06-10\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3430",
+      "versions": [
+        {
+          "id": 13509,
+          "version_date": "2019-12-30",
+          "citation": "21 CFR 874.3430",
+          "heading": "§ 874.3430 Middle ear mold.",
+          "checksum": "sha256:797af30985f5afd8e956afb1609dd40e2eee980fee99dd476e3b512841a7fce4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A middle ear mold is a preformed device that is intended to be implanted to reconstruct the middle ear cavity during repair of the tympanic membrane. The device permits an ample air-filled cavity to be maintained in the middle ear and promotes regeneration of the mucous membrane lining of the middle ear cavity. A middle ear mold is made of materials such as polyamide, polytetrafluoroethylene, silicone elastomer, or polyethylene, but does not contain porous polyethylene.",
+            "(b) Classification. Class II (special controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 84 FR 71813, Dec. 30, 2019]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3430",
+      "versions": [
+        {
+          "id": 13510,
+          "version_date": "2019-12-30",
+          "citation": "21 CFR 874.3430 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:b67a9cd93090a2242861ed5e05e4e50520b375acbc441b93d4926ab6b4d0bee5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 84 FR 71813, Dec. 30, 2019]\", \"is_record_baseline\": false, \"issued_on\": \"2019-12-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3450",
+      "versions": [
+        {
+          "id": 13511,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3450",
+          "heading": "§ 874.3450 Partial ossicular replacement prosthesis.",
+          "checksum": "sha256:ae1fd71c1620b713c3fca10a5004f1a2b717dddeb34482d1ca75ec0147e968b5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A partial ossicular replacement prosthesis is a device intended to be implanted for the functional reconstruction of segments of the ossicular chain and facilitates the conduction of sound wave from the tympanic membrane to the inner ear. The device is made of materials such as stainless steel, tantalum, polytetrafluoroethylene, polyethylene, polytetrafluoroethylene with carbon fibers composite, absorbable gelatin material, porous polyethylene, or from a combination of these materials.",
+            "(b) Classification. Class II."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3450",
+      "versions": [
+        {
+          "id": 13512,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3450 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3a82bec183730b182efe4de2aee9e4af72375102d5fc553643bdc9270088a8e5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3495",
+      "versions": [
+        {
+          "id": 13513,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3495",
+          "heading": "§ 874.3495 Total ossicular replacement prosthesis.",
+          "checksum": "sha256:306b373d2ba3f3311f0d78eff45a3b828b5cc4a959b9b211843ab51cc5228f12",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A total ossicular replacement prosthesis is a device intended to be implanted for the total functional reconstruction of the ossicular chain and facilitates the conduction of sound waves from the tympanic membrance to the inner ear. The device is made of materials such as polytetrafluoroethylene, polytetrafluoroethylene with vitreous carbon fibers composite, porous polyethylene, or from a combination of these materials.",
+            "(b) Classification. Class II."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3495",
+      "versions": [
+        {
+          "id": 13514,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3495 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3a82bec183730b182efe4de2aee9e4af72375102d5fc553643bdc9270088a8e5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3540",
+      "versions": [
+        {
+          "id": 13515,
+          "version_date": "2026-02-02",
+          "citation": "21 CFR 874.3540",
+          "heading": "§ 874.3540 Prosthesis modification instrument for ossicular replacement surgery.",
+          "checksum": "sha256:29295608d9ee39a46fd47d54d2707a234ba1f7048d8f260d4369053c24390a2f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A prosthesis modification instrument for ossicular replacement surgery is a device intended for use by a surgeon to construct ossicular replacements. This generic type of device includes the ear, nose, and throat cutting block; wire crimper, wire bending die; wire closure forceps; piston cutting jib; gelfoam TM punch; wire cutting scissors; and ossicular finger vise.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to § 874.9. If the device is not labeled or otherwise represented as sterile, it is exempt from the current good manufacturing practice requirements of the quality management system regulation in part 820 of this chapter, except for requirements concerning records and complaint files under § 820.35 of this chapter.",
+            "[51 FR 40389, Nov. 9, 1986, as amended at 52 FR 32111, Aug. 25, 1987; 65 FR 2316, Jan. 14, 2000; 90 FR 55985, Dec. 4, 2025]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3540",
+      "versions": [
+        {
+          "id": 13516,
+          "version_date": "2026-02-02",
+          "citation": "21 CFR 874.3540 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5d47c91fc93a544aa11e728c06c219835e2550f253f1685d85fb98d93c945e93",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 9, 1986, as amended at 52 FR 32111, Aug. 25, 1987; 65 FR 2316, Jan. 14, 2000; 90 FR 55985, Dec. 4, 2025]\", \"is_record_baseline\": false, \"issued_on\": \"2026-02-02\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3620",
+      "versions": [
+        {
+          "id": 13517,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3620",
+          "heading": "§ 874.3620 Ear, nose, and throat synthetic polymer material.",
+          "checksum": "sha256:24a5702cd26e939e4dd3905cb2dd520fc6f75beec8bce62dd0e5af1624212aa9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. Ear, nose, and throat synthetic polymer material is a device material that is intended to be implanted for use as a space-occupying substance in the reconstructive surgery of the head and neck. The device is used, for example, in augmentation rhinoplasty and in tissue defect closures in the esophagus. The device is shaped and formed by the suregon to conform to the patient's needs. This generic type of device is made of material such as polyamide mesh or foil and porous polyethylene.",
+            "(b) Classification. Class II."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3620",
+      "versions": [
+        {
+          "id": 13518,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3620 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3a82bec183730b182efe4de2aee9e4af72375102d5fc553643bdc9270088a8e5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3695",
+      "versions": [
+        {
+          "id": 13519,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3695",
+          "heading": "§ 874.3695 Mandibular implant facial prosthesis.",
+          "checksum": "sha256:0e414a3115240e2c7b643f2df6023e9824160c67fbe8b5b28ec3f6b1b82c63cc",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A mandibular implant facial prosthesis is a device that is intended to be implanted for use in the functional reconstruction of mandibular deficits. The device is made of materials such as stainless steel, tantalum, titanium, cobalt-chromium based alloy, polytetrafluoroethylene, silicone elastomer, polyethylene, polyurethane, or polytetrafluoroethylene with carbon fibers composite.",
+            "(b) Classification. Class II."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3695",
+      "versions": [
+        {
+          "id": 13520,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3695 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3a82bec183730b182efe4de2aee9e4af72375102d5fc553643bdc9270088a8e5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3730",
+      "versions": [
+        {
+          "id": 13521,
+          "version_date": "2019-12-30",
+          "citation": "21 CFR 874.3730",
+          "heading": "§ 874.3730 Laryngeal prosthesis (Taub design).",
+          "checksum": "sha256:1bb400e98beeba63053243a6b8b114a0c2fe7b3be2b7ac64d2d5c8a898d35295",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A laryngeal prosthesis (Taub design) is a device intended to direct pulmonary air flow to the pharynx in the absence of the larynx, thereby permitting esophageal speech. The device is interposed between openings in the trachea and the esophagus and may be removed and replaced each day by the patient. During phonation, air from the lungs is directed to flow through the device and over the esophageal mucosa to provide a sound source that is articulated as speech.",
+            "(b) Classification. Class II (special controls). The device, when it is a voice amplification device, is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 84 FR 71813, Dec. 30, 2019]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3730",
+      "versions": [
+        {
+          "id": 13522,
+          "version_date": "2019-12-30",
+          "citation": "21 CFR 874.3730 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:b67a9cd93090a2242861ed5e05e4e50520b375acbc441b93d4926ab6b4d0bee5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 84 FR 71813, Dec. 30, 2019]\", \"is_record_baseline\": false, \"issued_on\": \"2019-12-30\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3760",
+      "versions": [
+        {
+          "id": 13523,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3760",
+          "heading": "§ 874.3760 Sacculotomy tack (Cody tack)",
+          "checksum": "sha256:fe7c4fd25491ed79f848af5b2ddcaaec8a3c9d899ab7673554dd721fcf07b7c2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A sacculotomy tack (Cody tack) is a device that consists of a pointed stainless steel tack intended to be implanted to relieve the symptoms of vertigo. The device repetitively ruptures the utricular membrane as the membrane expands under increased endolymphatic pressure.",
+            "(b) Classification. Class II."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3760",
+      "versions": [
+        {
+          "id": 13524,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3760 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3a82bec183730b182efe4de2aee9e4af72375102d5fc553643bdc9270088a8e5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3820",
+      "versions": [
+        {
+          "id": 13525,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3820",
+          "heading": "§ 874.3820 Endolymphatic shunt.",
+          "checksum": "sha256:c54ce372f09c3591ce918cf9c10a157b544be300f986f9218f94b53321445632",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An endolymphatic shunt is a device that consists of a tube or sheet intended to be implanted to relieve the symptons of vertigo. The device permits the unrestricted flow of excess endolymph from the distended end of the endolymphatic system into the mastoid cavity where resorption occurs. This device is made of polytetrafluoroethylene or silicone elastomer.",
+            "(b) Classification. Class II."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3820",
+      "versions": [
+        {
+          "id": 13526,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3820 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3a82bec183730b182efe4de2aee9e4af72375102d5fc553643bdc9270088a8e5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3850",
+      "versions": [
+        {
+          "id": 13527,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3850",
+          "heading": "§ 874.3850 Endolymphatic shunt tube with valve.",
+          "checksum": "sha256:19a2c9b1dfa225c7f6cc6233ef1ccf380797955ca67637f6e0f13a13dbaac0ba",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An endolymphatic shunt tube with valve is a device that consists of a pressure-limiting valve associated with a tube intended to be implanted in the inner ear to relieve symptoms of vertigo and hearing loss due to endolymphatic hydrops (increase in endolymphatic fluid) of Meniere's disease.",
+            "(b) Classification. Class II (special controls). The special control for this device is the FDA guidance document “Class II Special Controls Guidance Document: Endolymphatic Shunt Tube With Valve; Guidance for Industry and FDA.”",
+            "[67 FR 20894, Apr. 29, 2002]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3850",
+      "versions": [
+        {
+          "id": 13528,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3850 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:c55ff91f43e51f23707df04bd0f08f9de92a6d845c76f5fce40ca914df63865b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[67 FR 20894, Apr. 29, 2002]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3880",
+      "versions": [
+        {
+          "id": 13529,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3880",
+          "heading": "§ 874.3880 Tympanostomy tube.",
+          "checksum": "sha256:e87097cd0f51ab1fdba2d3f6fa25163c1edd05e7acb73e4dfdb4e50ecbf24d28",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A tympanostomy tube is a device that is intended to be implanted for ventilation or drainage of the middle ear. The device is inserted through the tympanic membrane to permit a free exchange of air between the outer ear and middle ear. A type of tympanostomy tube known as the malleous clip tube attaches to the malleous to provide middle ear ventilation. The device is made of materials such as polytetrafluoroethylene, polyethylene, silicon elastomer, or porous polyethylene.",
+            "(b) Classification. Class II."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3880",
+      "versions": [
+        {
+          "id": 13530,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3880 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3a82bec183730b182efe4de2aee9e4af72375102d5fc553643bdc9270088a8e5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3900",
+      "versions": [
+        {
+          "id": 13531,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3900",
+          "heading": "§ 874.3900 Nasal dilator.",
+          "checksum": "sha256:3d366393ae14387017e8660d42182765f9df30fba4813b1803d613c9fdbb4d96",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A nasal dilator is a device intended to provide temporary relief from transient causes of breathing difficulties resulting from structural abnormalities and/or transient causes of nasal congestion associated with reduced nasal airflow. The device decreases airway resistance and increases nasal airflow. The external nasal dilator is constructed from one or more layers of material upon which a spring material is attached, with a skin adhesive applied to adhere to the skin of the nose; it acts with a pulling action to open the nares. The internal nasal dilator is constructed from metal or plastic and is placed inside the nostrils; it acts by pushing the nostrils open or by gently pressing on the columella.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[64 FR 10949, Mar. 8, 1999]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3900",
+      "versions": [
+        {
+          "id": 13532,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3900 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:b353176a917e0b1205b631d4fe220e3f9a2c070c0c550b5b7d064b5592f85e76",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[64 FR 10949, Mar. 8, 1999]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3930",
+      "versions": [
+        {
+          "id": 13533,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3930",
+          "heading": "§ 874.3930 Tympanostomy tube with semipermeable membrane.",
+          "checksum": "sha256:446cd7d924617836ac949d3117c643cfd436470c57fb9ca58f3d846ed1273b5d",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A tympanostomy tube with a semipermeable membrane is a device intended to be implanted for ventilation or drainage of the middle ear and for preventing fluids from entering the middle ear cavity. The device is inserted through the tympanic membrane to permit a free exchange of air between the outer ear and middle ear. The tube portion of the device is made of silicone elastomer or porous polyethylene, and the membrane portion is made of polytetrafluoroethylene.",
+            "(b) Classification. Class II. The special control for this device is FDA's “Tympanostomy Tubes, Submission Guidance for a 510(k).”",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 65 FR 17145, Mar. 31, 2000]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3930",
+      "versions": [
+        {
+          "id": 13534,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.3930 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a719f155410edf469cc65afaab129210f7f1263d4921637e6e5410d28d4c88bd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 65 FR 17145, Mar. 31, 2000]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.3950",
+      "versions": [
+        {
+          "id": 13535,
+          "version_date": "2022-10-17",
+          "citation": "21 CFR 874.3950",
+          "heading": "§ 874.3950 Transcutaneous air conduction hearing aid system.",
+          "checksum": "sha256:d82284e4dd1e46ad63dedf2d91849d99aada0ba953174366f6dc659f55441791",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A transcutaneous air conduction hearing aid system is a wearable sound-amplifying device intended to compensate for impaired hearing without occluding the ear canal. The device consists of an air conduction hearing aid attached to a surgically fitted tube system, which is placed through soft tissue between the post auricular region and the outer ear canal. A transcutaneous air conduction hearing aid system is subject to the requirements in § 801.422 of this chapter.",
+            "(b) Classification. Class II (special controls). The special control for this device is FDA's guidance document entitled “Class II Special Controls Guidance Document: Transcutaneous Air Conduction Hearing Aid System (TACHAS); Guidance for Industry and FDA.” See § 874.1 for the availability of this guidance document.",
+            "[67 FR 67790, Nov. 7, 2002, as amended at 87 FR 50762, Aug. 17, 2022]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.3950",
+      "versions": [
+        {
+          "id": 13536,
+          "version_date": "2022-10-17",
+          "citation": "21 CFR 874.3950 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:34403c33c2a0d4cc6c4fe2491c6dbee82428e261d342994cbf053f65a79ff3f4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[67 FR 67790, Nov. 7, 2002, as amended at 87 FR 50762, Aug. 17, 2022]\", \"is_record_baseline\": false, \"issued_on\": \"2022-10-17\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"D\", \"subpart_heading\": \"Subpart D—Prosthetic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4100",
+      "versions": [
+        {
+          "id": 13537,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4100",
+          "heading": "§ 874.4100 Epistaxis balloon.",
+          "checksum": "sha256:c6feb15b0f0961b3b1fe5c3aea280edfc7b99c4a647717f6debd31c2113d39a3",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An epistaxis balloon is a device consisting of an inflatable balloon intended to control internal nasal bleeding by exerting pressure against the sphenopalatine artery.",
+            "(b) Classification Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 65 FR 2316, Jan. 14, 2000]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4100",
+      "versions": [
+        {
+          "id": 13538,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4100 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:d640ea99a3d175e6672a8e2c3dd7f9c3fd82fbe37b0ba1d4cd0a9fd8fbe7d33b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 65 FR 2316, Jan. 14, 2000]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4140",
+      "versions": [
+        {
+          "id": 13539,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4140",
+          "heading": "§ 874.4140 Ear, nose, and throat bur.",
+          "checksum": "sha256:3563d830dd76a9d6178ad0a01ae5480c7124cff226ee8c2a2641069272d2ef7f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An ear, nose, and throat bur is a device consisting of an interchangeable drill bit that is intended for use in an ear, nose, and throat electric or pneumatic surgical drill (§ 874.4250) for incising or removing bone in the ear, nose, or throat area. The bur consists of a carbide cutting tip on a metal shank or a coating of diamond on a metal shank. The device is used in mastoid surgery, frontal sinus surgery, and surgery of the facial nerves.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 61 FR 1122, Jan. 16, 1996; 66 FR 38800, July 25, 2001]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4140",
+      "versions": [
+        {
+          "id": 13540,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4140 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:53f16e8276211e31a1e3a135393f1f03a1762224b545c475323aae9ca9c12aa4",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 61 FR 1122, Jan. 16, 1996; 66 FR 38800, July 25, 2001]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4175",
+      "versions": [
+        {
+          "id": 13541,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4175",
+          "heading": "§ 874.4175 Nasopharyngeal catheter.",
+          "checksum": "sha256:8a8772d10d10a4c0a3933e9e96fa772c8b3cdc75e27d564a6e1cb5d56f47a231",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A nasopharyngeal catheter is a device consisting of a bougie or filiform catheter that is intended for use in probing or dilating the eustachian tube. This generic type of device includes eustachian catheters.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 61 FR 1122, Jan. 16, 1996; 66 FR 38801, July 25, 2001]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4175",
+      "versions": [
+        {
+          "id": 13542,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4175 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a279ed80185392ca40b16c65a729a7d2661ed26530efc638c7dc633d5fee29bb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 61 FR 1122, Jan. 16, 1996; 66 FR 38801, July 25, 2001]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4180",
+      "versions": [
+        {
+          "id": 13543,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4180",
+          "heading": "§ 874.4180 Eustachian tube balloon dilation system.",
+          "checksum": "sha256:f99f358afbb3c53895912df3114db1df3aaad0acb020399ef62ff1a3d560e176",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A Eustachian tube balloon dilation system is a prescription device that includes a flexible catheter attached to an inflatable balloon. The system is intended for use in dilating the cartilaginous portion of the Eustachian tube for treating persistent Eustachian tube dysfunction.",
+            "(b) Classification. Class II (special controls). The special controls for this device are:",
+            "(1) Non-clinical performance testing must demonstrate that the device performs as intended under anticipated conditions of use. The following performance characteristics must be evaluated:",
+            "(i) Mechanical testing, including tensile and flexural testing of catheter joints and materials.",
+            "(ii) Durability testing, including fatigue and burst pressure testing of the balloon materials and components.",
+            "(iii) Inflation and deflation characterization testing, including time and pressure measurements, and leak testing of the balloon.",
+            "(iv) Verification testing of safety features built into the device must be performed, including the characterization of catheter geometries and distal tip insertion limitation mechanisms.",
+            "(2) Simulated use testing in a clinically relevant model must demonstrate the reliability of the device to remain mechanically functional throughout the anticipated conditions of use, and validate that the design features limit access to only the cartilaginous portion of the Eustachian tube.",
+            "(3) The patient-contacting components of the device must be demonstrated to be biocompatible.",
+            "(4) Performance data must demonstrate the sterility of the device.",
+            "(5) Performance data must support shelf life by demonstrating continued sterility of the device, package integrity, and device functionality over the identified shelf life.",
+            "(6) Training must include simulated use on cadavers to ensure users can follow the instructions for use to allow safe use of the device.",
+            "(7) Labeling must include:",
+            "(i) Detailed instructions for use.",
+            "(ii) A detailed summary of the device technical parameters, including maximum allowed inflation pressure, allowable catheter geometries, and available balloon sizes.",
+            "(iii) A shelf life.",
+            "[81 FR 73041, Oct. 24, 2016]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4180",
+      "versions": [
+        {
+          "id": 13544,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4180 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:bf6742b39f5cd6e110e0b2f8525dc5ba7aa602846e704a31bdf3527c52f1308f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[81 FR 73041, Oct. 24, 2016]\", \"is_record_baseline\": true, \"issued_on\": \"2020-05-19\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4250",
+      "versions": [
+        {
+          "id": 13545,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4250",
+          "heading": "§ 874.4250 Ear, nose, and throat electric or pneumatic surgical drill.",
+          "checksum": "sha256:b6e66970c359adb297e7d692aef498218647a0ad4d450e6e7e2b7fa071f1ad7b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An ear, nose, and throat electric or pneumatic surgical drill is a rotating drilling device, including the handpiece, that is intended to drive various accessories, such as an ear, nose, and throat bur (§ 874.4140), for the controlled incision or removal of bone in the ear, nose, and throat area.",
+            "(b) Classification. Class II."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4250",
+      "versions": [
+        {
+          "id": 13546,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4250 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:647d37c2b1ec1b522abd198988468afa802a8d2a045f764fd06a19220518dd71",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4350",
+      "versions": [
+        {
+          "id": 13547,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4350",
+          "heading": "§ 874.4350 Ear, nose, and throat fiberoptic light source and carrier.",
+          "checksum": "sha256:2b3b09203e1cb6144f690f4bc51f7ef99bc31db433ef83d793e92bee6c507e34",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An ear, nose, and throat fiberoptic light source and carrier is an AC-powered device that generates and transmits light through glass of plastic fibers and that is intended to provide illumination at the tip of an ear, nose, or throat endoscope. Endoscopic devices which utilize fiberoptic light sources and carriers include the bronchoscope, esophagoscope, laryngoscope, mediastinoscope, laryngeal-bronchial telescope, and nasopharyngoscope.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 61 FR 1122, Jan. 16, 1996; 66 FR 38801, July 25, 2001]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4350",
+      "versions": [
+        {
+          "id": 13548,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4350 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a279ed80185392ca40b16c65a729a7d2661ed26530efc638c7dc633d5fee29bb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 61 FR 1122, Jan. 16, 1996; 66 FR 38801, July 25, 2001]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4420",
+      "versions": [
+        {
+          "id": 13549,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4420",
+          "heading": "§ 874.4420 Ear, nose, and throat manual surgical instrument.",
+          "checksum": "sha256:d675846f9082f460f85509499e7cf6f0d4288d065adca15c0a07e19b4f4d57e6",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An ear, nose, and throat manual surgical instrument is one of a variety of devices intended for use in surgical procedures to examine or treat the bronchus, esophagus, trachea, larynx, pharynx, nasal and paranasal sinus, or ear. This generic type of device includes the esophageal dilator; tracheal bistour (a long, narrow surgical knife); tracheal dilator; tracheal hook; laryngeal injection set; laryngeal knife; laryngeal saw; laryngeal trocar; laryngectomy tube; adenoid curette; adenotome; metal tongue depressor; mouth gag; oral screw; salpingeal curette; tonsillectome; tonsil guillotine; tonsil screw; tonsil snare; tonsil suction tube; tonsil suturing hook; antom reforator; ethmoid curette; frontal sinus-rasp; nasal curette; nasal rasp; nasal rongeur; nasal saw; nasal scissors; nasal snare; sinus irrigator; sinus trephine; ear curette; ear excavator; ear rasp; ear scissor, ear snare; ear spoon; ear suction tube; malleous ripper; mastoid gauge; microsurgical ear chisel; myringotomy tube inserter; ossici holding clamp; sacculotomy tack inserter; vein press; wire ear loop; microrule; mirror; mobilizer; ear, nose, and throat punch; ear, nose and throat knife; and ear, nose, and throat trocar.",
+            "(b) Classification Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to § 874.9.",
+            "[51 FR 40389, Nov. 9, 1986, as amended at 52 FR 32111, Aug. 25, 1987; 65 FR 2316, Jan. 14, 2000; 72 FR 17400, Apr. 9, 2007]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4420",
+      "versions": [
+        {
+          "id": 13550,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4420 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:9751dea0579f175b5ca37926d72fd3ca5e7dd9678d7d4fc8826e01cd7cffff7e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 9, 1986, as amended at 52 FR 32111, Aug. 25, 1987; 65 FR 2316, Jan. 14, 2000; 72 FR 17400, Apr. 9, 2007]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4450",
+      "versions": [
+        {
+          "id": 13551,
+          "version_date": "2023-01-06",
+          "citation": "21 CFR 874.4450",
+          "heading": "§ 874.4450 Powered insertion system for a cochlear implant electrode array.",
+          "checksum": "sha256:264c51341837c3f130e3fd7a2542afa56f423efd27ad5eb756d225f8d4296cfb",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A powered insertion system for a cochlear implant electrode array is a prescription device used to assist in placing an electrode array into the cochlea.",
+            "(b) Classification. Class II (special controls). The special controls for this device are:",
+            "(1) Clinical performance testing must demonstrate that the device performs as intended under anticipated conditions of use, including evaluation of all adverse events.",
+            "(2) Non-clinical performance testing must demonstrate that the device performs as intended under anticipated conditions of use. Testing must include:",
+            "(i) Verification of cochlear implant attachment force, release force, and insertion speed;",
+            "(ii) Testing to demonstrate the device does not damage or degrade the cochlear implant (including the lead and array portions of the cochlear implant); and",
+            "(iii) Comparison testing with manual insertion to evaluate:",
+            "(A) Differences in cochlear implant array insertion force associated with use of the device; and",
+            "(B) Intracochlear placement of the cochlear implant array (intended scala placement and array insertion depth, together with minimal array tip foldover and cochlear scala translocation).",
+            "(3) Usability testing in a simulated hospital environment with an anatomically relevant model (e.g., cadaver testing) that evaluates the following:",
+            "(i) Successful use to aid in placement of the electrode array into the cochlea; and",
+            "(ii) Harms caused by use errors observed.",
+            "(4) Changes in cochlear implant compatibility are determined to significantly affect the safety or effectiveness of the device and must be validated through performance testing or a rationale for omission of any testing.",
+            "(5) The patient-contacting components of the device must be demonstrated to be biocompatible.",
+            "(6) Performance testing must demonstrate the electromagnetic compatibility, electrical safety, and thermal safety of the device.",
+            "(7) The patient-contacting components of the device must be demonstrated to be sterile and non-pyrogenic.",
+            "(8) Performance testing must support the shelf life of device components provided sterile by demonstrating continued sterility, package integrity, and device functionality over the labeled shelf life.",
+            "(9) Software verification, validation, and hazard analysis must be performed for any software components of the device.",
+            "(10) Labeling must include:",
+            "(i) The recommended training for the safe use of the device;",
+            "(ii) Summary of the relevant clinical and non-clinical testing pertinent to use of the device with compatible electrode arrays; and",
+            "(iii) A shelf life.",
+            "[88 FR 979, Jan. 6, 2023]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4450",
+      "versions": [
+        {
+          "id": 13552,
+          "version_date": "2023-01-06",
+          "citation": "21 CFR 874.4450 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:c53073fe5c8d03f3b5f5e66412f16521d23592883d3b88180341ae9c3f879fcd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[88 FR 979, Jan. 6, 2023]\", \"is_record_baseline\": false, \"issued_on\": \"2023-01-06\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4460",
+      "versions": [
+        {
+          "id": 13553,
+          "version_date": "2026-09-10",
+          "citation": "21 CFR 874.4460",
+          "heading": "§ 874.4460 Cooperative powered surgical assist device for ENT surgery.",
+          "checksum": "sha256:c95a19ffcce0e068cf145e9a47d7e559725c8b9ed6608dc10cfe30d0faaa3843",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A cooperative powered surgical assist device for ear, nose, and throat (ENT) surgery is a device that facilitates ENT surgical procedures, including instrument placement. The device works in conjunction with the surgeon's movements to assist with precise and stable positioning of an instrument while maintaining the surgeon's direct physical control of the instrument.",
+            "(b) Classification. Class II (special controls). The special controls for this device are:",
+            "(1) Simulated-use testing must demonstrate that the device performs as intended under anticipated conditions of use to successfully assist in the indicated surgery, including:",
+            "(i) Testing in a simulated hospital environment with an anatomically relevant model;",
+            "(ii) Compatibility testing of all indicated instruments;",
+            "(iii) Human factors/usability evaluation; and",
+            "(iv) Validation of device use by surgeons, including:",
+            "(A) The user interface and controller(s);",
+            "(B) Compatibility with the ranges of surgeon-applied forces, torques, speeds, and motion; and",
+            "(C) Time required for emergency removal of the device and associated instruments in the event of power loss or device failure.",
+            "(2) Non-clinical performance testing must demonstrate hardware and system verification, including verification of critical parameters (including minimum and maximum forces, torques, speeds, and range of motion).",
+            "(3) Software verification, validation, and hazard analysis must be performed for any software components of the device.",
+            "(4) Performance testing must demonstrate the electromagnetic compatibility, electrical safety, and thermal safety of the device.",
+            "(5) All parts or components of the device that enter the sterile field must be demonstrated to be sterile.",
+            "(6) Performance testing must support the shelf life of device components provided sterile by demonstrating continued sterility, package integrity, and device functionality over the labeled shelf life.",
+            "(7) All patient-contacting components of the device must be demonstrated to be biocompatible.",
+            "(8) Labeling must include:",
+            "(i) Identification of compatible instruments;",
+            "(ii) A statement about any training needed prior to use of the device;",
+            "(iii) A summary of all relevant performance testing, including simulated-use testing; and",
+            "(iv) Reprocessing instructions for reusable device components.",
+            "[91 FR 57504, Sept. 10, 2026]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4460",
+      "versions": [
+        {
+          "id": 13554,
+          "version_date": "2026-09-10",
+          "citation": "21 CFR 874.4460 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:00fcc90f0134beece2c66213dbd982b8f8cb21fedc173981aab752f907a35aa7",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[91 FR 57504, Sept. 10, 2026]\", \"is_record_baseline\": false, \"issued_on\": \"2026-09-10\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4490",
+      "versions": [
+        {
+          "id": 13555,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4490",
+          "heading": "§ 874.4490 Argon laser for otology, rhinology, and laryngology.",
+          "checksum": "sha256:e1f5ea735dfafcb2f6a66a0e9158d01bc660a9dce9b078427fafaa64bada2f94",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. The argon laser device for use in otology, rhinology, and laryngology is an electro-optical device which produces coherent, electromagnetic radiation with principal wavelength peaks of 488 and 514 nanometers. In otology, the device is used for the purpose of coagulating and vaporizing soft and fibrous tissues, including osseous tissue. In rhinology and laryngology, the device is used to coagulate and vaporize soft and fibrous tissues, but not including osseous tissues.",
+            "(b) Classification. Class II.",
+            "[58 FR 29534, May 21, 1993]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4490",
+      "versions": [
+        {
+          "id": 13556,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4490 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:3c81138d9ee57571d6eba7912d97d84f6252b4f8e5df3f4c76a59ec0e5891cf1",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[58 FR 29534, May 21, 1993]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4500",
+      "versions": [
+        {
+          "id": 13557,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4500",
+          "heading": "§ 874.4500 Ear, nose, and throat microsurgical carbon dioxide laser.",
+          "checksum": "sha256:b91ca85cf07e282bb0376a6bf0a10d92e41a0edc705634ab88c77a685bdae2b9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An ear, nose, and throat microsurgical carbon dioxide laser is a device intended for the surgical excision of tissue from the ear, nose, and throat area. The device is used, for example, in microsurgical procedures to excise lesions and tumors of the vocal cords and adjacent areas.",
+            "(b) Classification. Class II."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4500",
+      "versions": [
+        {
+          "id": 13558,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4500 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:647d37c2b1ec1b522abd198988468afa802a8d2a045f764fd06a19220518dd71",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4680",
+      "versions": [
+        {
+          "id": 13559,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4680",
+          "heading": "§ 874.4680 Bronchoscope (flexible or rigid) and accessories.",
+          "checksum": "sha256:f6c20c279e161d0cae16e6827c73e38b754f0a95719f009094d738d88b39c193",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A bronchoscope (flexible or rigid) and accessories is a tubular endoscopic device with any of a group of accessory devices which attach to the bronchoscope and is intended to examine or treat the larynx and tracheobronchial tree. It is typically used with a fiberoptic light source and carrier to provide illumination. The device is made of materials such as stainless steel or flexible plastic. This generic type of device includes the rigid ventilating bronchoscope, rigid nonventilating bronchoscope, nonrigid bronchoscope, laryngeal-bronchial telescope, flexible foreign body claw, bronchoscope tubing, flexible biopsy forceps, rigid biopsy curette, flexible biopsy brush, rigid biopsy forceps, flexible biopsy curette, and rigid bronchoscope aspirating tube, but excludes the fiberoptic light source and carrier.",
+            "(b) Classification. Class II."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4680",
+      "versions": [
+        {
+          "id": 13560,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4680 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:647d37c2b1ec1b522abd198988468afa802a8d2a045f764fd06a19220518dd71",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4710",
+      "versions": [
+        {
+          "id": 13561,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4710",
+          "heading": "§ 874.4710 Esophagoscope (flexible or rigid) and accessories.",
+          "checksum": "sha256:9432cbaadd55c66e480490b62d22ee9aedaaa380dec3a3aa5916ab03d1f22641",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An esophagoscope (flexible or rigid) and accessories is a tubular endoscopic device with any of a group of accessory devices which attach to the esophagoscope and is intended to examine or treat esophageal malfunction symptoms, esophageal or mediastinal disease, or to remove foreign bodies from the esophagus. When inserted, the device extends from the area of the hypopharynx to the stomach. It is typically used with a fiberoptic light source and carrier to provide illumination. The device is made of materials such as stainless steel or flexible plastic. This generic type of device includes the flexible foreign body claw, flexible biopsy forceps, rigid biopsy curette, flexible biopsy brush, rigid biopsy forceps and flexible biopsy curette, but excludes the fiberoptic light source and carrier.",
+            "(b) Classification. Class II."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4710",
+      "versions": [
+        {
+          "id": 13562,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4710 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:647d37c2b1ec1b522abd198988468afa802a8d2a045f764fd06a19220518dd71",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4720",
+      "versions": [
+        {
+          "id": 13563,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4720",
+          "heading": "§ 874.4720 Mediastinoscope and accessories.",
+          "checksum": "sha256:3e798a3ffcc0e5cae737c7e9c514c3b65c8d80477e13da0c4a9f29dcd24c8af2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A mediastinoscope and accessories is a tubular tapered electrical endoscopic device with any of a group of accessory devices which attach to the mediastinoscope and is intended to examine or treat tissue in the area separating the lungs. The device is inserted transthoracicly and is used in diagnosis of tumors and lesions and to determine whether excision of certain organs or tissues is indicated. It is typically used with a fiberoptic light source and carrier to provide illumination. The device is made of materials such as stainless steel. This generic type of device includes the flexible foreign body claw, flexible biopsy forceps, rigid biopsy curette, flexible biopsy brush, rigid biopsy forceps, and flexible biopsy curette, but excludes the fiberoptic light source and carrier.",
+            "(b) Classification. Class II."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4720",
+      "versions": [
+        {
+          "id": 13564,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4720 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:647d37c2b1ec1b522abd198988468afa802a8d2a045f764fd06a19220518dd71",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4750",
+      "versions": [
+        {
+          "id": 13565,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4750",
+          "heading": "§ 874.4750 Laryngostroboscope.",
+          "checksum": "sha256:4d74c52663fafd34e9cd36ff3b7c9fa0b53b3cfe0722a6fcb068ca0d6163579b",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A laryngostroboscope is a device that is intended to allow observation of glottic action during phonation. The device operates by focusing a stroboscopic light through a lens for direct or mirror reflected viewing of glottic action. The light and microphone that amplifies acoustic signals from the glottic area may or may not contact the patient.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[55 FR 48440, Nov. 20, 1990, as amended at 59 FR 63009, Dec. 7, 1994; 66 FR 38801, July 25, 2001]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4750",
+      "versions": [
+        {
+          "id": 13566,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4750 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:83d2f505dbf56785904c7136e33b6cffffa9f0f1fbe26a3a2ee8acff6380c19c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[55 FR 48440, Nov. 20, 1990, as amended at 59 FR 63009, Dec. 7, 1994; 66 FR 38801, July 25, 2001]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4760",
+      "versions": [
+        {
+          "id": 13567,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4760",
+          "heading": "§ 874.4760 Nasopharyngoscope (flexible or rigid) and accessories.",
+          "checksum": "sha256:813bff58abe4834eebd00afb0636713f2cace6bbd95fa930b38554eb71b5c716",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A nasopharyngoscope (flexible or rigid) and accessories is a tubular endoscopic device with any of a group of accessory devices which attach to the nasopharyngoscope and is intended to examine or treat the nasal cavity and nasal pharynx. It is typically used with a fiberoptic light source and carrier to provide illumination. The device is made of materials such as stainless steel and flexible plastic. This generic type of device includes the antroscope, nasopharyngolaryngoscope, nasosinuscope, nasoscope, postrhinoscope, rhinoscope, salpingoscope, flexible foreign body claw, flexible biopsy forceps, rigid biopsy curette, flexible biospy brush, rigid biopsy forceps and flexible biopsy curette, but excludes the fiberoptic light source and carrier.",
+            "(b) Classification. Class II."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4760",
+      "versions": [
+        {
+          "id": 13568,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4760 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:647d37c2b1ec1b522abd198988468afa802a8d2a045f764fd06a19220518dd71",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4770",
+      "versions": [
+        {
+          "id": 13569,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4770",
+          "heading": "§ 874.4770 Otoscope.",
+          "checksum": "sha256:bbf8996b1f88fc26c5b0948551c58a2a2a96b82e2ccd80cb791a8e8bb47e31ca",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An otoscope is a device intended to allow inspection of the external ear canal and tympanic membrane under magnification. The device provides illumination of the ear canal for observation by using an AC- or battery-powered light source and an optical magnifying system.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9 only when used in the external ear canal.",
+            "[55 FR 48440, Nov. 20, 1990, as amended at 61 FR 1122, Jan. 16, 1996; 66 FR 38801, July 25, 2001]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4770",
+      "versions": [
+        {
+          "id": 13570,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4770 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:47cbcf4fec315a69b66e57d959ef5af7c433fa90778863529d7b706aaf108215",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[55 FR 48440, Nov. 20, 1990, as amended at 61 FR 1122, Jan. 16, 1996; 66 FR 38801, July 25, 2001]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4780",
+      "versions": [
+        {
+          "id": 13571,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4780",
+          "heading": "§ 874.4780 Intranasal splint.",
+          "checksum": "sha256:4f67dd01d1f949457783cec01992ff4fbe21448c95d1cad48b7e0dd70eefa3f5",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An intranasal splint is intended to minimize bleeding and edema and to prevent adhesions between the septum and the nasal cavity. It is placed in the nasal cavity after surgery or trauma. The intranasal splint is constructed from plastic, silicone, or absorbent material.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[64 FR 10949, Mar. 8, 1999]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4780",
+      "versions": [
+        {
+          "id": 13572,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4780 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5f4f04d93ccbbd4f93dd6988aa9796980a869a137e74a3c5734aa37084c1ed6a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[64 FR 10949, Mar. 8, 1999]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.4800",
+      "versions": [
+        {
+          "id": 13573,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4800",
+          "heading": "§ 874.4800 Bone particle collector.",
+          "checksum": "sha256:afabda4249d87c53a8924b517ef71b7a6677a366ef581eb012e31b812c7353c2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A bone particle collector is a filtering device intended to be inserted into a suction tube during the early stages of otologic surgery to collect bone particles for future use.",
+            "(b) Classification. Class I (general controls). The device is exempt from premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[64 FR 10949, Mar. 8, 1999]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.4800",
+      "versions": [
+        {
+          "id": 13574,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.4800 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:5f4f04d93ccbbd4f93dd6988aa9796980a869a137e74a3c5734aa37084c1ed6a",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[64 FR 10949, Mar. 8, 1999]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"E\", \"subpart_heading\": \"Subpart E—Surgical Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.5220",
+      "versions": [
+        {
+          "id": 13575,
+          "version_date": "2026-02-02",
+          "citation": "21 CFR 874.5220",
+          "heading": "§ 874.5220 Ear, nose, and throat drug administration device.",
+          "checksum": "sha256:a5e8a9b2fbc2402ef88d976b1b8fa9c8df5c88e3617fcece1c3de93f17bf0421",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An ear, nose, and throat drug administration device is one of a group of ear, nose, and throat devices intended specifically to administer medicinal substances to treat ear, nose, and throat disorders. These instruments include the powder blower, dropper, ear wick, manual nebulizer pump, and nasal inhaler.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9. If the device is not labeled or otherwise represented as sterile, it is exempt from the current good manufacturing practice requirements of the quality management system regulation in part 820 of this chapter, except for requirements concerning records and complaint files under § 820.35 of this chapter.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 59 FR 63009, Dec. 7, 1994; 66 FR 38801, July 25, 2001;90 FR 55985, Dec. 4, 2025 ]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.5220",
+      "versions": [
+        {
+          "id": 13576,
+          "version_date": "2026-02-02",
+          "citation": "21 CFR 874.5220 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:9acfe9ee0b24c3bff91e9d3d91ef0f348dc7c58f87b1ba2fd17dbe5d1555c457",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 59 FR 63009, Dec. 7, 1994; 66 FR 38801, July 25, 2001;90 FR 55985, Dec. 4, 2025 ]\", \"is_record_baseline\": false, \"issued_on\": \"2026-02-02\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Therapeutic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.5300",
+      "versions": [
+        {
+          "id": 13577,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.5300",
+          "heading": "§ 874.5300 Ear, nose, and throat examination and treatment unit.",
+          "checksum": "sha256:9f148945dfd7985d9c0ee2264ea8d1c98cecc93ddef4bb213270d1345f9cdcdc",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An ear, nose, and throat examination and treatment unit is an AC-powered device intended to support a patient during an otologic examination while providing specialized features for examination and treatment. The unit consists of a patient chair and table, drawers for equipment, suction and blowing apparatus, and receptacles for connection of specialized lights and examining instruments.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to § 874.9.",
+            "[55 FR 48440, Nov. 20, 1990, as amended at 65 FR 2316, Jan. 14, 2000]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.5300",
+      "versions": [
+        {
+          "id": 13578,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.5300 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:1ec6d602f0ba3b32a5a85a568244f0ad3aafacd9dd39b5d7c8038d19082e5341",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[55 FR 48440, Nov. 20, 1990, as amended at 65 FR 2316, Jan. 14, 2000]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Therapeutic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.5350",
+      "versions": [
+        {
+          "id": 13579,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.5350",
+          "heading": "§ 874.5350 Suction antichoke device.",
+          "checksum": "sha256:e822e93d5f3c203dd74abe4358638cba6184d51520f672b7233569f094bd9faa",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A suction antichoke device is a device intended to be used in an emergency situation to remove, by the application of suction, foreign objects that obstruct a patient's airway to prevent asphyxiation to the patient.",
+            "(b) Classification. Class III.",
+            "(c) Date PMA or notice of completion of PDP is required. A PMA or a notice of completion of a PDP for a device is required to be filed with the Food and Drug Administration on or before July 13, 1999 for any suction antichoke device that was in commercial distribution before May 28, 1976, or that has, on or before July 13, 1999, been found to be substantially equivalent to a suction antichoke device that was in commercial distribution before May 28, 1976. Any other suction antichoke device shall have an approved PMA or declared completed PDP in effect before being placed in commercial distribution.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 64 FR 18329, Apr. 14, 1999; 65 FR 2316, Jan. 14, 2000]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.5350",
+      "versions": [
+        {
+          "id": 13580,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.5350 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:bb667197ee47cc9cddf5131fd328cc0a2114c1dafc55f4de4f1313eff1d6858e",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 64 FR 18329, Apr. 14, 1999; 65 FR 2316, Jan. 14, 2000]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Therapeutic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.5370",
+      "versions": [
+        {
+          "id": 13581,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.5370",
+          "heading": "§ 874.5370 Tongs antichoke device.",
+          "checksum": "sha256:e409c4114156044008b502f7a1df8f40d89ba23a3bcab0f139b8942460a015ce",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A tongs antichoke device is a device that is intended to be used in an emergency situation to grasp and remove foreign objects that obstruct a patient's airway to prevent asphyxiation of the patient. This generic type of device includes a plastic instrument with serrated ends that is inserted into the airway in a blind manner to grasp and extract foreign objects, and a stainless steel forceps with spoon ends that is inserted under tactile guidance to grasp and extract foreign objects from the airway.",
+            "(b) Classification. Class III.",
+            "(c) Date PMA or notice of completion of PDP is required. A PMA or a notice of completion of a PDP for a device is required to be filed with the Food and Drug Administration on or before July 13, 1999 for any tongs antichoke device that was in commercial distribution before May 28, 1976, or that has, on or before July 13, 1999, been found to be substantially equivalent to a tongs antichoke device that was in commercial distribution before May 28, 1976. Any other tongs antichoke device shall have an approved PMA or declared completed PDP in effect before being placed in commercial distribution.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 64 FR 18329, Apr. 14, 1999]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.5370",
+      "versions": [
+        {
+          "id": 13582,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.5370 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:4b6d8f698df5149bb4b5c83e09ea527f8ed3ce5b1237ff6e80443e36c54ed373",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 64 FR 18329, Apr. 14, 1999]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Therapeutic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.5550",
+      "versions": [
+        {
+          "id": 13583,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.5550",
+          "heading": "§ 874.5550 Powered nasal irrigator.",
+          "checksum": "sha256:574001af3b95c6441ccdd12a27f18edc4b4d3cd043ba6753818c26df2f5dcae0",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A powered nasal irrigator is an AC-powered device intended to wash the nasal cavity by means of a pressure-controlled pulsating stream of water. The device consists of a control unit and pump connected to a spray tube and nozzle.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to § 874.9.",
+            "[55 FR 48440, Nov. 20, 1990, as amended at 65 FR 2316, Jan. 14, 2000]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.5550",
+      "versions": [
+        {
+          "id": 13584,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.5550 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:1ec6d602f0ba3b32a5a85a568244f0ad3aafacd9dd39b5d7c8038d19082e5341",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[55 FR 48440, Nov. 20, 1990, as amended at 65 FR 2316, Jan. 14, 2000]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Therapeutic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.5800",
+      "versions": [
+        {
+          "id": 13585,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.5800",
+          "heading": "§ 874.5800 External nasal splint.",
+          "checksum": "sha256:3c432902e27d1a84c929696487b93085bea69bdb43935296eeffc0d8c9469570",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An external nasal splint is a rigid or partially rigid device intended for use externally for immobilization of parts of the nose.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to the limitations in § 874.9.",
+            "[51 FR 40389, Nov. 9, 1986, as amended at 52 FR 32111, Aug. 25, 1987; 59 FR 63009, Dec. 7, 1994; 66 FR 38801, July 25, 2001]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.5800",
+      "versions": [
+        {
+          "id": 13586,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.5800 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:463ca4508eeda45209d9118881dd9678b1582e41a6c6b946aef70fd788a07b22",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 9, 1986, as amended at 52 FR 32111, Aug. 25, 1987; 59 FR 63009, Dec. 7, 1994; 66 FR 38801, July 25, 2001]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Therapeutic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.5840",
+      "versions": [
+        {
+          "id": 13587,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.5840",
+          "heading": "§ 874.5840 Antistammering device.",
+          "checksum": "sha256:984f42970e0ea121b9341429561a89896a8e33171cff2713a174f07c64722961",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An antistammering device is a device that electronically generates a noise when activated or when it senses the user's speech and that is intended to prevent the user from hearing the sounds of his or her own voice. The device is used to minimize a user's involuntary hesitative or repetitive speech.",
+            "(b) Classification. Class I (general controls). The device is exempt from the premarket notification procedures in subpart E of part 807 of this chapter subject to § 874.9.",
+            "[51 FR 40389, Nov. 6, 1986, as amended at 65 FR 2316, Jan. 14, 2000]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.5840",
+      "versions": [
+        {
+          "id": 13588,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.5840 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:a6b31898fc43dcc65c4cfbd5eb6953a440ee446b228da3be3a2a8fb0ceb5f5fd",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[51 FR 40389, Nov. 6, 1986, as amended at 65 FR 2316, Jan. 14, 2000]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Therapeutic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.5900",
+      "versions": [
+        {
+          "id": 13589,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.5900",
+          "heading": "§ 874.5900 External upper esophageal sphincter compression device.",
+          "checksum": "sha256:2687a77e4487ce1f928f0f220692769453934ce77c774afcdba7940de3a385f2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An external upper esophageal sphincter compression device is a prescription device used to apply external pressure on the cricoid cartilage for the purpose of reducing the symptoms of laryngopharyngeal reflux disease.",
+            "(b) Classification. Class II (special controls). The special controls for this device are:",
+            "(1) The patient contacting components must be demonstrated to be biocompatible.",
+            "(2) Non-clinical performance testing must demonstrate that the device performs as intended under anticipated conditions of use. The following performance characteristics must be demonstrated:",
+            "(i) Mechanical integrity testing (e.g., tensile strength testing, fatigue testing) and",
+            "(ii) Shelf life testing.",
+            "(3) The technical specifications must include pressure measurement accuracy to characterize device performance.",
+            "(4) Clinical performance testing must document any adverse events observed during clinical use, and demonstrate that the device performs as intended under anticipated conditions of use.",
+            "(5) Labeling must include the following:",
+            "(i) Appropriate warnings and precautions,",
+            "(ii) A detailed summary of the clinical testing pertinent to use of the device including a detailed summary of the device-related complications or adverse events,",
+            "(iii) Detailed instructions on how to fit the device to the patient, and",
+            "(iv) Instructions for reprocessing of any reusable components.",
+            "(6) Patient labeling must be provided and must include:",
+            "(i) Relevant warnings, precautions, and adverse effects/complications,",
+            "(ii) Information on how to correctly wear the device,",
+            "(iii) The potential risks and benefits associated with the use of the device,",
+            "(iv) Alternative treatments, and",
+            "(v) Reprocessing instructions.",
+            "[80 FR 46194, Aug. 4, 2015]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.5900",
+      "versions": [
+        {
+          "id": 13590,
+          "version_date": "2016-12-30",
+          "citation": "21 CFR 874.5900 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:e392ec1a49a23df02421c544b270d3bf702e5213068fd1979fc293c8e68ea35c",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[80 FR 46194, Aug. 4, 2015]\", \"is_record_baseline\": true, \"issued_on\": \"2016-12-31\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Therapeutic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.5950",
+      "versions": [
+        {
+          "id": 13591,
+          "version_date": "2026-06-01",
+          "citation": "21 CFR 874.5950",
+          "heading": "§ 874.5950 Oropharyngeal electrical stimulator.",
+          "checksum": "sha256:63e675906ffb5456f9596fc479aaaf3d2e51a0be0a399794327ff611d3bd8971",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An oropharyngeal electrical stimulator is a device that stimulates afferent nerve fibers of oropharyngeal mucosa. The device is intended to treat swallowing dysfunction. The device may incorporate a feeding tube.",
+            "(b) Classification. Class II (special controls). The special controls for this device are:",
+            "(1) Non-clinical performance testing must demonstrate the device performs as intended under anticipated conditions of use, including the following:",
+            "(i) Electrical output testing;",
+            "(ii) Mechanical integrity testing of electrical components;",
+            "(iii) Testing to verify safe use of the electrical stimulator component in the presence of supplementary oxygen; and",
+            "(iv) If the device incorporates a feeding tube, feeding tube functionality testing, including mechanical integrity, liquid leakage, flow rate and connector compatibility.",
+            "(2) The patient-contacting components of the device must be demonstrated to be biocompatible.",
+            "(3) Performance testing must demonstrate the sterility of the components intended to be provided sterile.",
+            "(4) Performance data must validate the reprocessing instructions for any reusable components of the device.",
+            "(5) Performance testing must support the shelf life of the device by demonstrating continued sterility, package integrity, and device functionality over the labeled shelf life.",
+            "(6) Software verification, validation and hazard analysis must be performed for any software components of the device.",
+            "(7) Performance testing must demonstrate the electromagnetic compatibility and electrical safety of any electrical components.",
+            "(8) A training program must be included with sufficient educational elements so that upon completion of the training program, the user can correctly operate the device.",
+            "(9) Usability testing must demonstrate that the device can be correctly used as per training and labeling.",
+            "(10) The labeling must include a shelf life for any sterile components.",
+            "[91 FR 32346, June 1, 2026]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.5950",
+      "versions": [
+        {
+          "id": 13592,
+          "version_date": "2026-06-01",
+          "citation": "21 CFR 874.5950 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:342f9aee9508ec12edcf65dc600f4d9532cb468e7bdf5b23ef4f8f7fac410ea2",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[91 FR 32346, June 1, 2026]\", \"is_record_baseline\": false, \"issued_on\": \"2026-06-01\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Therapeutic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.6000",
+      "versions": [
+        {
+          "id": 13593,
+          "version_date": "2026-04-16",
+          "citation": "21 CFR 874.6000",
+          "heading": "§ 874.6000 Transcutaneous electrical nerve stimulator for the relief of congestion.",
+          "checksum": "sha256:2d88b17bed6dd17102a559e310613670e122f6888333de88464920edf8b10ec9",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. A transcutaneous electrical nerve stimulator for the relief of congestion is a device that electrically stimulates the skin overlying the paranasal sinuses to relieve congestion.",
+            "(b) Classification. Class II (special controls). The special controls for this device are:",
+            "(1) Non-clinical performance testing must demonstrate that the device performs as intended under anticipated conditions of use, including electrical stimulation parameters that must be specified and verified.",
+            "(2) Performance data must demonstrate the electromagnetic compatibility, battery safety, and electrical safety of the device.",
+            "(3) Software verification, validation, and hazard analysis must be performed.",
+            "(4) The patient-contacting components of the device must be demonstrated to be biocompatible.",
+            "(5) Human factors testing must demonstrate that users can successfully use the device in the intended use environment based solely on its labeling and instructions for use.",
+            "(6) Labeling must include the following:",
+            "(i) Instructions for use, including images that demonstrate how to use the device;",
+            "(ii) Device specifications, including the number of channels, output waveform, stimulation peak voltage and current, pulse duration, frequency, maximum current density, maximum phase charge, and power source; and",
+            "(iii) Explanations of the user-interface components.",
+            "[91 FR 20350, Apr. 16, 2026]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.6000",
+      "versions": [
+        {
+          "id": 13594,
+          "version_date": "2026-04-16",
+          "citation": "21 CFR 874.6000 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:ebb85c0a744d70e4715d22c3844084d936989baf4845052ef0649b1c74a4d90f",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[91 FR 20350, Apr. 16, 2026]\", \"is_record_baseline\": false, \"issued_on\": \"2026-04-16\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Therapeutic Devices\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "874.6010",
+      "versions": [
+        {
+          "id": 13595,
+          "version_date": "2026-11-06",
+          "citation": "21 CFR 874.6010",
+          "heading": "§ 874.6010 External mechanical stimulator for the relief of congestion.",
+          "checksum": "sha256:811af6f14efae461f1d7ebb1302970be1177a6e8d892096c0208b7b6cb90af59",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "(a) Identification. An external mechanical stimulator for the relief of congestion delivers vibrations to the sinus and nasal areas to relieve congestion.",
+            "(b) Classification. Class II (special controls). The special controls for this device are:",
+            "(1) Non-clinical performance testing must demonstrate that the device performs as intended under anticipated conditions of use, including verification of specified mechanical stimulation parameters.",
+            "(2) Performance data must demonstrate the electromagnetic compatibility, battery safety, and electrical safety of the device.",
+            "(3) Software verification, validation, and hazard analysis must be performed.",
+            "(4) The patient-contacting components of the device must be demonstrated to be biocompatible.",
+            "(5) Human factors testing must demonstrate that users can successfully use the device in the intended use environment based solely on its labeling and instructions for use.",
+            "(6) Labeling must include the following:",
+            "(i) Device specifications, including the frequency range, maximum output power, and power source; and",
+            "(ii) Explanation of the user interface.",
+            "[91 FR 70009, Nov. 6, 2026]"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:874.6010",
+      "versions": [
+        {
+          "id": 13596,
+          "version_date": "2026-11-06",
+          "citation": "21 CFR 874.6010 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:2312a2b2f863bfb95aba3181f0288e6d85245d7e5d291120eeab155aa9644330",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-21.xml",
+          "fetched_at": "2026-12-02T06:38:28+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": \"[91 FR 70009, Nov. 6, 2026]\", \"is_record_baseline\": false, \"issued_on\": \"2026-11-06\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"F\", \"subpart_heading\": \"Subpart F—Therapeutic Devices\"}"
+          ]
+        }
+      ]
+    }
+  ]
+}
