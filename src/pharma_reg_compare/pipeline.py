@@ -106,6 +106,9 @@ class Job:
     on_event: Callable[[ProgressEvent], None] = lambda event: None
     clock: Callable[[], datetime] = _utc_now
     engine: str = "plain"                       # 用什麼把步驟串起來：plain 或 langgraph
+    # 判斷不出送審機構時，要請使用者改成自己指定。怎麼指定，指令列和網頁的操作不同，
+    # 所以這半句話由呼叫的一方給（會接在「請」「可以改」的後面）。預設是指令列的說法
+    name_agency_by: str = "用 --agency "
     events: list[ProgressEvent] = field(default_factory=list)
 
     def emit(self, step: str, status: str, message: str = "", current: int | None = None,
@@ -176,7 +179,7 @@ def identify_agencies(job: Job) -> dict[str, Any]:
             problems = exc.problems
             continue
         except BrainError as exc:
-            raise PipelineError(f"判斷送審機構時大腦沒有作答：{exc} 可以改用 --agency 直接指定機構。") from exc
+            raise PipelineError(f"判斷送審機構時大腦沒有作答：{exc} 可以改{job.name_agency_by}直接指定機構。") from exc
         # 依據必須是文件裡逐字存在的句子：由程式核對，不靠大腦自己說
         unverified = [item for item in found if not match_quote(item["evidence_quote"], job.document_text)[0]]
         if unverified:
@@ -186,7 +189,7 @@ def identify_agencies(job: Job) -> dict[str, Any]:
             raise PipelineError(
                 "從文件判斷不出送審機構"
                 + (f"（{explanation}）" if explanation else "")
-                + f"。請用 --agency 指定，可以用的有：{'、'.join(configured)}。"
+                + f"。請{job.name_agency_by}指定，可以用的有：{'、'.join(configured)}。"
             )
         return {
             "agencies": [
@@ -197,7 +200,7 @@ def identify_agencies(job: Job) -> dict[str, Any]:
             "explanation": explanation,
         }
     raise PipelineError(
-        "判斷送審機構的結果沒有通過檢查（" + "；".join(problems) + "）。請用 --agency 直接指定機構。"
+        "判斷送審機構的結果沒有通過檢查（" + "；".join(problems) + f"）。請{job.name_agency_by}直接指定機構。"
     )
 
 

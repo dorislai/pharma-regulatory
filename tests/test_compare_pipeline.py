@@ -16,7 +16,7 @@ import pytest
 
 from conftest import COMPARE_SETTINGS, SAMPLE_DOCUMENT, ScriptedBrain, compare_job, compare_settings, revise_210_1, synced
 from pharma_reg_compare import pipeline, prompts
-from pharma_reg_compare.brain import BrainError, FakeBrain
+from pharma_reg_compare.brain import AgencyRequest, BrainError, FakeBrain
 from pharma_reg_compare.corpus import Corpus, CorpusError
 from pharma_reg_compare.pipeline import PipelineError
 from pharma_reg_compare.report import render_markdown
@@ -135,6 +135,51 @@ def test_an_agency_that_cannot_be_determined_stops_the_flow_and_says_what_to_do(
     assert "判斷不出送審機構" in str(error.value) and "--agency" in str(error.value) and "FDA、TFDA" in str(error.value)
     assert [(e.step, e.status) for e in job.events][-1] == ("identify_agencies", "failed")
     assert not any(e.step == "judge" for e in job.events)  # 沒有猜一個機構就往下比
+
+
+def test_how_to_name_the_agency_is_worded_by_whoever_runs_the_flow(snapshot_dir: Path):
+    """判斷不出機構時要請使用者自己指定；怎麼指定，指令列和網頁不一樣，所以那半句話由呼叫的一方給。"""
+    nothing = "# 會議紀錄\n\n今天討論了午餐要吃什麼。\n"
+    made_up = {"agencies": [{"authority": "FDA", "evidence_quote": "文件裡沒有這句話。", "reason": "x"}], "explanation": ""}
+
+    class Silent(ScriptedBrain):
+        def identify_agencies(self, request):
+            raise BrainError("模型拒絕回答這個請求。")
+
+    def message(**options) -> str:
+        job = compare_job(snapshot_dir, **options)
+        with pytest.raises(PipelineError) as error:
+            pipeline.run(job)
+        assert job.events[-1].status == "failed" and job.events[-1].message == str(error.value)  # 進度事件裡是同一句話
+        return str(error.value)
+
+    # 指令列（預設）：訊息和以前一字不差
+    assert message(document=nothing).endswith("。請用 --agency 指定，可以用的有：FDA、TFDA。")
+    assert message(brain=ScriptedBrain(agencies=made_up)).endswith("）。請用 --agency 直接指定機構。")
+    assert message(brain=Silent()) == "判斷送審機構時大腦沒有作答：模型拒絕回答這個請求。 可以改用 --agency 直接指定機構。"
+    # 網頁：換成頁面上的操作，三種情況都不會出現 --agency
+    page = "到「送審機構」選「我來指定」，自己"
+    assert message(document=nothing, name_agency_by=page).endswith("。請到「送審機構」選「我來指定」，自己指定，可以用的有：FDA、TFDA。")
+    assert message(brain=ScriptedBrain(agencies=made_up), name_agency_by=page).endswith("）。請到「送審機構」選「我來指定」，自己直接指定機構。")
+    assert message(brain=Silent(), name_agency_by=page).endswith(" 可以改到「送審機構」選「我來指定」，自己直接指定機構。")
+    for options in ({"document": nothing}, {"brain": ScriptedBrain(agencies=made_up)}, {"brain": Silent()}):
+        assert "--agency" not in message(name_agency_by=page, **options)
+
+
+def test_the_fake_brain_does_not_mistake_tfda_for_fda():
+    """假大腦看關鍵字：「TFDA」裡面雖然有 FDA 三個字母，但它不是在講美國的 FDA。"""
+    candidates = ({"code": "FDA", "name": "FDA", "applies_when": ""}, {"code": "TFDA", "name": "TFDA", "applies_when": ""})
+
+    def found(document: str) -> list[str]:
+        return [item["authority"] for item in FakeBrain().identify_agencies(AgencyRequest(document, candidates))["agencies"]]
+
+    assert found("本文件依 TFDA 之規定辦理。") == ["TFDA"]
+    assert found("送交TFDA審查。") == ["TFDA"] and found("TFDA、PIC/S") == ["TFDA"]
+    assert found("本文件送交 FDA 審查。") == ["FDA"] and found("送交FDA審查") == ["FDA"] and found("（FDA）") == ["FDA"]
+    assert found("同時送 FDA 與 TFDA。") == ["FDA", "TFDA"]
+    assert found("依 21 CFR Part 211 辦理。") == ["FDA"] and found("外銷美國") == ["FDA"] and found("依藥事法辦理") == ["TFDA"]
+    assert found("USFDA 的規定") == [] and found("FDAX") == []  # 英文縮寫要是完整的一個字
+    assert found("今天討論午餐。") == []
 
 
 def test_agency_evidence_that_is_not_in_the_document_is_rejected(snapshot_dir: Path):

@@ -11,6 +11,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Any, Protocol
 
@@ -101,6 +102,13 @@ def _body_lines(document: str) -> list[str]:
     return lines
 
 
+def _mentions(line: str, hint: str) -> bool:
+    """這一行有沒有出現這個關鍵字。英文縮寫要是完整的一個字：「TFDA」裡的 FDA 不算提到 FDA。"""
+    if hint.isascii():
+        return re.search(rf"(?<![A-Za-z]){re.escape(hint)}(?![A-Za-z])", line) is not None
+    return hint in line
+
+
 class FakeBrain:
     """固定規則的假大腦。同樣的輸入永遠得到同樣的輸出。"""
 
@@ -114,7 +122,7 @@ class FakeBrain:
         for candidate in request.candidates:
             hints = _AGENCY_HINTS.get(candidate["code"], ())
             for line in lines:
-                hit = next((hint for hint in hints if hint in line), None)
+                hit = next((hint for hint in hints if _mentions(line, hint)), None)
                 if hit:
                     agencies.append({
                         "authority": candidate["code"],

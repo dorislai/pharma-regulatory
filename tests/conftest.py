@@ -441,3 +441,58 @@ def compare_job(snapshot_dir: Path, brain=None, document: str = SAMPLE_DOCUMENT,
         document_name="測試文件.md", document_text=document, settings=settings or compare_settings(),
         brain=brain or FakeBrain(), corpus=Corpus(snapshot_dir), **options,
     )
+
+
+# ══ 網頁（本機測試頁面與線上示範網站）共用的測試工具 ═══════════════════
+
+
+class Browser:
+    """替身瀏覽器：把請求直接交給網頁應用程式（ASGI），不開連接埠、不經過網路。
+
+    origin 是「瀏覽器網址列上的網址」：請求的 Host 會是它的主機名。
+    """
+
+    def __init__(self, app, origin: str = "http://127.0.0.1:8765") -> None:
+        self.app, self.origin = app, origin
+
+    def request(self, method: str, path: str, **options):
+        import asyncio
+
+        import httpx
+
+        async def go():
+            transport = httpx.ASGITransport(app=self.app)
+            async with httpx.AsyncClient(transport=transport, base_url=self.origin) as client:
+                return await client.request(method, path, **options)
+
+        return asyncio.run(go())
+
+    def get(self, path: str, **options):
+        return self.request("GET", path, **options)
+
+    def post(self, path: str, body, **options):
+        return self.request("POST", path, json=body, **options)
+
+    def put(self, path: str, body):
+        return self.request("PUT", path, json=body)
+
+    def delete(self, path: str):
+        return self.request("DELETE", path, json={})
+
+
+def read_stream(response) -> tuple[list[dict], dict | None]:
+    """讀完一個進度串流：回傳（每一則進度事件, 最後那一則 done 的內容）。事件的編號要從 1 連續往上數。"""
+    import json
+
+    assert response.status_code == 200, response.text
+    assert response.headers["content-type"].startswith("text/event-stream")
+    progress, done = [], None
+    for block in response.text.strip().split("\n\n"):
+        fields = dict(line.split(": ", 1) for line in block.splitlines())
+        if fields["event"] == "progress":
+            assert done is None and int(fields["id"]) == len(progress) + 1
+            progress.append(json.loads(fields["data"]))
+        else:
+            assert fields["event"] == "done" and done is None
+            done = json.loads(fields["data"])
+    return progress, done
