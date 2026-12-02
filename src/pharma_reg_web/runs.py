@@ -191,6 +191,28 @@ class RunManager:
             return live.public()
         return self._read(self.folder / run_id / "run.json")
 
+    def outcome(self, run_id: str) -> dict[str, Any]:
+        """一次比對結束之後，頁面需要的全部東西：這次的紀錄、報告、Markdown 文字、評分。
+
+        報告是從輸出資料夾讀回來的，所以頁面看到的和存下來的是同一份。
+        """
+        record = self.get(run_id)
+        if record is None:
+            return {"status": "failed", "error": "找不到這一次比對的紀錄。", "run": None,
+                    "report": None, "markdown": None, "score": None}
+        payload: dict[str, Any] = {
+            "status": record["status"], "error": record.get("error"), "run": record,
+            "report": None, "markdown": None, "score": (record.get("result") or {}).get("score"),
+        }
+        if record["status"] == "finished":
+            try:
+                payload["report"] = json.loads((self.folder / run_id / REPORT_FILES["json"]).read_text(encoding="utf-8"))
+                markdown = self.folder / run_id / REPORT_FILES["md"]
+                payload["markdown"] = markdown.read_text(encoding="utf-8") if markdown.is_file() else None
+            except (OSError, ValueError) as exc:
+                payload.update(status="failed", error=f"報告讀不回來：{exc}", report=None)
+        return payload
+
     def history(self) -> list[dict[str, Any]]:
         """之前跑過的測試，最新的在前。只讀每一次的紀錄檔，不讀整份報告。"""
         records = []

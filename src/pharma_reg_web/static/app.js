@@ -1,4 +1,5 @@
-// 法規比對測試頁面的前端程式。
+// 法規比對頁面的前端程式。同一份程式用在兩個地方：自己電腦上的測試頁面（local），
+// 和放到網路上的線上示範網站（hosted）。是哪一種由後端告訴它；兩邊不同的地方都標了「本機」或「線上示範」。
 //
 // 這個檔案只做畫面：它透過 /api/ 底下的介面向後端要資料、送出請求，自己不做任何比對或檢查。
 // 所有顯示在畫面上的文字（包含報告裡的引述）都是用 textContent 放進去的，不會被當成 HTML 執行。
@@ -42,7 +43,7 @@
     try {
       response = await fetch(path, options);
     } catch (error) {
-      return { ok: false, status: 0, data: { error: '連不到測試頁面的後端。它可能已經被關掉了；請回到啟動它的視窗看看，必要時重新啟動。' } };
+      return { ok: false, status: 0, data: { error: offlineMessage() } };
     }
     let data;
     try {
@@ -54,15 +55,55 @@
   }
 
   const state = {
+    mode: document.body.dataset.mode || 'local',  // local：自己電腦上的測試頁面；hosted：公開的線上示範網站
     config: null,       // /api/config 的內容
-    settings: null,     // /api/settings 的內容
-    run: null,          // 畫面上正在看的那一次比對
-    stream: null,       // 進度的即時串流
+    settings: null,     // 設定頁面要顯示的資料
+    run: null,          // （本機）畫面上那一次比對的紀錄
+    current: null,      // 畫面上那一份結果：報告、Markdown 文字、評分
     busy: false,        // 有比對正在跑
     estimate: null,     // 最近一次估算（要用真的模型時，確認要綁在這一份估算上）
     filter: 'all',      // 逐項結果的篩選
-    report: null,
     stepTimes: {},
+    ownSettings: null,  // （線上示範）訪客存在自己瀏覽器裡的設定；沒有就是用網站的預設
+    ownSettingsOk: false,  // 那一份設定通過了後端的檢查，可以拿來用
+  };
+
+  const hosted = () => state.mode === 'hosted';
+
+  function offlineMessage() {
+    return hosted()
+      ? '連不到網站。請確認網路連線，稍後再試一次。'
+      : '連不到測試頁面的後端。它可能已經被關掉了；請回到啟動它的視窗看看，必要時重新啟動。';
+  }
+
+  // （線上示範）訪客調整的設定存在他自己的瀏覽器裡，伺服器不存。
+  // 瀏覽器不給讀寫時（例如無痕模式、關掉了網站資料）不能讓頁面壞掉：讀不到就當作沒有。
+  const STORAGE_KEY = 'pharma-reg-web.settings.v1';
+  const browserSettings = {
+    read() {
+      try {
+        const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || 'null');
+        return saved && typeof saved.settings === 'object' && saved.settings !== null ? saved.settings : null;
+      } catch (error) {
+        return null;
+      }
+    },
+    write(settings) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ settings }));
+        return true;
+      } catch (error) {
+        return false;
+      }
+    },
+    clear() {
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+        return true;
+      } catch (error) {
+        return false;
+      }
+    },
   };
 
   const VERDICT_CLASS = { '符合': 'pass', '不符合': 'fail', '部分符合': 'partial', '文件未提及': 'silent', '不適用': 'na' };
@@ -102,6 +143,12 @@
     }
   }
 
+  // 網址後面是 #settings 或 #test 時切到那一頁（例如從別的地方點連結過來）
+  window.addEventListener('hashchange', () => {
+    const wanted = location.hash === '#settings' ? $('tab-settings') : (location.hash === '#test' ? $('tab-test') : null);
+    if (wanted && wanted.getAttribute('aria-selected') !== 'true') selectTab(wanted, false);
+  });
+
   for (const tab of tabs) {
     tab.addEventListener('click', () => selectTab(tab, false));
     tab.addEventListener('keydown', (event) => {
@@ -131,8 +178,9 @@
     }
     const config = result.data;
     state.config = config;
+    state.mode = config.mode || 'local';
     if (config.settings_problem) {
-      problems.append(h('p', { class: 'notice is-error' }, config.settings_problem, ' 在修好之前不能開始比對。'));
+      problems.append(h('p', { class: 'notice is-error' }, config.settings_problem, hosted() ? ' 現在沒辦法比對。' : ' 在修好之前不能開始比對。'));
     }
     if (config.snapshot_problem) {
       problems.append(h('p', { class: 'notice is-error' }, `法規快照有問題，沒辦法比對：${config.snapshot_problem}`));
@@ -140,16 +188,33 @@
     renderExamples(config);
     renderAgencyChoices(config);
     renderBrainChoice(config);
-    if (!state.run) renderSteps();
-    $('override-name').textContent = (config.settings && config.settings.override_file) || 'pipeline.local.toml';
-    $('history-help').textContent = `報告存在這台電腦的 ${config.output_folder} 資料夾裡，點一筆就能重新打開。`;
-    $('footer-text').textContent =
-      `法規比對測試頁面（工具版本 ${config.version}）。這個頁面不載入任何外部網站的資源，離線也能用。`;
+    if (!state.busy && !state.current && !state.run) renderSteps();
+    if (hosted()) {
+      $('settings-save').textContent = '儲存設定（存在這台瀏覽器）';
+    } else {
+      $('override-name').textContent = (config.settings && config.settings.override_file) || 'pipeline.local.toml';
+      $('history-help').textContent = `報告存在這台電腦的 ${config.output_folder} 資料夾裡，點一筆就能重新打開。`;
+      $('footer-text').textContent =
+        `法規比對測試頁面（工具版本 ${config.version}）。這個頁面不載入任何外部網站的資源，離線也能用。`;
+    }
     $('file-help').textContent =
       `只收 UTF-8 的 ${config.accepted_extensions.join(' 或 ')} 純文字檔。Word、PDF、Excel、圖片都還不支援。` +
       '檔案只在這一次比對中使用，不會另外存一份。';
     updateStartability();
+    showSettingsInUse();
     return true;
+  }
+
+  // 用的不是預設的設定時，在「開始比對」旁邊提醒一句。
+  function showSettingsInUse() {
+    const config = state.config;
+    const own = hosted() ? state.ownSettingsOk : Boolean(config && config.settings && config.settings.using === 'override');
+    $('settings-in-use').hidden = !own;
+    $('settings-in-use').textContent = own
+      ? (hosted()
+        ? '這一次會用你在這台瀏覽器調整過的設定（到「設定」可以查看或恢復預設）。'
+        : '這一次會用你調整過的設定（到「設定」可以查看或恢復預設）。')
+      : '';
   }
 
   function updateStartability() {
@@ -167,7 +232,9 @@
     const list = clear($('example-list'));
     const available = config.examples.filter((example) => example.available);
     if (!available.length) {
-      list.append(h('p', { class: 'notice is-warning', text: '找不到內建範例（要在專案資料夾裡啟動測試頁面才有）。請改用「上傳檔案」或「貼上文字」。' }));
+      list.append(h('p', { class: 'notice is-warning', text: hosted()
+        ? '內建範例現在讀不到。請改用「上傳檔案」或「貼上文字」。'
+        : '找不到內建範例（要在專案資料夾裡啟動測試頁面才有）。請改用「上傳檔案」或「貼上文字」。' }));
       $('example-preview').hidden = true;
       return;
     }
@@ -334,7 +401,7 @@
     formError('');
     const request = await collectRequest();
     if (!request) return;
-    const result = await api('POST', '/api/estimate', request);
+    const result = await api('POST', '/api/estimate', withOwnSettings(request));
     if (!result.ok) return formError(result.data.error);
     const data = result.data;
     const plan = data.plan;
@@ -437,112 +504,204 @@
       : `${where}${STATUS_TEXT[event.status]}${count ? `（${count}）` : ''}`;
   }
 
-  function closeStream() {
-    if (state.stream) {
-      state.stream.close();
-      state.stream = null;
-    }
+  function runError(message) {
+    $('run-error').hidden = !message;
+    $('run-error').textContent = message || '';
   }
 
+  // （線上示範）訪客有自己的設定時，每一次請求都連同文件一起送出，由後端檢查。
+  function withOwnSettings(request) {
+    return hosted() && state.ownSettingsOk ? { ...request, settings: state.ownSettings } : request;
+  }
+
+  function beginProgress() {
+    state.run = null;
+    state.current = null;
+    setBusy(true);
+    renderSteps();
+    runError('');
+    $('result-card').hidden = true;
+    $('progress-summary').textContent = '比對進行中…';
+    $('progress-card').scrollIntoView({ block: 'nearest' });  // 窄螢幕上進度在表單下面，捲過去才看得到
+    markCurrentHistory();
+  }
+
+  // 讀後端串流送回來的訊息：progress 是一則進度（畫到六個步驟上），done 是最後一則。
+  // 回傳 done 的內容；連線中途斷掉、沒收到最後一則，就回傳 null。
+  async function follow(response) {
+    let done = null;
+    const handle = (block) => {
+      let event = 'message';
+      const data = [];
+      for (const line of block.split('\n')) {
+        if (line.startsWith('event:')) event = line.slice(6).trim();
+        else if (line.startsWith('data:')) data.push(line.slice(5).replace(/^ /, ''));
+      }
+      if (!data.length) return;
+      const payload = JSON.parse(data.join('\n'));
+      if (event === 'progress') applyEvent(payload);
+      else if (event === 'done') done = payload;
+    };
+    try {
+      if (!response.body || !response.body.getReader) {  // 很舊的瀏覽器：等全部送完再一次處理
+        (await response.text()).split('\n\n').forEach(handle);
+        return done;
+      }
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let buffer = '';
+      for (;;) {
+        const chunk = await reader.read();
+        buffer += decoder.decode(chunk.value || new Uint8Array(), { stream: !chunk.done });
+        let cut = buffer.indexOf('\n\n');
+        while (cut >= 0) {
+          handle(buffer.slice(0, cut));
+          buffer = buffer.slice(cut + 2);
+          cut = buffer.indexOf('\n\n');
+        }
+        if (chunk.done) break;
+      }
+      if (buffer.trim()) handle(buffer);
+    } catch (error) {
+      return done;
+    }
+    return done;
+  }
+
+  // 開始一次比對。後端在同一個回應裡把進度一則一則送回來，最後一則帶著報告。
   async function startRun(extra) {
     formError('');
     const request = await collectRequest();
     if (!request) return;
     setBusy(true);
-    const result = await api('POST', '/api/runs', { ...request, ...extra });
-    if (!result.ok) {
+    let response;
+    try {
+      response = await fetch('/api/compare', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(withOwnSettings({ ...request, ...extra })),
+      });
+    } catch (error) {
       setBusy(false);
-      formError(result.data.error);
-      if (result.data.running) watch({ id: result.data.running, document_name: '' });
+      return formError(offlineMessage());
+    }
+    if (!response.ok) {
+      let data;
+      try {
+        data = await response.json();
+      } catch (error) {
+        data = { error: `後端回了看不懂的內容（狀態 ${response.status}）。` };
+      }
+      setBusy(false);
+      formError(data.error);
+      if (data.running) followExisting(data.running);  // （本機）已經有一個在跑：接上去看它的進度
       return;
     }
     hideEstimate();
-    watch(result.data.run);
+    beginProgress();
+    showOutcome(await follow(response));
   }
 
-  // 接上某一次比對的即時進度。
-  function watch(run) {
-    closeStream();
-    state.run = run;
-    state.report = null;
-    setBusy(true);
-    renderSteps();
-    $('run-error').hidden = true;
-    $('result-card').hidden = true;
-    $('progress-summary').textContent = run.document_name ? `開始比對「${run.document_name}」…` : '比對進行中…';
-    $('progress-card').scrollIntoView({ block: 'nearest' });  // 窄螢幕上進度在表單下面，捲過去才看得到
-
-    const stream = new EventSource(`/api/runs/${run.id}/events`);
-    state.stream = stream;
-    stream.addEventListener('progress', (message) => applyEvent(JSON.parse(message.data)));
-    stream.addEventListener('done', () => {
-      closeStream();
-      finishRun(run.id);
-    });
-    stream.onerror = () => {
-      if (state.stream !== stream) return;
-      closeStream();
-      pollUntilDone(run.id);  // 串流斷了就改用定時詢問
-    };
-  }
-
-  async function pollUntilDone(runId) {
-    for (;;) {
-      const result = await api('GET', `/api/runs/${runId}`);
-      if (!result.ok) {
-        setBusy(false);
-        $('run-error').hidden = false;
-        $('run-error').textContent = result.data.error;
-        return;
-      }
-      renderSteps();
-      result.data.run.events.forEach(applyEvent);
-      if (result.data.run.status !== 'running') return finishRun(runId);
-      await new Promise((resolve) => setTimeout(resolve, 700));
-    }
-  }
-
-  async function finishRun(runId) {
+  function showOutcome(done) {
     setBusy(false);
-    await openRun(runId, { replay: false, focus: true });
+    if (!done) {
+      $('progress-summary').textContent = '沒有收到結果。';
+      runError('和後端的連線中途斷了，沒有收到結果。' + (hosted()
+        ? '請再試一次。'
+        : '比對可能還在這台電腦上繼續跑；跑完之後可以從「之前跑過的測試」打開。'));
+    } else if (done.status !== 'finished') {
+      state.run = done.run || null;
+      $('progress-summary').textContent = done.run ? `「${done.run.document_name}」沒有跑完。` : '這一次比對沒有跑完。';
+      runError(`無法完成比對：${done.error || '（沒有錯誤訊息）'} 這一次沒有產生報告。`);
+    } else {
+      state.run = done.run || null;
+      showResult({
+        report: done.report, markdown: done.markdown, hasMarkdown: typeof done.markdown === 'string',
+        score: done.score, runId: done.run ? done.run.id : null,
+      }, true);
+    }
+    if (!hosted()) loadHistory();
+  }
+
+  function showResult(current, focus) {
+    state.current = current;
+    state.filter = 'all';
+    $('progress-summary').textContent =
+      `「${current.report.document.name}」比對完成（${localTime(current.report.generated_at)}）。`;
+    renderResult(current);
+    if (focus) $('result-title').focus();
+  }
+
+  // （本機）接上一個已經在跑的比對：重新整理頁面之後，或按「開始」時發現已經有一個在跑。
+  async function followExisting(runId) {
+    beginProgress();
+    let response;
+    try {
+      response = await fetch(`/api/runs/${runId}/events`);
+    } catch (error) {
+      setBusy(false);
+      return runError(offlineMessage());
+    }
+    if (response.ok) await follow(response);
+    setBusy(false);
+    await openRun(runId, { replay: !response.ok, focus: true });
     loadHistory();
   }
 
-  // 打開某一次比對：畫出六個步驟的結果，跑完的再把報告排出來。
+  // （本機）從「之前跑過的測試」打開某一次比對：畫出六個步驟的結果，跑完的再把報告排出來。
   async function openRun(runId, options) {
     const result = await api('GET', `/api/runs/${runId}`);
-    if (!result.ok) {
-      $('run-error').hidden = false;
-      $('run-error').textContent = result.data.error;
-      return;
-    }
+    if (!result.ok) return runError(result.data.error);
     const run = result.data.run;
     state.run = run;
+    state.current = null;
     if (options.replay) {
       renderSteps();
       run.events.forEach(applyEvent);
     }
     markCurrentHistory();
-    $('run-error').hidden = true;
+    runError('');
     $('result-card').hidden = true;
-    if (run.status === 'running') return watch(run);
+    if (run.status === 'running') return followExisting(run.id);
     if (run.status === 'failed') {
       $('progress-summary').textContent = `「${run.document_name}」沒有跑完。`;
-      $('run-error').hidden = false;
-      $('run-error').textContent = `無法完成比對：${run.error || '（沒有錯誤訊息）'} 這一次沒有產生報告。`;
-      return;
+      return runError(`無法完成比對：${run.error || '（沒有錯誤訊息）'} 這一次沒有產生報告。`);
     }
     const report = await api('GET', `/api/runs/${runId}/report.json`);
-    if (!report.ok) {
-      $('run-error').hidden = false;
-      $('run-error').textContent = report.data.error;
-      return;
+    if (!report.ok) return runError(report.data.error);
+    return showResult({
+      report: report.data, markdown: null, hasMarkdown: Boolean(run.result && run.result.has_markdown),
+      score: run.result ? run.result.score : null, runId,
+    }, options.focus);
+  }
+
+  // 下載：檔案是瀏覽器用手上的內容當場做出來的（線上示範網站的伺服器沒有存任何報告）。
+  function saveFile(name, text, type) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const link = h('a', { href: url, download: name });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function download(kind) {
+    const current = state.current;
+    if (!current) return undefined;
+    const stem = (current.report.document.name || '').replace(/\.[^.]+$/, '') || '文件';
+    if (kind === 'json') {
+      return saveFile(`${stem}.compare-report.json`, `${JSON.stringify(current.report, null, 2)}\n`, 'application/json');
     }
-    state.report = report.data;
-    state.filter = 'all';
-    $('progress-summary').textContent = `「${run.document_name}」比對完成（${localTime(run.finished_at)}）。`;
-    renderResult(run, report.data);
-    if (options.focus) $('result-title').focus();
+    if (typeof current.markdown !== 'string' && current.runId) {  // （本機）從歷史打開的：這時才去拿 Markdown
+      try {
+        const response = await fetch(`/api/runs/${current.runId}/report.md`);
+        if (response.ok) current.markdown = await response.text();
+      } catch (error) {
+        current.markdown = null;
+      }
+    }
+    if (typeof current.markdown !== 'string') return runError('拿不到 Markdown 報告。請改下載 JSON。');
+    return saveFile(`${stem}.compare-report.md`, current.markdown, 'text/markdown');
   }
 
   // ════════════════════════════════════════════════════════════
@@ -566,7 +725,8 @@
     return h('section', { class: 'report-section' }, h('h3', { text: title }), children);
   }
 
-  function renderResult(run, report) {
+  function renderResult(current) {
+    const report = current.report;
     const body = clear($('result-body'));
     const summary = report.summary;
     $('result-title').textContent = `比對結果：${report.document.name}`;
@@ -595,16 +755,18 @@
     body.append(tiles);
 
     const downloads = h('div', { class: 'downloads' });
-    if (run.result && run.result.has_markdown) {
-      downloads.append(h('a', { class: 'button is-small', href: `/api/runs/${run.id}/report.md?download=1`, text: '下載報告（Markdown .md）' }));
+    if (current.hasMarkdown) {
+      downloads.append(h('button', { type: 'button', class: 'button is-small', text: '下載報告（Markdown .md）',
+        on: { click: () => download('md') } }));
     }
-    downloads.append(h('a', { class: 'button is-small', href: `/api/runs/${run.id}/report.json?download=1`, text: '下載報告（JSON .json）' }));
+    downloads.append(h('button', { type: 'button', class: 'button is-small', text: '下載報告（JSON .json）',
+      on: { click: () => download('json') } }));
     body.append(downloads);
-    if (run.result && !run.result.has_markdown) {
+    if (!current.hasMarkdown) {
       body.append(h('p', { class: 'help', text: '這一次沒有 Markdown 報告：設定裡把「另外寫一份 Markdown 報告」關掉了。' }));
     }
 
-    if (run.result && run.result.score) body.append(renderScore(run.result.score));
+    if (current.score) body.append(renderScore(current.score));
 
     body.append(renderNeedsReview(report));
     body.append(section('逐項結果（一個要求一筆）', h('div', { id: 'clause-area' })));
@@ -832,7 +994,20 @@
   }
 
   async function loadSettings() {
-    const result = await api('GET', '/api/settings');
+    let result;
+    if (hosted() && state.ownSettings) {
+      // （線上示範）把瀏覽器裡那一份交給後端檢查；後端回的就是設定頁面要顯示的資料
+      result = await api('POST', '/api/settings/check', { settings: state.ownSettings });
+      state.ownSettingsOk = result.ok && result.data.using === 'browser';
+      if (!result.ok) {  // 那一份用不了：說明原因，畫面先放網站的預設
+        const problem = result.data.error;
+        result = await api('GET', '/api/settings');
+        if (result.ok) Object.assign(result.data, { using: 'broken', problem });
+      }
+    } else {
+      result = await api('GET', '/api/settings');
+    }
+    showSettingsInUse();
     if (!result.ok) {
       clear($('settings-groups')).append(h('p', { class: 'notice is-error', text: result.data.error }));
       return;
@@ -847,14 +1022,22 @@
     status.className = 'notice';
     if (data.using === 'broken') {
       status.classList.add('is-error');
-      status.textContent = `${data.problem} 下面顯示的是內建預設的值：按「儲存設定」會用畫面上的值蓋掉有問題的檔案，按「恢復預設」會刪掉它。`;
+      status.textContent = hosted()
+        ? `你存在這台瀏覽器的設定現在用不了，所以用的是網站的預設。原因：${data.problem} 下面顯示的是網站預設的值：按「儲存設定」會用畫面上的值取代它，按「恢復預設」會清掉它。`
+        : `${data.problem} 下面顯示的是內建預設的值：按「儲存設定」會用畫面上的值蓋掉有問題的檔案，按「恢復預設」會刪掉它。`;
+    } else if (data.using === 'browser') {
+      status.classList.add('is-info');
+      status.textContent = `目前使用：你在這台瀏覽器調整過的設定。有 ${data.changes.length} 項和網站的預設不同；只影響你自己的比對，報告裡會標明這一點。`;
+      changes.append(changesTable(data.changes, '你的設定'));
     } else if (data.using === 'override') {
       status.classList.add('is-info');
       status.textContent = `目前使用：自訂設定（版本 ${data.config_version}）。有 ${data.changes.length} 項和內建預設不同，用它跑出來的報告會標明這一點。`;
       changes.append(changesTable(data.changes, '目前的設定'));
     } else {
       status.classList.add('is-ok');
-      status.textContent = `目前使用：內建預設（版本 ${data.config_version}）。`;
+      status.textContent = hosted()
+        ? `目前使用：網站的預設（版本 ${data.config_version}）。`
+        : `目前使用：內建預設（版本 ${data.config_version}）。`;
     }
   }
 
@@ -866,7 +1049,7 @@
 
   function renderSettings(data) {
     renderSettingsStatus(data);
-    $('override-name').textContent = data.override_file;
+    if (data.override_file) $('override-name').textContent = data.override_file;
     const root = clear($('settings-groups'));
     for (const group of data.groups) {
       const card = h('div', { class: 'card' }, h('h2', { text: group.title }), group.intro ? h('p', { text: group.intro }) : null);
@@ -1020,8 +1203,37 @@
   });
   $('settings-form').addEventListener('input', markChangedSettings);
 
+  // （線上示範）後端只檢查、不儲存；通過了由瀏覽器自己存，只影響這個訪客。
+  async function saveInBrowser(settings) {
+    const result = await api('POST', '/api/settings/check', { settings });
+    if (!result.ok) return settingsMessage('error', `${result.data.error} 這份設定沒有儲存。`);
+    const changed = result.data.using === 'browser';
+    const stored = changed ? browserSettings.write(settings) : browserSettings.clear();
+    state.ownSettings = changed ? settings : null;
+    state.ownSettingsOk = changed;
+    state.settings = result.data;
+    renderSettings(result.data);
+    showSettingsInUse();
+    if (!changed) {
+      return settingsMessage('ok', '畫面上的設定和網站的預設完全相同，所以沒有另外儲存；目前使用的是網站的預設。');
+    }
+    return settingsMessage(stored ? 'ok' : 'warning', stored
+      ? '已經存在這台瀏覽器裡。下一次比對開始就會用這份設定；只影響你自己，報告裡會標明它和預設不同。'
+      : '這個瀏覽器不讓網站儲存資料（可能是無痕模式），所以這份設定只在這一頁開著的期間有效；重新整理之後會回到網站的預設。');
+  }
+
+  async function resetInBrowser() {
+    const had = Boolean(state.ownSettings);
+    browserSettings.clear();
+    state.ownSettings = null;
+    state.ownSettingsOk = false;
+    await loadSettings();
+    settingsMessage('ok', had ? '已經清掉這台瀏覽器裡的設定，回到網站的預設。' : '本來就是網站的預設，沒有東西需要恢復。');
+  }
+
   $('settings-form').addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (hosted()) return saveInBrowser(collectSettings());
     const result = await api('PUT', '/api/settings', { settings: collectSettings() });
     if (!result.ok) return settingsMessage('error', result.data.error);
     await Promise.all([loadSettings(), loadConfig()]);
@@ -1033,9 +1245,12 @@
   $('settings-reset').addEventListener('click', () => {
     const box = clear($('settings-message'));
     box.append(h('div', { class: 'notice is-warning' },
-      h('p', { text: '確定要恢復預設嗎？你在這台電腦上改過的設定會被刪掉（已經產生的報告不受影響）。' }),
+      h('p', { text: hosted()
+        ? '確定要恢復預設嗎？存在這台瀏覽器裡的設定會被清掉。'
+        : '確定要恢復預設嗎？你在這台電腦上改過的設定會被刪掉（已經產生的報告不受影響）。' }),
       h('div', { class: 'actions' },
         h('button', { type: 'button', class: 'button is-danger', id: 'settings-reset-confirm', text: '確定恢復預設', on: { click: async () => {
+          if (hosted()) return resetInBrowser();
           const result = await api('DELETE', '/api/settings');
           if (!result.ok) return settingsMessage('error', result.data.error);
           await Promise.all([loadSettings(), loadConfig()]);
@@ -1054,13 +1269,34 @@
   // 啟動
   // ════════════════════════════════════════════════════════════
 
+  // （線上示範）一打開就看瀏覽器裡有沒有存過設定；有的話先請後端檢查還能不能用。
+  async function useBrowserSettings() {
+    state.ownSettings = browserSettings.read();
+    state.ownSettingsOk = false;
+    if (!state.ownSettings) return;
+    const check = await api('POST', '/api/settings/check', { settings: state.ownSettings });
+    if (check.ok) {
+      state.ownSettingsOk = check.data.using === 'browser';
+      if (!state.ownSettingsOk) state.ownSettings = null;  // 和預設一模一樣：等於沒有
+    } else if (check.status === 422) {
+      $('page-problems').append(h('p', { class: 'notice is-warning', text:
+        `你之前存在這台瀏覽器的設定現在用不了，所以這一次用的是網站的預設。原因：${check.data.error}` +
+        ' 到「設定」重新儲存或按「恢復預設」，就不會再看到這個提醒。' }));
+    }
+    showSettingsInUse();
+  }
+
   async function start() {
     showDocumentSource();
     showAgencyChoices();
     const ready = await loadConfig();
     if (!ready) return;
-    await loadHistory();
-    if (state.config.running) watch({ id: state.config.running, document_name: '' });
+    if (hosted()) {
+      await useBrowserSettings();
+    } else {
+      await loadHistory();
+      if (state.config.running) followExisting(state.config.running);
+    }
     if (location.hash === '#settings') selectTab($('tab-settings'), false);
   }
 

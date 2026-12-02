@@ -149,6 +149,19 @@ def render_toml(document: dict[str, Any]) -> str:
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
+def settings_from_document(document: Any, *, version: str, origin: str, header: str = "") -> tuple[Settings, str]:
+    """把頁面送來的設定（和設定檔同樣的結構）寫成 TOML，整份交給 parse_settings 檢查。
+
+    回傳（通過檢查的設定, TOML 的文字）；沒通過就丟出 SettingsError。設定的版本名稱由程式給，不由頁面決定。
+    本機模式存檔、線上示範模式每一次比對，走的都是這一個函式。
+    """
+    if not isinstance(document, dict):
+        raise SettingsError("送來的設定格式不對。")
+    full = {"config_version": version, **{key: value for key, value in document.items() if key != "config_version"}}
+    text = header + render_toml(full)
+    return parse_settings(text.encode("utf-8"), origin), text
+
+
 # ════════════════════════════════════════════════════════════
 # 覆寫檔
 # ════════════════════════════════════════════════════════════
@@ -183,14 +196,11 @@ class SettingsStore:
 
         存下來的內容如果和內建預設完全相同，就不留覆寫檔（等於恢復預設）。
         """
-        if not isinstance(document, dict):
-            raise SettingsError("送來的設定格式不對。")
         default = load_settings()
         # 設定的版本名稱由程式給：內建預設的版本，加上「在這台電腦改過」與時間，報告裡一看就知道不是預設
         version = f"{default.config_version}+local.{now:%Y%m%dT%H%M%SZ}"
-        full = {"config_version": version, **{key: value for key, value in document.items() if key != "config_version"}}
-        text = _HEADER.format(name=self.name) + render_toml(full)
-        settings = parse_settings(text.encode("utf-8"), self.name)
+        settings, text = settings_from_document(document, version=version, origin=self.name,
+                                                header=_HEADER.format(name=self.name))
         if not changes_from_default(settings):
             self.reset()
             return default
@@ -215,14 +225,24 @@ class SettingsStore:
 
 
 def describe(store: SettingsStore, corpus: Corpus | None) -> dict[str, Any]:
-    """設定頁面需要的全部資料：目前生效的值、內建預設、每一項的說明、鎖住的步驟、可以勾選的範圍。"""
+    """（本機模式）設定頁面需要的全部資料：目前生效的是覆寫檔還是內建預設，以及每一項的說明。"""
     default = load_settings()
     problem = None
     try:
         current = store.load()
     except SettingsError as exc:
         current, problem = default, str(exc)
+    using = "broken" if problem else ("override" if store.exists() else "default")
+    return describe_settings(current, default, corpus, using=using, problem=problem, override_file=store.name)
 
+
+def describe_settings(current: Settings, default: Settings, corpus: Corpus | None, *, using: str,
+                      problem: str | None = None, override_file: str | None = None) -> dict[str, Any]:
+    """設定頁面需要的全部資料：目前生效的值、內建預設、每一項的說明、鎖住的步驟、可以勾選的範圍。
+
+    using 說明目前生效的是哪一份：default 內建預設、override 本機的覆寫檔、browser 訪客存在瀏覽器裡的那一份、
+    broken 存下來的那一份有問題（這時 current 是內建預設）。
+    """
     fields = []
     for field in FIELDS:
         entry = {
@@ -252,8 +272,8 @@ def describe(store: SettingsStore, corpus: Corpus | None) -> dict[str, Any]:
         })
 
     return {
-        "using": "broken" if problem else ("override" if store.exists() else "default"),
-        "override_file": store.name,
+        "using": using,
+        "override_file": override_file,
         "problem": problem,
         "config_version": current.config_version,
         "fingerprint": current.fingerprint,

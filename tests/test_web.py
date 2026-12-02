@@ -13,7 +13,6 @@
 
 from __future__ import annotations
 
-import asyncio
 import base64
 import json
 import re
@@ -24,7 +23,7 @@ from typing import Any
 import httpx
 import pytest
 
-from conftest import ScriptedBrain
+from conftest import Browser, ScriptedBrain, read_stream
 from pharma_reg_compare import estimate as estimating
 from pharma_reg_compare import pipeline, prompts
 from pharma_reg_compare.brain import FakeBrain
@@ -44,33 +43,6 @@ KEY_ENV = "ANTHROPIC_API_KEY"
 SHORT_DOCUMENT = "# 清潔程序\n\n本程序適用於外銷美國之產品，依 21 CFR Part 211 辦理。\n\n每次清潔後由人員填寫設備清潔紀錄。\n"
 
 
-class Browser:
-    """替身瀏覽器：把請求直接交給網頁應用程式（ASGI），不經過網路。"""
-
-    def __init__(self, app: Any, origin: str = ORIGIN) -> None:
-        self.app, self.origin = app, origin
-
-    def request(self, method: str, path: str, **options: Any) -> httpx.Response:
-        async def go() -> httpx.Response:
-            transport = httpx.ASGITransport(app=self.app)
-            async with httpx.AsyncClient(transport=transport, base_url=self.origin) as client:
-                return await client.request(method, path, **options)
-
-        return asyncio.run(go())
-
-    def get(self, path: str, **options: Any) -> httpx.Response:
-        return self.request("GET", path, **options)
-
-    def post(self, path: str, body: Any, **options: Any) -> httpx.Response:
-        return self.request("POST", path, json=body, **options)
-
-    def put(self, path: str, body: Any) -> httpx.Response:
-        return self.request("PUT", path, json=body)
-
-    def delete(self, path: str) -> httpx.Response:
-        return self.request("DELETE", path, json={})
-
-
 def make(tmp_path: Path, **options: Any) -> tuple[Any, Browser]:
     config = WebConfig(
         data=ROOT / "data", out=tmp_path / "out", examples=ROOT / "examples",
@@ -84,16 +56,7 @@ def make(tmp_path: Path, **options: Any) -> tuple[Any, Browser]:
 
 def events_of(browser: Browser, run_id: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """讀完某一次比對的進度串流：回傳（每一則進度事件, 最後的結束訊息）。串流在比對結束時才會收尾。"""
-    response = browser.get(f"/api/runs/{run_id}/events")
-    assert response.status_code == 200 and response.headers["content-type"].startswith("text/event-stream")
-    progress, done = [], None
-    for block in response.text.strip().split("\n\n"):
-        fields = dict(line.split(": ", 1) for line in block.splitlines())
-        if fields["event"] == "progress":
-            progress.append(json.loads(fields["data"]))
-        else:
-            assert fields["event"] == "done"
-            done = json.loads(fields["data"])
+    progress, done = read_stream(browser.get(f"/api/runs/{run_id}/events"))
     assert done is not None
     return progress, done
 
@@ -220,6 +183,65 @@ def test_a_run_reports_the_six_steps_in_order_and_ends_with_a_report(tmp_path: P
     assert "content-disposition" not in markdown.headers
     download = browser.get(f"/api/runs/{run_id}/report.json?download=1").headers["content-disposition"]
     assert download.startswith("attachment; filename*=UTF-8''SOP-MF-014") and download.endswith(".compare-report.json")
+
+
+def test_the_page_gets_progress_and_the_result_in_one_streamed_response(tmp_path: Path):
+    """頁面用的路由：開始比對、進度、結果都在同一個回應裡（和線上示範網站是同一種回應，所以頁面只有一套寫法）。"""
+    app, browser = make(tmp_path)
+    assert browser.get("/api/config").json()["mode"] == "local"
+    progress, done = read_stream(browser.post("/api/compare", {"document": SAMPLE, "note": "外銷美國與國內市場"}))
+    assert set(done) == {"status", "error", "run", "report", "markdown", "score"} and done["status"] == "finished"
+    boundaries = [(event["step"], event["status"]) for event in progress if event["status"] != "progress"]
+    assert boundaries == [(code, status) for code, _ in pipeline.STEPS for status in ("started", "finished")]
+    run_id = done["run"]["id"]
+    assert progress == done["run"]["events"] == done["report"]["progress"]
+    # 和線上示範不同的地方：本機照樣存進輸出資料夾，頁面拿到的就是存下來的那一份
+    assert done["report"] == browser.get(f"/api/runs/{run_id}/report.json").json()
+    assert done["markdown"] == browser.get(f"/api/runs/{run_id}/report.md").text
+    assert done["score"] == done["run"]["result"]["score"] and done["score"]["totals"]["score"] == 7
+    assert [run["id"] for run in browser.get("/api/runs").json()["runs"]] == [run_id]
+    assert browser.get(f"/api/runs/{run_id}").json()["run"] == done["run"]
+
+    # 沒有跑完：最後一則說明原因，用的是頁面上的說法（不是指令列的 --agency）
+    progress, failed = read_stream(browser.post("/api/compare", {"document": {"kind": "text", "text": "# 庫存盤點\n\n每月盤點一次。\n"}}))
+    assert (failed["status"], failed["report"], failed["markdown"], failed["score"]) == ("failed", None, None, None)
+    assert failed["run"]["status"] == "failed" and progress[-1]["status"] == "failed"
+    for text in (failed["error"], progress[-1]["message"], failed["run"]["error"]):
+        assert "到「送審機構」選「我來指定」" in text and "FDA、TFDA" in text and "--agency" not in text
+    # 被拒絕的請求是一般的錯誤回應，沒有開始任何比對
+    refused = browser.post("/api/compare", {"document": {"kind": "file", "name": "a.docx", "content_base64": ""}})
+    assert refused.status_code == 415 and refused.headers["content-type"].startswith("application/json")
+    assert browser.post("/api/compare", {"document": SAMPLE}, headers={"Origin": "http://evil.example"}).status_code == 403
+    assert len(browser.get("/api/runs").json()["runs"]) == 2
+    # 關掉「另外寫一份 Markdown」時，結果裡就沒有 Markdown
+    document = settings_document(browser)
+    document["steps"]["write_markdown"] = False
+    assert browser.put("/api/settings", {"settings": document}).status_code == 200
+    _, quiet = read_stream(browser.post("/api/compare", {"document": SAMPLE, "agencies": ["FDA"]}))
+    assert quiet["status"] == "finished" and quiet["markdown"] is None and quiet["run"]["result"]["has_markdown"] is False
+
+
+def test_the_streamed_route_also_runs_one_at_a_time_and_survives_a_closed_page(tmp_path: Path):
+    brain = BlockingBrain()
+    app, browser = make(tmp_path, fake_brain=lambda: brain)
+    holder: dict[str, Any] = {}
+    first = threading.Thread(target=lambda: holder.update(first=read_stream(browser.post("/api/compare", {"document": SAMPLE, "agencies": ["FDA"]}))))
+    first.start()
+    assert brain.entered.wait(20)
+    try:
+        running = browser.get("/api/config").json()["running"]
+        second = browser.post("/api/compare", {"document": SAMPLE})
+        assert second.status_code == 409 and second.json()["running"] == running and "一次只跑一個" in second.json()["error"]
+        assert browser.post("/api/runs", {"document": SAMPLE}).status_code == 409
+        # 重新整理頁面之後，可以接回正在跑的那一次的進度
+        assert browser.get(f"/api/runs/{running}").json()["run"]["status"] == "running"
+    finally:
+        brain.release.set()
+    first.join(20)
+    progress, done = holder["first"]
+    assert done["status"] == "finished" and done["run"]["id"] == running and progress[-1]["step"] == "write_report"
+    replayed, ended = events_of(browser, running)
+    assert replayed == progress and ended == {"status": "finished", "error": None}
 
 
 def test_only_the_report_is_written_to_disk_not_the_uploaded_document(tmp_path: Path):

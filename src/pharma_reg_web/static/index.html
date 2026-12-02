@@ -7,14 +7,15 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/static/app.css">
 </head>
-<body>
+<body data-mode="local">
 <a class="skip-link" href="#main">跳到主要內容</a>
 
 <header class="site-header">
   <div class="wrap header-row">
     <div>
-      <h1>法規比對　測試頁面</h1>
-      <p class="header-note">只在這台電腦上運作（127.0.0.1），別的電腦連不到。</p>
+      <h1><span data-only="local">法規比對　測試頁面</span><span data-only="hosted" hidden>法規比對　線上示範</span></h1>
+      <p class="header-note" data-only="local">只在這台電腦上運作（127.0.0.1），別的電腦連不到。</p>
+      <p class="header-note" data-only="hosted" hidden>拿一份文件對照製藥法規，看流程的六個步驟怎麼跑、報告長什麼樣子。</p>
     </div>
     <div class="tabs" role="tablist" aria-label="頁面區塊">
       <button type="button" role="tab" id="tab-test" aria-controls="panel-test" aria-selected="true">測試（前台）</button>
@@ -23,10 +24,16 @@
   </div>
 </header>
 
-<div id="brain-banner" class="brain-banner is-fake" role="status">
-  <div class="wrap">
-    <strong id="brain-banner-title">目前是假大腦，判定不是真的。</strong>
-    <span id="brain-banner-text">假大腦只照固定的關鍵字規則作答，用來確認流程每一步都跑得通；不花錢、不連網路。它產生的報告不能當作任何合規判斷的依據。</span>
+<!-- 永遠留在畫面最上面的提醒。第一條只有線上示範網站才有（由伺服器決定要不要顯示） -->
+<div class="sticky-notices">
+  <div id="public-notice" class="public-notice" role="note" data-only="hosted" hidden>
+    <div class="wrap"><strong>這是公開的示範網站，請勿上傳真實或機密文件；上傳的內容只用在這一次比對，不會被儲存。</strong></div>
+  </div>
+  <div id="brain-banner" class="brain-banner is-fake" role="status">
+    <div class="wrap">
+      <strong id="brain-banner-title">目前是假大腦，判定不是真的。</strong>
+      <span id="brain-banner-text">假大腦只照固定的關鍵字規則作答，用來確認流程每一步都跑得通；不花錢、不連網路。它產生的報告不能當作任何合規判斷的依據。</span>
+    </div>
   </div>
 </div>
 
@@ -61,6 +68,7 @@
               <label class="field-label" for="file-input">選一個檔案</label>
               <input type="file" id="file-input" accept=".md,.txt,text/plain,text/markdown" aria-describedby="file-help">
               <p id="file-help" class="help">只收 UTF-8 的 <code>.md</code> 或 <code>.txt</code> 純文字檔。Word、PDF、Excel、圖片都還不支援。檔案只在這一次比對中使用，不會另外存一份。</p>
+              <p class="help" data-only="hosted" hidden><strong>請勿上傳真實或機密文件。</strong>想試試看的話，可以先用「內建範例」。</p>
               <p id="file-chosen" class="muted" aria-live="polite"></p>
             </div>
 
@@ -70,6 +78,7 @@
               <label class="field-label" for="text-input">把文件的文字貼在這裡</label>
               <textarea id="text-input" rows="9" spellcheck="false" aria-describedby="text-help"></textarea>
               <p id="text-help" class="help">純文字或 Markdown 都可以。貼上的內容只在這一次比對中使用，不會另外存一份。</p>
+              <p class="help" data-only="hosted" hidden><strong>請勿貼上真實或機密的內容。</strong></p>
             </div>
           </fieldset>
 
@@ -108,6 +117,7 @@
             <button type="button" id="estimate-button" class="button">估算真的模型要呼叫幾次</button>
           </div>
           <p class="help">「估算」只是算一算，不會呼叫任何模型，也不花錢。</p>
+          <p id="settings-in-use" class="help" hidden></p>
         </form>
 
         <section id="estimate-card" class="card" aria-labelledby="estimate-title" hidden>
@@ -123,7 +133,7 @@
           </div>
         </section>
 
-        <section id="history-card" class="card" aria-labelledby="history-title">
+        <section id="history-card" class="card" aria-labelledby="history-title" data-only="local">
           <h2 id="history-title">之前跑過的測試</h2>
           <p class="help" id="history-help">報告存在這台電腦的輸出資料夾裡，點一筆就能重新打開。</p>
           <div id="history-list"><p class="muted">還沒有。</p></div>
@@ -150,7 +160,8 @@
   <section id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
     <div class="card">
       <h2>比對流程的設定</h2>
-      <p>這裡可以調整比對流程怎麼跑。改過的設定只存在這台電腦上（專案資料夾裡的 <code id="override-name">pipeline.local.toml</code>），不會改到專案內建的預設值，也不會被上傳。</p>
+      <p data-only="local">這裡可以調整比對流程怎麼跑。改過的設定只存在這台電腦上（專案資料夾裡的 <code id="override-name">pipeline.local.toml</code>），不會改到專案內建的預設值，也不會被上傳。</p>
+      <p data-only="hosted" hidden>這裡可以調整比對流程怎麼跑。<strong>這裡的調整只影響你這台瀏覽器的比對，不會改到網站的預設，也不會影響其他人。</strong>調整過的設定存在你自己的瀏覽器裡，每次比對時才連同文件一起送出；按「恢復預設」就是清掉瀏覽器裡那一份。</p>
       <div id="settings-status" class="notice" role="status"></div>
       <div id="settings-changes"></div>
     </div>
@@ -170,7 +181,8 @@
 </main>
 
 <footer class="wrap site-footer">
-  <p id="footer-text">法規比對測試頁面。這個頁面不載入任何外部網站的資源，離線也能用。</p>
+  <p id="footer-text" data-only="local">法規比對測試頁面。這個頁面不載入任何外部網站的資源，離線也能用。</p>
+  <!-- hosted-footer -->
 </footer>
 
 <script src="/static/app.js" defer></script>
