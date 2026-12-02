@@ -708,7 +708,7 @@ To put it online for other people, see the next section, "The online demo site".
 
 The same page can also be put online as a demo site anyone can open (deployed on [Vercel](https://vercel.com/)).
 
-**Address:** (to be added once it is live)
+**Address:** <https://pharma-regulatory.vercel.app>
 
 It is the same code and the same flow as the local test page in the previous section, but because it is public a few things are deliberately different:
 

@@ -692,7 +692,7 @@ uv run pharma-reg-web
 
 同一個頁面也可以放到網路上，當成任何人都打得開的示範網站（部署在 [Vercel](https://vercel.com/)）。
 
-**網址：**（上線後補上）
+**網址：**<https://pharma-regulatory.vercel.app>
 
 它和上一節的本機測試頁面是同一套程式、同一個流程，但因為是公開的，有幾件事刻意不同：
 
