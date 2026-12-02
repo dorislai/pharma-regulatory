@@ -39,7 +39,7 @@ from pharma_reg_compare.settings import LOCKED_STEPS, load_settings
 from pharma_reg_web import cli as web_cli
 from pharma_reg_web import hosted
 from pharma_reg_web.app import WebConfig, create_app
-from pharma_reg_web.hosted import AUTHOR, FAKE_BRAIN_NOTICE, PROJECT_URL, PUBLIC_NOTICE, create_hosted_app
+from pharma_reg_web.hosted import AUTHOR, DEMO_VERDICT_NOTICE, PROJECT_URL, PUBLIC_NOTICE, create_hosted_app
 
 ROOT = Path(__file__).parent.parent
 SITE = "https://demo.example"  # 網站的網址是什麼都可以；程式裡沒有寫死任何網域
@@ -71,23 +71,28 @@ def default_document(browser: Browser) -> dict[str, Any]:
 # ══ 頁面 ═══════════════════════════════════════════════════════
 
 
-def test_the_two_notices_are_always_on_the_page_and_the_local_only_parts_are_gone():
+def test_the_notice_sits_by_the_upload_area_and_the_local_only_parts_are_gone():
     _, browser = make()
     page = browser.get("/")
     assert page.status_code == 200 and page.headers["content-type"].startswith("text/html")
-    assert PUBLIC_NOTICE == "這是公開的示範網站，請勿上傳真實或機密文件；上傳的內容只用在這一次比對，不會被儲存。"
-    assert FAKE_BRAIN_NOTICE == "目前是假大腦，判定不是真的。"
+    assert PUBLIC_NOTICE == "示範網站：請勿上傳機密文件，內容不會被儲存。目前的判定是示範用，不是真的。"
+    assert DEMO_VERDICT_NOTICE == "目前的判定是示範用，不是真的。" and PUBLIC_NOTICE.endswith(DEMO_VERDICT_NOTICE)
     html = page.text
-    # 兩句話寫在頁面本身，而且沒有被藏起來：程式還沒載入、或載入失敗，也看得到
-    assert PUBLIC_NOTICE in html and FAKE_BRAIN_NOTICE in html
-    assert 'data-only="hosted" hidden' not in html and '<body data-mode="hosted">' in html
-    notice = re.search(r'<div id="public-notice"[^>]*>', html).group(0)
-    assert "hidden" not in notice and html.index('class="sticky-notices"') < html.index(PUBLIC_NOTICE) < html.index(FAKE_BRAIN_NOTICE)
-    # 只給本機用的區塊（之前跑過的測試、存在這台電腦的說明）都藏起來了
+    # 那一行提醒寫在伺服器送出的頁面裡，沒有被藏起來：程式還沒載入、或載入失敗，也看得到
+    assert html.count(PUBLIC_NOTICE) == 1 and 'data-only="hosted" hidden' not in html and '<body data-mode="hosted">' in html
+    notice = re.search(r'<p class="notice-line" data-only="hosted"[^>]*>(.*?)</p>', html)
+    assert notice.group(1) == PUBLIC_NOTICE and "hidden" not in notice.group(0)
+    # 位置：緊接在上傳區下面，在範例與其他東西之前（一般螢幕不用捲動就看得到）
+    assert html.index('id="dropzone"') < notice.start() < html.index('id="example-buttons"') < html.index('id="options"')
+    assert len(html[html.index('id="dropzone"'):notice.start()]) < 900
+    # 線上不說「假大腦」，說的是「示範用」
+    visible = re.sub(r'<([a-z0-9]+)\b[^>]*data-only="local" hidden[^>]*>.*?</\1>', "", html, flags=re.S)
+    assert "假大腦" not in visible and "示範用，不是真的" in visible
+    # 只給本機用的東西（之前的比對、進階選項、存在這台電腦的說明）都藏起來了
     local_only = re.findall(r'<[a-z0-9]+\b[^>]*data-only="local"[^>]*>', html)
-    assert len(local_only) >= 5 and all(" hidden" in tag for tag in local_only)
-    assert 'id="history-card"' in next(tag for tag in local_only if "history" in tag)
-    assert "<title>法規比對　線上示範</title>" in html
+    assert len(local_only) == 5 and all(" hidden" in tag for tag in local_only)
+    assert any('href="#history"' in tag for tag in local_only) and any('id="advanced"' in tag for tag in local_only)
+    assert "<title>法規比對</title>" in html
     assert "只影響你這台瀏覽器的比對，不會改到網站的預設，也不會影響其他人" in html
     # 頁尾：專案連結與作者名字，沒有其他個人資訊
     footer = re.search(r"<footer.*?</footer>", html, flags=re.S).group(0)
@@ -103,10 +108,10 @@ def test_the_two_notices_are_always_on_the_page_and_the_local_only_parts_are_gon
         assert asset.status_code == 200 and asset.headers["content-type"].startswith(kind)
         assert asset.content == (ROOT / "src" / "pharma_reg_web" / "static" / name).read_bytes()
 
-    # 本機的頁面不受影響：那句話在範本裡是藏著的，也沒有對外的連結
+    # 本機的頁面不受影響：線上那一行在範本裡是藏著的，也沒有對外的連結
     local = Browser(create_app(WebConfig(data=ROOT / "data", examples=ROOT / "examples"))).get("/").text
-    assert re.search(r'<div id="public-notice"[^>]*\bhidden\b', local) and '<body data-mode="local">' in local
-    assert "http://" not in local and "https://" not in local and "線上示範</title>" not in local
+    assert '<p class="notice-line" data-only="hosted" hidden>' in local and '<body data-mode="local">' in local
+    assert "http://" not in local and "https://" not in local and "<title>法規比對　本機測試頁面</title>" in local
 
 
 def test_the_page_script_keeps_working_when_the_browser_refuses_storage():
@@ -224,7 +229,7 @@ def test_a_run_that_cannot_finish_says_why_in_the_pages_own_words():
     assert (done["status"], done["report"], done["markdown"], done["score"]) == ("failed", None, None, None)
     # 頁面上沒有 --agency 這種東西：請使用者改選「我來指定」
     for text in (done["error"], progress[-1]["message"]):
-        assert "判斷不出送審機構" in text and "到「送審機構」選「我來指定」" in text and "FDA、TFDA" in text
+        assert "判斷不出送審機構" in text and text.endswith("請自己指定，可以用的有：FDA、TFDA。")
         assert "--agency" not in text
     # 照訊息說的改成自己指定，就跑得完
     _, named = compare(browser, {"document": {"kind": "example", "id": "no-agency"}, "agencies": ["FDA"]})
@@ -604,7 +609,7 @@ def test_a_missing_snapshot_is_explained_in_plain_words_not_a_blank_page(tmp_pat
 def test_the_page_template_must_match_the_hosted_mode():
     template = (ROOT / "src" / "pharma_reg_web" / "static" / "index.html").read_text(encoding="utf-8")
     assert hosted.hosted_page(template).count(PUBLIC_NOTICE) == 1
-    for missing in ('<body data-mode="local">', "<!-- hosted-footer -->", PUBLIC_NOTICE, FAKE_BRAIN_NOTICE):
+    for missing in ('<body data-mode="local">', "<!-- hosted-footer -->", PUBLIC_NOTICE, "<title>法規比對　本機測試頁面</title>"):
         with pytest.raises(RuntimeError):  # 範本被改到對不起來時，啟動就失敗，不會悄悄少一句話
             hosted.hosted_page(template.replace(missing, ""))
 

@@ -3,185 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>法規比對　測試頁面</title>
+<title>法規比對　本機測試頁面</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/static/app.css">
 </head>
+<!-- 這個範本是「本機測試頁面」的樣子。有些區塊標了「只給線上」或「只給本機」（data-only 這個屬性）：
+     線上示範網站由伺服器把只給線上的打開、只給本機的藏起來之後再送出，所以不靠頁面的程式也看得到正確的提醒。 -->
 <body data-mode="local">
 <a class="skip-link" href="#main">跳到主要內容</a>
 
-<header class="site-header">
-  <div class="wrap header-row">
-    <div>
-      <h1><span data-only="local">法規比對　測試頁面</span><span data-only="hosted" hidden>法規比對　線上示範</span></h1>
-      <p class="header-note" data-only="local">只在這台電腦上運作（127.0.0.1），別的電腦連不到。</p>
-      <p class="header-note" data-only="hosted" hidden>拿一份文件對照製藥法規，看流程的六個步驟怎麼跑、報告長什麼樣子。</p>
-    </div>
-    <div class="tabs" role="tablist" aria-label="頁面區塊">
-      <button type="button" role="tab" id="tab-test" aria-controls="panel-test" aria-selected="true">測試（前台）</button>
-      <button type="button" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">設定（後台）</button>
-    </div>
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <a class="brand" href="#home">法規比對</a>
+    <nav class="topnav" aria-label="其他頁面">
+      <a href="#history" data-only="local">之前的比對</a>
+      <a href="#settings">設定</a>
+    </nav>
   </div>
 </header>
-
-<!-- 永遠留在畫面最上面的提醒。第一條只有線上示範網站才有（由伺服器決定要不要顯示） -->
-<div class="sticky-notices">
-  <div id="public-notice" class="public-notice" role="note" data-only="hosted" hidden>
-    <div class="wrap"><strong>這是公開的示範網站，請勿上傳真實或機密文件；上傳的內容只用在這一次比對，不會被儲存。</strong></div>
-  </div>
-  <div id="brain-banner" class="brain-banner is-fake" role="status">
-    <div class="wrap">
-      <strong id="brain-banner-title">目前是假大腦，判定不是真的。</strong>
-      <span id="brain-banner-text">假大腦只照固定的關鍵字規則作答，用來確認流程每一步都跑得通；不花錢、不連網路。它產生的報告不能當作任何合規判斷的依據。</span>
-    </div>
-  </div>
-</div>
 
 <main id="main" class="wrap" tabindex="-1">
   <noscript><p class="notice is-error">這個頁面需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
   <div id="page-problems" aria-live="polite"></div>
 
-  <!-- ══════════ 測試（前台） ══════════ -->
-  <section id="panel-test" role="tabpanel" aria-labelledby="tab-test">
-    <div class="layout">
-      <div class="column-form">
-        <form id="run-form" class="card" novalidate>
-          <h2>開始一次比對</h2>
+  <!-- ══════════ 畫面 1：首頁 ══════════ -->
+  <section id="view-home" class="view" aria-labelledby="home-title">
+    <h1 id="home-title" class="headline" tabindex="-1">把文件丟進來，拿回一份<span class="headline-accent">法規比對報告</span></h1>
+    <p class="subhead">不用對話。自動判斷要對照哪一國的法規。</p>
 
-          <fieldset>
-            <legend><span class="step-number">1</span>要比對哪一份文件</legend>
-            <div class="choice-row" role="radiogroup" aria-label="文件來源">
-              <label class="pill"><input type="radio" name="document-kind" value="example" checked><span>內建範例</span></label>
-              <label class="pill"><input type="radio" name="document-kind" value="file"><span>上傳檔案</span></label>
-              <label class="pill"><input type="radio" name="document-kind" value="text"><span>貼上文字</span></label>
-            </div>
+    <button type="button" id="dropzone" class="dropzone" aria-describedby="dropzone-hint home-notice">
+      <span class="dropzone-title" id="dropzone-title">把文件拖到這裡，或點一下選檔</span>
+      <span class="dropzone-hint" id="dropzone-hint">.md、.txt</span>
+    </button>
+    <input type="file" id="file-input" class="visually-hidden" tabindex="-1" aria-hidden="true" accept=".md,.txt,text/plain,text/markdown">
 
-            <div id="document-example" class="document-source">
-              <div id="example-list" class="option-list"><p class="muted">正在讀取範例…</p></div>
-              <details id="example-preview" class="preview">
-                <summary>看這份範例的內容</summary>
-                <pre id="example-preview-text" tabindex="0">（展開後載入）</pre>
-              </details>
-            </div>
+    <div id="home-notice">
+      <p class="notice-line" id="notice-local" data-only="local">目前是假大腦，判定不是真的。</p>
+      <p class="notice-line" data-only="hosted" hidden>示範網站：請勿上傳機密文件，內容不會被儲存。目前的判定是示範用，不是真的。</p>
+    </div>
 
-            <div id="document-file" class="document-source" hidden>
-              <label class="field-label" for="file-input">選一個檔案</label>
-              <input type="file" id="file-input" accept=".md,.txt,text/plain,text/markdown" aria-describedby="file-help">
-              <p id="file-help" class="help">只收 UTF-8 的 <code>.md</code> 或 <code>.txt</code> 純文字檔。Word、PDF、Excel、圖片都還不支援。檔案只在這一次比對中使用，不會另外存一份。</p>
-              <p class="help" data-only="hosted" hidden><strong>請勿上傳真實或機密文件。</strong>想試試看的話，可以先用「內建範例」。</p>
-              <p id="file-chosen" class="muted" aria-live="polite"></p>
-            </div>
+    <div id="form-error" class="notice is-error" role="alert" hidden></div>
 
-            <div id="document-text" class="document-source" hidden>
-              <label class="field-label" for="text-name">幫這份文字取個名字（選填）</label>
-              <input type="text" id="text-name" placeholder="例如：清潔作業程序草稿.md" maxlength="120" autocomplete="off">
-              <label class="field-label" for="text-input">把文件的文字貼在這裡</label>
-              <textarea id="text-input" rows="9" spellcheck="false" aria-describedby="text-help"></textarea>
-              <p id="text-help" class="help">純文字或 Markdown 都可以。貼上的內容只在這一次比對中使用，不會另外存一份。</p>
-              <p class="help" data-only="hosted" hidden><strong>請勿貼上真實或機密的內容。</strong></p>
-            </div>
-          </fieldset>
+    <p class="alt-line"><button type="button" class="link-button" id="paste-toggle" aria-expanded="false" aria-controls="paste-area">或貼上文字</button></p>
+    <div id="paste-area" class="paste-area" hidden>
+      <label class="visually-hidden" for="text-input">把文件的文字貼在這裡</label>
+      <textarea id="text-input" rows="8" spellcheck="false" placeholder="把文件的文字貼在這裡"></textarea>
+      <button type="button" id="paste-start" class="button is-primary">比對這段文字</button>
+    </div>
 
-          <fieldset>
-            <legend><span class="step-number">2</span>送審機構</legend>
-            <div class="option-list">
-              <label class="option"><input type="radio" name="agency-mode" value="auto" checked>
-                <span><strong>自動判斷</strong><small>由大腦從文件內容判斷要送哪個機構；依據必須是文件裡真的有的句子。</small></span></label>
-              <label class="option"><input type="radio" name="agency-mode" value="manual">
-                <span><strong>我來指定</strong><small>直接指定機構，就不經過大腦判斷。</small></span></label>
-            </div>
-            <div id="agency-choices" class="choice-row indent" hidden></div>
-          </fieldset>
+    <div class="examples">
+      <span class="examples-label" id="examples-label">沒有文件？用範例試試</span>
+      <span id="example-buttons" class="chip-row" role="group" aria-labelledby="examples-label"></span>
+    </div>
 
-          <fieldset>
-            <legend><span class="step-number">3</span>補充說明（選填）</legend>
-            <label class="visually-hidden" for="note-input">補充說明</label>
-            <textarea id="note-input" rows="3" aria-describedby="note-help" placeholder="例如：這份文件只在台灣販售，請特別注意紀錄保存。"></textarea>
-            <p id="note-help" class="help">給判定參考的背景。它只會被當成背景資料，<strong>不是指令</strong>，不能改變判定的規則；內容會原文照錄在報告裡。</p>
-          </fieldset>
+    <details id="options" class="options">
+      <summary>＋ 補充說明（選填）</summary>
+      <div class="options-body">
+        <label class="field-label" for="note-input">補充說明</label>
+        <textarea id="note-input" rows="3" placeholder="例如：這份文件只在台灣販售。"></textarea>
+        <p class="help">只當成背景資料，不是指令；會原文照錄在報告裡。</p>
 
-          <fieldset id="brain-fieldset" hidden>
-            <legend><span class="step-number">4</span>用哪個大腦判定</legend>
-            <div class="option-list">
-              <label class="option"><input type="radio" name="brain" value="fake" checked>
-                <span><strong>示範用的假大腦</strong><small>不花錢、不連網路。判定不是真的。</small></span></label>
-              <label class="option"><input type="radio" name="brain" value="anthropic" id="brain-real-radio">
-                <span><strong>真的模型<span id="brain-real-model"></span></strong><small id="brain-real-note">會產生費用，文件內容會送到模型供應商。每一次都要先看估算、勾選確認。</small></span></label>
-            </div>
-          </fieldset>
-
-          <div id="form-error" class="notice is-error" role="alert" hidden></div>
-
-          <div class="actions">
-            <button type="submit" id="start-button" class="button is-primary">開始比對</button>
-            <button type="button" id="estimate-button" class="button">估算真的模型要呼叫幾次</button>
+        <fieldset>
+          <legend>對照哪個機構的法規</legend>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="agency-mode" value="auto" checked><span>自動判斷</span></label>
+            <label class="choice"><input type="radio" name="agency-mode" value="manual"><span>我來指定</span></label>
           </div>
-          <p class="help">「估算」只是算一算，不會呼叫任何模型，也不花錢。</p>
-          <p id="settings-in-use" class="help" hidden></p>
-        </form>
+          <div id="agency-choices" class="choice-row" hidden></div>
+        </fieldset>
 
-        <section id="estimate-card" class="card" aria-labelledby="estimate-title" hidden>
-          <h2 id="estimate-title" tabindex="-1">估算（沒有呼叫任何模型）</h2>
-          <div id="estimate-body"></div>
-          <div id="confirm-real" hidden>
-            <p id="confirm-data-warning" class="notice is-warning"></p>
-            <label class="option"><input type="checkbox" id="confirm-cost"><span><strong>我知道這一次會產生費用</strong><small id="confirm-cost-note"></small></span></label>
-            <label class="option"><input type="checkbox" id="confirm-data"><span><strong>我確認這份文件可以送到模型供應商</strong><small>不是真實的機密文件。</small></span></label>
-            <div class="actions">
-              <button type="button" id="confirm-start" class="button is-danger" disabled>確認，用真的模型開始比對</button>
-            </div>
+        <fieldset id="advanced" data-only="local">
+          <legend>進階：丟進文件之後要做什麼</legend>
+          <div class="choice-column">
+            <label class="choice"><input type="radio" name="action" value="compare" checked><span>直接比對（假大腦，不花錢）</span></label>
+            <label class="choice"><input type="radio" name="action" value="estimate"><span>只估算真的模型要呼叫幾次（不呼叫、不花錢）</span></label>
+            <label class="choice" id="action-real" hidden><input type="radio" name="action" value="real" id="action-real-radio"><span id="action-real-text">用真的模型比對（會產生費用，先看估算再確認）</span></label>
           </div>
-        </section>
+        </fieldset>
 
-        <section id="history-card" class="card" aria-labelledby="history-title" data-only="local">
-          <h2 id="history-title">之前跑過的測試</h2>
-          <p class="help" id="history-help">報告存在這台電腦的輸出資料夾裡，點一筆就能重新打開。</p>
-          <div id="history-list"><p class="muted">還沒有。</p></div>
-        </section>
+        <p class="help">先填好這裡，再丟文件。</p>
       </div>
+    </details>
 
-      <div class="column-result">
-        <section id="progress-card" class="card" aria-labelledby="progress-title">
-          <h2 id="progress-title">流程的六個步驟</h2>
-          <p id="progress-summary" class="progress-summary" aria-live="polite">還沒有開始。選好文件後按「開始比對」。</p>
-          <ol id="step-list" class="step-list"></ol>
-          <div id="run-error" class="notice is-error" role="alert" hidden></div>
-        </section>
+    <p id="back-to-report" class="alt-line" hidden><button type="button" class="link-button" id="back-to-report-button">回到剛才的報告</button></p>
 
-        <section id="result-card" class="card" aria-labelledby="result-title" hidden>
-          <h2 id="result-title" tabindex="-1">比對結果</h2>
-          <div id="result-body"></div>
-        </section>
+    <section class="promise" aria-labelledby="promise-title">
+      <h2 id="promise-title">分析完，你會收到</h2>
+      <ul class="promise-cards">
+        <li><strong>一眼看懂的結論</strong><span>幾項不符合、幾項要補</span></li>
+        <li><strong>每個問題的依據</strong><span>文件原句對照法規原文</span></li>
+        <li><strong>怎麼改</strong><span>可以照著做的修改建議</span></li>
+      </ul>
+    </section>
+  </section>
+
+  <!-- ══════════ 畫面 2：丟進去之後 ══════════ -->
+  <section id="view-running" class="view" aria-labelledby="running-title" hidden>
+    <h1 id="running-title" tabindex="-1"><span id="running-verb">正在比對</span>　<span id="running-name" class="file-name"></span></h1>
+    <p id="running-note" class="subhead">不用做任何事，跑完會直接顯示報告。</p>
+    <ol id="step-list" class="steps" aria-label="流程的六個步驟"></ol>
+    <p class="legend"><span class="dot dot-code" aria-hidden="true"></span>程式做的　<span class="dot dot-ai" aria-hidden="true"></span>AI 做的</p>
+    <div id="run-failure" class="failure" role="alert" hidden></div>
+  </section>
+
+  <!-- ══════════ 估算（只有本機） ══════════ -->
+  <section id="view-estimate" class="view" aria-labelledby="estimate-title" hidden>
+    <h1 id="estimate-title" tabindex="-1">估算</h1>
+    <p class="subhead">只是算一算，沒有呼叫任何模型，也沒有花錢。</p>
+    <div id="estimate-body" class="card"></div>
+    <div id="confirm-real" class="card" hidden>
+      <p id="confirm-data-warning" class="notice is-warning"></p>
+      <label class="choice is-block"><input type="checkbox" id="confirm-cost"><span><strong>我知道這一次會產生費用</strong><small id="confirm-cost-note"></small></span></label>
+      <label class="choice is-block"><input type="checkbox" id="confirm-data"><span><strong>我確認這份文件可以送到模型供應商</strong><small>不是真實的機密文件。</small></span></label>
+      <div class="button-row">
+        <button type="button" id="confirm-start" class="button is-danger" disabled>確認，用真的模型開始比對</button>
       </div>
+    </div>
+    <div class="button-row">
+      <button type="button" id="estimate-back" class="button">回首頁</button>
     </div>
   </section>
 
-  <!-- ══════════ 設定（後台） ══════════ -->
-  <section id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
-    <div class="card">
-      <h2>比對流程的設定</h2>
-      <p data-only="local">這裡可以調整比對流程怎麼跑。改過的設定只存在這台電腦上（專案資料夾裡的 <code id="override-name">pipeline.local.toml</code>），不會改到專案內建的預設值，也不會被上傳。</p>
-      <p data-only="hosted" hidden>這裡可以調整比對流程怎麼跑。<strong>這裡的調整只影響你這台瀏覽器的比對，不會改到網站的預設，也不會影響其他人。</strong>調整過的設定存在你自己的瀏覽器裡，每次比對時才連同文件一起送出；按「恢復預設」就是清掉瀏覽器裡那一份。</p>
-      <div id="settings-status" class="notice" role="status"></div>
-      <div id="settings-changes"></div>
+  <!-- ══════════ 畫面 3：比對報告 ══════════ -->
+  <section id="view-report" class="view" aria-labelledby="report-title" hidden>
+    <div class="report-head">
+      <div>
+        <h1 id="report-title" tabindex="-1">比對報告</h1>
+        <p id="report-meta" class="meta"></p>
+      </div>
+      <div class="report-actions">
+        <span class="download-group" role="group" aria-label="下載報告">
+          <span class="download-label">下載報告</span>
+          <button type="button" id="download-md" class="button is-small">Markdown</button>
+          <button type="button" id="download-json" class="button is-small">JSON</button>
+        </span>
+        <button type="button" id="again" class="button is-primary is-small">再比對一份</button>
+      </div>
     </div>
+    <div id="report-error" class="notice is-error" role="alert" hidden></div>
+    <div id="report-body"></div>
+  </section>
+
+  <!-- ══════════ 之前的比對（只有本機） ══════════ -->
+  <section id="view-history" class="view" aria-labelledby="history-title" hidden>
+    <h1 id="history-title" tabindex="-1">之前的比對</h1>
+    <p class="subhead" id="history-help">點一筆就能重新打開。</p>
+    <div id="history-list"></div>
+  </section>
+
+  <!-- ══════════ 設定 ══════════ -->
+  <section id="view-settings" class="view" aria-labelledby="settings-title" hidden>
+    <h1 id="settings-title" tabindex="-1">設定</h1>
+    <p class="subhead" data-only="local">只存在這台電腦（<code id="override-name">pipeline.local.toml</code>），不會改到專案內建的預設。</p>
+    <p class="subhead" data-only="hosted" hidden>只影響你這台瀏覽器的比對，不會改到網站的預設，也不會影響其他人。</p>
+    <div id="settings-status" class="notice" role="status"></div>
+    <div id="settings-changes"></div>
     <form id="settings-form" novalidate>
       <div id="settings-groups"><p class="muted">正在讀取設定…</p></div>
-      <div class="card sticky-actions">
+      <div class="settings-actions">
         <div id="settings-message" role="alert" aria-live="assertive"></div>
-        <div class="actions">
+        <div class="button-row">
           <button type="submit" id="settings-save" class="button is-primary">儲存設定</button>
           <button type="button" id="settings-reset" class="button">恢復預設</button>
-          <button type="button" id="settings-undo" class="button is-quiet">放棄還沒儲存的修改</button>
+          <button type="button" id="settings-undo" class="button is-quiet">放棄修改</button>
+          <a class="button is-quiet" href="#home">返回</a>
         </div>
-        <p class="help">儲存前會先檢查每一項；沒通過就不會存，並告訴你是哪一項、為什麼。</p>
       </div>
     </form>
   </section>
 </main>
 
 <footer class="wrap site-footer">
-  <p id="footer-text" data-only="local">法規比對測試頁面。這個頁面不載入任何外部網站的資源，離線也能用。</p>
+  <p id="footer-text" data-only="local">法規比對　本機測試頁面</p>
   <!-- hosted-footer -->
 </footer>
 

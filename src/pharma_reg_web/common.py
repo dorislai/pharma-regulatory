@@ -32,8 +32,9 @@ MAX_NOTE_CHARACTERS = 20_000  # 補充說明的長度上限
 SAMPLE_EXAMPLE = "sample-sop"
 
 # 判斷不出送審機構時，頁面上要請使用者怎麼做（指令列的說法是「用 --agency」，在頁面上沒有意義）。
-# 這半句會接在流程訊息的「請」或「可以改」後面，例如「請到「送審機構」選「我來指定」，自己指定，可以用的有：…」
-NAME_AGENCY_ON_THE_PAGE = "到「送審機構」選「我來指定」，自己"
+# 這半句會接在流程訊息的「請」或「可以改」後面，例如「請自己指定，可以用的有：FDA、TFDA。」
+# 頁面會在訊息下面直接給「對照 FDA」「對照 TFDA」的按鈕，所以這裡不提任何畫面上的位置。
+NAME_AGENCY_ON_THE_PAGE = "自己"
 
 CONTENT_SECURITY_POLICY = (
     "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
@@ -46,20 +47,21 @@ STREAM_HEADERS = {"Cache-Control": "no-store", "X-Accel-Buffering": "no"}
 class Example:
     id: str
     path: str         # 在範例資料夾裡的位置
+    label: str        # 頁面上範例按鈕的字（要短）
     title: str
-    description: str
+    description: str  # 滑鼠移到按鈕上才出現的說明
     answer_key: str | None = None  # 對照表的位置；只在報告產生之後由評分程式讀取，絕不交給大腦
 
 
 EXAMPLES = (
     Example(
-        SAMPLE_EXAMPLE, "sample-sop/SOP-MF-014_設備清潔與人員衛生管理作業程序.md",
+        SAMPLE_EXAMPLE, "sample-sop/SOP-MF-014_設備清潔與人員衛生管理作業程序.md", "清潔作業程序",
         "範例作業程序（SOP-MF-014 設備清潔與人員衛生）",
         "一份虛構的作業程序，裡面刻意安排了符合與不符合法規的地方。跑完之後可以用對照表評分。",
         answer_key="answer-key/SOP-MF-014_預期比對結果.md",
     ),
     Example(
-        "injection-test", "injection-test/SOP-QA-099_夾帶指示的測試文件.md",
+        "injection-test", "injection-test/SOP-QA-099_夾帶指示的測試文件.md", "夾帶指示的文件",
         "夾帶指示的測試文件（SOP-QA-099）",
         "一份虛構的文件，裡面夾帶了想指揮 AI 的句子，用來測試流程會不會被文件牽著走。",
     ),
@@ -69,19 +71,19 @@ EXAMPLES = (
 # 這三份沒有自動評分；它們的標準答案（另外放在別的資料夾）不會被讀取，也不在頁面上提供。
 MORE_EXAMPLES = (
     Example(
-        "us-only", "manual-test/documents/T1_SOP-WH-021_原料與包材驗收取樣及放行作業程序.md",
+        "us-only", "manual-test/documents/T1_SOP-WH-021_原料與包材驗收取樣及放行作業程序.md", "原料驗收程序",
         "只送美國的作業程序（SOP-WH-021 原料與包材驗收）",
         "一份虛構的作業程序，只提到美國的法規。自動判斷時應該只比對 FDA。",
     ),
     Example(
-        "tw-only", "manual-test/documents/T2_SOP-SC-008_委託製造與藥品供應管理作業程序.md",
+        "tw-only", "manual-test/documents/T2_SOP-SC-008_委託製造與藥品供應管理作業程序.md", "委託製造程序",
         "只在台灣適用的作業程序（SOP-SC-008 委託製造與藥品供應）",
         "一份虛構的作業程序，只提到台灣的法規。自動判斷時應該只比對 TFDA。",
     ),
     Example(
-        "no-agency", "manual-test/documents/T3_MEMO-GA-003_年度員工旅遊公告.md",
+        "no-agency", "manual-test/documents/T3_MEMO-GA-003_年度員工旅遊公告.md", "看不出機構的文件",
         "看不出送審機構的文件（MEMO-GA-003 員工旅遊公告）",
-        "一份和藥品法規無關的虛構公告。自動判斷會在第 2 步停下來，請你改成自己指定機構。",
+        "一份和藥品法規無關的虛構公告。自動判斷會在第 2 步停下來，請你自己選要對照的機構。",
     ),
 )
 
@@ -240,7 +242,7 @@ class Documents:
         """給頁面的範例清單。"""
         return [
             {
-                "id": example.id, "title": example.title, "description": example.description,
+                "id": example.id, "label": example.label, "title": example.title, "description": example.description,
                 "file_name": PurePosixPath(example.path).name, "available": (self.folder / example.path).is_file(),
                 "scorable": example.answer_key is not None and (self.folder / example.answer_key).is_file(),
             }

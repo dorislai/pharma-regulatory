@@ -33,48 +33,46 @@ _HEADER = (
     "# 指令列要用同一份設定時：uv run pharma-reg-compare 文件.md --brain fake --config {name}\n\n"
 )
 
-# 每個可調項目的一句白話說明：它是什麼、調了會怎樣。名稱（label）與允許的範圍來自 settings.py。
+# 每個可調項目的說明：short 是頁面上直接看得到的一句短話；help 是展開才看得到的細節（它是什麼、調了會怎樣）。
+# 名稱（label）與允許的範圍來自 settings.py。
 # kind：number 整數、choice 從清單選一個、text 文字、flag 開關。
 FIELDS: tuple[dict[str, Any], ...] = (
-    {"group": "batching", "section": "brain", "key": "clauses_per_batch", "kind": "number",
+    {"group": "batching", "section": "brain", "key": "clauses_per_batch", "short": "一次交給大腦幾條條文。", "kind": "number",
      "help": "一次交給大腦幾條條文一起判定。調小：每次的工作量小、比較不會被截斷，但呼叫的次數變多；"
              "調大：呼叫次數少，但單次比較久，也比較容易超過輸出上限。"},
-    {"group": "batching", "section": "brain", "key": "concurrent_batches", "kind": "number",
+    {"group": "batching", "section": "brain", "key": "concurrent_batches", "short": "同一時間最多送出幾批。", "kind": "number",
      "help": "同一時間最多送出幾批。調大：整體比較快，但用真的模型時比較容易碰到供應商的流量限制。"},
-    {"group": "batching", "section": "brain", "key": "retries_on_invalid_output", "kind": "number",
+    {"group": "batching", "section": "brain", "key": "retries_on_invalid_output", "short": "大腦回的格式不對時，再試幾次。", "kind": "number",
      "help": "大腦交回來的結果格式不對時，再試幾次。試完還是不對，那一批會標成「判定失敗，需人工處理」，"
              "不會被默默當成有結果。"},
-    {"group": "freshness", "section": "snapshot", "key": "stale_after_days", "kind": "number",
+    {"group": "freshness", "section": "snapshot", "key": "stale_after_days", "short": "法規資料幾天沒有成功更新，報告就提醒可能過期。", "kind": "number",
      "help": "法規資料每天會自動向官方來源確認一次。某部法規超過這個天數沒有成功確認，報告最上面就會出現"
              "「過期警告」。調大：比較少看到警告，但可能拿到舊條文而不自知；調小：資料一有延遲就會提醒。"},
-    {"group": "model", "section": "brain", "key": "model", "kind": "text",
+    {"group": "model", "section": "brain", "key": "model", "short": "用真的模型時用哪一個。", "kind": "text",
      "help": "用真的模型時要用哪一個（填模型的代號）。換模型會改變判定的品質、速度與費用。"},
-    {"group": "model", "section": "brain", "key": "effort", "kind": "choice", "choices": EFFORT_LEVELS,
+    {"group": "model", "section": "brain", "key": "effort", "short": "真的模型作答前想得多仔細。", "kind": "choice", "choices": EFFORT_LEVELS,
      "help": "真的模型作答前想得多仔細：low 最快最省，max 最仔細、也最慢最貴。合規判讀建議 high 以上。"},
-    {"group": "model", "section": "brain", "key": "max_output_tokens", "kind": "number",
+    {"group": "model", "section": "brain", "key": "max_output_tokens", "short": "真的模型每次回答最多寫多長。", "kind": "number",
      "help": "真的模型每一次回答最多可以寫多長（含它的思考；token 是模型計算字數的單位）。"
              "太小，回答會被截斷，那一批會判定失敗；調大本身不會多花錢，它只是上限。"},
-    {"group": "model", "section": "brain", "key": "prompt_version", "kind": "choice", "choices": AVAILABLE_PROMPT_VERSIONS,
+    {"group": "model", "section": "brain", "key": "prompt_version", "short": "交給大腦的說明文字是哪一版。", "kind": "choice", "choices": AVAILABLE_PROMPT_VERSIONS,
      "help": "交給大腦的說明文字（提示詞）是哪一版。之後有新版時可以在這裡切換，方便比較不同版本的結果。"},
-    {"group": "report", "section": "steps", "key": "write_markdown", "kind": "flag",
+    {"group": "report", "section": "steps", "key": "write_markdown", "short": "另外產生一份給人讀的 Markdown 報告。", "kind": "flag",
      "help": "除了給程式讀的 JSON 之外，另外存一份給人讀的 Markdown 報告。關掉後就不能下載 .md 檔，"
              "但頁面上還是看得到報告。"},
-    {"group": "report", "section": "steps", "key": "list_not_applicable", "kind": "flag",
+    {"group": "report", "section": "steps", "key": "list_not_applicable", "short": "Markdown 報告裡逐筆列出「不適用」的條文。", "kind": "flag",
      "help": "在 Markdown 報告裡，把每一條「不適用」的條文和理由逐筆列出來。關掉後只列筆數"
              "（完整內容還是在 JSON 報告裡）。"},
 )
 
 GROUPS = (
-    {"id": "scope", "title": "各機構要比對哪些法規範圍",
-     "intro": "選定送審機構之後，會把這裡勾選範圍內的「每一條」條文都拿來比對；和文件無關的條文會判為「不適用」並寫出理由。"
-              "範圍愈大，判定愈多；用真的模型時也愈久、愈花錢。"},
-    {"id": "batching", "title": "怎麼分批交給大腦", "intro": "條文很多，所以是分成幾批交給大腦判定的。這三項決定怎麼分。"},
+    {"id": "scope", "title": "對照哪些法規",
+     "intro": "勾選的範圍裡每一條都會拿來比對。範圍愈大，比對愈久。"},
+    {"id": "batching", "title": "怎麼分批", "intro": ""},
     {"id": "freshness", "title": "法規資料多舊算過期", "intro": ""},
-    {"id": "model", "title": "真的模型",
-     "intro": "只有用真的模型時才會用到這四項；示範用的假大腦不看這些設定。"},
+    {"id": "model", "title": "真的模型", "intro": "只有用真的模型時才會用到；示範用的假大腦不看這幾項。"},
     {"id": "report", "title": "報告", "intro": ""},
-    {"id": "locked", "title": "鎖住的步驟（不能關掉）",
-     "intro": "這三個步驟是這個工具可信度的底線，所以設定檔關不掉，這裡也只顯示、不能改。"},
+    {"id": "locked", "title": "鎖住的步驟", "intro": "這三步一定會執行，關不掉。"},
 )
 
 LOCKED_LABELS = {
@@ -247,7 +245,7 @@ def describe_settings(current: Settings, default: Settings, corpus: Corpus | Non
     for field in FIELDS:
         entry = {
             "group": field["group"], "section": field["section"], "key": field["key"], "kind": field["kind"],
-            "label": LABELS[field["key"]], "help": field["help"],
+            "label": LABELS[field["key"]], "short": field["short"], "help": field["help"],
         }
         if field["key"] in LIMITS:
             entry["min"], entry["max"] = LIMITS[field["key"]]

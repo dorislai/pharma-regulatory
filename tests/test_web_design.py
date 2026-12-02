@@ -1,0 +1,241 @@
+"""頁面設計的檢查：色調集中在一組變數、對比真的算過、三個畫面該有的東西都在。
+
+這裡檢查的是「寫在檔案裡看得出來」的事。報告畫面是程式在瀏覽器裡排出來的，
+它的實際樣子（結論那一句、需要處理的項目的順序、展開與收合）要用瀏覽器看，這裡只確認程式裡有那些規則。
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+
+from conftest import Browser
+from pharma_reg_web.hosted import PUBLIC_NOTICE, create_hosted_app
+
+ROOT = Path(__file__).parent.parent
+STATIC = ROOT / "src" / "pharma_reg_web" / "static"
+CSS = (STATIC / "app.css").read_text(encoding="utf-8")
+HTML = (STATIC / "index.html").read_text(encoding="utf-8")
+SCRIPT = (STATIC / "app.js").read_text(encoding="utf-8")
+
+# 換色調時要給的那一組：背景、卡片、文字、次要文字、線條、主色、主色上的字、主色當字用時的顏色、
+# 點綴（只用在裝飾）、三個角色（AI／程式／人），以及六種判定各自的底色與字色
+VERDICTS = {"fail": "不符合", "partial": "部分符合", "silent": "文件未提及", "pass": "符合", "na": "不適用", "review": "需人工確認"}
+PALETTE = {"bg", "card", "text", "muted", "line", "primary", "on-primary", "primary-ink", "accent",
+           "role-ai", "role-code", "role-human"} | {
+    f"{kind}-{part}" for kind in VERDICTS for part in ("bg", "fg")}
+
+HEADLINE = '把文件丟進來，拿回一份<span class="headline-accent">法規比對報告</span>'
+
+TEXT = 4.5     # 一般大小的文字：字色和底色的對比至少要這麼多（WCAG 2 的 AA 標準）
+GRAPHIC = 3.0  # 圓點、按鈕的邊界這類圖形：至少要這麼多
+
+
+def palette(block: str) -> dict[str, str]:
+    return {name: value.lower() for name, value in re.findall(r"--([a-z-]+):\s*(#[0-9a-fA-F]{6})\s*;", block)}
+
+
+def blocks() -> dict[str, dict[str, str]]:
+    light = re.search(r"^:root \{(.*?)^\}", CSS, flags=re.S | re.M).group(1)
+    dark = re.search(r"@media \(prefers-color-scheme: dark\) \{\s*:root \{(.*?)\}\s*\}", CSS, flags=re.S).group(1)
+    return {"淺色": palette(light), "深色": palette(dark)}
+
+
+def luminance(color: str) -> float:
+    def channel(value: int) -> float:
+        share = value / 255
+        return share / 12.92 if share <= 0.04045 else ((share + 0.055) / 1.055) ** 2.4
+
+    red, green, blue = (int(color[index:index + 2], 16) for index in (1, 3, 5))
+    return 0.2126 * channel(red) + 0.7152 * channel(green) + 0.0722 * channel(blue)
+
+
+def contrast(first: str, second: str) -> float:
+    lighter, darker = sorted((luminance(first), luminance(second)), reverse=True)
+    return (lighter + 0.05) / (darker + 0.05)
+
+
+def test_the_contrast_formula_matches_known_values():
+    assert contrast("#000000", "#ffffff") == pytest.approx(21.0)
+    assert contrast("#ffffff", "#ffffff") == pytest.approx(1.0)
+    assert contrast("#767676", "#ffffff") == pytest.approx(4.54, abs=0.01)  # 常被拿來當門檻範例的灰
+
+
+def test_both_colour_schemes_define_the_same_small_set_of_variables():
+    schemes = blocks()
+    for name, colours in schemes.items():
+        assert set(colours) == PALETTE, (name, set(colours) ^ PALETTE)
+    assert schemes["淺色"] != schemes["深色"]
+    # 現在的色調是選定的那一組「薄荷配深海藍」：下面這些顏色是選定的色票，其餘是照它配出來的
+    light = schemes["淺色"]
+    assert [light[name] for name in ("bg", "card", "text", "muted", "line", "primary", "on-primary", "accent")] == [
+        "#eef6f3", "#ffffff", "#0f2a3d", "#587080", "#d2e3dd", "#0f4c75", "#ffffff", "#2bb3a3"]
+    assert [(light[f"{kind}-bg"], light[f"{kind}-fg"]) for kind in ("fail", "partial", "pass")] == [
+        ("#fbe4e1", "#8e2a22"), ("#f7ebcb", "#6a4a07"), ("#d8f0ea", "#0f5a50")]
+    # 深色版：深海藍黑的底，主色換成青綠（上面的字用深色）
+    dark = schemes["深色"]
+    assert luminance(dark["bg"]) < 0.02 and dark["primary"] == "#2bb3a3" and luminance(dark["on-primary"]) < 0.02
+
+
+def test_colours_are_only_written_in_the_variable_blocks():
+    """換色調只需要改那一組變數：其他樣式一律用變數的名字，沒有另外寫死的顏色。"""
+    rest = re.sub(r"^:root \{.*?^\}", "", CSS, count=1, flags=re.S | re.M)
+    rest = re.sub(r"@media \(prefers-color-scheme: dark\) \{\s*:root \{.*?\}\s*\}", "", rest, count=1, flags=re.S)
+    rest = re.sub(r"/\*.*?\*/", "", rest, flags=re.S)
+    assert not re.findall(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|:\s*(?:white|black|red|gray|grey)\b", rest)
+    used = set(re.findall(r"var\(--([a-z-]+)\)", rest))
+    assert used == PALETTE  # 樣式只用這一組變數，而且每一個都真的有用到
+    assert "style=" not in HTML and ".style." not in SCRIPT and "style:" not in SCRIPT  # 頁面與程式裡也沒有另外指定顏色
+    assert "color-scheme: light dark" in CSS  # 深色模式保留
+    # 點綴色比較淺，只拿來當小面積的裝飾（小色塊、色條、進度條、外框的光暈）：不當字的顏色，上面也不放字
+    accent_rules = re.findall(r"([^{}]+)\{([^{}]*var\(--accent\)[^{}]*)\}", rest)
+    assert len(accent_rules) == 6
+    for selector, body in accent_rules:
+        for declaration in body.split(";"):
+            if "var(--accent)" in declaration:
+                assert declaration.split(":")[0].strip() in {"background", "border-top", "box-shadow"}, (selector, declaration)
+        if "background: var(--accent)" in body:  # 整塊塗成點綴色的，只有裡面沒有字的小色塊，和進度條走過的那一段
+            assert 'content: ""' in body or "progress::" in selector, selector
+
+
+@pytest.mark.parametrize("scheme", ["淺色", "深色"])
+def test_every_text_and_background_pair_is_readable(scheme: str):
+    """實際算每一對的對比。換色調之後跑這個測試，就知道新的顏色夠不夠清楚。"""
+    c = blocks()[scheme]
+    pairs: list[tuple[str, str, str, float]] = [
+        ("文字／背景", c["text"], c["bg"], TEXT), ("文字／卡片", c["text"], c["card"], TEXT),
+        ("次要文字／背景", c["muted"], c["bg"], TEXT), ("次要文字／卡片", c["muted"], c["card"], TEXT),
+        ("主色上的字／主色", c["on-primary"], c["primary"], TEXT),
+        ("主色當字／背景", c["primary-ink"], c["bg"], TEXT), ("主色當字／卡片", c["primary-ink"], c["card"], TEXT),
+        ("主色按鈕／背景", c["primary"], c["bg"], GRAPHIC),
+        ("選中的小按鈕（背景色的字／文字色的底）", c["bg"], c["text"], TEXT),
+        ("危險按鈕（卡片色的字／不符合的字色當底）", c["card"], c["fail-fg"], TEXT),
+        ("焦點框（AI 的顏色）／背景", c["role-ai"], c["bg"], GRAPHIC), ("焦點框／卡片", c["role-ai"], c["card"], GRAPHIC),
+    ]
+    for role in ("role-ai", "role-code", "role-human"):
+        pairs += [(f"{role} 圓點／背景", c[role], c["bg"], GRAPHIC), (f"{role} 圓點／卡片", c[role], c["card"], GRAPHIC)]
+    for kind, label in VERDICTS.items():
+        pairs += [
+            (f"{label} 標籤的字／底", c[f"{kind}-fg"], c[f"{kind}-bg"], TEXT),
+            (f"{label} 的字色／卡片", c[f"{kind}-fg"], c["card"], TEXT),
+            (f"{label} 的字色／背景", c[f"{kind}-fg"], c["bg"], TEXT),
+        ]
+    too_faint = [f"{name} {first} 配 {second}：{contrast(first, second):.2f}（至少 {need}）"
+                 for name, first, second, need in pairs if contrast(first, second) < need]
+    assert not too_faint, "\n".join(too_faint)
+    assert contrast(c["on-primary"], c["primary"]) == pytest.approx(9.09, abs=0.01) or c["primary"] != "#0f4c75"
+    # 三個角色的顏色要彼此分得出來：兩兩不是同一個顏色，明暗也有差
+    roles = [c["role-ai"], c["role-code"], c["role-human"]]
+    assert len(set(roles)) == 3 and all(contrast(a, b) >= 1.15 for a in roles for b in roles if a != b)
+
+
+def test_keyboard_focus_stays_visible_and_small_screens_get_one_column():
+    assert re.search(r":focus-visible \{ outline: 3px solid var\(--role-ai\)", CSS)
+    assert "outline: none" not in re.sub(r"h1:focus, main:focus \{ outline: none; \}", "", CSS)  # 只有程式移過去的標題不畫框
+    assert "@media (max-width: 640px)" in CSS and ".promise-cards { grid-template-columns: minmax(0, 1fr); }" in CSS
+    assert ".compare-cols { grid-template-columns: minmax(0, 1fr); }" in CSS  # 窄螢幕上「文件寫的／法規要求」改成上下排
+    assert "[hidden] { display: none !important; }" in CSS
+    assert "position: fixed" not in CSS and "sticky; top" not in CSS  # 沒有置頂的橫幅了
+
+
+def test_the_home_screen_is_one_column_with_one_thing_to_do():
+    home = HTML[HTML.index('<section id="view-home"'):HTML.index('<section id="view-running"')]
+    assert home.count("<h1") == 1 and HEADLINE in home  # 「法規比對報告」是強調字，用主色
+    assert "不用對話。自動判斷要對照哪一國的法規。" in home
+    # 上傳區是一個真的按鈕（鍵盤按得到），裡面的字是它的名稱
+    dropzone = re.search(r'<button type="button" id="dropzone"[^>]*>(.*?)</button>', home, flags=re.S)
+    assert "把文件拖到這裡，或點一下選檔" in dropzone.group(1) and ".md、.txt" in dropzone.group(1)
+    assert re.search(r'<input type="file" id="file-input"[^>]*accept="\.md,\.txt', home)
+    assert "或貼上文字" in home and "沒有文件？用範例試試" in home
+    # 不需要再按「開始比對」：首頁沒有這顆按鈕（貼上文字那顆叫「比對這段文字」）
+    assert "開始比對" not in home and "比對這段文字" in home
+    assert "估算" not in re.sub(r'<fieldset id="advanced".*?</fieldset>', "", home, flags=re.S)
+    # 補充說明與指定機構收在一行小字裡，點了才展開；預設是自動判斷
+    options = re.search(r'<details id="options"[^>]*>(.*?)</details>', home, flags=re.S).group(1)
+    assert "<summary>＋ 補充說明（選填）</summary>" in options and "open" not in re.search(r'<details id="options"[^>]*>', home).group(0)
+    assert 'name="agency-mode" value="auto" checked' in options and 'id="note-input"' in options
+    assert 'name="agency-mode"' not in home.replace(options, "")
+    # 本機才有的進階選項（估算、真的模型）也收在裡面，而且真的模型預設是藏著的
+    assert re.search(r'<fieldset id="advanced" data-only="local">', options) and 'id="action-real" hidden' in options
+    assert 'name="action" value="compare" checked' in options
+    # 分析完會收到的三樣東西
+    cards = re.findall(r"<li><strong>(.*?)</strong><span>(.*?)</span></li>", home)
+    assert cards == [("一眼看懂的結論", "幾項不符合、幾項要補"), ("每個問題的依據", "文件原句對照法規原文"), ("怎麼改", "可以照著做的修改建議")]
+    assert "分析完，你會收到" in home
+    # 最上面：左邊名稱、右邊設定；歷史只有本機有
+    top = HTML[HTML.index('<header class="topbar">'):HTML.index("</header>")]
+    assert '<a class="brand" href="#home">法規比對</a>' in top and '<a href="#settings">設定</a>' in top
+    assert '<a href="#history" data-only="local">之前的比對</a>' in top
+    # 一次只有一個畫面：其他畫面一開始都是藏著的
+    views = re.findall(r'<section id="view-([a-z]+)"[^>]*?( hidden)?>', HTML)
+    assert views == [("home", ""), ("running", " hidden"), ("estimate", " hidden"), ("report", " hidden"),
+                     ("history", " hidden"), ("settings", " hidden")]
+    assert "sticky-notices" not in HTML and "brain-banner" not in HTML and 'role="tablist"' not in HTML
+
+
+def test_the_running_and_report_screens_have_their_fixed_parts():
+    running = HTML[HTML.index('<section id="view-running"'):HTML.index('<section id="view-estimate"')]
+    assert "正在比對" in running and "不用做任何事，跑完會直接顯示報告。" in running
+    assert '<ol id="step-list" class="steps"' in running and "程式做的" in running and "AI 做的" in running
+    assert 'id="run-failure" class="failure" role="alert" hidden' in running
+    report = HTML[HTML.index('<section id="view-report"'):HTML.index('<section id="view-history"')]
+    assert ">比對報告</h1>" in report and 'id="report-meta"' in report
+    assert "下載報告" in report and ">Markdown</button>" in report and ">JSON</button>" in report and ">再比對一份</button>" in report
+
+
+def test_the_page_script_keeps_the_rules_that_must_not_be_lost_for_looks():
+    # 結論只用報告的數字組出來：那個函式裡沒有向後端要任何東西
+    start = SCRIPT.index("function conclusion(summary) {")
+    body = SCRIPT[start:SCRIPT.index("\n  }\n", start)]
+    assert "summary.by_verdict['不符合']" in body and "summary.quote_check_failed + summary.judgement_failed_clauses" in body
+    assert "這份文件有 ${fails} 項不符合" in body and "沒有發現不符合的項目" in body and "另有 ${more} 項需要補充或確認。" in body
+    assert "fetch" not in body and "api(" not in body
+    # 引述核對未通過、判定失敗的條文，算在「需要處理的項目」裡，而且排在明確的判定後面
+    assert "const NEEDS_ACTION = ['fail', 'partial', 'silent', 'review'];" in SCRIPT
+    assert "if (entry.status === 'judgement_failed') items.push({ kind: 'review', failed: true" in SCRIPT
+    assert "const kind = finding.quote_check.passed ? (VERDICT_KIND[finding.verdict] || 'review') : 'review';" in SCRIPT
+    assert "const FIRST_SHOWN = 5;" in SCRIPT and "顯示全部 ${group.length} 項" in SCRIPT
+    # 「判定不是真的」放在結論旁邊（在數字方塊之前），線上與本機各有說法
+    render = SCRIPT[SCRIPT.index("function renderReport() {"):SCRIPT.index("function renderActionItems() {")]
+    assert "const NOT_REAL_HOSTED = '示範用，判定不是真的';" in SCRIPT and "const NOT_REAL_LOCAL = '假大腦，判定不是真的';" in SCRIPT
+    assert render.index("id: 'conclusion'") < render.index("id: 'not-real'") < render.index("class: 'tiles'")
+    assert "summary', { text: hosted() ? NOT_REAL_HOSTED : NOT_REAL_LOCAL }" in render
+    # 報告原本的警告一項一行，放在數字方塊之前；用了非預設的設定也在這裡提醒
+    assert render.index("id: 'warnings'") < render.index("class: 'tiles'")
+    assert "const lines = report.warnings.filter((warning) => warning !== fakeWarning);" in render
+    assert "這次用的設定有 ${changed.length} 項和預設不同" in render
+    # 限制可以收合，但標題和一句摘要一直看得到；內容照報告原文，一項不少
+    assert "fold('這次比對的限制'," in render and "共 ${report.limitations.length} 項。" in render
+    assert "report.limitations.map((text) => h('li', { text }))" in render
+    # 下載的內容就是後端給的那一份，頁面沒有改寫
+    assert "JSON.stringify(current.report, null, 2)" in SCRIPT and "current.markdown, 'text/markdown'" in SCRIPT
+    # 失敗時直接給下一步：看不出機構就用同一份文件、指定機構重跑
+    assert "text: `對照 ${agency.code}`" in SCRIPT and "'兩個都對照'" in SCRIPT and "text: '換一份文件'" in SCRIPT
+    assert "state.request = { ...state.request, agencies: codes };" in SCRIPT
+    # 丟進文件或按範例就直接開始
+    assert "on: { click: () => begin({ kind: 'example', id: example.id }, example.file_name) }" in SCRIPT
+    assert "$('dropzone').addEventListener('drop'," in SCRIPT and "return beginWithFile(files[0]);" in SCRIPT
+
+
+def test_the_hosted_home_screen_shows_the_same_structure_with_its_own_notice():
+    browser = Browser(create_hosted_app(data=ROOT / "data", examples=ROOT / "examples"), "https://demo.example")
+    html = browser.get("/").text
+    home = html[html.index('<section id="view-home"'):html.index('<section id="view-running"')]
+    assert PUBLIC_NOTICE in home and HEADLINE in home
+    assert '<a href="#history" data-only="local" hidden>之前的比對</a>' in html  # 線上沒有歷史
+    assert '<fieldset id="advanced" data-only="local" hidden>' in home          # 線上沒有估算與真的模型
+    labels = [example["label"] for example in browser.get("/api/config").json()["examples"]]
+    assert labels == ["清潔作業程序", "夾帶指示的文件", "原料驗收程序", "委託製造程序", "看不出機構的文件"]
+    assert all(len(label) <= 8 for label in labels)  # 按鈕上的字要短
+
+
+def test_setting_descriptions_come_in_a_short_line_and_a_longer_detail():
+    browser = Browser(create_hosted_app(data=ROOT / "data", examples=ROOT / "examples"), "https://demo.example")
+    fields = browser.get("/api/settings").json()["fields"]
+    assert len(fields) == 10
+    for field in fields:
+        assert 6 <= len(field["short"]) <= 26 and field["short"].endswith("。"), field["key"]
+        assert len(field["help"]) > len(field["short"])
+    assert "h('p', { class: 'setting-short'" in SCRIPT and "h('summary', { text: '調了會怎樣' })" in SCRIPT

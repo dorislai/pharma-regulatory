@@ -54,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-open", action="store_true", help="啟動後不要自動用瀏覽器打開頁面")
     parser.add_argument(
         "--hosted", action="store_true",
-        help="預覽線上示範模式（和放到網路上的是同一支程式）：只有假大腦、伺服器不存任何東西、沒有「之前跑過的測試」。"
+        help="預覽線上示範模式（和放到網路上的是同一支程式）：只有假大腦、伺服器不存任何東西、沒有「之前的比對」。"
              "一樣只有這台電腦連得到",
     )
     parser.add_argument(

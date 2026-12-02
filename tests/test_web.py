@@ -94,8 +94,14 @@ def test_the_page_always_says_the_brain_is_fake_and_loads_nothing_from_outside(t
     _, browser = make(tmp_path)
     page = browser.get("/")
     assert page.status_code == 200 and page.headers["content-type"].startswith("text/html")
-    assert "目前是假大腦，判定不是真的" in page.text  # 寫在頁面本身，程式還沒載入也看得到
-    assert 'lang="zh-Hant"' in page.text and "測試（前台）" in page.text and "設定（後台）" in page.text
+    html = page.text
+    # 那一行提醒寫在頁面本身（程式還沒載入也看得到），就在上傳區的正下方，沒有被藏起來
+    notice = re.search(r'<p class="notice-line" id="notice-local"[^>]*>(.*?)</p>', html)
+    assert notice.group(1) == "目前是假大腦，判定不是真的。" and " hidden" not in notice.group(0)
+    assert html.index('id="dropzone"') < notice.start() < html.index('id="example-buttons"') < html.index('id="options"')
+    assert 'lang="zh-Hant"' in html and '把文件丟進來，拿回一份<span class="headline-accent">法規比對報告</span>' in html and 'href="#settings"' in html
+    # 線上才有的那一行，在本機的頁面裡是藏著的
+    assert re.search(r'<p class="notice-line" data-only="hosted" hidden>', html) and '<body data-mode="local">' in html
     # 頁面只能載入自己的檔案：瀏覽器會照這個政策擋掉任何外部資源
     policy = page.headers["content-security-policy"]
     assert "default-src 'none'" in policy and "script-src 'self'" in policy and "connect-src 'self'" in policy
@@ -207,7 +213,7 @@ def test_the_page_gets_progress_and_the_result_in_one_streamed_response(tmp_path
     assert (failed["status"], failed["report"], failed["markdown"], failed["score"]) == ("failed", None, None, None)
     assert failed["run"]["status"] == "failed" and progress[-1]["status"] == "failed"
     for text in (failed["error"], progress[-1]["message"], failed["run"]["error"]):
-        assert "到「送審機構」選「我來指定」" in text and "FDA、TFDA" in text and "--agency" not in text
+        assert text.endswith("請自己指定，可以用的有：FDA、TFDA。") and "--agency" not in text
     # 被拒絕的請求是一般的錯誤回應，沒有開始任何比對
     refused = browser.post("/api/compare", {"document": {"kind": "file", "name": "a.docx", "content_base64": ""}})
     assert refused.status_code == 415 and refused.headers["content-type"].startswith("application/json")

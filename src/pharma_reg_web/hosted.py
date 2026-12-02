@@ -57,8 +57,9 @@ from .overrides import describe_settings, settings_from_document
 PROJECT_URL = "https://github.com/dorislai/pharma-regulatory"
 AUTHOR = "Doris Lai"
 
-PUBLIC_NOTICE = "這是公開的示範網站，請勿上傳真實或機密文件；上傳的內容只用在這一次比對，不會被儲存。"
-FAKE_BRAIN_NOTICE = "目前是假大腦，判定不是真的。"
+# 首頁上傳區旁邊一定要有的那一行提醒（寫在伺服器送出的 HTML 裡，不靠頁面的程式）
+PUBLIC_NOTICE = "示範網站：請勿上傳機密文件，內容不會被儲存。目前的判定是示範用，不是真的。"
+DEMO_VERDICT_NOTICE = "目前的判定是示範用，不是真的。"
 VISITOR_SETTINGS = "訪客在自己的瀏覽器裡調整的設定"  # 報告裡「設定是從哪裡來的」那一欄
 STOP_WAIT_SECONDS = 30  # 訪客中途離開時，最多等流程收尾多久
 
@@ -70,25 +71,23 @@ class _Stopped(Exception):
 def hosted_page(html: str) -> str:
     """把共用的頁面範本換成線上示範網站的樣子。
 
-    在伺服器這一端就換好（不是等頁面的程式載入之後才換），所以「這是公開的示範網站…」那句話
+    在伺服器這一端就換好（不是等頁面的程式載入之後才換），所以「示範網站：請勿上傳機密文件…」那一行
     一打開就看得到。範本裡只給本機用的區塊會被藏起來，只給線上用的區塊會被打開。
     """
-    footer = (
-        f'<p>這個網站的程式是公開的：<a href="{PROJECT_URL}" rel="noopener noreferrer">GitHub 上的專案</a>。'
-        f"作者：{AUTHOR}</p>"
-    )
+    footer = f'<p><a href="{PROJECT_URL}" rel="noopener noreferrer">GitHub 上的專案</a>・作者：{AUTHOR}</p>'
+
     swaps = (
         ('data-only="hosted" hidden', 'data-only="hosted"'),
         ('data-only="local"', 'data-only="local" hidden'),
         ('<body data-mode="local">', '<body data-mode="hosted">'),
-        ("<title>法規比對　測試頁面</title>", "<title>法規比對　線上示範</title>"),
+        ("<title>法規比對　本機測試頁面</title>", "<title>法規比對</title>"),
         ("<!-- hosted-footer -->", footer),
     )
     for old, new in swaps:
         if old not in html:
             raise RuntimeError(f"頁面範本和線上示範模式對不起來：找不到 {old!r}。")
         html = html.replace(old, new)
-    for sentence in (PUBLIC_NOTICE, FAKE_BRAIN_NOTICE):
+    for sentence in (PUBLIC_NOTICE, DEMO_VERDICT_NOTICE):
         if sentence not in html:
             raise RuntimeError(f"頁面範本裡少了一定要有的那句話：{sentence}")
     return html
