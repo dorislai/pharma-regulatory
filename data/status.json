@@ -3,18 +3,18 @@
   "sources": {
     "us-21cfr": {
       "last_check": {
-        "checked_at": "2026-12-02T06:38:28+00:00",
+        "checked_at": "2026-12-02T08:10:48+00:00",
         "result": "ok",
         "changed_since_previous_check": false,
         "source_last_amended_on": "2026-11-30",
-        "detail": "整批同步。整個 Title 21：263 個 Part、8,437 條現行條文（eCFR 資料更新至 2026-11-30）；260 個 Part 有變動（合計新增 8,364 條、變更 0 條、移除 0 條）：Part 1（新增 251、變更 0、移除 0）、Part 2（新增 7、變更 0、移除 0）、Part 3（新增 10、變更 0、移除 0）、Part 4（新增 10、變更 0、移除 0）、Part 5（新增 1、變更 0、移除 0）、Part 7（新增 17、變更 0、移除 0）、Part 10（新增 31、變更 0、移除 0）、Part 12（新增 45、變更 0、移除 0）、Part 13（新增 10、變更 0、移除 0）、Part 14（新增 43、變更 0、移除 0）、Part 15（新增 7、變更 0、移除 0）、Part 16（新增 15、變更 0、移除 0） …等共 260 個"
+        "detail": "整批同步。整個 Title 21：263 個 Part、8,437 條現行條文（eCFR 資料更新至 2026-11-30）；條文都和資料庫一致，沒有變更"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:38:28+00:00",
+        "checked_at": "2026-12-02T08:10:48+00:00",
         "result": "ok",
         "changed_since_previous_check": false,
         "source_last_amended_on": "2026-11-30",
-        "detail": "整批同步。整個 Title 21：263 個 Part、8,437 條現行條文（eCFR 資料更新至 2026-11-30）；260 個 Part 有變動（合計新增 8,364 條、變更 0 條、移除 0 條）：Part 1（新增 251、變更 0、移除 0）、Part 2（新增 7、變更 0、移除 0）、Part 3（新增 10、變更 0、移除 0）、Part 4（新增 10、變更 0、移除 0）、Part 5（新增 1、變更 0、移除 0）、Part 7（新增 17、變更 0、移除 0）、Part 10（新增 31、變更 0、移除 0）、Part 12（新增 45、變更 0、移除 0）、Part 13（新增 10、變更 0、移除 0）、Part 14（新增 43、變更 0、移除 0）、Part 15（新增 7、變更 0、移除 0）、Part 16（新增 15、變更 0、移除 0） …等共 260 個"
+        "detail": "整批同步。整個 Title 21：263 個 Part、8,437 條現行條文（eCFR 資料更新至 2026-11-30）；條文都和資料庫一致，沒有變更"
       },
       "failing_since": null,
       "unconfirmed_days": 0,
@@ -301,14 +301,14 @@
     },
     "tw-pharmaceutical-affairs-act": {
       "last_check": {
-        "checked_at": "2026-12-02T06:38:30+00:00",
+        "checked_at": "2026-12-02T08:10:52+00:00",
         "result": "ok",
         "changed_since_previous_check": false,
         "source_last_amended_on": "2026-03-04",
         "detail": "官網修正日期 2026-03-04；本機版本 2026-03-04"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:38:30+00:00",
+        "checked_at": "2026-12-02T08:10:52+00:00",
         "result": "ok",
         "changed_since_previous_check": false,
         "source_last_amended_on": "2026-03-04",
@@ -330,14 +330,14 @@
     },
     "tw-drug-gmp-regulations": {
       "last_check": {
-        "checked_at": "2026-12-02T06:38:33+00:00",
+        "checked_at": "2026-12-02T08:10:55+00:00",
         "result": "ok",
         "changed_since_previous_check": false,
         "source_last_amended_on": "2013-07-30",
         "detail": "官網修正日期 2013-07-30；本機版本 2013-07-30"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:38:33+00:00",
+        "checked_at": "2026-12-02T08:10:55+00:00",
         "result": "ok",
         "changed_since_previous_check": false,
         "source_last_amended_on": "2013-07-30",
@@ -359,16 +359,16 @@
     },
     "tw-controlled-drugs-act": {
       "last_check": {
-        "checked_at": "2026-12-02T06:38:44+00:00",
+        "checked_at": "2026-12-02T08:10:56+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2017-06-14",
         "detail": "官網修正日期 2017-06-14；本機版本 2017-06-14"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:38:44+00:00",
+        "checked_at": "2026-12-02T08:10:56+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2017-06-14",
         "detail": "官網修正日期 2017-06-14；本機版本 2017-06-14"
       },
@@ -388,16 +388,16 @@
     },
     "tw-drug-injury-relief-act": {
       "last_check": {
-        "checked_at": "2026-12-02T06:38:45+00:00",
+        "checked_at": "2026-12-02T08:10:57+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2026-03-04",
         "detail": "官網修正日期 2026-03-04；本機版本 2026-03-04"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:38:45+00:00",
+        "checked_at": "2026-12-02T08:10:57+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2026-03-04",
         "detail": "官網修正日期 2026-03-04；本機版本 2026-03-04"
       },
@@ -417,16 +417,16 @@
     },
     "tw-pharmaceutical-affairs-act-enforcement-rules": {
       "last_check": {
-        "checked_at": "2026-12-02T06:39:10+00:00",
+        "checked_at": "2026-12-02T08:10:58+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2023-10-20",
         "detail": "官網修正日期 2023-10-20；本機版本 2023-10-20"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:39:10+00:00",
+        "checked_at": "2026-12-02T08:10:58+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2023-10-20",
         "detail": "官網修正日期 2023-10-20；本機版本 2023-10-20"
       },
@@ -446,16 +446,16 @@
     },
     "tw-controlled-drugs-act-enforcement-rules": {
       "last_check": {
-        "checked_at": "2026-12-02T06:39:11+00:00",
+        "checked_at": "2026-12-02T08:11:00+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2018-04-24",
         "detail": "官網修正日期 2018-04-24；本機版本 2018-04-24"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:39:11+00:00",
+        "checked_at": "2026-12-02T08:11:00+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2018-04-24",
         "detail": "官網修正日期 2018-04-24；本機版本 2018-04-24"
       },
@@ -475,16 +475,16 @@
     },
     "tw-drug-registration-review-regulations": {
       "last_check": {
-        "checked_at": "2026-12-02T06:39:13+00:00",
+        "checked_at": "2026-12-02T08:11:03+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2023-04-27",
         "detail": "官網修正日期 2023-04-27；本機版本 2023-04-27"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:39:13+00:00",
+        "checked_at": "2026-12-02T08:11:03+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2023-04-27",
         "detail": "官網修正日期 2023-04-27；本機版本 2023-04-27"
       },
@@ -504,16 +504,16 @@
     },
     "tw-good-clinical-practice-regulations": {
       "last_check": {
-        "checked_at": "2026-12-02T06:39:16+00:00",
+        "checked_at": "2026-12-02T08:11:05+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2020-08-28",
         "detail": "官網修正日期 2020-08-28；本機版本 2020-08-28"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:39:16+00:00",
+        "checked_at": "2026-12-02T08:11:05+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2020-08-28",
         "detail": "官網修正日期 2020-08-28；本機版本 2020-08-28"
       },
@@ -533,16 +533,16 @@
     },
     "tw-western-pharmaceuticals-gdp-regulations": {
       "last_check": {
-        "checked_at": "2026-12-02T06:39:17+00:00",
+        "checked_at": "2026-12-02T08:11:05+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2017-12-28",
         "detail": "官網修正日期 2017-12-28；本機版本 2017-12-28"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:39:17+00:00",
+        "checked_at": "2026-12-02T08:11:05+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2017-12-28",
         "detail": "官網修正日期 2017-12-28；本機版本 2017-12-28"
       },
@@ -562,16 +562,16 @@
     },
     "tw-regenerative-products-registration-regulations": {
       "last_check": {
-        "checked_at": "2026-12-02T06:39:18+00:00",
+        "checked_at": "2026-12-02T08:11:06+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2025-12-04",
         "detail": "官網修正日期 2025-12-04；本機版本 2025-12-04"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:39:18+00:00",
+        "checked_at": "2026-12-02T08:11:06+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2025-12-04",
         "detail": "官網修正日期 2025-12-04；本機版本 2025-12-04"
       },
@@ -591,16 +591,16 @@
     },
     "tw-regenerative-products-safety-surveillance-regulations": {
       "last_check": {
-        "checked_at": "2026-12-02T06:39:18+00:00",
+        "checked_at": "2026-12-02T08:11:07+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2025-08-25",
         "detail": "官網修正日期 2025-08-25；本機版本 2025-08-25"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:39:18+00:00",
+        "checked_at": "2026-12-02T08:11:07+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2025-08-25",
         "detail": "官網修正日期 2025-08-25；本機版本 2025-08-25"
       },
@@ -620,16 +620,16 @@
     },
     "tw-regenerative-products-traceability-regulations": {
       "last_check": {
-        "checked_at": "2026-12-02T06:39:19+00:00",
+        "checked_at": "2026-12-02T08:11:07+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2025-10-28",
         "detail": "官網修正日期 2025-10-28；本機版本 2025-10-28"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:39:19+00:00",
+        "checked_at": "2026-12-02T08:11:07+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2025-10-28",
         "detail": "官網修正日期 2025-10-28；本機版本 2025-10-28"
       },
@@ -649,16 +649,16 @@
     },
     "tw-regenerative-products-donor-eligibility-regulations": {
       "last_check": {
-        "checked_at": "2026-12-02T06:39:19+00:00",
+        "checked_at": "2026-12-02T08:11:08+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2025-12-09",
         "detail": "官網修正日期 2025-12-09；本機版本 2025-12-09"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:39:19+00:00",
+        "checked_at": "2026-12-02T08:11:08+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2025-12-09",
         "detail": "官網修正日期 2025-12-09；本機版本 2025-12-09"
       },
@@ -678,16 +678,16 @@
     },
     "tw-drug-manufacturer-inspection-regulations": {
       "last_check": {
-        "checked_at": "2026-12-02T06:39:20+00:00",
+        "checked_at": "2026-12-02T08:11:08+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2014-02-21",
         "detail": "官網修正日期 2014-02-21；本機版本 2014-02-21"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:39:20+00:00",
+        "checked_at": "2026-12-02T08:11:08+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2014-02-21",
         "detail": "官網修正日期 2014-02-21；本機版本 2014-02-21"
       },
@@ -707,16 +707,16 @@
     },
     "tw-bioavailability-bioequivalence-regulations": {
       "last_check": {
-        "checked_at": "2026-12-02T06:39:21+00:00",
+        "checked_at": "2026-12-02T08:11:09+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2023-04-27",
         "detail": "官網修正日期 2023-04-27；本機版本 2023-04-27"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:39:21+00:00",
+        "checked_at": "2026-12-02T08:11:09+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2023-04-27",
         "detail": "官網修正日期 2023-04-27；本機版本 2023-04-27"
       },
@@ -736,16 +736,16 @@
     },
     "tw-drug-injury-relief-review-regulations": {
       "last_check": {
-        "checked_at": "2026-12-02T06:39:22+00:00",
+        "checked_at": "2026-12-02T08:11:10+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2023-06-15",
         "detail": "官網修正日期 2023-06-15；本機版本 2023-06-15"
       },
       "last_successful_check": {
-        "checked_at": "2026-12-02T06:39:22+00:00",
+        "checked_at": "2026-12-02T08:11:10+00:00",
         "result": "ok",
-        "changed_since_previous_check": null,
+        "changed_since_previous_check": false,
         "source_last_amended_on": "2023-06-15",
         "detail": "官網修正日期 2023-06-15；本機版本 2023-06-15"
       },
