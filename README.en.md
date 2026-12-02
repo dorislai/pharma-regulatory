@@ -71,15 +71,15 @@ The procedure is also offered as an MCP prompt: in Claude Code, type `/mcp__phar
 | `list_sources` | `authority` (optional) | Only sources for this authority or jurisdiction, such as `FDA`, `TFDA`, `US`, `TW` |
 | `sync_source` | `source_id` (optional) | Sync one source only; omit to sync all |
 | | `scope` (optional) | For 21 CFR, a Part number such as `314` to sync just that Part |
-| `list_clauses` | `source_id` | One of `us-21cfr`, `tw-pharmaceutical-affairs-act`, `tw-drug-gmp-regulations` |
-| | `scope` (optional) | For 21 CFR, a Part number such as `211`; omit to list the default Parts |
+| `list_clauses` | `source_id` | A source id such as `us-21cfr`, `tw-pharmaceutical-affairs-act` or `tw-drug-gmp-regulations`; `list_sources` gives all 17 |
+| | `scope` (optional) | For 21 CFR, a Part number such as `211` (any Part of Title 21); omit to list Parts 11, 210 and 211 only |
 | `check_updates` | `source_id`, `since` | Source id; start date `YYYY-MM-DD` |
 | | `scope`, `max_items` (optional) | For 21 CFR, a Part number; maximum changes to list, default 50 |
 | `get_clause` | `source_id`, `clause_id` | 21 CFR: a section such as `211.22`. Taiwan laws: an article number such as `57` or `6-1` |
 | | `as_of` (optional) | `YYYY-MM-DD`; returns the version in force on that date. Omit for the latest |
 | `search_clauses` | `query` | Keywords. English for 21 CFR; Chinese for Taiwan laws, separated by spaces |
 | | `source_id` (optional) | Search one source only; omit to search all |
-| | `scope` (optional) | For 21 CFR: a Part number searches that Part; `title` searches all of Title 21; omit to search the default Parts |
+| | `scope` (optional) | For 21 CFR: a Part number searches that Part; `title` searches all of Title 21; omit to search Parts 11, 210 and 211 only |
 | | `limit` (optional) | Maximum results per source, default 10 |
 | `verify_quote` | `source_id`, `clause_id`, `quote` | The quote to check. Mark omissions with an ellipsis (…); each piece is checked separately |
 | | `as_of` (optional) | Check against the version in force on this date |
@@ -267,23 +267,48 @@ This quote "corrects" `accesible` to the proper spelling `accessible`, and verif
 
 ## Regulations covered
 
-| Regulation | Authority | Official source | Past versions? |
-|------------|-----------|-----------------|----------------|
-| US Code of Federal Regulations, Title 21 (Food and Drugs) | US FDA | [eCFR API](https://www.ecfr.gov/developers/documentation/api/v1) | **Yes.** Any date returns the text in force on that date |
-| Taiwan Pharmaceutical Affairs Act (藥事法) | Taiwan FDA (TFDA) | [Laws & Regulations Database OpenAPI](https://law.moj.gov.tw/api/swagger/docs/v1) | **The official API provides the current version only.** This tool keeps every version from its first fetch onward; earlier ones are not available |
-| Taiwan Pharmaceutical Good Manufacturing Practice Regulations (藥物優良製造準則) | Taiwan FDA (TFDA) | Same | Same |
+17 sources and 9,276 clauses (fetched 2026-12-02). Each source is registered in [`registry.py`](src/pharma_reg_mcp/registry.py).
+
+| Regulation | Authority | Clauses | Official source | Past versions? |
+|------------|-----------|--------:|-----------------|----------------|
+| US Code of Federal Regulations: the whole of Title 21 (Food and Drugs), 263 Parts | US FDA | 8,437 | [eCFR API](https://www.ecfr.gov/developers/documentation/api/v1) | **Yes.** Any date returns the text in force on that date |
+| 16 Taiwan pharmaceutical laws and regulations (listed below) | Taiwan FDA (TFDA) | 839 | [Laws & Regulations Database OpenAPI](https://law.moj.gov.tw/api/swagger/docs/v1) | **The official API provides the current version only.** This tool keeps every version from its first fetch onward; earlier ones are not available |
+
+The 16 Taiwan regulations. The Chinese title is the official one, as it appears in the Laws & Regulations Database, with the database's own code; the English is a description, not an official translation.
+
+| Official title (code) | What it is | Articles | Attachments not collected |
+|-----------------------|------------|---------:|---------------------------|
+| 藥事法 (L0030001) | Pharmaceutical Affairs Act | 149 | |
+| 藥物優良製造準則 (L0030073) | Pharmaceutical GMP regulations | 146 | |
+| 管制藥品管理條例 (L0030010) | Controlled Drugs Act | 46 | 1 (the schedule of controlled drugs) |
+| 藥害救濟法 (L0030023) | Drug Injury Relief Act | 28 | |
+| 藥事法施行細則 (L0030002) | Enforcement rules of the Pharmaceutical Affairs Act | 56 | |
+| 管制藥品管理條例施行細則 (L0030011) | Enforcement rules of the Controlled Drugs Act | 31 | |
+| 藥品查驗登記審查準則 (L0030057) | Drug registration review regulations | 134 | 16 (tables of required documents and others) |
+| 藥品優良臨床試驗作業準則 (L0030056) | Good clinical practice regulations | 123 | |
+| 西藥優良運銷準則 (L0030086) | Good distribution practice regulations for western pharmaceuticals | 12 | **10 tables, which hold the actual requirements** |
+| 再生醫療製劑查驗登記及許可審查準則 (L0030147) | Registration and approval of regenerative medicinal products | 13 | 2 |
+| 再生醫療製劑安全監視管理辦法 (L0030143) | Safety surveillance of regenerative medicinal products | 15 | 2 |
+| 再生醫療製劑供應來源及流向資料保存辦法 (L0030144) | Supply-source and distribution records for regenerative medicinal products | 8 | |
+| 再生醫療製劑組織細胞提供者合適性判定辦法 (L0030148) | Donor eligibility for regenerative medicinal products | 13 | 2 |
+| 藥物製造業者檢查辦法 (L0030009) | Inspection of pharmaceutical manufacturers | 19 | |
+| 藥品生體可用率及生體相等性試驗作業準則 (L0030065) | Bioavailability and bioequivalence study regulations | 26 | 1 (in two file formats) |
+| 藥害救濟申請及審議委員會審議辦法 (L0030141) | Drug injury relief applications and review committee | 20 | |
 
 A few things stated plainly:
 
-- **The default bulk-sync scope for 21 CFR is Parts 11, 210 and 211.** Any other Part can be synced on the spot by naming it, for example `list_clauses` with `scope="314"`.
+- **More is collected; the default comparison is not larger.** The default scope is unchanged: a document for FDA is compared against 21 CFR Part 211; a document for TFDA against Chapter 5 of the Pharmaceutical Affairs Act and the general and western-medicine chapters of the GMP regulations. Other Parts and regulations are compared only when ticked in the settings.
+- **Without a Part number, the MCP tools look at Parts 11, 210 and 211 only.** This applies to `list_clauses` and to the local search. Any other Part works when named, for example `list_clauses` with `scope="314"`.
+- **Attachments to Taiwan regulations are not collected (35 files).** The official source provides them only as files (PDF and the like). Their names and official links are recorded; their content cannot be looked up or compared. The **good distribution practice regulation** is affected most: it has only 12 articles, ten of which only say "shall comply with table N" (the other two give the legal basis and the effective date), and the actual requirements are all in the 10 tables, so they cannot be compared yet. [`data/README.md`](data/README.md) lists the missing attachments for each regulation.
+- **Appendices and images in 21 CFR are not collected.** The unit is the section: the four appendices to Part 101 and the appendix to Part 201 are not stored, nor are the 138 images inside sections (in 24 Parts); the text is. Tables are flattened to plain text. A single paragraph cannot be fetched on its own yet.
+- **78 sections of 21 CFR have no text in the official data** (35 marked reserved, 43 with a heading only). They are stored as they are. A comparison marks them "not applicable (reserved or no text)" by rule, without sending them to the AI. Parts 11, 210 and 211 have none.
 - **The specific GMP requirements for western medicines in Taiwan are not covered.** Article 3 of the GMP Regulations points to the standard the authority adopted with reference to PIC/S. That standard is not in this tool yet, so it cannot be compared against.
 - **An authority that is not registered cannot be compared against.** Asking for EMA, for example, returns an empty result with a clear explanation. Another authority's regulations are never substituted.
 - **Asking for an earlier date on a Taiwan law returns `not_found`.** The current version is never passed off as a historical one.
 - **Taiwan's open data lags the official website by a few days.** The code cross-checks the amendment date shown on the website. If the website is ahead, results are marked `outdated`.
-- **21 CFR is returned one whole section at a time.** Appendices and single paragraphs are not supported yet, and tables are flattened to plain text.
 - **The eCFR is a continuously updated online edition, not the official legal edition of the CFR.**
 - **Taiwan laws are fetched in Chinese only.**
-- Everything here is public government data. No account or API key is needed.
+- Everything here is public government data. No account or API key is needed. For reuse conditions see "Sources and reuse conditions".
 
 ---
 
@@ -296,15 +321,18 @@ The data is kept in two places. The content is the same; the purpose differs.
 | The [`data/`](data/) folder in this repository | A plain-text snapshot (JSON). Every field of every clause version is in it; it is versioned with the project, so each change shows up in the commit history | Written by the daily scheduled job. An environment that cannot write to disk (a hosted website, for instance) can read it directly |
 | A database on each machine (`~/.pharma-reg-mcp/regulations.db` by default) | A SQLite file; what the MCP server actually reads and writes while running | The eight MCP tools |
 
-**What is in `data/`**
+**What is in `data/`** (280 clause files, about 32 MB)
 
 | File | Content |
 |------|---------|
-| `data/us-21cfr/part-11.json`, `part-210.json`, `part-211.json` | 21 CFR, one file per Part |
-| `data/tw-pharmaceutical-affairs-act.json` | Pharmaceutical Affairs Act |
-| `data/tw-drug-gmp-regulations.json` | Pharmaceutical Good Manufacturing Practice Regulations |
+| `data/us-21cfr/part-<number>.json` (263 files) | 21 CFR, one file per Part |
+| `data/us-21cfr/title.json` | The structure of Title 21: the Chapter and Subchapter of every Part |
+| `data/tw-<regulation>.json` (16 files) | Taiwan regulations, one file each |
+| `data/index.json` | The index: the fingerprint of every file, the scopes that can be selected for each source, and how many clauses each holds |
 | `data/status.json` | When each source was last checked, and the result |
-| [`data/README.md`](data/README.md) | The file format in detail |
+| [`data/README.md`](data/README.md) | The file format in detail, and the lists of attachments, appendices and images that are not collected |
+
+**With more data, only what is needed is read.** A comparison and the web pages read `index.json` first, then open only the clause files this comparison uses (the default FDA comparison reads one file, `part-211.json`) and check each against the fingerprint in the index. The settings page lists the selectable scopes from the index alone, opening no clause file. Measured on one machine in hosted mode, with the snapshot growing from 0.5 MB to 32 MB: a default comparison went from 0.030 s to 0.033 s; the settings data from 0.010 s to 0.003 s; loading the entry file from 0.14 s to 0.13 s, with memory after loading going from 39.7 MB to 41.5 MB. The 32 MB are not read at start-up.
 
 Clause files are ordered by clause number, versions of the same clause sit together, and the text is stored one line per element. When a regulation is amended, the commit diff shows which clause gained a version. The snapshot is **append-only**: an older version is never overwritten or removed.
 
@@ -321,11 +349,13 @@ Clause files are ordered by clause number, versions of the same clause sit toget
 Every run leaves a commit (at the least, the check time in `status.json` changes). The first line of the commit message says what happened (dates are UTC) and the body holds the change list:
 
 - `data: daily check 2026-12-02 — no changes`: every source was confirmed and nothing changed.
-- `data: sync 2026-12-02 — 3 new clause versions`: three new clause versions were stored; the body lists each with its old and new version date and checksum.
+- `data: sync 2026-12-02 — 3 new clause versions`: three new clause versions were stored; the body lists each with its old and new version date and checksum. Beyond 20 entries it lists the first 20, then a count per source; the full list is in the run summary.
 - `data: daily check 2026-12-02 — nothing new stored; could not reach us-21cfr`: that source could not be reached; the body says "not confirmed", never "no changes".
 
 Notes:
 
+- **As of 2026-12-02 the schedule has not yet run by itself.** GitHub's run history shows 5 runs, all started by hand and all successful; the daily run set for 21:23 UTC has not been triggered once. The cause is not known yet. Until it runs by itself, the data is refreshed by starting the job by hand.
+- **A check takes about half a minute and is polite to the official sites.** For 21 CFR it reads the official version record first (17 requests for the whole Title) and downloads full text only for Parts whose sections changed; when more than 5 Parts changed, it downloads the whole Title in one request instead (about 4 MB compressed). For the 16 Taiwan regulations it reads the amendment date on each regulation's official page, and downloads the official bulk files (one for laws, one for orders, each at most once per sync) only when something was amended. Requests to the same site are at least 0.4 s apart; when a site says it is being asked too often (HTTP 429) or is busy, the request is retried after a wait, at most three times, honouring the wait the site asks for. The client identifies itself by the tool's name only, with no personal information. Measured on 2026-12-02: a day without changes is 33 requests and about 30 s (17 s before the whole Title was collected); fetching the whole Title for the first time took 36 requests and 65 s.
 - **When a source cannot be reached, the existing clause files are left untouched.** Only `status.json` and the run summary record the failure, and the run still counts as successful. "Unreachable" is never written as "no change".
 - **Three things make a run fail, and a failed run commits nothing**: a program error; a failed integrity check (text that does not match its checksum; an existing record that would disappear or be rewritten); data that the pre-storage checks consider suspicious.
 - **No secrets to configure.** The job uses only the temporary credential GitHub issues to each run, with two permissions: writing to this repository and opening issues.
@@ -339,20 +369,25 @@ The job writes its result to a public repository every day, so bad data must not
 | Situation | What happens |
 |-----------|--------------|
 | The source returns an error page, an empty body, or something that is not the expected format | Treated as unreachable: nothing is written; recorded as `source_unavailable` |
-| Nothing could be parsed, or a clause has no text | Suspicious: nothing is written |
+| Nothing could be parsed | Suspicious: nothing is written |
+| A clause that had text last time is now empty (even one) | Suspicious: nothing is written |
+| More than a quarter of the newly fetched clauses have a heading but no text (and at least 2) | Suspicious: nothing is written |
 | eCFR's version record lists a section as current but the downloaded text does not contain it (even one section) | Suspicious: nothing is written |
-| A fifth or more of the previously stored clauses are gone (and at least 2) | Suspicious: nothing is written |
-| More than half of the clauses have different text at once (and at least 5) | Suspicious: nothing is written |
+| A fifth or more of the previously stored clauses are gone (and at least 2), and the official version record does not say they were removed | Suspicious: nothing is written |
+| More than half of the clauses have different text at once (and at least 5), and the official version record does not say they have a new version | Suspicious: nothing is written |
+| (The whole of Title 21) sections vanish from the version record without a removal entry (at least 20, and more than 2%); more than half of the sections change version date at once (at least 100); the downloaded text holds fewer than 80% of the sections the version record lists | Suspicious: nothing in the Title is written |
 
-When data is judged suspicious, nothing in that scope is written, existing data is untouched, and the result is marked `suspicious` with the reasons. That run of the daily job fails without committing, and an issue is opened.
+When data is judged suspicious, nothing in that scope is written, existing data is untouched, and the result is marked `suspicious` with the reasons. That run of the daily job fails without committing, and an issue is opened. For 21 CFR a scope is one Part: when one Part is suspicious the others are still checked, but nothing is committed that day until a person has looked.
 
-This does not mean the data is wrong. A genuine large revision triggers it too: in February 2026, 21 CFR Part 820 lost three quarters of its sections at once. Code cannot tell the two apart, so a person decides. After checking the official website, run the workflow by hand with `accept_suspicious` ticked (or pass `--accept-suspicious` on your own machine); that run stores the data and records that a person confirmed it. Only a person can do this: the MCP tool has no such parameter, so the AI cannot wave data through.
+**What is held back is what the official version record cannot explain.** eCFR keeps a version record for every section. When the record says "this section was removed on this date" or "this section has a new version", and the fetched text agrees, it is an official change: it is stored and listed, not held back. That covers a whole Part turned into "reserved", and rewrites such as February 2026, when Part 820 lost three quarters of its sections at once. What is held back is what does not add up: a section gone with no removal entry, text that differs while the version date did not move, a Title that comes back empty or with a large part missing. Taiwan's official data has no per-article version record, so for Taiwan regulations "a fifth gone" and "more than half different" still hold the data back.
 
-The thresholds were set against eCFR's official version record (Parts 11, 58, 210, 211, 312, 314 and 600): since the record began in 2017 no issue removed a section from any of them, and apart from Part 210, which has only 3 sections, at most 27% of a Part's sections changed in a single issue.
+Being held back does not mean the data is wrong; code cannot tell, so a person decides. After checking the official website, run the workflow by hand with `accept_suspicious` ticked (or pass `--accept-suspicious` on your own machine); that run stores the data and records that a person confirmed it. Only a person can do this: the MCP tool has no such parameter, so the AI cannot wave data through.
+
+The thresholds were set against eCFR's official data; the numbers and reasons are in `guard.py`. First the version record of Parts 11, 58, 210, 211, 312, 314 and 600 since 2017 (no issue removed a section from any of them, and apart from Part 210, which has only 3 sections, at most 27% of a Part's sections changed in a single issue); then, when the whole Title was collected, all 8,437 sections of the 2026-11-30 edition and the 15,090 entries of its version record (the highest share of heading-only sections is 9.7%, in Part 520; the busiest single issue touched under a tenth of the Title's sections).
 
 **The change list**
 
-Each time the snapshot is written, the code compares the old and new snapshots and lists the clauses that gained a new version, were newly stored, or were removed: source, clause number, heading, the old version's date and checksum, the new version's date and checksum, and the official URL. The list appears in the run summary, in the body of the commit message (up to 20 entries, then a total), and in the notification issue. You can also get it yourself:
+Each time the snapshot is written, the code compares the old and new snapshots and lists the clauses that gained a new version, were newly stored, or were removed: source, the Part it belongs to, clause number, heading, the old version's date and checksum, the new version's date and checksum, and the official URL. For 21 CFR the URL points to the eCFR edition of the day it was fetched (not the clause's version date, which can be earlier than the earliest date the eCFR website can show, giving a link that does not open). The list appears in the run summary, in the body of the commit message (up to 20 entries, then a total), and in the notification issue. You can also get it yourself:
 
 ```bash
 uv run pharma-reg-sync --export data --changes-file changes.json
@@ -366,13 +401,16 @@ When a regulation changes or the job runs into trouble, the job opens an issue a
 
 | Situation | Notification |
 |-----------|--------------|
-| A clause gained a new version, was newly stored, or was removed | A new issue (label `regulation-change`) containing the change list. One issue per batch; closing it means someone has looked at that batch |
+| A clause **on the watch list** gained a new version, was newly stored, or was removed | A new issue (label `regulation-change`) containing the change list. One issue per batch; closing it means someone has looked at that batch |
+| There are changes, but none on the watch list | Nothing. The changes are still stored in `data/` and written in the commit message and the run summary |
 | The pre-storage checks held back suspicious data | An issue (label `needs-review`) explaining why and how to confirm. Until it is dealt with, a comment is added to the same issue each day; once a later run passes the checks, the issue is commented on and closed automatically |
 | The same source has not been confirmed for 3 days in a row | An issue (label `source-unreachable`). While it lasts, a reminder is added to the same issue every 7 days; on recovery the issue is commented on and closed automatically |
 | The job itself fails (a program error, for example) | GitHub's built-in failure notification sends an email |
 | A routine check with no changes, or a source unreachable for a single day | Nothing |
 
 To receive the emails, **the repository owner must turn on email notifications in their own GitHub account**: profile picture → Settings → Notifications, and make sure Email is ticked under both "Participating, @mentions and custom" and "Actions". To check the path works, run the workflow by hand with `test_notification` ticked: it opens a single issue clearly titled as a test (in Chinese: 測試通知), without syncing or committing.
+
+**The watch list.** With the whole of Title 21 collected, some Part is amended almost every day; notifying about all of them would bury the ones that matter. So an issue is opened only when a scope on the list changes. The list is a plain text file that can be edited directly: [`src/pharma_reg_mcp/watchlist.toml`](src/pharma_reg_mcp/watchlist.toml). By default it holds 21 CFR Parts 11, 203, 205, 210, 211, 212, 312, 314, 320, 600, 601 and 1301 to 1308, and all 16 Taiwan regulations. The "source unreachable" and "held back" notifications ignore the list and work as before. A mistake in the list (a source that is not registered, for example) makes the notification step fail with the reason, rather than silently not notifying.
 
 Whether to notify, and what to say, is decided by fixed rules ([`notify.py`](src/pharma_reg_mcp/notify.py), with offline tests). Issue titles and bodies are written in Traditional Chinese and contain only public regulatory information: source, clause number, version dates, checksums, official URLs, and a link to the run.
 
@@ -391,7 +429,8 @@ Each source has six entries:
 
 All times are UTC. Two things that are easy to misread:
 
-- For 21 CFR, the source's "last amended" date covers **all of Title 21**, not only the Parts kept here. A newer `last_change_detected` does not mean a stored clause changed; for that, look at `stored.last_added_at`, the commit message or the change list.
+- For 21 CFR, the source's "last amended" date covers **all of Title 21**. A newer date means something in the Title was amended, not that the Parts you care about changed; for which clauses changed, look at the commit message or the change list.
+- For 21 CFR, `detail` is a one-sentence summary (how many Parts, how many sections, how many Parts changed, naming at most 12), not one sentence per Part.
 - For Taiwan laws, a `source_last_amended_on` (the date on the official website) later than `stored.newest_version_date` means the website has been amended but the official open data does not have the new text yet.
 
 **Doing it yourself**
@@ -425,7 +464,7 @@ uv sync
 uv run pharma-reg-sync
 ```
 
-This stores every clause in the registered scope, with its version information, and prints which clauses were added or changed. Run it again any time to update; the database is append-only. (You can skip this step: the tools sync automatically on first use, which just makes the first call slower.)
+This stores every clause in the registered scope (the whole of 21 CFR Title 21 and the 16 Taiwan regulations, over nine thousand clauses), with its version information, and prints a summary of what was added or changed. The first run takes about a minute. Run it again any time to update; later runs download only what changed and take about half a minute. The database is append-only. (You can skip this step: the first time a tool needs a Part or a regulation, it syncs that scope automatically.)
 
 **3. Check that it runs**
 
@@ -608,11 +647,13 @@ Reports are written to `compare-output/` by default. The result of running the s
 - **The basis for the authority** (a sentence from the document, confirmed by code to be there verbatim), or a note that the user named it.
 - **The user's note**, reproduced verbatim.
 - **Versions and settings used**: model name, prompt version, the settings file's version and fingerprint, the snapshot's fingerprint, when each source was last successfully confirmed against the official source, and the document's fingerprint.
-- **Limitations of this comparison**: PIC/S GMP is not included; only plain text and Markdown are supported; verdicts are made by AI and must be reviewed by a qualified person; the scope is whatever the settings file says.
+- **Limitations of this comparison**: PIC/S GMP is not included; only plain text and Markdown are supported; verdicts are made by AI and must be reviewed by a qualified person; the scope is whatever the settings file says. If the scope includes a regulation whose attachments, a 21 CFR Part whose appendices or images are not collected, or sections that are reserved or have no text, each is listed here too.
 
 ### Where the regulations come from
 
-The comparison reads the [`data/`](data/) snapshot in this repository. It does not use the network or the local database. The same snapshot and the same document always yield the same clauses.
+The comparison reads the [`data/`](data/) snapshot in this repository. It does not use the network or the local database. The same snapshot and the same document always yield the same clauses. The snapshot has over two hundred files; a comparison opens only the ones its scope needs, and the report lists the files it actually read along with the fingerprint of the whole snapshot.
+
+Sections that are reserved (`[Reserved]`) or have a heading but no text are not sent to the brain: code marks them "not applicable (reserved or no text)", and the report shows that code made that call.
 
 The report states which snapshot was used. If a source's last **successful** confirmation against the official source is more than 3 days old (adjustable in the settings), a staleness warning appears at the top of the report.
 
@@ -626,7 +667,7 @@ Everything adjustable lives in one settings file: [src/pharma_reg_compare/pipeli
 
 | Adjustable | Default |
 |------------|---------|
-| Which sources and scopes each authority is compared against | FDA: 21 CFR Part 211. TFDA: Chapter 5 of the Pharmaceutical Affairs Act, and the general and western-medicine chapters of the GMP regulations |
+| Which sources and scopes each authority is compared against | FDA: 21 CFR Part 211. TFDA: Chapter 5 of the Pharmaceutical Affairs Act, and the general and western-medicine chapters of the GMP regulations. Any of the 263 Parts of 21 CFR and any of the 16 Taiwan regulations can be chosen instead (for regulations divided into chapters, single chapters) |
 | Model and reasoning effort | `claude-opus-5-5`, `high` |
 | Prompt version | `2026-12-01.1` |
 | Clauses per batch, batches at once | 10 and 4 |
@@ -689,6 +730,7 @@ The page shows one screen at a time:
 The top right also has Settings and Earlier comparisons:
 
 - **Settings**: every setting in effect, each with one short sentence (details on expanding). You can adjust each authority's scope, batching, the staleness threshold, the model, thinking effort and so on. The three locked steps are shown but cannot be changed, with the reason given.
+  For the scope: the 263 Parts of 21 CFR are folded into groups by the official Subchapter, with the ticked ones on top, and can be filtered by Part number or name (type `314` or `biologics`). Each scope shows how many clauses it holds, and each authority shows the total currently ticked. The local page has no limit on clauses, but above 300 it reminds you that the comparison will take longer and that, with a real model, the number of calls and the cost grow with it. A regulation whose attachments are not collected shows a reminder when ticked.
 - **Earlier comparisons**: every run is listed and can be reopened.
 
 Things worth knowing up front:
@@ -726,11 +768,14 @@ It is the same code and the same flow as the local test page in the previous sec
 | Reports | Saved under `compare-output/web-runs/` and can be reopened from earlier runs | Not saved. Shown on the page when the run ends; downloads are produced by the browser; closing the page loses them |
 | Settings | Saved on this computer in `pipeline.local.toml` | Saved in **the visitor's own browser**; they affect only that visitor, never the site's defaults or other people |
 | Comparisons at once | One at a time | No limit; each visitor's run is independent |
+| Clauses in one comparison | No limit (a reminder above 300) | **400**. Above that the settings cannot be saved and a comparison does not start; the visitor is asked to tick fewer scopes |
 | Built-in samples | Two | Five (adds US-only, Taiwan-only, and a document whose authority cannot be worked out) |
 
 One line always sits right under the upload area: that this is a demo site, so do not upload confidential documents, nothing is stored, and the verdicts are for demonstration and not real. The report marks the same thing beside its conclusion. The demo therefore shows how the flow runs and what a report looks like; **the verdicts themselves mean nothing**.
 
 The three locked steps cannot be changed online either. A visitor's settings are validated again on every comparison, and the report still lists how they differ from the defaults.
+
+**Why 400 clauses online.** The online demo runs a comparison in one request and sends the whole report back in the last part of the response, and the hosting platform limits the size of a single response (4.5 MB). Measured with the fake brain: 400 clauses give a response of at most 1.5 MB (choosing the Parts with the longest text), 800 give 3.0 MB, and 1,200 reach 4.5 MB. 400 leaves a threefold margin, and any single Part fits (the largest, Part 520, has 320 sections). Processing time is not the constraint: 400 clauses take about 0.1 to 0.3 s on the server and about 0.24 s for the browser to lay out the report. The default comparisons (60 or 75 clauses) are far below the limit.
 
 ### Preview it on your own computer first
 
@@ -808,20 +853,22 @@ pharma-regulatory/
 │   ├── store.py                 Local SQLite: check log and clause versions (append-only)
 │   ├── registry.py              The registered regulations, with authority and applicability (add new ones here)
 │   ├── guard.py                 Pre-storage checks: suspicious data is not written until a person confirms it (rules and thresholds live here)
-│   ├── snapshot.py              The snapshot: writes the database out as text files (export), loads them back (import), and builds the change list
+│   ├── snapshot.py              The snapshot: writes the database out as text files (export), loads them back (import), builds the index and the change list
 │   ├── notify.py                Notifications: fixed rules decide whether to open an issue and what it says (pharma-reg-notify)
+│   ├── watchlist.toml           The watch list: which Parts and regulations open an issue when they change (edit it directly)
+│   ├── watchlist.py             Reads and validates the watch list
 │   ├── cli.py                   The command line (pharma-reg-sync): bulk sync, snapshot export and import
 │   ├── comparison_procedure.md  The comparison procedure (the exact text the server hands to Claude)
-│   ├── http.py                  Outbound requests; separates "unreachable" from "source says no"
+│   ├── http.py                  Outbound requests; separates "unreachable" from "source says no"; spaces requests out and backs off when asked to
 │   ├── config.py                Settings: where data is stored, timeouts
 │   └── sources/
-│       ├── ecfr.py              Adapter for the US eCFR (sections, whole Parts, version records, search)
-│       └── twlaw.py             Adapter for Taiwan's database (bulk data, amendment dates)
+│       ├── ecfr.py              Adapter for the US eCFR (sections, whole Parts, the whole Title, version records, search)
+│       └── twlaw.py             Adapter for Taiwan's database (bulk data, amendment dates, attachment lists)
 ├── src/pharma_reg_compare/      The comparison flow that needs no conversation (v0.3)
 │   ├── pipeline.py              The six steps and progress events (plain Python, no framework)
 │   ├── pipeline.toml            Settings: authorities and scopes, model, batching, staleness threshold
 │   ├── settings.py              Reads and validates the settings; three locked steps cannot be switched off
-│   ├── corpus.py                Reads clauses from the data/ snapshot, fingerprints it, reports how fresh it is
+│   ├── corpus.py                Reads clauses from the data/ snapshot (index first, then only the files needed), reports how fresh it is
 │   ├── brain.py                 The brain interface, and the fake brain for demonstrations
 │   ├── brain_langchain.py       Wiring for a real model (LangChain; optional)
 │   ├── prompts.py               Versioned prompts; keeps data apart from instructions
@@ -850,7 +897,7 @@ pharma-regulatory/
 │   ├── answer-key/              Expected verdicts and scoring rubric (keep it away from the AI under test)
 │   ├── injection-test/          A fictional document with instructions aimed at the AI planted in it
 │   └── sample-report/           The report from running the sample SOP with the fake brain (Markdown and JSON)
-├── data/                        The regulation snapshot (text files), refreshed by the daily job; format in data/README.md
+├── data/                        The regulation snapshot (text files, about 32 MB), refreshed by the daily job; format in data/README.md
 ├── docs/                        Diagrams, the comparison procedure, and the full output of one smoke-test run
 ├── .github/workflows/
 │   └── sync-regulations.yml     The daily job: syncs the regulations, writes the result back to data/, opens an issue when needed
@@ -879,7 +926,7 @@ sqlite3 ~/.pharma-reg-mcp/regulations.db "SELECT citation, version_date, fetched
 uv run pytest
 ```
 
-**Unit tests** (444; 434 with the default install, the other 10 need the optional packages. No network, no model calls): a fake official website is used to check behaviour in each situation — a normal lookup, not found, connection failure, open data lagging the website, old and new versions coexisting after an amendment, the database rejecting updates and deletes, bulk sync adding without overwriting, authority mapping, and word-for-word quote verification. They also cover the snapshot: a round trip that is byte-for-byte identical, the append-only check, rejection of text that does not match its checksum, and honest recording of an unreachable source; the pre-storage checks (no kind of bad data gets written); the change list (changes, no changes and not confirmed are never confused); and the notification rules (which situation opens an issue, adds a comment, closes one, or stays quiet), with a fake `gh` confirming that the job's script does what the plan says. The committed snapshot and the daily job's workflow file are checked too. The v0.3 comparison flow is tested here as well: the six steps and progress events, settings validation and the locked steps, format checks and retries on the brain's output, what happens when a quote is not verified, keeping data apart from instructions, the answer key never reaching the brain, the scoring program, and the real brain's wiring exercised with a stand-in (no model is called). The local test page is tested here too: starting a run and the order of progress events, fetching and downloading the report, settings validation and the locked steps staying locked, the real model being unavailable without both the start flag and the key, a second simultaneous request being refused, uploaded documents not being saved, and the page loading nothing from outside. The online demo mode has its own tests: the whole flow never writes a file, there is no history and no way to store settings on the server, the real model cannot be reached whatever the environment or the request says, cross-origin requests are refused, a visitor's settings are validated on every request, two comparisons run at the same time without affecting each other, and the entry file loads when the project itself is not installed. The page design is checked too: colours are written only in one set of variables, the contrast of every text-and-background pair is computed for both the light and dark sets, and the three screens contain what they should.
+**Unit tests** (510; 500 with the default install, the other 10 need the optional packages. No network, no model calls): a fake official website is used to check behaviour in each situation — a normal lookup, not found, connection failure, open data lagging the website, old and new versions coexisting after an amendment, the database rejecting updates and deletes, bulk sync adding without overwriting, authority mapping, and word-for-word quote verification. They also cover the snapshot: a round trip that is byte-for-byte identical, the append-only check, rejection of text that does not match its checksum, and honest recording of an unreachable source; the pre-storage checks (no kind of bad data gets written); the change list (changes, no changes and not confirmed are never confused); and the notification rules (which situation opens an issue, adds a comment, closes one, or stays quiet), with a fake `gh` confirming that the job's script does what the plan says. The committed snapshot and the daily job's workflow file are checked too. The v0.3 comparison flow is tested here as well: the six steps and progress events, settings validation and the locked steps, format checks and retries on the brain's output, what happens when a quote is not verified, keeping data apart from instructions, the answer key never reaching the brain, the scoring program, and the real brain's wiring exercised with a stand-in (no model is called). The local test page is tested here too: starting a run and the order of progress events, fetching and downloading the report, settings validation and the locked steps staying locked, the real model being unavailable without both the start flag and the key, a second simultaneous request being refused, uploaded documents not being saved, and the page loading nothing from outside. The online demo mode has its own tests: the whole flow never writes a file, there is no history and no way to store settings on the server, the real model cannot be reached whatever the environment or the request says, cross-origin requests are refused, a visitor's settings are validated on every request, two comparisons run at the same time without affecting each other, and the entry file loads when the project itself is not installed. The page design is checked too: colours are written only in one set of variables, the contrast of every text-and-background pair is computed for both the light and dark sets, and the three screens contain what they should. Collecting the whole of Title 21 and the 16 Taiwan regulations added tests of its own: how many requests a whole-Title sync sends (the first time, on a day without changes, when a few Parts changed, when many did); the pre-storage checks holding back a Title that comes back empty, half missing or truncated, while a single Part officially turned into "reserved" holds nothing else back; syncing, exporting and importing the new Taiwan regulations, with attachments recorded as a list only; the index and reading only the files a comparison needs; sections without text being marked not applicable by code and never sent to the brain; the watch list deciding which changes open an issue, with the unreachable and held-back notifications unaffected; the clause limit of the online demo and the reminder on the local page; the spacing between requests and backing off when asked to slow down; and the sync result handed to the AI assistant being a summary.
 
 ```bash
 uv run python scripts/smoke_test.py
@@ -902,8 +949,8 @@ Where each item actually stands:
 | Item | Status | Not done yet |
 |------|--------|--------------|
 | Ingesting regulations with version records | **Done**: `sync_source` and `pharma-reg-sync` sync in bulk, record each clause's version, and report additions and changes | — |
-| Daily automatic checks | **Partly done**: GitHub runs the sync once a day, checks the data before storing it, and keeps the result as a text snapshot in `data/`; an issue is opened (and GitHub sends an email) on changes, suspicious data, or a source unreachable for 3 days | The job and its notifications are still being verified on GitHub; loading the snapshot when the MCP server starts |
-| More sources | **Planned** | Other Taiwan pharmaceutical regulations, EU GMP, PIC/S, ICH and others, each subject to its licensing terms; backfilling past versions of Taiwan laws |
+| Daily automatic checks | **Partly done**: the sync, the pre-storage checks, and keeping the result as a text snapshot in `data/`; an issue is opened (and GitHub sends an email) when a scope on the watch list changes, on suspicious data, or when a source is unreachable for 3 days. Five runs started by hand all succeeded | **GitHub has not yet triggered the scheduled daily run** (as of 2026-12-02); the cause is not known; loading the snapshot when the MCP server starts |
+| More sources | **Partly done**: the whole of 21 CFR Title 21 (263 Parts) and 16 Taiwan pharmaceutical regulations | Attachments to Taiwan regulations, appendices and images in 21 CFR; sources published as PDF or web pages, such as EU GMP, ICH and FDA guidance; PIC/S (its terms allow only a catalogue and watching for updates); backfilling past versions of Taiwan laws |
 | Identifying the authority | **Partly done**: step 2 of the comparison flow has the brain work it out from the document, and code confirms the sentence it relies on is in the document verbatim; it can also be named directly | Verifying the quality of that judgement with a real model |
 | Documents and scope | **Partly done**: the comparison flow reads plain text and Markdown; the scope comes from the settings file and every clause in it is compared, with human review moved to reading the report. In the conversational way, scope confirmation is still a soft gate followed by the AI | Parsing other formats (Word, PDF) |
 | Clause-by-clause comparison and citation check | **Partly done**: the fixed flow, version pinning, word-for-word quote verification, and a report that records the model and settings are all built and tested with the fake brain | **It has never been run with a real model**: verdict quality, cost and running time are unverified |
@@ -914,6 +961,22 @@ Where each item actually stands:
 ## About this project
 
 Designed by [Doris Lai](https://github.com/dorislai). This is a working prototype for a product design piece: the author was responsible for the requirements, the flow design and acceptance, and the code was developed in collaboration with AI.
+
+---
+
+## Sources and reuse conditions
+
+This project stores official regulation text in [`data/`](data/) and publishes it, so the conditions of each source are stated here:
+
+| Source | What is stored | Conditions |
+|--------|----------------|------------|
+| US eCFR (`ecfr.gov`) | The whole of 21 CFR Title 21 | Works of the US federal government are in the public domain and may be reproduced freely. The eCFR is a continuously updated online edition, not the official legal edition of the CFR |
+| Laws & Regulations Database of the Republic of China (Taiwan) (`law.moj.gov.tw`) | 16 Taiwan regulations | Provided under the Open Government Data License, version 1.0: reuse is allowed **with attribution**. Where the database differs from what the competent authority has published, the authority's publication prevails |
+
+- **Attribution is in the data.** Every clause carries its source URL and retrieval time; they appear in tool results, in reports and in the snapshot.
+- **The text here is not an official edition.** It is a copy taken verbatim from the official source at a point in time. For formal use, rely on the officially published version.
+- When reusing the contents of `data/`, keep each record's source URL and retrieval time, and credit the Laws & Regulations Database for the Taiwan regulations.
+- Sources to be added later (EU, ICH, PIC/S and others) have different conditions, which will be stated here as each is added. Where the conditions do not allow republishing full text, the full text will not be put in this public project.
 
 ---
 
