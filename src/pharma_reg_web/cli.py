@@ -4,8 +4,12 @@
     uv run pharma-reg-web                 啟動，並用瀏覽器打開 http://127.0.0.1:8765
     uv run pharma-reg-web --port 9000     換一個埠
     uv run pharma-reg-web --no-open       啟動但不自動開瀏覽器
+    uv run pharma-reg-web --hosted        在這台電腦上預覽「線上示範模式」（和放到網路上的是同一支程式）
 
 伺服器只綁 127.0.0.1：只有這台電腦連得到，沒有可以改成對外開放的選項。
+
+--hosted 預覽的是放到網路上的那個版本：只有假大腦、伺服器不存任何東西、設定存在瀏覽器裡。
+在這裡它一樣只綁 127.0.0.1，只有這台電腦連得到。
 
 頁面預設只有示範用的假大腦（不花錢，判定不是真的）。真的模型要同時滿足兩件事才會出現在頁面上：
 啟動時明確加上 --allow-real-brain，而且環境變數 ANTHROPIC_API_KEY 裡有金鑰。金鑰只從環境變數讀，
@@ -49,6 +53,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, metavar="埠號", help=f"要用哪個埠（預設 {DEFAULT_PORT}）")
     parser.add_argument("--no-open", action="store_true", help="啟動後不要自動用瀏覽器打開頁面")
     parser.add_argument(
+        "--hosted", action="store_true",
+        help="預覽線上示範模式（和放到網路上的是同一支程式）：只有假大腦、伺服器不存任何東西、沒有「之前跑過的測試」。"
+             "一樣只有這台電腦連得到",
+    )
+    parser.add_argument(
         "--allow-real-brain", action="store_true",
         help=f"讓頁面可以選用真的模型（會產生費用）。還需要環境變數 {API_KEY_ENV}；沒有加這個旗標時，頁面上只有假大腦",
     )
@@ -60,6 +69,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if not 1024 <= args.port <= 65535:
         parser.error("--port 要是 1024 到 65535 之間的數字。")
+    if args.hosted and args.allow_real_brain:
+        parser.error("線上示範模式沒有真的模型，--hosted 不能和 --allow-real-brain 一起用。")
 
     try:
         Corpus(args.data)
@@ -73,6 +84,21 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     import uvicorn
+
+    if args.hosted:
+        from .hosted import create_hosted_app
+
+        address = f"http://{HOST}:{args.port}"
+        print("\n".join([
+            f"線上示範模式（在這台電腦上預覽）已啟動：{address}",
+            "這和放到網路上的是同一支程式：只有假大腦，伺服器不存任何東西，設定存在瀏覽器裡。",
+            "現在只有這台電腦連得到。要關掉，請在這個視窗按 Ctrl+C。",
+        ]), flush=True)
+        if not args.no_open:
+            threading.Timer(0.8, webbrowser.open, args=(address,)).start()
+        uvicorn.run(create_hosted_app(data=Path(args.data), examples=Path(args.examples)),
+                    host=HOST, port=args.port, log_level="warning")
+        return 0
 
     config = WebConfig(
         data=Path(args.data), out=Path(args.out), examples=Path(args.examples),
