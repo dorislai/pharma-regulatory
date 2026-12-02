@@ -700,7 +700,54 @@ Common options: `--port 9000` (another port) and `--no-open` (do not open the br
 
 For a guided run-through, [examples/manual-test/](examples/manual-test/) holds a manual test workbook (in Traditional Chinese): six fictional test documents, 18 flow checks that can be run today (each states what to do and what you should see), and 41 judgement checks with answer sheets that only become meaningful once a real model is connected.
 
-This version is for your own computer only; a hosted version for other people has not been built.
+To put it online for other people, see the next section, "The online demo site".
+
+---
+
+## The online demo site
+
+The same page can also be put online as a demo site anyone can open (deployed on [Vercel](https://vercel.com/)).
+
+**Address:** (to be added once it is live)
+
+It is the same code and the same flow as the local test page in the previous section, but because it is public a few things are deliberately different:
+
+| | Local test page | Online demo site |
+|---|---|---|
+| Who can open it | Only this computer | Anyone |
+| Brain | The fake brain by default; a real model appears only with the start flag and a key | **The fake brain only.** The real model is switched off in code and is not used even if the hosting machine has a key |
+| Uploaded documents | Used for the comparison only, never saved separately | The same, and **the server stores nothing at all** |
+| Reports | Saved under `compare-output/web-runs/` and can be reopened from earlier runs | Not saved. Shown on the page when the run ends; downloads are produced by the browser; closing the page loses them |
+| Settings | Saved on this computer in `pipeline.local.toml` | Saved in **the visitor's own browser**; they affect only that visitor, never the site's defaults or other people |
+| Comparisons at once | One at a time | No limit; each visitor's run is independent |
+| Built-in samples | Two | Five (adds US-only, Taiwan-only, and a document whose authority cannot be worked out) |
+
+Two sentences are always at the top of the page: that this is a public demo site, so do not upload real or confidential documents and nothing uploaded is stored; and that the brain is fake and its verdicts are not real. The demo therefore shows how the flow runs and what a report looks like; **the verdicts themselves mean nothing**.
+
+The three locked steps cannot be changed online either. A visitor's settings are validated again on every comparison, and the report still lists how they differ from the defaults.
+
+### Preview it on your own computer first
+
+```bash
+uv run pharma-reg-web --hosted
+```
+
+This runs exactly the program that goes online, reachable only from this computer.
+
+### Deploying to your own Vercel account
+
+The project needs no Vercel configuration file, no environment variables and no keys:
+
+1. Put the project in your own GitHub account (a fork, or your own repository).
+2. Sign in to Vercel, choose "Add New… → Project" and import that GitHub repository.
+3. Leave every setting at its default and press "Deploy".
+4. When the deployment finishes, Vercel gives you an address; opening it shows the demo site.
+
+After that, every push to `main` redeploys automatically. The daily job's commit to `data/` counts too, so the regulation snapshot on the site is refreshed every day.
+
+How it works: Vercel looks for [asgi.py](asgi.py) at the repository root and uses the `app` in it. Dependencies are installed from `pyproject.toml` and `uv.lock`; the demo uses only the default set, and the optional packages for a real model are neither needed nor loaded. Python 3.12 is used (the project's `.python-version`).
+
+> The steps above follow Vercel's official documentation, and the program has been exercised locally through the same entry file; **what actually happens on Vercel is not known until it is deployed**.
 
 ---
 
@@ -779,11 +826,13 @@ pharma-regulatory/
 │   ├── scoring.py               Scores a report against the answer key (pharma-reg-score)
 │   └── cli.py                   The command line (pharma-reg-compare)
 ├── src/pharma_reg_web/          The test page that runs on your own computer (pharma-reg-web)
-│   ├── app.py                   Back end: a local-only API (start a run, progress stream, report, estimate, settings)
+│   ├── app.py                   Back end of the local test page (start a run, progress stream, report, history, estimate, settings)
+│   ├── hosted.py                Back end of the online demo site: fake brain only, stores nothing, settings affect only the visitor
+│   ├── common.py                What both modes share: request checks, reading documents, samples, scoring
 │   ├── runs.py                  Runs a comparison in the background, collects progress events, writes the report (one at a time)
 │   ├── overrides.py             The local settings override file: save, restore defaults, and a plain explanation of each setting
-│   ├── cli.py                   The start command (binds 127.0.0.1 only)
-│   └── static/                  The page itself (HTML, CSS, JavaScript; loads nothing from outside)
+│   ├── cli.py                   The start command (binds 127.0.0.1 only; --hosted previews the online demo mode)
+│   └── static/                  The page itself (HTML, CSS, JavaScript; shared by both modes, loads nothing from outside)
 ├── tests/                       Unit tests (no network, no model calls)
 ├── scripts/
 │   ├── smoke_test.py            End-to-end smoke test (real sources, over MCP)
@@ -799,6 +848,7 @@ pharma-regulatory/
 ├── docs/                        Diagrams, the comparison procedure, and the full output of one smoke-test run
 ├── .github/workflows/
 │   └── sync-regulations.yml     The daily job: syncs the regulations, writes the result back to data/, opens an issue when needed
+├── asgi.py                      Entry point of the online demo site (Vercel uses the app in this file)
 ├── .mcp.json                    Project-level MCP config: offers this project's server when Claude Code is opened here
 ├── CLAUDE.md                    Instructions for Claude working in this folder: clause text comes only from this project's tools
 ├── LICENSE                      MIT license
@@ -823,7 +873,7 @@ sqlite3 ~/.pharma-reg-mcp/regulations.db "SELECT citation, version_date, fetched
 uv run pytest
 ```
 
-**Unit tests** (410; 400 with the default install, the other 10 need the optional packages. No network, no model calls): a fake official website is used to check behaviour in each situation — a normal lookup, not found, connection failure, open data lagging the website, old and new versions coexisting after an amendment, the database rejecting updates and deletes, bulk sync adding without overwriting, authority mapping, and word-for-word quote verification. They also cover the snapshot: a round trip that is byte-for-byte identical, the append-only check, rejection of text that does not match its checksum, and honest recording of an unreachable source; the pre-storage checks (no kind of bad data gets written); the change list (changes, no changes and not confirmed are never confused); and the notification rules (which situation opens an issue, adds a comment, closes one, or stays quiet), with a fake `gh` confirming that the job's script does what the plan says. The committed snapshot and the daily job's workflow file are checked too. The v0.3 comparison flow is tested here as well: the six steps and progress events, settings validation and the locked steps, format checks and retries on the brain's output, what happens when a quote is not verified, keeping data apart from instructions, the answer key never reaching the brain, the scoring program, and the real brain's wiring exercised with a stand-in (no model is called). The local test page is tested here too: starting a run and the order of progress events, fetching and downloading the report, settings validation and the locked steps staying locked, the real model being unavailable without both the start flag and the key, a second simultaneous request being refused, uploaded documents not being saved, and the page loading nothing from outside.
+**Unit tests** (433; 423 with the default install, the other 10 need the optional packages. No network, no model calls): a fake official website is used to check behaviour in each situation — a normal lookup, not found, connection failure, open data lagging the website, old and new versions coexisting after an amendment, the database rejecting updates and deletes, bulk sync adding without overwriting, authority mapping, and word-for-word quote verification. They also cover the snapshot: a round trip that is byte-for-byte identical, the append-only check, rejection of text that does not match its checksum, and honest recording of an unreachable source; the pre-storage checks (no kind of bad data gets written); the change list (changes, no changes and not confirmed are never confused); and the notification rules (which situation opens an issue, adds a comment, closes one, or stays quiet), with a fake `gh` confirming that the job's script does what the plan says. The committed snapshot and the daily job's workflow file are checked too. The v0.3 comparison flow is tested here as well: the six steps and progress events, settings validation and the locked steps, format checks and retries on the brain's output, what happens when a quote is not verified, keeping data apart from instructions, the answer key never reaching the brain, the scoring program, and the real brain's wiring exercised with a stand-in (no model is called). The local test page is tested here too: starting a run and the order of progress events, fetching and downloading the report, settings validation and the locked steps staying locked, the real model being unavailable without both the start flag and the key, a second simultaneous request being refused, uploaded documents not being saved, and the page loading nothing from outside. The online demo mode has its own tests: the whole flow never writes a file, there is no history and no way to store settings on the server, the real model cannot be reached whatever the environment or the request says, cross-origin requests are refused, a visitor's settings are validated on every request, two comparisons run at the same time without affecting each other, and the entry file loads when the project itself is not installed.
 
 ```bash
 uv run python scripts/smoke_test.py
@@ -851,7 +901,7 @@ Where each item actually stands:
 | Identifying the authority | **Partly done**: step 2 of the comparison flow has the brain work it out from the document, and code confirms the sentence it relies on is in the document verbatim; it can also be named directly | Verifying the quality of that judgement with a real model |
 | Documents and scope | **Partly done**: the comparison flow reads plain text and Markdown; the scope comes from the settings file and every clause in it is compared, with human review moved to reading the report. In the conversational way, scope confirmation is still a soft gate followed by the AI | Parsing other formats (Word, PDF) |
 | Clause-by-clause comparison and citation check | **Partly done**: the fixed flow, version pinning, word-for-word quote verification, and a report that records the model and settings are all built and tested with the fake brain | **It has never been run with a real model**: verdict quality, cost and running time are unverified |
-| Reports and web page | **Partly done**: Markdown and JSON reports; a test page on your own computer for uploading a document, watching the six steps, reading the report and adjusting settings | Findings placed as comments beside the original text; a hosted front end and admin back end that other people can use |
+| Reports and web page | **Partly done**: Markdown and JSON reports; a test page on your own computer; an online demo mode that can be deployed to Vercel (fake brain only, stores nothing) | Verifying the demo once it is actually live; findings placed as comments beside the original text; a real model online (needs an access code and a daily cap); an admin back end |
 
 ---
 
