@@ -1,1 +1,169 @@
-PLACEHOLDER_CSS
+/* 法規比對頁面的樣式。全部寫在這一個檔案裡，不載入任何外部的字型或樣式。 */
+
+/* ══════════════════════════════════════════════════════
+   色調：要換色調，只改這一組變數（淺色一組、深色一組）。
+   下面的樣式一律用這些名字，沒有別的地方寫死顏色。
+   每一對「字色配底色」的對比有測試在算（tests/test_web_design.py），換完跑一次測試就知道夠不夠清楚。
+   現在這一組是「薄荷配深海藍」。
+   ══════════════════════════════════════════════════════ */
+:root {
+  --bg: #eef6f3;            /* 背景 */
+  --card: #ffffff;          /* 卡片、上傳區的底色 */
+  --text: #0f2a3d;          /* 文字 */
+  --muted: #587080;         /* 次要文字 */
+  --line: #d2e3dd;          /* 線條 */
+  --primary: #0f4c75;       /* 主色（主要按鈕的底色） */
+  --on-primary: #ffffff;    /* 主色上的字 */
+  --primary-ink: #0f4c75;   /* 主色當成「字或線」用時的顏色：標題的強調字、連結、上傳區的虛線框（主色太淺的色調，這裡要給深一點的） */
+  --accent: #2bb3a3;        /* 點綴：只用在小面積的裝飾（小色塊、色條、進度條），上面不放字，也不單靠它傳達意思 */
+
+  /* 三個角色：這一步是誰做的（焦點框也用 AI 這個顏色） */
+  --role-ai: #0f4c75;       /* AI */
+  --role-code: #1f9c8d;     /* 程式（點綴色的同色系，深一點，圓點才夠清楚） */
+  --role-human: #b46a00;    /* 人 */
+
+  /* 六種判定，各一組底色與字色 */
+  --fail-bg: #fbe4e1;       --fail-fg: #8e2a22;       /* 不符合 */
+  --partial-bg: #f7ebcb;    --partial-fg: #6a4a07;    /* 部分符合 */
+  --silent-bg: #dce9f5;     --silent-fg: #0f4c75;     /* 文件未提及 */
+  --pass-bg: #d8f0ea;       --pass-fg: #0f5a50;       /* 符合 */
+  --na-bg: #e3ebee;         --na-fg: #43566a;         /* 不適用 */
+  --review-bg: #efe0f3;     --review-fg: #6a2b7a;     /* 需人工確認 */
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1d2a;
+    --card: #122b3b;
+    --text: #e8f3f0;
+    --muted: #9fb6c1;
+    --line: #2a4a5c;
+    --primary: #2bb3a3;
+    --on-primary: #06222b;
+    --primary-ink: #6fd6c8;
+    --accent: #2bb3a3;
+
+    --role-ai: #9ccbf2;
+    --role-code: #2bb3a3;
+    --role-human: #e3a542;
+
+    --fail-bg: #4a1c1c;       --fail-fg: #ffb3a8;
+    --partial-bg: #45310a;    --partial-fg: #f5cf86;
+    --silent-bg: #173f5f;     --silent-fg: #b5d9f7;
+    --pass-bg: #0d3b35;       --pass-fg: #8ddfcc;
+    --na-bg: #2a404e;         --na-fg: #c3d2da;
+    --review-bg: #40214a;     --review-fg: #edb9f5;
+  }
+}
+
+/* ── 基本 ── */
+
+* { box-sizing: border-box; }
+
+/* 標了 hidden 的元素一律不顯示（不然會被下面設定版面的規則蓋掉） */
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+/* ══════════════════════════════════════════════════════
+   加強版動畫與協作樣式（2026-12-02）
+   ══════════════════════════════════════════════════════ */
+
+/* Dropzone 互動 */
+.dropzone {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.dropzone:hover,
+.dropzone.is-dragover {
+  border-style: solid;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
+  transform: scale(1.01);
+}
+.dropzone.is-dragover .dropzone-title {
+  color: var(--accent);
+}
+
+/* 步驟進度加強 */
+.step {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.step.is-started {
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+}
+.step.is-finished .dot {
+  animation: none;
+  background: var(--accent);
+}
+.step.is-finished .step-state {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* 報告項目入場動畫 */
+.item {
+  animation: itemIn 0.4s ease both;
+}
+@keyframes itemIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 協作控制 */
+.collab-controls {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.suggestion-edit {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--card);
+  color: var(--text);
+  resize: vertical;
+  margin-bottom: 8px;
+}
+.collab-status {
+  font-size: 0.85em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pass-bg);
+  color: var(--pass-fg);
+}
+.collab-status.is-edited { background: var(--partial-bg); color: var(--partial-fg); }
+.collab-status.is-reviewed { background: var(--silent-bg); color: var(--silent-fg); }
+
+#export-reviewed {
+  background: var(--role-human);
+  color: white;
+  border-color: transparent;
+}
+#export-reviewed:hover {
+  filter: brightness(1.1);
+}
+
+/* 減少動作偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .dropzone, .step, .item { animation: none; transition: none; }
+}
