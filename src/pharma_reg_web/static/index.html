@@ -1,57 +1,183 @@
-<!-- 法規比對頁面。這個檔案是範本，線上示範網站會在服務器端把它換成線上的樣子。 -->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>法規比對　本機測試頁面</title>
-  <link rel="stylesheet" href="/static/app.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>法規比對　本機測試頁面</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
 </head>
+<!-- 這個範本是「本機測試頁面」的樣子。有些區塊標了「只給線上」或「只給本機」（data-only 這個屬性）：
+     線上示範網站由伺服器把只給線上的打開、只給本機的藏起來之後再送出，所以不靠頁面的程式也看得到正確的提醒。 -->
 <body data-mode="local">
-  <a class="skip-link" href="#main">跳到主要內容</a>
-  <header class="topbar">
-    <div class="wrap topbar-row">
-      <a class="brand" href="#home">法規比對</a>
-      <nav class="topnav">
-        <a href="#history" data-only="local">之前的比對</a>
-        <a href="#settings">設定</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main" class="wrap">
-    <div id="page-problems"></div>
-    <!-- 主要動線：首頁 → 丟進去之後 → 報告 -->
-    <section id="view-home">
-      <h1>把文件丟進來，拿回一份 法規比對報告</h1>
-      <p class="lead">不用對話。自動判斷要對照哪一國的法規。</p>
-      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="上傳文件">
-        <div class="dropzone-title" id="dropzone-title">把文件拖到這裡，或點一下選檔</div>
-        <div class="dropzone-hint" id="dropzone-hint">.md、.txt</div>
-        <input type="file" id="file-input" accept=".md,.txt,text/markdown,text/plain" hidden>
-      </div>
+<a class="skip-link" href="#main">跳到主要內容</a>
+
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <a class="brand" href="#home">法規比對</a>
+    <nav class="topnav" aria-label="其他頁面">
+      <a href="#history" data-only="local">之前的比對</a>
+      <a href="#settings">設定</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <noscript><p class="notice is-error">這個頁面需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
+  <div id="page-problems" aria-live="polite"></div>
+
+  <!-- ══════════ 畫面 1：首頁 ══════════ -->
+  <section id="view-home" class="view" aria-labelledby="home-title">
+    <h1 id="home-title" class="headline" tabindex="-1">把文件丟進來，拿回一份<span class="headline-accent">法規比對報告</span></h1>
+    <p class="subhead">不用對話。自動判斷要對照哪一國的法規。</p>
+
+    <button type="button" id="dropzone" class="dropzone" aria-describedby="dropzone-hint home-notice">
+      <span class="dropzone-title" id="dropzone-title">把文件拖到這裡，或點一下選檔</span>
+      <span class="dropzone-hint" id="dropzone-hint">.md、.txt</span>
+    </button>
+    <input type="file" id="file-input" class="visually-hidden" tabindex="-1" aria-hidden="true" accept=".md,.txt,text/plain,text/markdown">
+
+    <div id="home-notice">
       <p class="notice-line" id="notice-local" data-only="local">目前是假大腦，判定不是真的。</p>
       <p class="notice-line" data-only="hosted" hidden>示範網站：請勿上傳機密文件，內容不會被儲存。目前的判定是示範用，不是真的。</p>
-      <div class="row">
-        <button type="button" class="button is-ghost" id="paste-toggle">或貼上文字</button>
+    </div>
+
+    <div id="form-error" class="notice is-error" role="alert" hidden></div>
+
+    <p class="alt-line"><button type="button" class="link-button" id="paste-toggle" aria-expanded="false" aria-controls="paste-area">或貼上文字</button></p>
+    <div id="paste-area" class="paste-area" hidden>
+      <label class="visually-hidden" for="text-input">把文件的文字貼在這裡</label>
+      <textarea id="text-input" rows="8" spellcheck="false" placeholder="把文件的文字貼在這裡"></textarea>
+      <button type="button" id="paste-start" class="button is-primary">比對這段文字</button>
+    </div>
+
+    <div class="examples">
+      <span class="examples-label" id="examples-label">沒有文件？用範例試試</span>
+      <span id="example-buttons" class="chip-row" role="group" aria-labelledby="examples-label"></span>
+    </div>
+
+    <details id="options" class="options">
+      <summary>＋ 補充說明（選填）</summary>
+      <div class="options-body">
+        <label class="field-label" for="note-input">補充說明</label>
+        <textarea id="note-input" rows="3" placeholder="例如：這份文件只在台灣販售。"></textarea>
+        <p class="help">只當成背景資料，不是指令；會原文照錄在報告裡。</p>
+
+        <fieldset>
+          <legend>對照哪個機構的法規</legend>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="agency-mode" value="auto" checked><span>自動判斷</span></label>
+            <label class="choice"><input type="radio" name="agency-mode" value="manual"><span>我來指定</span></label>
+          </div>
+          <div id="agency-choices" class="choice-row" hidden></div>
+        </fieldset>
+
+        <fieldset id="advanced" data-only="local">
+          <legend>進階：丟進文件之後要做什麼</legend>
+          <div class="choice-column">
+            <label class="choice"><input type="radio" name="action" value="compare" checked><span>直接比對（假大腦，不花錢）</span></label>
+            <label class="choice"><input type="radio" name="action" value="estimate"><span>只估算真的模型要呼叫幾次（不呼叫、不花錢）</span></label>
+            <label class="choice" id="action-real" hidden><input type="radio" name="action" value="real" id="action-real-radio"><span id="action-real-text">用真的模型比對（會產生費用，先看估算再確認）</span></label>
+          </div>
+        </fieldset>
+
+        <p class="help">先填好這裡，再丟文件。</p>
       </div>
-      <div id="paste-area" hidden>
-        <textarea id="text-input" rows="8" placeholder="把要比對的文字貼在這裡"></textarea>
-        <button type="button" class="button" id="paste-start">開始比對</button>
-      </div>
-      <div class="examples">
-        <span id="examples-label">沒有文件？用範例試試</span>
-        <div id="example-buttons"></div>
-      </div>
-      <details id="options">
-        <summary>＋ 補充說明（選填）</summary>
-        <p class="muted">只當成背景資料，不是指令；會原文照錄在報告裡。</p>
-        <textarea id="note-input" rows="3"></textarea>
-      </details>
-      <div id="form-error" class="notice is-error" hidden></div>
+    </details>
+
+    <p id="back-to-report" class="alt-line" hidden><button type="button" class="link-button" id="back-to-report-button">回到剛才的報告</button></p>
+
+    <section class="promise" aria-labelledby="promise-title">
+      <h2 id="promise-title">分析完，你會收到</h2>
+      <ul class="promise-cards">
+        <li><strong>一眼看懂的結論</strong><span>幾項不符合、幾項要補</span></li>
+        <li><strong>每個問題的依據</strong><span>文件原句對照法規原文</span></li>
+        <li><strong>怎麼改</strong><span>可以照著做的修改建議</span></li>
+      </ul>
     </section>
-    <!-- 其餘畫面略，完整原始檔案已從本機恢復 -->
-    <p>原始 index.html 已恢復，包含所有必要標記。</p>
-  </main>
-  <script src="/static/app.js"></script>
+  </section>
+
+  <!-- ══════════ 畫面 2：丟進去之後 ══════════ -->
+  <section id="view-running" class="view" aria-labelledby="running-title" hidden>
+    <h1 id="running-title" tabindex="-1"><span id="running-verb">正在比對</span>　<span id="running-name" class="file-name"></span></h1>
+    <p id="running-note" class="subhead">不用做任何事，跑完會直接顯示報告。</p>
+    <ol id="step-list" class="steps" aria-label="流程的六個步驟"></ol>
+    <p class="legend"><span class="dot dot-code" aria-hidden="true"></span>程式做的　<span class="dot dot-ai" aria-hidden="true"></span>AI 做的</p>
+    <div id="run-failure" class="failure" role="alert" hidden></div>
+  </section>
+
+  <!-- ══════════ 估算（只有本機） ══════════ -->
+  <section id="view-estimate" class="view" aria-labelledby="estimate-title" hidden>
+    <h1 id="estimate-title" tabindex="-1">估算</h1>
+    <p class="subhead">只是算一算，沒有呼叫任何模型，也沒有花錢。</p>
+    <div id="estimate-body" class="card"></div>
+    <div id="confirm-real" class="card" hidden>
+      <p id="confirm-data-warning" class="notice is-warning"></p>
+      <label class="choice is-block"><input type="checkbox" id="confirm-cost"><span><strong>我知道這一次會產生費用</strong><small id="confirm-cost-note"></small></span></label>
+      <label class="choice is-block"><input type="checkbox" id="confirm-data"><span><strong>我確認這份文件可以送到模型供應商</strong><small>不是真實的機密文件。</small></span></label>
+      <div class="button-row">
+        <button type="button" id="confirm-start" class="button is-danger" disabled>確認，用真的模型開始比對</button>
+      </div>
+    </div>
+    <div class="button-row">
+      <button type="button" id="estimate-back" class="button">回首頁</button>
+    </div>
+  </section>
+
+  <!-- ══════════ 畫面 3：比對報告 ══════════ -->
+  <section id="view-report" class="view" aria-labelledby="report-title" hidden>
+    <div class="report-head">
+      <div>
+        <h1 id="report-title" tabindex="-1">比對報告</h1>
+        <p id="report-meta" class="meta"></p>
+      </div>
+      <div class="report-actions">
+        <span class="download-group" role="group" aria-label="下載報告">
+          <span class="download-label">下載報告</span>
+          <button type="button" id="download-md" class="button is-small">Markdown</button>
+          <button type="button" id="download-json" class="button is-small">JSON</button>
+        </span>
+        <button type="button" id="again" class="button is-primary is-small">再比對一份</button>
+      </div>
+    </div>
+    <div id="report-error" class="notice is-error" role="alert" hidden></div>
+    <div id="report-body"></div>
+  </section>
+
+  <!-- ══════════ 之前的比對（只有本機） ══════════ -->
+  <section id="view-history" class="view" aria-labelledby="history-title" hidden>
+    <h1 id="history-title" tabindex="-1">之前的比對</h1>
+    <p class="subhead" id="history-help">點一筆就能重新打開。</p>
+    <div id="history-list"></div>
+  </section>
+
+  <!-- ══════════ 設定 ══════════ -->
+  <section id="view-settings" class="view" aria-labelledby="settings-title" hidden>
+    <h1 id="settings-title" tabindex="-1">設定</h1>
+    <p class="subhead" data-only="local">只存在這台電腦（<code id="override-name">pipeline.local.toml</code>），不會改到專案內建的預設。</p>
+    <p class="subhead" data-only="hosted" hidden>只影響你這台瀏覽器的比對，不會改到網站的預設，也不會影響其他人。</p>
+    <div id="settings-status" class="notice" role="status"></div>
+    <div id="settings-changes"></div>
+    <form id="settings-form" novalidate>
+      <div id="settings-groups"><p class="muted">正在讀取設定…</p></div>
+      <div class="settings-actions">
+        <div id="settings-message" role="alert" aria-live="assertive"></div>
+        <div class="button-row">
+          <button type="submit" id="settings-save" class="button is-primary">儲存設定</button>
+          <button type="button" id="settings-reset" class="button">恢復預設</button>
+          <button type="button" id="settings-undo" class="button is-quiet">放棄修改</button>
+          <a class="button is-quiet" href="#home">返回</a>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <p id="footer-text" data-only="local">法規比對　本機測試頁面</p>
+  <!-- hosted-footer -->
+</footer>
+
+<script src="/static/app.js" defer></script>
 </body>
 </html>
