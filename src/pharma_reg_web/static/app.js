@@ -8,7 +8,8 @@
 // 這個檔案只做畫面：它透過 /api/ 底下的介面向後端要資料、送出請求，自己不做任何比對或檢查。
 // 報告最上面那句結論是用報告裡的數字組出來的，沒有另外叫模型寫。
 // 所有顯示在畫面上的文字（包含報告裡的引述）都是用 textContent 放進去的，不會被當成 HTML 執行。
-// 不使用任何外部的程式庫，也不載入任何外部網站的資源。
+// 不載入任何外部網站的資源。唯一的程式庫是顯示 Word 用的 docx-preview 與 JSZip：固定版本、跟著專案放在 static/vendor/，
+// 只有打開 Word 文件時才從這個網站自己載入（說明在 static/vendor/README.md）。
 
 (() => {
   'use strict';
@@ -70,6 +71,7 @@
     request: null,      // 最近一次要比對的東西（文件、機構、補充說明）。文件留在這裡，重跑時不用重新上傳
     requestName: '',    // 那份文件的名稱（顯示用）
     requestText: null,  // 那份文件的文字（Promise）。跑完之後要在編輯器裡打開它
+    requestWord: null,  // 那份文件如果是 Word：原本的檔案（ArrayBuffer）。編輯器照原樣顯示它，下載時把修改寫回它
     editor: null,       // 編輯器裡打開的那一份文件（檔案空間裡的紀錄、審查意見、能不能改）
     action: 'compare',  // 最近一次是直接比對、只估算，還是用真的模型
     events: [],         // 最近一次比對的進度事件（後端流程發出的，原樣收下）
@@ -341,13 +343,14 @@
   }
 
   // 丟進文件、按範例、或貼上文字之後都走這裡：照展開區的設定組成一次請求，然後直接開始。
-  function begin(documentSpec, name) {
+  function begin(documentSpec, name, wordBytes) {
     if (state.busy || blocked()) return undefined;
     formError('');
     const agencies = chosenAgencies();
     state.request = { document: documentSpec, agencies, note: $('note-input').value };
     state.requestName = name;
     state.requestText = documentText(documentSpec);
+    state.requestWord = wordBytes || null;
     state.action = hosted() ? 'compare' : (checkedValue('action') || 'compare');
     if (state.action === 'compare') return runComparison(state.request, { brain: 'fake' });
     return showEstimate(state.request, state.action === 'real');
@@ -361,7 +364,8 @@
         ? '這個 Word 檔太大了（通常是因為裡面有圖片）。請另存一份不含圖片的版本，或把文字貼上。'
         : '這個檔案太大了。請先把文件拆成幾份分開比對。');
     }
-    const content = toBase64(await file.arrayBuffer());
+    const bytes = await file.arrayBuffer();
+    const content = toBase64(bytes);
     if (!word) return begin({ kind: 'file', name: file.name, content_base64: content }, file.name);
     // Word：先請後端把內文取成純文字（不存檔），比對和編輯器用的就是同一份文字，審查意見才標得回去
     if (state.busy || blocked()) return undefined;
@@ -369,7 +373,8 @@
     const result = await api('POST', '/api/word/extract', { document: { kind: 'file', name: file.name, content_base64: content } });
     setBusy(false);
     if (!result.ok) return formError(result.data.error);
-    return begin({ kind: 'text', name: result.data.name, text: result.data.text }, result.data.name);
+    // 原本的 Word 檔留在這一頁（之後存進檔案空間）：編輯器照原樣顯示它，下載時把修改寫回它
+    return begin({ kind: 'text', name: result.data.name, text: result.data.text }, result.data.name, bytes);
   }
 
   // 輸入框：先附上文件（點一下選檔，或把檔案拖進輸入框），想補充就打字，按送出才開始。
@@ -690,6 +695,7 @@
     showRunning('');
     state.request = null;
     state.requestText = null;
+    state.requestWord = null;
     let response = null;
     try {
       response = await fetch(`/api/runs/${runId}/events`);
@@ -712,6 +718,7 @@
     if (run.status === 'running') return followExisting(run.id);
     state.request = null;  // 那份文件已經不在這一頁的記憶體裡了
     state.requestText = null;
+    state.requestWord = null;
     state.requestName = run.document_name;
     state.run = run;
     state.events = run.events || [];
@@ -1746,12 +1753,13 @@
     });
   }
 
-  async function addVersion(doc, text, note) {
+  // extra：Word 文件另外記下這一版改了哪些段落（docx_edits：段落編號 → 改過的字），下載這一版時寫回原檔
+  async function addVersion(doc, text, note, extra) {
     const versions = await fileSpace.versionsOf(doc.id);
     const number = versions.length ? versions[versions.length - 1].version_no + 1 : 1;
     await fileSpace.write('versions', {
       document_id: doc.id, version_no: number, revision_label: doc.revision_label, text, note,
-      created_by: reviewerName(), created_at: nowIso(),
+      created_by: reviewerName(), created_at: nowIso(), ...(extra || {}),
     }, true);
     doc.version_count = number;
     doc.updated_at = nowIso();
@@ -1776,9 +1784,11 @@
       report, markdown: typeof current.markdown === 'string' ? current.markdown : null,
       comments: commentsFromReport(report),
       log: [{ at: now, by: reviewerName(), action: '上傳並完成比對' }],
+      // Word：原本的檔案留在檔案空間裡（只在這個瀏覽器），編輯器照原樣顯示它，下載時把修改寫回它
+      original_docx: state.requestWord && /\.docx$/i.test(name) ? state.requestWord : null,
     };
     doc.id = await fileSpace.write('documents', doc);
-    await addVersion(doc, text, '上傳後的原文');
+    await addVersion(doc, text, '上傳後的原文', doc.original_docx ? { docx_edits: {} } : null);
     return doc;
   }
 
@@ -1981,6 +1991,242 @@
     return `anchor ${kind ? `k-${kind}` : 'is-resolved'}${active && ids.includes(active) ? ' is-active' : ''}`;
   }
 
+  // ── Word：照原本的樣子顯示，仍然可以改 ──
+  // 原本的 Word 檔用 docx-preview 排出來（字型、表格、編號、頁面大小、頁首頁尾都照原檔），內文的每一段可以直接改。
+  // 段落怎麼對回原檔：排版之前先在 document.xml 的每一個 w:p 裡放一個書籤當記號，照出現的順序編號（表格裡的也算），
+  // 和後端 word.py 數段落的方法一樣；排好之後把記號換成那一段的 data-wp，記號本身拿掉。頁首頁尾、註腳沒有記號，不能改。
+  // 下載時只把改過的段落（編號 → 現在的字）連同原檔送給後端寫回去；寫不回去時改用照文字重新組的那一條路，並說一聲。
+
+  const WORD_MARK = 'pharma-reg-wp-';
+  let wordLibraries = null;
+  function loadWordLibraries() {
+    if (!wordLibraries) {
+      const load = (src) => new Promise((resolve, reject) => {
+        document.head.append(h('script', { src, on: { load: resolve, error: () => reject(new Error('顯示 Word 用的程式載入失敗')) } }));
+      });
+      wordLibraries = load('/static/vendor/jszip.min.js').then(() => load('/static/vendor/docx-preview.min.js')).then(() => {
+        if (!window.JSZip || !window.docx) throw new Error('顯示 Word 用的程式沒有載入');
+      }).catch((error) => { wordLibraries = null; throw error; });
+    }
+    return wordLibraries;
+  }
+
+  // 在每一個 w:p 裡放記號（只改給畫面用的這一份，原檔不動）。命名空間取自內文的根元素，和後端數的是同一種 p。
+  async function markedWord(bytes) {
+    const zip = await window.JSZip.loadAsync(bytes);
+    const part = zip.file('word/document.xml');
+    if (!part) throw new Error('檔案裡沒有內文');
+    const xml = new DOMParser().parseFromString(await part.async('string'), 'application/xml');
+    const root = xml.documentElement;
+    if (!root || xml.getElementsByTagName('parsererror').length || root.localName !== 'document') throw new Error('內文讀不出來');
+    const ns = root.namespaceURI;
+    const prefix = root.prefix ? `${root.prefix}:` : '';
+    const paragraphs = xml.getElementsByTagNameNS(ns, 'p');
+    const count = paragraphs.length;
+    for (let index = 0; index < count; index += 1) {
+      const paragraph = paragraphs[index];
+      const mark = xml.createElementNS(ns, `${prefix}bookmarkStart`);
+      mark.setAttributeNS(ns, `${prefix}id`, String(900000000 + index));
+      mark.setAttributeNS(ns, `${prefix}name`, `${WORD_MARK}${index}`);
+      const props = [...paragraph.children].find((child) => child.namespaceURI === ns && child.localName === 'pPr');
+      paragraph.insertBefore(mark, props ? props.nextSibling : paragraph.firstChild);
+    }
+    zip.file('word/document.xml', new XMLSerializer().serializeToString(xml));
+    return { data: await zip.generateAsync({ type: 'arraybuffer' }), count };
+  }
+
+  // docx-preview 把樣式寫成 <style>；這個頁面的內容安全政策不讓網頁塞 <style>，所以改成「採用的樣式表」放進頁面
+  let wordSheet = null;
+  function useWordStyles(cssText) {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(cssText);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets.filter((item) => item !== wordSheet), sheet];
+    wordSheet = sheet;
+  }
+
+  // 一段 Word 在畫面上的字：換行是 \n；定位字元（docx-preview 畫成一個全形空白）是 \t
+  function wordParagraphText(paragraph) {
+    let out = '';
+    const walk = (parent) => {
+      for (const child of parent.childNodes) {
+        if (child.nodeType === Node.TEXT_NODE) out += child.data;
+        else if (child.nodeName === 'BR') out += '\n';
+        else if (child.nodeName === 'SPAN' && !child.children.length && child.textContent === ' ') out += '\t';
+        else walk(child);
+      }
+    };
+    walk(paragraph);
+    return out.replace(/ /g, ' ').replace(/\n$/, '');  // 瀏覽器在一段最後補的換行不算
+  }
+
+  // 把一段換成新的字：留下這一段第一個有字的 run（它的字型、大小照舊），其餘拿掉——和寫回原檔的結果一樣
+  function setWordParagraph(paragraph, text) {
+    const run = [...paragraph.querySelectorAll('span')].find((span) => !span.children.length && span.textContent.trim());
+    const pieces = [];
+    text.split('\n').forEach((part, index) => {
+      if (index) pieces.push(h('br'));
+      if (part) pieces.push(document.createTextNode(part));
+    });
+    if (run) {
+      clear(run).append(...pieces);
+      clear(paragraph).append(run);
+    } else {
+      clear(paragraph).append(...pieces);
+    }
+  }
+
+  // 畫面上的內文組成一份文字（段落之間換行），並記住每一個文字節點在裡面的位置：找原句、放標記都用它
+  function wordTextMap(paper) {
+    let text = '';
+    const nodes = [];
+    for (const paragraph of paper.querySelectorAll('p[data-wp]')) {
+      if (text) text += '\n';
+      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        nodes.push({ node, start: text.length });
+        text += node.data;
+      }
+    }
+    return { text, nodes };
+  }
+
+  // 比對用的文字是從 Word 取出來的：標題前面有「# 」、清單前面有「- 」、表格一列寫成「| 欄 | 欄 |」。
+  // 畫面上的 Word 沒有這些記號，所以先把每一行開頭的記號與表格的直線拿掉，其餘照 anchorComments 原本的規則找
+  function wordQuote(quote) {
+    return String(quote || '').split('\n')
+      .map((line) => line.replace(/^\s*(?:#{1,6}\s+|[-*+]\s+|>\s?)/, '').replace(/\s*\|\s*/g, ' ')).join('\n');
+  }
+  function wordAnchors(comments, map) {
+    const { text } = map || wordTextMap($('doc-paper'));
+    return anchorComments(text, comments.map((comment) => ({ ...comment, document_quote: wordQuote(comment.document_quote) })));
+  }
+
+  // 把審查意見標在排好的 Word 上：先拿掉舊的標記，再照 anchorComments 找到的位置把字包成 <mark>
+  function markWordPaper() {
+    const editor = state.editor;
+    const paper = $('doc-paper');
+    for (const mark of [...paper.querySelectorAll('mark[data-comments]')]) mark.replaceWith(...mark.childNodes);
+    paper.normalize();
+    const comments = editor.doc.comments;
+    const map = wordTextMap(paper);
+    editor.anchors = wordAnchors(comments, map);
+    const cuts = new Set();
+    for (const anchor of editor.anchors.values()) for (const [from, to] of anchor.ranges) { cuts.add(from); cuts.add(to); }
+    for (const { node, start } of map.nodes) {
+      const end = start + node.data.length;
+      const pieces = [];
+      let current = node;
+      let offset = start;
+      for (const point of [...cuts].filter((cut) => cut > start && cut < end).sort((a, b) => a - b)) {
+        const rest = current.splitText(point - offset);
+        pieces.push([current, offset, point]);
+        current = rest;
+        offset = point;
+      }
+      pieces.push([current, offset, end]);
+      for (const [piece, a, b] of pieces) {
+        if (a >= b) continue;
+        const covering = comments.filter((comment) => editor.anchors.get(comment.id).ranges.some(([x, y]) => x <= a && b <= y));
+        if (!covering.length) continue;
+        const mark = h('mark', { class: markClass(covering, editor.active), 'data-comments': covering.map((comment) => comment.id).join(' ') });
+        piece.replaceWith(mark);
+        mark.append(piece);
+      }
+    }
+  }
+
+  // 每一段改過的字：段落編號 → 現在的字（和原檔一樣的不算）。段落對不起來時回傳 null
+  function wordEdits() {
+    const { word } = state.editor;
+    const edits = {};
+    const seen = new Set();
+    for (const paragraph of $('doc-paper').querySelectorAll('p[data-wp]')) {
+      const index = paragraph.getAttribute('data-wp');
+      if (seen.has(index) || !word.baseline.has(index)) return null;
+      seen.add(index);
+      const text = wordParagraphText(paragraph);
+      if (text !== word.baseline.get(index)) edits[index] = text;
+    }
+    return seen.size === word.baseline.size ? edits : null;
+  }
+
+  // 畫面上的 Word 寫成「每段一行」的文字（表格寫成「| 欄 | 欄 |」）：存進系統版本、寫不回原檔時照它重新組
+  function wordPlainText(paper) {
+    const blocks = [];
+    const tables = new Set();
+    const line = (paragraph) => wordParagraphText(paragraph).replace(/\s*\n\s*/g, ' ').trim();
+    for (const paragraph of paper.querySelectorAll('p[data-wp]')) {
+      let table = paragraph.closest('table');
+      if (!table) {
+        if (line(paragraph)) blocks.push(line(paragraph));
+        continue;
+      }
+      while (table.parentElement && table.parentElement.closest('table')) table = table.parentElement.closest('table');
+      if (tables.has(table)) continue;
+      tables.add(table);
+      const rows = [...table.rows].map((row) => [...row.cells].map((cell) => [...cell.querySelectorAll('p[data-wp]')]
+        .map(line).filter(Boolean).join(' ').replace(/\|/g, '／'))).filter((cells) => cells.some(Boolean));
+      if (rows.length) blocks.push(rows.map((cells, index) => `| ${cells.join(' | ')} |${index === 0 ? `\n|${' --- |'.repeat(cells.length)}` : ''}`).join('\n'));
+    }
+    return blocks.length ? `${blocks.join('\n\n')}\n` : '';
+  }
+
+  // 第一次打開一份 Word：排版、替段落編號、套上最新一版改過的字、每一段變成可以改的。失敗就改用文字顯示。
+  async function prepareWordPaper() {
+    const editor = state.editor;
+    const paper = clear($('doc-paper'));
+    paper.classList.add('is-word');
+    paper.setAttribute('role', 'document');
+    paper.removeAttribute('aria-multiline');
+    paper.removeAttribute('contenteditable');
+    try {
+      await loadWordLibraries();
+      const { data, count } = await markedWord(editor.word.bytes);
+      const styles = document.createElement('div');  // 不放進頁面：裡面的 <style> 由 useWordStyles 改成樣式表
+      const holder = h('div', { class: 'word-holder' });
+      await window.docx.renderAsync(data, holder, styles, {
+        className: 'docx', inWrapper: true, breakPages: false, ignoreFonts: true, useBase64URL: true,
+        renderAltChunks: false, renderComments: false, renderChanges: false, experimental: false,
+      });
+      if (state.editor !== editor) return;  // 排版的期間已經換成別份文件
+      useWordStyles([...styles.querySelectorAll('style')].map((node) => node.textContent).join('\n'));
+      for (const link of holder.querySelectorAll('a[href]')) link.removeAttribute('href');  // 文件裡的連結只當字看
+      const baseline = new Map();
+      for (const mark of [...holder.querySelectorAll(`span[id^="${WORD_MARK}"]`)]) {
+        const index = mark.id.slice(WORD_MARK.length);
+        const paragraph = mark.closest('p');
+        mark.remove();
+        if (!paragraph || paragraph.closest('header, footer, ol') || paragraph.hasAttribute('data-wp')) continue;
+        paragraph.setAttribute('data-wp', index);
+        baseline.set(index, wordParagraphText(paragraph));
+      }
+      paper.append(holder);
+      Object.assign(editor.word, { ready: true, count, baseline });
+      for (const [index, text] of Object.entries(editor.edits || {})) {
+        const paragraph = holder.querySelector(`p[data-wp="${index}"]`);
+        if (paragraph) setWordParagraph(paragraph, text);
+      }
+      for (const paragraph of holder.querySelectorAll('p[data-wp]')) {
+        if (editor.readOnly) paragraph.removeAttribute('contenteditable');
+        else paragraph.setAttribute('contenteditable', 'true');
+      }
+    } catch (error) {
+      if (state.editor !== editor) return;
+      editor.word = null;
+      editor.wordProblem = `這份 Word 沒辦法照原本的樣子顯示（${(error && error.message) || error}），先改用文字顯示；下載時會照文字重新組成 Word。`;
+      paper.classList.remove('is-word');
+    }
+  }
+
+  // 編輯器裡現在的內容：文字（存成系統版本的那一份），Word 另外有改過的段落
+  function currentContent() {
+    const editor = state.editor;
+    const paper = $('doc-paper');
+    if (!editor.word) return { text: paperText(paper) };
+    const edits = wordEdits();
+    return { text: wordPlainText(paper), edits, key: JSON.stringify(edits) };
+  }
+
   async function openEditor(id, current) {
     const doc = await fileSpace.get('documents', id);
     if (!doc) {
@@ -1989,8 +2235,12 @@
     }
     const versions = await fileSpace.versionsOf(id);
     const latest = versions[versions.length - 1];
+    const edits = latest.docx_edits || {};
     state.editor = {
       doc, text: latest.text, savedText: latest.text, versionNo: latest.version_no,
+      // Word（有留著原檔的）：照原樣顯示；edits 是最新一版改過的段落
+      word: isWord(doc) && doc.original_docx ? { bytes: doc.original_docx, ready: false } : null,
+      edits, savedEdits: JSON.stringify(edits), wordProblem: '',
       readOnly: doc.status === 'finalized', dirty: false, anchors: new Map(),
       active: null, filter: doc.status === 'finalized' ? 'all' : 'open', rejecting: null, editing: null, menu: null, bulk: null, message: '',
     };
@@ -2014,6 +2264,8 @@
     $('finalize-panel').hidden = true;
     const authorities = doc.report.agencies.map((agency) => agency.authority).join('、');
     $('editor-meta').textContent = `${folder ? folder.name : '（資料夾已不存在）'} ›　對照 ${authorities}・${STATUS_TEXT[doc.status]}・原始檔 ${doc.file_name}`;
+    if (editor.word && !editor.word.ready) await prepareWordPaper();
+    if (state.editor !== editor) return;
 
     const notices = clear($('editor-notices'));
     if (editor.readOnly) {
@@ -2028,6 +2280,11 @@
       notices.append(h('p', { class: 'notice is-warning', text:
         '這個瀏覽器不讓網站儲存資料（可能是無痕模式）：檔案空間只在這一頁開著的期間有效，關掉就沒了。請記得下載。' }));
     }
+    if (editor.wordProblem) notices.append(h('p', { class: 'notice is-warning', text: editor.wordProblem }));
+    if (editor.word && !editor.readOnly) {
+      notices.append(h('p', { class: 'notice is-info', text:
+        'Word 照原本的樣子顯示，每一段都可以直接改。改過的段落寫回原檔時會沿用那一段第一個字的格式，同一段裡混用的粗體、顏色等可能會不見。' }));
+    }
     if (!editor.readOnly && !(state.reviewer || '').trim()) {
       notices.append(h('p', { class: 'notice is-info', id: 'reviewer-hint', text:
         '先在上面填「審閱者」：每一次儲存、每一則意見的處理都會記下名字，定稿時一定要有。' }));
@@ -2040,6 +2297,16 @@
   function renderPaper() {
     const editor = state.editor;
     const paper = $('doc-paper');
+    const word = Boolean(editor.word);
+    $('block-style').hidden = word;  // Word 的段落樣式照原檔，這裡不換
+    document.querySelector('#doc-toolbar [data-command="insertUnorderedList"]').hidden = word;
+    if (word) {
+      $('doc-toolbar').hidden = editor.readOnly;
+      return markWordPaper();
+    }
+    paper.classList.remove('is-word');
+    paper.setAttribute('role', 'textbox');
+    paper.setAttribute('aria-multiline', 'true');
     clear(paper);
     const { text } = editor;
     const comments = editor.doc.comments;
@@ -2464,7 +2731,8 @@
   // 按「已修正」時，被指出的那一句如果還一字不差地在文件裡，先問一次：避免只按掉意見、沒有真的改。
   // 打勾之後這一則從右邊收起來（預設只顯示未處理的），焦點移到下一則還沒處理的意見。
   async function markFixed(comment) {
-    const anchor = anchorComments(paperText($('doc-paper')), [comment]).get(comment.id);
+    const anchors = state.editor.word ? wordAnchors([comment]) : anchorComments(paperText($('doc-paper')), [comment]);
+    const anchor = anchors.get(comment.id);
     if (anchor.state === 'anchored' && !window.confirm('被指出的那一句還在文件裡、一個字都沒改。確定要標成「已修正」嗎？')) return undefined;
     // 收在「整份文件的意見」裡、目前沒展開的卡片按不到，不算
     const cards = [...document.querySelectorAll('#comment-list .comment')]
@@ -2519,7 +2787,21 @@
     if (!state.editor || state.editor.readOnly) return;
     event.preventDefault();  // 只貼純文字，不把別的網頁的格式帶進來
     const text = event.clipboardData ? event.clipboardData.getData('text/plain') : '';
-    document.execCommand('insertText', false, text);
+    if (!state.editor.word) {
+      document.execCommand('insertText', false, text);
+      return;
+    }
+    // Word 的每一段各自可以改：貼上的多行字留在同一段裡，用換行分開
+    text.split(/\r?\n/).forEach((part, index) => {
+      if (index) document.execCommand('insertLineBreak');
+      if (part) document.execCommand('insertText', false, part);
+    });
+  });
+  // Word 的一段裡按 Enter 是換行（不拆成兩段），段落才對得回原檔
+  $('doc-paper').addEventListener('keydown', (event) => {
+    if (!state.editor || !state.editor.word || state.editor.readOnly || event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    document.execCommand('insertLineBreak');
   });
   // ── 工具列：復原／重做、段落樣式、清單（文件只存得下這幾種格式，Word 也組得回去） ──
   function markEdited() {
@@ -2584,15 +2866,20 @@
   async function saveDraft(note) {
     const editor = state.editor;
     if (!editor || editor.readOnly) return null;
-    const text = paperText($('doc-paper'));
-    if (text === editor.savedText || text === editor.renderedText) {
+    const { text, edits, key } = currentContent();
+    if (editor.word && !edits) {
+      editorMessage('頁面上的段落和原本的 Word 對不起來，這次沒有儲存。請重新打開這份文件。');
+      return null;
+    }
+    if (editor.word ? key === editor.savedEdits : (text === editor.savedText || text === editor.renderedText)) {
       editor.dirty = false;
       editorMessage(`沒有新的修改（系統版本 v${editor.versionNo}）`);
       return editor.versionNo;
     }
     try {
-      const number = await addVersion(editor.doc, text, note);
+      const number = await addVersion(editor.doc, text, note, editor.word ? { docx_edits: edits } : null);
       Object.assign(editor, { text, savedText: text, versionNo: number, dirty: false });
+      if (editor.word) Object.assign(editor, { edits, savedEdits: key });
       renderPaper();
       renderComments();
       editorMessage(`已儲存成 v${number}`);
@@ -2620,9 +2907,9 @@
   $('editor-download').addEventListener('click', async () => {
     const editor = state.editor;
     if (!editor.readOnly && openCount()) return;  // 還有沒處理的意見：不能下載
-    const text = editor.readOnly ? editor.text : paperText($('doc-paper'));
+    const { text, edits } = editor.readOnly ? { text: editor.text, edits: editor.edits } : currentContent();
     const problem = await downloadDocument(editor.doc, text,
-      versionFileName(editor.doc, editor.doc.revision_label, editor.versionNo, editor.dirty), true);
+      versionFileName(editor.doc, editor.doc.revision_label, editor.versionNo, editor.dirty), true, editor.word ? edits : undefined);
     if (problem) editorMessage(problem);
   });
 
@@ -2676,7 +2963,8 @@
     const missing = reviewerMissing('定稿紀錄要寫明是誰確認的。');
     if (missing) return error(missing);
     if (openCount()) return error('還有沒處理的審查意見。');
-    const text = paperText($('doc-paper'));
+    const { text, edits } = currentContent();
+    if (editor.word && !edits) return error('頁面上的段落和原本的 Word 對不起來，沒辦法定稿。請重新打開這份文件。');
     try {
       const folderId = Number($('finalize-folder').value);
       if (folderId && folderId !== editor.doc.folder_id) {
@@ -2684,19 +2972,20 @@
         logAction(`移到資料夾：${from ? from.name : '（已不存在）'} → ${to ? to.name : folderId}`);
         editor.doc.folder_id = folderId;
       }
-      const number = await addVersion(editor.doc, text, '確認定稿');
+      const number = await addVersion(editor.doc, text, '確認定稿', editor.word ? { docx_edits: edits } : null);
       editor.doc.status = 'finalized';
       editor.doc.finalized_at = nowIso();
       logAction(`確認定稿（系統版本 v${number}，文件版次 ${editor.doc.revision_label || '未填'}）`);
       await persistDoc();
       Object.assign(editor, { text, savedText: text, versionNo: number, dirty: false, readOnly: true });
+      if (editor.word) Object.assign(editor, { edits, savedEdits: JSON.stringify(edits) });
     } catch (problem) {
       return error(storageMessage(problem));
     }
     await showArchived();
     if (download) {
       const { doc, versionNo } = editor;
-      const problem = await downloadDocument(doc, text, versionFileName(doc, doc.revision_label, versionNo, false), false);
+      const problem = await downloadDocument(doc, text, versionFileName(doc, doc.revision_label, versionNo, false), false, editor.word ? edits : undefined);
       if (problem) $('archived-facts').after(h('p', { class: 'notice is-error', text: problem }));
     }
     return undefined;
@@ -2726,8 +3015,8 @@
 
   // 定稿後下載的是乾淨的定稿版本（沒有註解）；審查意見的處理經過在「審閱紀錄」裡
   $('archived-download').addEventListener('click', async () => {
-    const { doc, text, versionNo } = state.editor;
-    const problem = await downloadDocument(doc, text, versionFileName(doc, doc.revision_label, versionNo, false), false);
+    const { doc, text, versionNo, word, edits } = state.editor;
+    const problem = await downloadDocument(doc, text, versionFileName(doc, doc.revision_label, versionNo, false), false, word ? edits : undefined);
     if (problem) $('archived-facts').after(h('p', { class: 'notice is-error', text: problem }));
   });
   $('archived-record').addEventListener('click', () => downloadRecord(state.editor.doc));
@@ -2763,8 +3052,9 @@
   }
 
   // 下載文件的某一份內容。原本是 Word 的，請後端組回 Word（不存檔）；withComments 時審查意見寫成 Word 的註解。
-  // 其他格式照原本的副檔名下載純文字。回傳錯誤訊息，沒有錯誤時回傳空字串。
-  async function downloadDocument(doc, text, fileName, withComments) {
+  // 留著原檔的 Word（edits 是那一版改過的段落）：請後端把修改寫回原檔；寫不回去時改用照文字重新組的那一條路，並說一聲。
+  // 其他格式照原本的副檔名下載純文字。回傳要給人看的一句話（出錯，或改用了重新組的那一條路），沒有的話回傳空字串。
+  async function downloadDocument(doc, text, fileName, withComments, edits) {
     if (!isWord(doc)) {
       saveFile(fileName, text, mimeOf(doc));
       return '';
@@ -2772,18 +3062,37 @@
     const comments = withComments
       ? doc.comments.map((comment) => ({ quote: comment.document_quote, text: commentNote(comment), author: comment.resolved_by || (comment.edited && comment.edited.by) || '法規比對' }))
       : [];
-    let response;
-    try {
-      response = await fetch('/api/word/export', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, comments, file_name: fileName }),
-      });
-    } catch (error) {
-      return offlineMessage();
+    const post = async (path, body) => {
+      try {
+        const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (response.ok) return { blob: await response.blob(), type: response.headers.get('Content-Type') };
+        return { error: (await readJson(response)).error || `組成 Word 失敗（狀態 ${response.status}）。` };
+      } catch (error) {
+        return { error: offlineMessage(), offline: true };
+      }
+    };
+    let note = '';
+    if (doc.original_docx && edits !== undefined) {
+      if (edits) {
+        const open = state.editor && state.editor.doc.id === doc.id && state.editor.word && state.editor.word.ready;
+        const written = await post('/api/word/annotate', {
+          content_base64: toBase64(doc.original_docx), edits, comments, file_name: fileName,
+          paragraph_count: open ? state.editor.word.count : undefined,
+        });
+        if (written.blob) {
+          saveFile(fileName, written.blob, written.type || 'application/octet-stream');
+          return '';
+        }
+        if (written.offline) return written.error;
+        note = `沒辦法把修改寫回原本的 Word 檔（${written.error.replace(/[。.]$/, '')}），這次下載的是照文字重新組出來的版本。`;
+      } else {
+        note = '頁面上的段落和原本的 Word 對不起來，這次下載的是照文字重新組出來的版本。';
+      }
     }
-    if (!response.ok) return (await readJson(response)).error || `組成 Word 失敗（狀態 ${response.status}）。`;
-    saveFile(fileName, await response.blob(), response.headers.get('Content-Type') || 'application/octet-stream');
-    return '';
+    const built = await post('/api/word/export', { text, comments, file_name: fileName });
+    if (!built.blob) return built.error;
+    saveFile(fileName, built.blob, built.type || 'application/octet-stream');
+    return note;
   }
 
   // 審閱紀錄：每一則意見怎麼處理、誰、什麼時候，加上版本與操作紀錄。用 Markdown，給人看也給稽核留底。
@@ -2965,7 +3274,7 @@
       h('ul', { class: 'plain-list' }, [...versions].reverse().map((version) => h('li', { class: 'version-line' },
         h('span', { text: `v${version.version_no}　${version.revision_label || '—'}　${version.note}　${version.created_by}　${localTime(version.created_at)}` }),
         h('button', { type: 'button', class: 'link-button', text: '下載這一版', on: { click: async () => {
-          const problem = await downloadDocument(doc, version.text, versionFileName(doc, version.revision_label, version.version_no, false), false);
+          const problem = await downloadDocument(doc, version.text, versionFileName(doc, version.revision_label, version.version_no, false), false, version.docx_edits);
           if (problem) $('files-problem').append(h('p', { class: 'notice is-error', text: problem }));
         } } })))),
       h('div', { class: 'button-row' },

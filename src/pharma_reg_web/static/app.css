@@ -541,16 +541,23 @@ input.doc-title:hover, input.doc-title:focus { border-color: var(--hairline); ba
   font-family: "PingFang TC", "Noto Serif TC", "Noto Sans TC", "Microsoft JhengHei", serif;
 }
 .doc-paper:focus-visible { outline: 2px solid var(--line); }
-.doc-paper h1 { font-size: 24px; line-height: 1.35; text-align: center; margin: 0 0 18px; }
-.doc-paper h2 { font-size: 19px; margin: 26px 0 8px; }
-.doc-paper h3 { font-size: 17px; margin: 18px 0 6px; }
-.doc-paper p { margin: 0 0 8px; }
-.doc-paper ul { margin: 0 0 8px; padding-left: 1.6em; }
-.doc-paper blockquote { margin: 0 0 12px; padding: 4px 14px; border-left: 3px solid var(--line); color: var(--muted); }
-.doc-paper hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
-.doc-paper table { border-collapse: collapse; border: 1px solid var(--line); width: 100%; margin: 8px 0 14px; font-size: 15px; }
-.doc-paper th, .doc-paper td { border: 1px solid var(--line); padding: 5px 10px; text-align: left; vertical-align: top; }
-.doc-paper th { background: var(--bg); }
+/* 純文字與 Markdown 文件的版面。Word 照原檔的樣式排（下面 .is-word 那一組），不套這些 */
+.doc-paper:not(.is-word) h1 { font-size: 24px; line-height: 1.35; text-align: center; margin: 0 0 18px; }
+.doc-paper:not(.is-word) h2 { font-size: 19px; margin: 26px 0 8px; }
+.doc-paper:not(.is-word) h3 { font-size: 17px; margin: 18px 0 6px; }
+.doc-paper:not(.is-word) p { margin: 0 0 8px; }
+.doc-paper:not(.is-word) ul { margin: 0 0 8px; padding-left: 1.6em; }
+.doc-paper:not(.is-word) blockquote { margin: 0 0 12px; padding: 4px 14px; border-left: 3px solid var(--line); color: var(--muted); }
+.doc-paper:not(.is-word) hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.doc-paper:not(.is-word) table { border-collapse: collapse; border: 1px solid var(--line); width: 100%; margin: 8px 0 14px; font-size: 15px; }
+.doc-paper:not(.is-word) th, .doc-paper:not(.is-word) td { border: 1px solid var(--line); padding: 5px 10px; text-align: left; vertical-align: top; }
+.doc-paper:not(.is-word) th { background: var(--bg); }
+/* Word：docx-preview 照原檔排出一頁一頁的紙（紙的顏色、字型、表格框線、編號都照原檔）。這裡只拿掉外框的灰底，換成這個頁面的紙張陰影 */
+.doc-paper.is-word { background: none; box-shadow: none; padding: 0; max-width: none; min-height: 0; line-height: normal; overflow-x: auto; }
+.doc-paper.is-word .docx-wrapper { background: none; padding: 0 0 8px; align-items: safe center; }
+.doc-paper.is-word .docx-wrapper > section.docx { box-shadow: var(--shadow-paper); margin-bottom: 24px; }
+.doc-paper.is-word p[contenteditable="true"]:focus-visible { outline: 1px solid var(--line); outline-offset: 2px; }
+.doc-paper.is-word mark.anchor { color: var(--text); }
 mark.anchor { color: inherit; background: var(--partial-bg); border-bottom: 2px solid var(--partial-fg); border-radius: 2px; cursor: pointer; }
 mark.anchor.k-fail { background: var(--fail-bg); border-bottom-color: var(--fail-fg); }
 mark.anchor.k-silent { background: var(--silent-bg); border-bottom-color: var(--silent-fg); }

@@ -39,7 +39,7 @@ from pharma_reg_compare.settings import LOCKED_STEPS, load_settings
 from pharma_reg_web import cli as web_cli
 from pharma_reg_web import hosted
 from pharma_reg_web.app import WebConfig, create_app
-from pharma_reg_web.word import text_to_docx
+from pharma_reg_web.word import docx_to_text, text_to_docx
 from pharma_reg_web.hosted import AUTHOR, DEMO_VERDICT_NOTICE, PROJECT_URL, PUBLIC_NOTICE, create_hosted_app
 
 ROOT = Path(__file__).parent.parent
@@ -104,10 +104,14 @@ def test_the_notice_sits_by_the_upload_area_and_the_local_only_parts_are_gone():
     policy = page.headers["content-security-policy"]
     assert "default-src 'none'" in policy and "script-src 'self'" in policy and "http" not in policy
     assert page.headers["x-content-type-options"] == "nosniff" and page.headers["referrer-policy"] == "no-referrer"
-    for name, kind in (("app.css", "text/css"), ("app.js", "text/javascript")):
+    for name, kind in (("app.css", "text/css"), ("app.js", "text/javascript"),
+                       ("vendor/jszip.min.js", "text/javascript"), ("vendor/docx-preview.min.js", "text/javascript")):
         asset = browser.get(f"/static/{name}")
         assert asset.status_code == 200 and asset.headers["content-type"].startswith(kind)
         assert asset.content == (ROOT / "src" / "pharma_reg_web" / "static" / name).read_bytes()
+    # vendor 底下只送那兩個程式庫，說明與授權檔、其他路徑都拿不到
+    for name in ("vendor/README.md", "vendor/LICENSE-jszip.md", "vendor/..%2Fapp.js", "vendor"):
+        assert browser.get(f"/static/{name}").status_code == 404, name
 
     # 本機的頁面不受影響：線上那一行在範本裡是藏著的，也沒有對外的連結
     local = Browser(create_app(WebConfig(data=ROOT / "data", examples=ROOT / "examples"))).get("/").text
@@ -309,6 +313,12 @@ def test_the_whole_flow_writes_nothing_and_logs_none_of_the_content(
                                                   "comments": [{"quote": f"設備每次使用後清潔並填寫紀錄。{secret}", "text": note}]})
     assert exported.status_code == 200 and exported.content.startswith(b"PK")
     assert exported.headers["content-type"] == "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    # 把修改寫回原檔：原檔由頁面送來，改完直接回給它，伺服器不留
+    annotated = post(browser, "/api/word/annotate", {
+        "content_base64": word["content_base64"], "edits": {"2": f"{secret}（改過）"}, "file_name": "機密草稿.docx",
+        "comments": [{"quote": "本程序適用於外銷美國之產品", "text": note}]})
+    assert annotated.status_code == 200 and annotated.content.startswith(b"PK")
+    assert f"{secret}（改過）" in docx_to_text(annotated.content)
 
     # 沒有任何一次寫檔的嘗試，暫存的工作目錄也還是空的
     assert no_writes == [] and list(tmp_path.iterdir()) == []
@@ -359,10 +369,12 @@ def test_there_is_no_history_and_nothing_can_be_stored_on_the_server():
     routes = {(route.path, tuple(sorted(route.methods - {"HEAD"}))) for route in app.routes}
     assert routes == {
         ("/", ("GET",)), ("/static/{name}", ("GET",)),
+        ("/static/vendor/{name}", ("GET",)),  # 顯示 Word 用的第三方程式庫（啟動時讀進記憶體的固定檔案）
         ("/api/config", ("GET",)), ("/api/examples/{example_id}", ("GET",)),
         ("/api/estimate", ("POST",)), ("/api/compare", ("POST",)),
         ("/api/settings", ("GET",)), ("/api/settings/check", ("POST",)),
         ("/api/word/extract", ("POST",)), ("/api/word/export", ("POST",)),  # 兩個都只在記憶體裡轉換，不存任何東西
+        ("/api/word/annotate", ("POST",)),  # 把修改寫回訪客自己送來的原檔：一樣只在記憶體裡，原檔不留在伺服器
     }
     assert not hasattr(app.state, "manager") and not hasattr(app.state, "store")
     config = browser.get("/api/config").json()

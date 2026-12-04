@@ -306,7 +306,10 @@ def test_the_review_script_keeps_the_rules_that_make_it_auditable():
     assert "window.indexedDB.open(FILES_DB, 1)" in SCRIPT
     assert set(re.findall(r"api\('[A-Z]+', `?'?(/api/[a-z/]+)", SCRIPT)) <= {
         "/api/config", "/api/estimate", "/api/runs", "/api/runs/", "/api/settings", "/api/settings/check", "/api/examples/",
-        "/api/word/extract"}  # Word 的內文由後端取出（不存檔），比對和編輯器用同一份文字
+        "/api/word/extract",  # Word 的內文由後端取出（不存檔），比對和編輯器用同一份文字
+        "/api/word/annotate"}  # 下載時把改過的段落寫回原本那一份 Word（原檔由頁面送去，後端不存）
+    # 下載 Word 只走這兩條：寫回原檔，寫不回去時照文字重新組
+    assert set(re.findall(r"post\('(/api/word/[a-z]+)'", SCRIPT)) == {"/api/word/annotate", "/api/word/export"}
 
 
 def test_each_comment_has_check_edit_and_a_more_menu():
