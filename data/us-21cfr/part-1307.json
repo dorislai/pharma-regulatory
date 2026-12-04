@@ -17,6 +17,18 @@
           "content_lines": [
             "{\"authority_note\": \"Authority:21 U.S.C. 821, 822(d), 823(k), 871(b), unless otherwise noted.\", \"heading\": \"PART 1307—MISCELLANEOUS\", \"sections\": [\"1307.01\", \"1307.02\", \"1307.03\", \"1307.11\", \"1307.13\", \"1307.14\", \"1307.15\", \"1307.22\", \"1307.31\", \"1307.41\"], \"source_note\": \"Source:36 FR 7801, Apr. 24, 1971, unless otherwise noted. Redesignated at 38 FR 26609, Sept. 24, 1973.\"}"
           ]
+        },
+        {
+          "id": 18790,
+          "version_date": "2026-12-02",
+          "citation": "21 CFR Part 1307",
+          "heading": "PART 1307—MISCELLANEOUS",
+          "checksum": "sha256:9484fed43deaea17df5814137aa43d0a8572d70947f3107f2ee12e12cef76017",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-02/title-21.xml",
+          "fetched_at": "2026-12-04T10:43:13+00:00",
+          "content_lines": [
+            "{\"authority_note\": \"Authority:21 U.S.C. 821, 822(d), 823(k), 871(b), unless otherwise noted. Link to an amendment published at 91 FR 77731, Dec. 2, 2026.\", \"heading\": \"PART 1307—MISCELLANEOUS\", \"sections\": [\"1307.01\", \"1307.02\", \"1307.03\", \"1307.11\", \"1307.13\", \"1307.14\", \"1307.15\", \"1307.22\", \"1307.31\", \"1307.41\", \"1307.42-1307.43\"], \"source_note\": \"Source:36 FR 7801, Apr. 24, 1971, unless otherwise noted. Redesignated at 38 FR 26609, Sept. 24, 1973.\"}"
+          ]
         }
       ]
     },
@@ -389,6 +401,40 @@
           "fetched_at": "2026-12-02T06:38:28+00:00",
           "content_lines": [
             "{\"amendment_history_note\": \"[88 FR 30042, May 10, 2023, as amended at 88 FR 69882, Oct. 10, 2023; 89 FR 91257, Nov. 19, 2024; 90 FR 61306, Dec. 31, 2025]\", \"is_record_baseline\": false, \"issued_on\": \"2026-01-01\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "1307.42-1307.43",
+      "versions": [
+        {
+          "id": 18788,
+          "version_date": "2026-12-02",
+          "citation": "21 CFR 1307.42-1307.43",
+          "heading": "§§ 1307.42-1307.43 xxx",
+          "checksum": "sha256:9bb190acfab727b03fe7922ae2d9c96c34d36cb9c2c97860bb44f187059a3576",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-02/title-21.xml",
+          "fetched_at": "2026-12-04T10:43:13+00:00",
+          "content_lines": [
+            "Link to an amendment published at 91 FR 77731, Dec. 2, 2026."
+          ]
+        }
+      ]
+    },
+    {
+      "clause_id": "_meta:1307.42-1307.43",
+      "versions": [
+        {
+          "id": 18789,
+          "version_date": "2026-12-02",
+          "citation": "21 CFR 1307.42-1307.43 附屬資訊",
+          "heading": "",
+          "checksum": "sha256:f5e5a64ee7c3aa68de6e200ba23710c0f2b14a2946f39e0a6de45c62920efe53",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-02/title-21.xml",
+          "fetched_at": "2026-12-04T10:43:13+00:00",
+          "content_lines": [
+            "{\"amendment_history_note\": null, \"is_record_baseline\": false, \"issued_on\": \"2026-12-02\", \"record_starts_on\": \"2016-12-31\", \"subpart\": \"\", \"subpart_heading\": \"\"}"
           ]
         }
       ]

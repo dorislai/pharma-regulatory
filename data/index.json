@@ -1,6 +1,6 @@
 {
   "format": "pharma-reg-mcp/index/1",
-  "fingerprint": "sha256:2bea12c0055b145321bfca7b596c75ceeae7ebbc2648ae14ad5384c3a8ed46da",
+  "fingerprint": "sha256:3ab9da1986bc4c360d2eddd1acd7238adfce82f3e4214a5617c5e86e4ecf2ead",
   "files": {
     "tw-bioavailability-bioequivalence-regulations.json": {
       "sha256": "sha256:db6d2f1d10afac1fc4ee8c0985aa8b848f58320f3215eba8fa934c1249cd09a0",
@@ -465,18 +465,18 @@
       "records": 23
     },
     "us-21cfr/part-1300.json": {
-      "sha256": "sha256:66fbfcc7862b7f75a0926f9a472ef8f8086406c8a8c7d2811a5bffd36bc24642",
-      "bytes": 92924,
+      "sha256": "sha256:391ff630ed60154b51cf57fe62cbe767d74805c9675196c6ba1bdd1e53cf8d14",
+      "bytes": 110916,
       "source_id": "us-21cfr",
       "clauses": 6,
-      "records": 13
+      "records": 16
     },
     "us-21cfr/part-1301.json": {
-      "sha256": "sha256:1182962c21f56bc13a6ffb803f19d139409d15c2ceb1f827b11868b5ab7ad505",
-      "bytes": 226775,
+      "sha256": "sha256:5d86fba5be3a1b262c33d8163857b2cf92a69eae61d2f6ea4a64619ea2cf94ba",
+      "bytes": 267708,
       "source_id": "us-21cfr",
       "clauses": 49,
-      "records": 99
+      "records": 108
     },
     "us-21cfr/part-1302.json": {
       "sha256": "sha256:2555469dcba5bf9cd13692f3bd0897a923b1a332ca4267b0ac51de20e19fb18f",
@@ -493,11 +493,11 @@
       "records": 51
     },
     "us-21cfr/part-1304.json": {
-      "sha256": "sha256:fff7d88d15f9ee3356d91777345ac60b22e64d85037ab618b757752ed01ab1a1",
-      "bytes": 122928,
+      "sha256": "sha256:da87c7e7fff0575582c22c726345a183d681a3ebab2da45a6d1f62d63e66c034",
+      "bytes": 137195,
       "source_id": "us-21cfr",
-      "clauses": 21,
-      "records": 43
+      "clauses": 23,
+      "records": 50
     },
     "us-21cfr/part-1305.json": {
       "sha256": "sha256:7e84cee41ea588a4fd78106d10e7298cc5a1f5ba5eec0639cfa76f8e91e6134e",
@@ -507,18 +507,18 @@
       "records": 53
     },
     "us-21cfr/part-1306.json": {
-      "sha256": "sha256:886e8ac61522806ab474e657e79f04e5f9109464676b9b4010dd467550d5c8a4",
-      "bytes": 106568,
+      "sha256": "sha256:0a9ac867857b0eef0f8ada9be04f50c6224232144afc1679d51d19976beda65c",
+      "bytes": 118620,
       "source_id": "us-21cfr",
-      "clauses": 24,
-      "records": 49
+      "clauses": 27,
+      "records": 58
     },
     "us-21cfr/part-1307.json": {
-      "sha256": "sha256:4bd135b434c842399fc631153a4680fcba313c0fedd3ae0d37cb6fcf22c9f85c",
-      "bytes": 23440,
+      "sha256": "sha256:9ed681978fbfee1ccb8f3c9e87b1cd75778a2c94850c0e1f0eb21c524997cbef",
+      "bytes": 25764,
       "source_id": "us-21cfr",
-      "clauses": 10,
-      "records": 21
+      "clauses": 11,
+      "records": 24
     },
     "us-21cfr/part-1308.json": {
       "sha256": "sha256:57d44be1654c2e93cee605e87c335916e9c23726c3dc7e1e26cba5ba645f6024",
@@ -1844,11 +1844,11 @@
       "records": 313
     },
     "us-21cfr/part-870.json": {
-      "sha256": "sha256:1cf75e18bf4d36239b014d815dd4aa9c450d8eb278e8a6ac745b134b799bd0a8",
-      "bytes": 423563,
+      "sha256": "sha256:a12cda5d662c9de47a6d879f7f46c28d405d45d22e460df09b80976d1a5796d8",
+      "bytes": 430835,
       "source_id": "us-21cfr",
-      "clauses": 174,
-      "records": 349
+      "clauses": 175,
+      "records": 352
     },
     "us-21cfr/part-872.json": {
       "sha256": "sha256:a1a2f095a83ba854303de3941d7cf594abe2dc7a27ea391519f7cba20f35bedf",
@@ -1921,11 +1921,11 @@
       "records": 185
     },
     "us-21cfr/part-892.json": {
-      "sha256": "sha256:e3408a2d6d28b3d06d80b9f94e6eaee09de296b5c1d09be8bb9f3897fd5bda5a",
-      "bytes": 238981,
+      "sha256": "sha256:4516958e971939c97baa6a8269cc61ce45589037b0c74f45c4952c5e7f6984e8",
+      "bytes": 246294,
       "source_id": "us-21cfr",
-      "clauses": 97,
-      "records": 195
+      "clauses": 98,
+      "records": 198
     },
     "us-21cfr/part-895.json": {
       "sha256": "sha256:4edb2fee6327a613681eb0376df6b5eb6cf27dd0418e5338445cbb1b03968940",
@@ -1965,7 +1965,7 @@
   },
   "sources": {
     "us-21cfr": {
-      "clauses": 8437,
+      "clauses": 8444,
       "version_date": null,
       "options": [
         {
@@ -4068,7 +4068,7 @@
         {
           "scope": "870",
           "label": "Part 870：CARDIOVASCULAR DEVICES",
-          "clauses": 174,
+          "clauses": 175,
           "without_text": 0,
           "group": "SUBCHAPTER H—MEDICAL DEVICES",
           "file": "us-21cfr/part-870.json",
@@ -4178,7 +4178,7 @@
         {
           "scope": "892",
           "label": "Part 892：RADIOLOGY DEVICES",
-          "clauses": 97,
+          "clauses": 98,
           "without_text": 0,
           "group": "SUBCHAPTER H—MEDICAL DEVICES",
           "file": "us-21cfr/part-892.json",
@@ -4489,7 +4489,7 @@
         {
           "scope": "1304",
           "label": "Part 1304：RECORDS AND REPORTS OF REGISTRANTS",
-          "clauses": 21,
+          "clauses": 23,
           "without_text": 0,
           "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
           "file": "us-21cfr/part-1304.json",
@@ -4509,8 +4509,8 @@
         {
           "scope": "1306",
           "label": "Part 1306：PRESCRIPTIONS",
-          "clauses": 24,
-          "without_text": 1,
+          "clauses": 26,
+          "without_text": 2,
           "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
           "file": "us-21cfr/part-1306.json",
           "appendices_not_included": [],
@@ -4519,7 +4519,7 @@
         {
           "scope": "1307",
           "label": "Part 1307：MISCELLANEOUS",
-          "clauses": 10,
+          "clauses": 11,
           "without_text": 0,
           "group": "CHAPTER II—DRUG ENFORCEMENT ADMINISTRATION, DEPARTMENT OF JUSTICE",
           "file": "us-21cfr/part-1307.json",
