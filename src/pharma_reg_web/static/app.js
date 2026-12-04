@@ -1506,7 +1506,9 @@
 
   const FILES_DB = 'pharma-reg-web.files.v1';
   const DEFAULT_FOLDER = '未分類';
-  const RESOLUTION_LABEL = { fixed: '已修正', rejected: '不採納' };
+  const RESOLUTION_LABEL = { fixed: '已修正', rejected: '不採納' };  // 打勾 ✓ 就是「已修正」（已處理）
+  // 審閱者改 AI 的意見時，判定可以從這幾種裡選（和報告用同一套名稱）
+  const EDIT_VERDICTS = ['不符合', '部分符合', '文件未提及', '需人工確認', '符合', '不適用'];
   const SEVERITY = ['fail', 'partial', 'review', 'silent'];  // 一段文字被好幾則意見標到時，用最嚴重的那一種顏色
   const STATUS_TEXT = { in_review: '審閱中', finalized: '已定稿' };
 
@@ -1582,6 +1584,25 @@
 
   function reviewerName() {
     return (state.reviewer || '').trim() || '未填名稱';
+  }
+
+  // 還沒填審閱者時回傳要給人看的提醒（why 說明為什麼要名字）；填了就回傳空字串
+  function reviewerMissing(why) {
+    return (state.reviewer || '').trim() ? '' : `請先在上面填「審閱者」的名字：${why}`;
+  }
+
+  // 審閱者改過的意見：畫面與標色用改過的判定與建議；AI 原本的意見留在 comment.edited 的 original_* 裡，一個字不丟
+  const kindOf = (comment) => (comment.edited ? comment.edited.kind : comment.kind);
+  const suggestionOf = (comment) => (comment.edited ? comment.edited.text : comment.suggestion);
+  const aiVerdictOf = (comment) => (comment.failed ? '判定失敗' : KIND_LABEL[comment.kind]);
+
+  // 匯出（Word 註解、審閱紀錄）時，改過的意見兩段都寫：AI 原意見、人工修改
+  function editLines(comment) {
+    const edit = comment.edited;
+    return [
+      `AI 原意見：判定「${edit.original_verdict}」；建議：${edit.original_text || '（沒有建議）'}`,
+      `人工修改：判定「${edit.verdict}」；建議：${edit.text}（${edit.by}，${localTime(edit.at)}）`,
+    ];
   }
 
   async function openFileSpace() {
@@ -1951,7 +1972,7 @@
   function mostSevere(comments) {
     const open = comments.filter((comment) => !comment.resolution);
     if (!open.length) return null;
-    return SEVERITY.find((kind) => open.some((comment) => comment.kind === kind)) || 'partial';
+    return SEVERITY.find((kind) => open.some((comment) => kindOf(comment) === kind)) || kindOf(open[0]);
   }
 
   function markClass(comments, active) {
@@ -1971,7 +1992,7 @@
     state.editor = {
       doc, text: latest.text, savedText: latest.text, versionNo: latest.version_no,
       readOnly: doc.status === 'finalized', dirty: false, anchors: new Map(),
-      active: null, filter: 'all', rejecting: null, bulk: null, message: '',
+      active: null, filter: doc.status === 'finalized' ? 'all' : 'open', rejecting: null, editing: null, menu: null, bulk: null, message: '',
     };
     state.current = current || { report: doc.report, markdown: doc.markdown, hasMarkdown: typeof doc.markdown === 'string', score: null, runId: null };
     state.agencyFilter = 'all';
@@ -2176,10 +2197,10 @@
     list.append(h('div', { class: 'comment-head' },
       h('h2', { text: '審查意見' }),
       h('p', { class: 'meta', text: comments.length
-        ? (open ? `還有 ${open} 則未處理，共 ${comments.length} 則。每一則都要打勾（已修正）或不採納，才能確認與下載。` : `${comments.length} 則都處理完了，可以確認。`)
+        ? (open ? `還有 ${open} 則未處理，共 ${comments.length} 則。每一則都要打勾（已修正）或不採納，才能確認與下載；不同意 AI 的說法可以按 ✎ 改。` : `${comments.length} 則都處理完了，可以確認。`)
         : '這次比對沒有需要處理的項目。' }),
       comments.length ? h('span', { class: 'chip-row', role: 'group', 'aria-label': '顯示哪些意見' },
-        [['all', '全部'], ['open', '未處理']].map(([value, label]) => h('button', {
+        [['open', '未處理'], ['all', '全部（含已處理）']].map(([value, label]) => h('button', {
           type: 'button', class: 'chip', 'aria-pressed': String(editor.filter === value), text: label,
           on: { click: () => { editor.filter = value; renderComments(); } },
         }))) : null));
@@ -2249,40 +2270,174 @@
       renderComments();
     };
     const card = h('article', {
-      class: `comment k-${comment.kind}${comment.resolution ? ' is-resolved' : ''}${editor.active === comment.id ? ' is-active' : ''}`,
+      class: `comment k-${kindOf(comment)}${comment.resolution ? ' is-resolved' : ''}${editor.active === comment.id ? ' is-active' : ''}${editor.menu === comment.id ? ' has-menu' : ''}`,
       id: `comment-${comment.id}`, 'data-comment': comment.id,
       on: { click: (event) => {
-        if (event.target.closest('button, textarea, a, summary, details.card-menu')) return;
+        if (event.target.closest('button, textarea, select, label, a, summary, [role="menu"]')) return;
         activate(comment.id, true);
       } },
     });
+    const editedLine = comment.edited
+      ? h('p', { class: 'comment-audit', text: `已由 ${comment.edited.by} 編輯（${localTime(comment.edited.at)}）` }) : null;
     // 處理過的意見收成一行（像 Google 文件按了勾勾之後），要看再展開；紀錄一直留著
     if (comment.resolution && !expanded) {
       card.append(h('p', { class: `comment-res${comment.resolution === 'rejected' ? ' is-rejected' : ''}` },
-        `${comment.resolution === 'fixed' ? '✓ 已修正' : '不採納'}：${comment.citation}（${comment.resolved_by}，${localTime(comment.resolved_at)}）`),
+        `${comment.resolution === 'fixed' ? '✓ 已修正' : '不採納'}${comment.edited ? '（改過 AI 的意見）' : ''}：${comment.citation}（${comment.resolved_by}，${localTime(comment.resolved_at)}）`),
       h('span', { class: 'comment-links' },
         h('button', { type: 'button', class: 'link-button', text: '展開', on: { click: toggleExpanded } }),
         editor.readOnly ? null : h('button', { type: 'button', class: 'link-button', text: '撤銷', on: { click: () => resolveComments([comment.id], null, '') } })));
       return card;
     }
-    const actions = editor.readOnly || comment.resolution ? null : h('span', { class: 'comment-actions' },
-      h('button', { type: 'button', class: 'icon-button is-check', title: '已修正（打勾）', 'aria-label': `已修正：${comment.citation}`, text: '✓', on: { click: () => markFixed(comment) } }),
-      h('details', { class: 'card-menu' },
-        h('summary', { class: 'icon-button', title: '更多', 'aria-label': '更多動作', text: '⋯' }),
-        h('div', { class: 'card-menu-list' },
-          h('button', { type: 'button', text: '不採納（要寫理由）', on: { click: () => { editor.rejecting = comment.id; renderComments(); } } }),
-          h('button', { type: 'button', text: expanded ? '收起法規原文' : '看法規原文與理由', on: { click: toggleExpanded } }))));
+    // 三個動作：✓ 已處理（收起這則）、✎ 改 AI 的意見、⋯ 更多（不採納〔一定要寫理由〕、看法規原文）
+    const editing = editor.editing === comment.id;
+    const actions = editor.readOnly || comment.resolution || editing ? null : h('span', { class: 'comment-actions' },
+      h('button', { type: 'button', class: 'icon-button is-check', title: '已處理（打勾）', 'aria-label': '已處理，收起這則意見', text: '✓', on: { click: () => markFixed(comment) } }),
+      h('button', { type: 'button', class: 'icon-button', title: '編輯 AI 的意見', 'aria-label': '編輯這則意見', text: '✎', on: { click: () => startEdit(comment) } }),
+      cardMenu(comment, [
+        ['不採納（要寫理由）', () => { editor.rejecting = comment.id; }],
+        [expanded ? '收起法規原文' : '看法規原文與理由', () => { editor.expanded = editor.expanded || new Set(); if (expanded) editor.expanded.delete(comment.id); else editor.expanded.add(comment.id); }],
+      ]));
+    const suggestion = suggestionOf(comment);
     card.append(...[
-      h('div', { class: 'comment-top' }, tag(comment.kind, comment.failed ? '判定失敗' : undefined), h('span', { class: 'comment-cite', text: comment.citation }), actions),
+      h('div', { class: 'comment-top' }, tag(kindOf(comment), comment.edited ? comment.edited.verdict : (comment.failed ? '判定失敗' : undefined)), h('span', { class: 'comment-cite', text: comment.citation }), actions),
       h('p', { class: 'comment-req', text: comment.requirement }),
       flag ? h('p', { class: 'comment-flag', text: flag }) : null,
-      comment.suggestion ? h('p', { class: 'comment-suggest' }, h('strong', { text: '建議：' }), comment.suggestion) : null,
+      editing ? editBlock(comment)
+        : (suggestion ? h('p', { class: 'comment-suggest' }, h('strong', { text: '建議：' }), suggestion) : null),
+      editedLine,
       expanded ? h('div', { class: 'comment-more' },
+        comment.edited ? h('p', { text: editLines(comment)[0] }) : null,
         comment.clause_quote ? h('p', { class: 'quote is-clause', text: comment.clause_quote }) : null,
         comment.reason ? h('p', { text: comment.reason }) : null,
         comment.web_url ? h('a', { href: comment.web_url, target: '_blank', rel: 'noopener noreferrer', text: '官方頁面' }) : null) : null,
       resolutionBlock(comment)].filter(Boolean));
     return card;
+  }
+
+  // ⋯ 更多：一顆真的按鈕打開一個小選單。鍵盤：Enter／空白鍵打開、上下鍵移動、Esc 關掉並回到按鈕
+  function cardMenu(comment, items) {
+    const editor = state.editor;
+    const open = editor.menu === comment.id;
+    const toggleId = `menu-toggle-${comment.id}`;
+    const menuId = `menu-${comment.id}`;
+    const focusLater = (selector) => setTimeout(() => { const node = document.querySelector(selector); if (node) node.focus(); }, 0);
+    const setOpen = (value, focusTarget) => {
+      editor.menu = value ? comment.id : null;
+      renderComments();
+      if (focusTarget) focusLater(focusTarget);
+    };
+    const toggle = h('button', {
+      type: 'button', class: 'icon-button', id: toggleId, title: '更多', 'aria-label': '更多動作',
+      'aria-haspopup': 'menu', 'aria-expanded': String(open), 'aria-controls': open ? menuId : null, text: '⋯',
+      on: {
+        click: () => setOpen(!open, open ? null : `#${menuId} [role="menuitem"]`),
+        keydown: (event) => {
+          if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+          event.preventDefault();
+          setOpen(true, `#${menuId} [role="menuitem"]:${event.key === 'ArrowUp' ? 'last-child' : 'first-child'}`);
+        },
+      },
+    });
+    if (!open) return h('span', { class: 'card-menu' }, toggle);
+    const menu = h('div', {
+      class: 'card-menu-list', id: menuId, role: 'menu', 'aria-labelledby': toggleId,
+      on: { keydown: (event) => {
+        const entries = [...menu.querySelectorAll('[role="menuitem"]')];
+        const at = entries.indexOf(document.activeElement);
+        if (event.key === 'Escape') { event.preventDefault(); setOpen(false, `#${toggleId}`); }
+        else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          entries[(at + (event.key === 'ArrowDown' ? 1 : entries.length - 1)) % entries.length].focus();
+        } else if (event.key === 'Home' || event.key === 'End') {
+          event.preventDefault();
+          entries[event.key === 'Home' ? 0 : entries.length - 1].focus();
+        } else if (event.key === 'Tab') {
+          editor.menu = null;  // 用 Tab 離開選單就關掉
+          setTimeout(renderComments, 0);
+        }
+      } },
+    }, items.map(([label, action]) => h('button', {
+      type: 'button', role: 'menuitem', tabindex: '-1', text: label,
+      on: { click: () => { editor.menu = null; action(); renderComments(); } },
+    })));
+    return h('span', { class: 'card-menu' }, toggle, menu);
+  }
+  // 點選單外面的地方就關掉選單
+  document.addEventListener('click', (event) => {
+    if (!state.editor || !state.editor.menu || (event.target.closest && event.target.closest('.card-menu'))) return;
+    state.editor.menu = null;
+    renderComments();
+  });
+
+  // ✎ 編輯：審閱者改寫 AI 的建議（也可以換一個判定）。存的時候 AI 原本的意見留著，改完仍要打勾或不採納才算處理完
+  function startEdit(comment) {
+    const editor = state.editor;
+    editor.editing = comment.id;
+    editor.rejecting = null;
+    editor.menu = null;
+    renderComments();
+    setTimeout(() => { const box = document.querySelector(`#comment-${comment.id} textarea`); if (box) box.focus(); }, 0);
+  }
+
+  function editBlock(comment) {
+    const editor = state.editor;
+    const currentVerdict = comment.edited ? comment.edited.verdict : aiVerdictOf(comment);
+    const verdict = h('select', { 'aria-label': '判定' },
+      [...new Set([currentVerdict, ...EDIT_VERDICTS])].map((label) => h('option', { value: label, text: label, selected: label === currentVerdict })));
+    const note = h('textarea', { rows: '3', maxlength: '2000', 'aria-label': '修改 AI 的建議', placeholder: '一句講缺什麼，一句講怎麼補', text: suggestionOf(comment) || '' });
+    const error = h('p', { class: 'comment-flag', role: 'alert', hidden: true });
+    const cancel = () => {
+      editor.editing = null;
+      renderComments();
+      setTimeout(() => { const card = $(`comment-${comment.id}`); const button = card && card.querySelector('[aria-label="編輯這則意見"]'); if (button) button.focus(); }, 0);
+    };
+    // 提醒出現後卡片變高，右邊的卡片要重新排，才不會疊在一起
+    const fail = (message) => { error.hidden = false; error.textContent = message; scheduleLayout(); };
+    const save = () => {
+      const missing = reviewerMissing('改了 AI 的意見要記下是誰改的。');
+      if (missing) return fail(missing);
+      if (!note.value.trim()) return fail('建議不能空白；不同意這一則的話，請用「⋯」裡的不採納並寫理由。');
+      return saveEdit(comment, note.value, verdict.value);
+    };
+    note.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') { event.preventDefault(); cancel(); }
+      if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) { event.preventDefault(); save(); }
+    });
+    return h('div', { class: 'comment-edit' },
+      h('label', { class: 'comment-edit-label' }, h('span', { text: '判定' }), verdict),
+      h('label', { class: 'comment-edit-label' }, h('span', { text: '修改 AI 的建議' }), note),
+      error,
+      h('div', { class: 'button-row' },
+        h('button', { type: 'button', class: 'button is-primary is-small', text: '儲存修改', on: { click: save } }),
+        h('button', { type: 'button', class: 'button is-quiet is-small', text: '取消', on: { click: cancel } })));
+  }
+
+  async function saveEdit(comment, rawText, verdict) {
+    const editor = state.editor;
+    const text = String(rawText).trim();
+    const before = comment.edited;
+    if (before ? (text === before.text && verdict === before.verdict) : (text === (comment.suggestion || '').trim() && verdict === aiVerdictOf(comment))) {
+      editor.editing = null;
+      renderComments();
+      return editorMessage('沒有改任何東西。');
+    }
+    comment.edited = {
+      text, verdict, kind: verdict === '判定失敗' ? comment.kind : (VERDICT_KIND[verdict] || 'review'),
+      by: reviewerName(), at: nowIso(),
+      // AI 原本的意見：第一次改的時候記下，之後再改也不會蓋掉
+      original_text: before ? before.original_text : (comment.suggestion || ''),
+      original_verdict: before ? before.original_verdict : aiVerdictOf(comment),
+    };
+    logAction(`編輯意見：${comment.id}（${comment.citation}；判定「${comment.edited.original_verdict}」→「${verdict}」；建議改成「${text}」）`);
+    editor.editing = null;
+    try {
+      await persistDoc();
+    } catch (error) {
+      editorMessage(storageMessage(error));
+    }
+    refreshMarks();
+    renderComments();
+    return undefined;
   }
 
   function resolutionBlock(comment) {
@@ -2300,17 +2455,33 @@
     setTimeout(() => note.focus(), 0);
     return h('div', null, note, error, h('div', { class: 'button-row' },
       h('button', { type: 'button', class: 'button is-small', text: '確認不採納', on: { click: () => {
-        if (!note.value.trim()) { error.hidden = false; error.textContent = '不採納要寫理由，稽核時才看得懂。'; return undefined; }
+        if (!note.value.trim()) { error.hidden = false; error.textContent = '不採納要寫理由，稽核時才看得懂。'; scheduleLayout(); return undefined; }
         return resolveComments([comment.id], 'rejected', note.value);
       } } }),
       h('button', { type: 'button', class: 'button is-quiet is-small', text: '取消', on: { click: () => { editor.rejecting = null; renderComments(); } } })));
   }
 
   // 按「已修正」時，被指出的那一句如果還一字不差地在文件裡，先問一次：避免只按掉意見、沒有真的改。
-  function markFixed(comment) {
+  // 打勾之後這一則從右邊收起來（預設只顯示未處理的），焦點移到下一則還沒處理的意見。
+  async function markFixed(comment) {
     const anchor = anchorComments(paperText($('doc-paper')), [comment]).get(comment.id);
     if (anchor.state === 'anchored' && !window.confirm('被指出的那一句還在文件裡、一個字都沒改。確定要標成「已修正」嗎？')) return undefined;
-    return resolveComments([comment.id], 'fixed', '');
+    // 收在「整份文件的意見」裡、目前沒展開的卡片按不到，不算
+    const cards = [...document.querySelectorAll('#comment-list .comment')]
+      .filter((card) => !card.closest('details:not([open])')).map((card) => card.getAttribute('data-comment'));
+    const open = new Set(state.editor.doc.comments.filter((item) => !item.resolution && item.id !== comment.id).map((item) => item.id));
+    const after = cards.slice(cards.indexOf(comment.id) + 1).concat(cards.slice(0, cards.indexOf(comment.id)));
+    const next = after.find((id) => open.has(id));
+    await resolveComments([comment.id], 'fixed', '');
+    if (!next) {
+      const fold = document.querySelector('#comment-list .loose-comments > summary');  // 剩下的都收在整份文件的意見裡
+      if (fold) fold.focus();
+      return undefined;
+    }
+    activate(next, false);
+    const button = document.querySelector(`#comment-${next} .icon-button.is-check`);
+    if (button) button.focus();
+    return undefined;
   }
 
   async function resolveComments(ids, resolution, note) {
@@ -2329,6 +2500,7 @@
       ? `${RESOLUTION_LABEL[resolution]}：${ids.join('、')}${text ? `（${text}）` : ''}`
       : `撤銷處理：${ids.join('、')}`);
     editor.rejecting = null;
+    editor.editing = null;
     editor.bulk = null;
     try {
       await persistDoc();
@@ -2482,7 +2654,8 @@
     if (openCount()) return;
     const fixed = doc.comments.filter((comment) => comment.resolution === 'fixed').length;
     const rejected = doc.comments.filter((comment) => comment.resolution === 'rejected').length;
-    $('finalize-summary').textContent = `${doc.comments.length} 則審查意見：已修正 ${fixed}、不採納 ${rejected}。`
+    const edited = doc.comments.filter((comment) => comment.edited).length;
+    $('finalize-summary').textContent = `${doc.comments.length} 則審查意見：已修正 ${fixed}、不採納 ${rejected}${edited ? `（其中 ${edited} 則改過 AI 的意見）` : ''}。`
       + `文件版次：${doc.revision_label || '（未填）'}；審閱者：${(state.reviewer || '').trim() || '（未填）'}。`;
     const select = clear($('finalize-folder'));
     for (const folder of (await fileSpace.all('folders')).sort(byName)) {
@@ -2500,7 +2673,8 @@
   async function finalize(download) {
     const editor = state.editor;
     const error = (message) => { $('finalize-error').hidden = false; $('finalize-error').textContent = message; };
-    if (!(state.reviewer || '').trim()) return error('請先在上面填「審閱者」的名字：定稿紀錄要寫明是誰確認的。');
+    const missing = reviewerMissing('定稿紀錄要寫明是誰確認的。');
+    if (missing) return error(missing);
     if (openCount()) return error('還有沒處理的審查意見。');
     const text = paperText($('doc-paper'));
     try {
@@ -2543,7 +2717,8 @@
     clear($('archived-facts')).append(...[
       ['標題', doc.title], ['文件版次', doc.revision_label || '（未填）'], ['系統版本', `v${versionNo}（確認定稿）`],
       ['審閱者', reviewerName()], ['定稿時間', localTime(doc.finalized_at)],
-      ['審查意見', `${doc.comments.length} 則：已修正 ${fixed}、不採納 ${rejected}`],
+      ['審查意見', `${doc.comments.length} 則：已修正 ${fixed}、不採納 ${rejected}`
+        + `${doc.comments.some((comment) => comment.edited) ? `（其中 ${doc.comments.filter((comment) => comment.edited).length} 則改過 AI 的意見）` : ''}`],
     ].flatMap(([term, value]) => [h('dt', { text: term }), h('dd', { text: value })]));
     state.filesFolder = doc.folder_id;
     goMain('archived');
@@ -2579,7 +2754,8 @@
   // 一則審查意見寫進 Word 註解的內容
   function commentNote(comment) {
     const lines = [`[${comment.citation}] ${comment.failed ? '判定失敗' : KIND_LABEL[comment.kind]}：${comment.requirement}`];
-    if (comment.suggestion) lines.push(`建議：${comment.suggestion}`);
+    if (comment.edited) lines.push(...editLines(comment));  // 改過的：AI 原意見、人工修改兩段都留
+    else if (comment.suggestion) lines.push(`建議：${comment.suggestion}`);
     lines.push(comment.resolution
       ? `處理：${RESOLUTION_LABEL[comment.resolution]}${comment.resolution_note ? `（${comment.resolution_note}）` : ''}，${comment.resolved_by}，${localTime(comment.resolved_at)}`
       : '處理：未處理');
@@ -2594,7 +2770,7 @@
       return '';
     }
     const comments = withComments
-      ? doc.comments.map((comment) => ({ quote: comment.document_quote, text: commentNote(comment), author: comment.resolved_by || '法規比對' }))
+      ? doc.comments.map((comment) => ({ quote: comment.document_quote, text: commentNote(comment), author: comment.resolved_by || (comment.edited && comment.edited.by) || '法規比對' }))
       : [];
     let response;
     try {
@@ -2629,7 +2805,8 @@
       if (comment.document_quote) lines.push(`- 文件原句：「${comment.document_quote}」`);
       if (comment.clause_quote) lines.push(`- 法規原文：「${comment.clause_quote}」`);
       if (comment.reason) lines.push(`- 理由：${comment.reason}`);
-      if (comment.suggestion) lines.push(`- 建議：${comment.suggestion}`);
+      if (comment.edited) lines.push(...editLines(comment).map((line) => `- ${line}`));
+      else if (comment.suggestion) lines.push(`- 建議：${comment.suggestion}`);
       lines.push(comment.resolution
         ? `- 處理：${RESOLUTION_LABEL[comment.resolution]}${comment.resolution_note ? `（${comment.resolution_note}）` : ''}，${comment.resolved_by}，${localTime(comment.resolved_at)}`
         : '- 處理：未處理', '');

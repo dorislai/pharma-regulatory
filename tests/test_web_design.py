@@ -307,3 +307,52 @@ def test_the_review_script_keeps_the_rules_that_make_it_auditable():
     assert set(re.findall(r"api\('[A-Z]+', `?'?(/api/[a-z/]+)", SCRIPT)) <= {
         "/api/config", "/api/estimate", "/api/runs", "/api/runs/", "/api/settings", "/api/settings/check", "/api/examples/",
         "/api/word/extract"}  # Word 的內文由後端取出（不存檔），比對和編輯器用同一份文字
+
+
+def test_each_comment_has_check_edit_and_a_more_menu():
+    """審查意見的三個動作（使用者決定的）：✓ 已處理、✎ 改 AI 的意見、⋯ 更多（不採納要寫理由）。"""
+    card = SCRIPT[SCRIPT.index("function commentCard(comment) {"):SCRIPT.index("function cardMenu(comment, items) {")]
+    # ✓：打勾就是「已修正」，之後這一則從右邊收起來（預設只顯示未處理的）；句子一字沒改要先問一次（上面的測試守著）
+    assert "'aria-label': '已處理，收起這則意見', text: '✓', on: { click: () => markFixed(comment) }" in card
+    assert "filter: doc.status === 'finalized' ? 'all' : 'open'" in SCRIPT  # 定稿後只能看，才顯示全部
+    assert "[['open', '未處理'], ['all', '全部（含已處理）']]" in SCRIPT     # 「全部」仍看得到處理過的和它的紀錄
+    # ✎：改 AI 的意見
+    assert "'aria-label': '編輯這則意見', text: '✎', on: { click: () => startEdit(comment) }" in card
+    # ⋯：一顆真的按鈕，打開選單；鍵盤按得到（上下鍵、Esc 回到按鈕）
+    menu = SCRIPT[SCRIPT.index("function cardMenu(comment, items) {"):SCRIPT.index("function startEdit(comment) {")]
+    assert "h('button', {" in menu and "'aria-haspopup': 'menu', 'aria-expanded': String(open)" in menu
+    assert "role: 'menu'" in menu and "role: 'menuitem'" in menu
+    assert "event.key === 'Escape'" in menu and "event.key === 'ArrowDown'" in menu and "setOpen(false, `#${toggleId}`)" in menu
+    # 不採納收在 ⋯ 裡，走原本「要寫理由」的那一條路
+    assert "['不採納（要寫理由）', () => { editor.rejecting = comment.id; }]" in card
+    assert "<details class=\"card-menu\"" not in SCRIPT and "h('details', { class: 'card-menu' }" not in SCRIPT
+
+
+def test_editing_a_comment_keeps_the_ai_original_and_needs_a_reviewer():
+    edit = SCRIPT[SCRIPT.index("function editBlock(comment) {"):SCRIPT.index("function resolutionBlock(comment) {")]
+    # 要先填審閱者（和定稿用同一個檢查）
+    assert "const missing = reviewerMissing('改了 AI 的意見要記下是誰改的。');" in edit
+    assert "reviewerMissing('定稿紀錄要寫明是誰確認的。')" in SCRIPT and "請先在上面填「審閱者」的名字" in SCRIPT
+    # 存的時候 AI 原本的建議與判定留著；再改一次也不會蓋掉
+    assert "original_text: before ? before.original_text : (comment.suggestion || '')," in edit
+    assert "original_verdict: before ? before.original_verdict : aiVerdictOf(comment)," in edit
+    assert "text, verdict, kind:" in edit and "by: reviewerName(), at: nowIso()," in edit
+    assert not re.search(r"comment\.(?:suggestion|kind|verdict|requirement) =(?!=)", SCRIPT)  # AI 的原文一律不改
+    # 記進操作紀錄；卡片上寫明是誰改的；改過仍是未處理（不碰 resolution）
+    assert "logAction(`編輯意見：${comment.id}" in edit and "comment.resolution" not in edit
+    assert "`已由 ${comment.edited.by} 編輯（${localTime(comment.edited.at)}）`" in SCRIPT
+    # 判定只能從原本那一套名稱裡選
+    assert "const EDIT_VERDICTS = ['不符合', '部分符合', '文件未提及', '需人工確認', '符合', '不適用'];" in SCRIPT
+
+
+def test_exports_show_both_the_ai_original_and_the_human_edit():
+    lines = SCRIPT[SCRIPT.index("function editLines(comment) {"):SCRIPT.index("async function openFileSpace() {")]
+    assert "`AI 原意見：判定「${edit.original_verdict}」；建議：${edit.original_text || '（沒有建議）'}`" in lines
+    assert "`人工修改：判定「${edit.verdict}」；建議：${edit.text}（${edit.by}，${localTime(edit.at)}）`" in lines
+    # Word 的註解
+    note = SCRIPT[SCRIPT.index("function commentNote(comment) {"):SCRIPT.index("async function downloadDocument(")]
+    assert "if (comment.edited) lines.push(...editLines(comment));" in note and "處理：" in note
+    # 審閱紀錄（Markdown）
+    record = SCRIPT[SCRIPT.index("async function downloadRecord(doc) {"):SCRIPT.index("function inlineEdit(")]
+    assert "if (comment.edited) lines.push(...editLines(comment).map((line) => `- ${line}`));" in record
+    assert record.index("editLines(comment)") < record.index("- 處理：")

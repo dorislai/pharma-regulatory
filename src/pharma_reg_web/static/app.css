@@ -555,6 +555,9 @@ mark.anchor { color: inherit; background: var(--partial-bg); border-bottom: 2px 
 mark.anchor.k-fail { background: var(--fail-bg); border-bottom-color: var(--fail-fg); }
 mark.anchor.k-silent { background: var(--silent-bg); border-bottom-color: var(--silent-fg); }
 mark.anchor.k-review { background: var(--review-bg); border-bottom-color: var(--review-fg); }
+/* 審閱者把判定改成「符合」或「不適用」時，標色跟著改 */
+mark.anchor.k-pass { background: var(--pass-bg); border-bottom-color: var(--pass-fg); }
+mark.anchor.k-na { background: var(--na-bg); border-bottom-color: var(--na-fg); }
 mark.anchor.is-resolved { background: transparent; border-bottom: 0; }
 mark.anchor.is-active { outline: 2px solid var(--role-ai); outline-offset: 1px; }
 
@@ -570,6 +573,7 @@ mark.anchor.is-active { outline: 2px solid var(--role-ai); outline-offset: 1px; 
 /* 審查意見：一張比較不透明的玻璃卡片，對齊被標的句子 */
 .comment { border-radius: 18px; padding: 12px 14px; font-size: 14px; line-height: 1.55; cursor: pointer; }
 .comment.is-active { box-shadow: 0 0 0 2px var(--role-ai), var(--shadow-glass); z-index: 1; }
+.comment.has-menu { z-index: 3; }  /* 打開「⋯」選單的那一張要蓋在下一張上面 */
 .comment.is-resolved { background: var(--pass-bg); border-color: var(--pass-bg); box-shadow: none; padding: 8px 12px; }
 .comment-top { display: flex; align-items: center; gap: 8px; }
 .comment-cite { color: var(--muted); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -581,12 +585,18 @@ mark.anchor.is-active { outline: 2px solid var(--role-ai); outline-offset: 1px; 
 .icon-button::-webkit-details-marker { display: none; }
 .icon-button.is-check { color: var(--pass-fg); }
 .icon-button:hover { border-color: var(--text); }
-.card-menu > summary { cursor: pointer; }
+.card-menu { position: relative; display: inline-flex; }
 .card-menu-list {
   position: absolute; right: 0; top: 40px; z-index: 2; display: grid; min-width: 180px; border-radius: 12px; padding: 4px;
 }
 .card-menu-list button { appearance: none; border: 0; background: transparent; font: inherit; font-size: 14px; color: var(--text); text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
-.card-menu-list button:hover { background: var(--fill-quiet); }
+.card-menu-list button:hover, .card-menu-list button:focus-visible { background: var(--fill-quiet); }
+.comment-audit { margin: 6px 0 0; font-size: 12px; color: var(--muted); border-top: 1px solid var(--hairline); padding-top: 6px; }
+/* ✎ 編輯中：判定的選單與建議的輸入框（16px，手機上不會被放大） */
+.comment-edit { display: grid; gap: 6px; margin-top: 8px; }
+.comment-edit-label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.comment-edit textarea { margin-top: 0; }
+.comment-edit select { min-height: 38px; }
 .comment-req { margin: 6px 0 4px; overflow-wrap: anywhere; }
 .comment-flag { color: var(--review-fg); font-size: 13px; margin: 4px 0; }
 .comment-suggest { margin: 6px 0 0; padding: 6px 8px; background: var(--fill-quiet); border-radius: 8px; overflow-wrap: anywhere; }

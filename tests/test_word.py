@@ -158,3 +158,13 @@ def test_text_that_looks_like_markup_is_escaped():
     ET.fromstring(document)  # 組出來的 XML 是合法的
     ET.fromstring(zipfile.ZipFile(io.BytesIO(data)).read("word/comments.xml"))
     assert docx_to_text(data).splitlines()[0] == "# A & B" or docx_to_text(data).startswith("A & B")
+
+
+def test_an_edited_comment_keeps_the_ai_original_and_the_human_edit_as_separate_lines():
+    """審閱者改過的意見：「AI 原意見」與「人工修改」各一段，都寫進 Word 的註解。"""
+    note = "[21 CFR 211.67] 部分符合：清潔\nAI 原意見：判定「部分符合」；建議：寫明清潔頻率\n人工修改：判定「不符合」；建議：加一步目視檢查（Doris，2026/12/4）\n處理：已修正"
+    data = text_to_docx("設備每次使用後清潔\n", comments=[WordComment("設備每次使用後清潔", note, author="Doris")],
+                        clock=datetime(2026, 12, 4, tzinfo=timezone.utc))
+    comments = zipfile.ZipFile(io.BytesIO(data)).read("word/comments.xml").decode("utf-8")
+    paragraphs = re.findall(r"<w:p><w:r><w:t[^>]*>([^<]*)</w:t></w:r></w:p>", comments)
+    assert paragraphs[1].startswith("AI 原意見：") and paragraphs[2].startswith("人工修改：") and 'w:author="Doris"' in comments
