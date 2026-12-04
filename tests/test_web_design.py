@@ -283,4 +283,5 @@ def test_the_review_script_keeps_the_rules_that_make_it_auditable():
     # 檔案空間存在瀏覽器（IndexedDB），不呼叫任何新的後端介面
     assert "window.indexedDB.open(FILES_DB, 1)" in SCRIPT
     assert set(re.findall(r"api\('[A-Z]+', `?'?(/api/[a-z/]+)", SCRIPT)) <= {
-        "/api/config", "/api/estimate", "/api/runs", "/api/runs/", "/api/settings", "/api/settings/check", "/api/examples/"}
+        "/api/config", "/api/estimate", "/api/runs", "/api/runs/", "/api/settings", "/api/settings/check", "/api/examples/",
+        "/api/word/extract"}  # Word 的內文由後端取出（不存檔），比對和編輯器用同一份文字

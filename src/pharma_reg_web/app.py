@@ -8,6 +8,8 @@
     GET    /api/examples/{編號}           內建範例文件的內容（給頁面預覽）
     POST   /api/estimate                  估算用真的模型要呼叫幾次（不呼叫任何模型）
     POST   /api/compare                   開始一次比對，並在同一個回應裡串流送回進度與結果（頁面用的是這個）
+    POST   /api/word/extract              把上傳的 Word 取成純文字（不寫檔），頁面拿它去比對、在編輯器裡打開
+    POST   /api/word/export               把編輯器裡的文字組成 Word，審查意見寫成 Word 的註解（不寫檔）
     POST   /api/runs                      開始一次比對但不等結果（給腳本用；一次只能跑一個）
     GET    /api/runs                      之前跑過的測試
     GET    /api/runs/{編號}               某一次比對的狀態與進度事件
@@ -55,7 +57,7 @@ from pharma_reg_compare.settings import Settings, SettingsError
 from . import __version__
 from .common import (
     ACCEPTED_EXTENSIONS, EXAMPLES, EXCEPTION_HANDLERS, MAX_NOTE_CHARACTERS, NAME_AGENCY_ON_THE_PAGE, SAMPLE_EXAMPLE,
-    STATIC, STREAM_HEADERS, Documents, LocalGuard, Problem, frame, read_json, sha256, utc_now,
+    STATIC, STREAM_HEADERS, Documents, LocalGuard, Problem, export_word, extract_handler, frame, read_json, sha256, utc_now,
 )
 from .overrides import DEFAULT_OVERRIDE_FILE, SettingsStore, describe
 from .runs import Busy, Run, RunManager
@@ -341,6 +343,8 @@ def create_app(
             Route("/api/settings", get_settings),
             Route("/api/settings", put_settings, methods=["PUT"]),
             Route("/api/settings", delete_settings, methods=["DELETE"]),
+            Route("/api/word/extract", extract_handler(documents), methods=["POST"]),
+            Route("/api/word/export", export_word, methods=["POST"]),
             Mount("/static", StaticFiles(directory=STATIC), name="static"),
         ],
         exception_handlers=EXCEPTION_HANDLERS,

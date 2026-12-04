@@ -350,9 +350,21 @@
 
   async function beginWithFile(file) {
     if (!file) return undefined;
-    if (file.size > 2000000) return formError('這個檔案太大了。請先把文件拆成幾份分開比對。');
+    const word = /\.docx$/i.test(file.name);
+    if (file.size > 2000000) {
+      return formError(word
+        ? '這個 Word 檔太大了（通常是因為裡面有圖片）。請另存一份不含圖片的版本，或把文字貼上。'
+        : '這個檔案太大了。請先把文件拆成幾份分開比對。');
+    }
     const content = toBase64(await file.arrayBuffer());
-    return begin({ kind: 'file', name: file.name, content_base64: content }, file.name);
+    if (!word) return begin({ kind: 'file', name: file.name, content_base64: content }, file.name);
+    // Word：先請後端把內文取成純文字（不存檔），比對和編輯器用的就是同一份文字，審查意見才標得回去
+    if (state.busy || blocked()) return undefined;
+    setBusy(true);
+    const result = await api('POST', '/api/word/extract', { document: { kind: 'file', name: file.name, content_base64: content } });
+    setBusy(false);
+    if (!result.ok) return formError(result.data.error);
+    return begin({ kind: 'text', name: result.data.name, text: result.data.text }, result.data.name);
   }
 
   // 上傳區：點一下（或用鍵盤按 Enter、空白鍵）選檔，也可以把檔案拖進來。
@@ -373,7 +385,7 @@
     event.preventDefault();
     $('dropzone').classList.remove('is-over');
     const files = event.dataTransfer ? event.dataTransfer.files : null;
-    if (!files || !files.length) return formError('拖進來的不是檔案。請拖一個 .md 或 .txt 檔，或改用「貼上文字」。');
+    if (!files || !files.length) return formError('拖進來的不是檔案。請拖一個 Word（.docx）、.md 或 .txt 檔，或改用「貼上文字」。');
     if (files.length > 1) return formError('一次只能比對一份文件。請只拖一個檔案進來。');
     return beginWithFile(files[0]);
   });
@@ -694,7 +706,7 @@
 
   // 下載：檔案是瀏覽器用手上的內容當場做出來的（線上示範網站的伺服器沒有存任何報告）。
   function saveFile(name, text, type) {
-    const url = URL.createObjectURL(new Blob([text], { type }));
+    const url = URL.createObjectURL(text instanceof Blob ? text : new Blob([text], { type }));
     const link = h('a', { href: url, download: name });
     document.body.append(link);
     link.click();
@@ -2142,10 +2154,13 @@
     renderReport();
     goMain('report');
   });
-  $('editor-download').addEventListener('click', () => {
+  // 編輯器裡下載的是工作中的版本：Word 文件連同審查意見（寫成 Word 的註解）一起下載
+  $('editor-download').addEventListener('click', async () => {
     const editor = state.editor;
     const text = editor.readOnly ? editor.text : paperText($('doc-paper'));
-    saveFile(versionFileName(editor.doc, editor.doc.revision_label, editor.versionNo, editor.dirty), text, mimeOf(editor.doc));
+    const problem = await downloadDocument(editor.doc, text,
+      versionFileName(editor.doc, editor.doc.revision_label, editor.versionNo, editor.dirty), true);
+    if (problem) editorMessage(problem);
   });
 
   $('doc-title').addEventListener('change', async () => {
@@ -2221,9 +2236,11 @@
     goMain('archived');
   }
 
-  $('archived-download').addEventListener('click', () => {
+  // 定稿後下載的是乾淨的定稿版本（沒有註解）；審查意見的處理經過在「審閱紀錄」裡
+  $('archived-download').addEventListener('click', async () => {
     const { doc, text, versionNo } = state.editor;
-    saveFile(versionFileName(doc, doc.revision_label, versionNo, false), text, mimeOf(doc));
+    const problem = await downloadDocument(doc, text, versionFileName(doc, doc.revision_label, versionNo, false), false);
+    if (problem) $('archived-facts').after(h('p', { class: 'notice is-error', text: problem }));
   });
   $('archived-record').addEventListener('click', () => downloadRecord(state.editor.doc));
   $('archived-folder-link').addEventListener('click', () => { if (state.editor) state.filesFolder = state.editor.doc.folder_id; });
@@ -2235,13 +2252,49 @@
     return String(text || '').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').trim() || '文件';
   }
 
+  const isWord = (doc) => /\.docx$/i.test(doc.file_name);
+
   function mimeOf(doc) {
     return /\.txt$/i.test(doc.file_name) ? 'text/plain' : 'text/markdown';
   }
 
   function versionFileName(doc, revision, number, unsaved) {
-    const extension = /\.txt$/i.test(doc.file_name) ? '.txt' : '.md';
+    const extension = isWord(doc) ? '.docx' : (/\.txt$/i.test(doc.file_name) ? '.txt' : '.md');
     return `${safeName(doc.title)}${revision ? `_${safeName(revision)}` : ''}_v${number}${unsaved ? '_未儲存' : ''}${extension}`;
+  }
+
+  // 一則審查意見寫進 Word 註解的內容
+  function commentNote(comment) {
+    const lines = [`[${comment.citation}] ${comment.failed ? '判定失敗' : KIND_LABEL[comment.kind]}：${comment.requirement}`];
+    if (comment.suggestion) lines.push(`建議：${comment.suggestion}`);
+    lines.push(comment.resolution
+      ? `處理：${RESOLUTION_LABEL[comment.resolution]}${comment.resolution_note ? `（${comment.resolution_note}）` : ''}，${comment.resolved_by}，${localTime(comment.resolved_at)}`
+      : '處理：未處理');
+    return lines.join('\n');
+  }
+
+  // 下載文件的某一份內容。原本是 Word 的，請後端組回 Word（不存檔）；withComments 時審查意見寫成 Word 的註解。
+  // 其他格式照原本的副檔名下載純文字。回傳錯誤訊息，沒有錯誤時回傳空字串。
+  async function downloadDocument(doc, text, fileName, withComments) {
+    if (!isWord(doc)) {
+      saveFile(fileName, text, mimeOf(doc));
+      return '';
+    }
+    const comments = withComments
+      ? doc.comments.map((comment) => ({ quote: comment.document_quote, text: commentNote(comment), author: comment.resolved_by || '法規比對' }))
+      : [];
+    let response;
+    try {
+      response = await fetch('/api/word/export', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, comments, file_name: fileName }),
+      });
+    } catch (error) {
+      return offlineMessage();
+    }
+    if (!response.ok) return (await readJson(response)).error || `組成 Word 失敗（狀態 ${response.status}）。`;
+    saveFile(fileName, await response.blob(), response.headers.get('Content-Type') || 'application/octet-stream');
+    return '';
   }
 
   // 審閱紀錄：每一則意見怎麼處理、誰、什麼時候，加上版本與操作紀錄。用 Markdown，給人看也給稽核留底。
@@ -2420,8 +2473,10 @@
     clear(cell).append(
       h('ul', { class: 'plain-list' }, [...versions].reverse().map((version) => h('li', { class: 'version-line' },
         h('span', { text: `v${version.version_no}　${version.revision_label || '—'}　${version.note}　${version.created_by}　${localTime(version.created_at)}` }),
-        h('button', { type: 'button', class: 'link-button', text: '下載這一版', on: { click: () =>
-          saveFile(versionFileName(doc, version.revision_label, version.version_no, false), version.text, mimeOf(doc)) } })))),
+        h('button', { type: 'button', class: 'link-button', text: '下載這一版', on: { click: async () => {
+          const problem = await downloadDocument(doc, version.text, versionFileName(doc, version.revision_label, version.version_no, false), false);
+          if (problem) $('files-problem').append(h('p', { class: 'notice is-error', text: problem }));
+        } } })))),
       h('div', { class: 'button-row' },
         h('button', { type: 'button', class: 'button is-small', text: '下載審閱紀錄', on: { click: () => downloadRecord(doc) } })));
   }
