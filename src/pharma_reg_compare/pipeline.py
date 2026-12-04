@@ -12,6 +12,10 @@ run() 照固定順序把它們跑完；graph.py 則是用 LangGraph 把同樣的
 
 流程在每一步開始、結束、失敗時都會發出進度事件。事件裡只有事實（哪一步、狀態、時間、做到第幾條），
 沒有模型的思考過程。
+
+逐項判定時，每一批判定完，會把那一批已經核對過引述的結果另外交給 Job.on_findings（有設定才做）：
+內容和最後報告裡 clauses 的項目一模一樣（同一個函式做出來的），只是提早送出，讓網頁可以邊比對邊顯示。
+最後的報告仍然是唯一的依據。
 """
 
 from __future__ import annotations
@@ -112,6 +116,8 @@ class Job:
     note: str = ""                              # 使用者的補充說明（背景資料，不是指示）
     agencies: tuple[str, ...] | None = None     # 使用者指定的送審機構；None 代表由大腦從文件判斷
     on_event: Callable[[ProgressEvent], None] = lambda event: None
+    # 每一批判定完、引述核對過的結果（和報告裡 clauses 的項目同一個樣子）。None 代表不需要，就不多核對一次
+    on_findings: Callable[[list[dict[str, Any]]], None] | None = None
     clock: Callable[[], datetime] = _utc_now
     engine: str = "plain"                       # 用什麼把步驟串起來：plain 或 langgraph
     # 判斷不出送審機構時，要請使用者改成自己指定。怎麼指定，指令列和網頁的操作不同，
@@ -329,6 +335,7 @@ def judge(job: Job, clauses: list[Clause]) -> dict[str, dict[str, Any]]:
         }
     done = len(blank)
     if blank:
+        _share_findings(job, blank, results)
         job.emit("judge", "progress", f"{len(blank)} 條沒有內文，由程式標為不適用", current=done, total=len(clauses))
     batches = plan_batches([clause for clause in clauses if clause.text.strip()], job.settings.clauses_per_batch)
     with ThreadPoolExecutor(max_workers=job.settings.concurrent_batches) as pool:
@@ -336,8 +343,15 @@ def judge(job: Job, clauses: list[Clause]) -> dict[str, dict[str, Any]]:
             results.update(outcome)
             done += len(batch)
             failed = "failure" in outcome[batch[0].key]
+            _share_findings(job, batch, outcome)
             job.emit("judge", "progress", "這一批判定失敗" if failed else "", current=done, total=len(clauses))
     return results
+
+
+def _share_findings(job: Job, batch: list[Clause], outcome: dict[str, dict[str, Any]]) -> None:
+    """一批判定完：先用和第 ⑤ 步同一個函式核對引述，再交給 on_findings（沒有設定就什麼都不做）。"""
+    if job.on_findings is not None:
+        job.on_findings([checked_entry(job, clause, outcome[clause.key]) for clause in batch])
 
 
 # ════════════════════════════════════════════════════════════
@@ -351,43 +365,43 @@ def verify_quotes(job: Job, clauses: list[Clause], judgements: dict[str, dict[st
     條文引述要逐字出現在那一條的官方原文裡；文件引述要逐字出現在文件裡。
     核對不過的那一筆不會被拿掉，也不會被默默留著：它會被標成「引述核對未通過，需人工確認」。
     """
-    entries = []
-    for clause in clauses:
-        outcome = judgements[clause.key]
-        entry: dict[str, Any] = {
-            "source_id": clause.source_id, "authority": clause.authority, "clause_id": clause.clause_id,
-            "citation": clause.citation, "heading": clause.heading, "group": clause.group,
-            "version_date": clause.version_date, "version_is_record_baseline": clause.version_is_record_baseline,
-            "amendment_history_note": clause.amendment_history_note, "checksum": clause.checksum,
-            "source_url": clause.source_url, "web_url": clause.web_url,
-            # 這一條是誰判定的：brain 是大腦；program 是程式直接標示（官方全文裡沒有內文的條文）
-            "decided_by": outcome.get("decided_by", "brain"),
-        }
-        if "failure" in outcome:
-            entry.update(status="judgement_failed", status_text=JUDGEMENT_FAILED,
-                         failure=outcome["failure"], attempts=outcome["attempts"], findings=[])
-            entries.append(entry)
-            continue
-        findings = []
-        for number, finding in enumerate(outcome["findings"], start=1):
-            clause_ok, clause_parts = match_quote(finding["clause_quote"], f"{clause.heading}\n{clause.text}")
-            check: dict[str, Any] = {"clause_quote": {"verified": clause_ok, "fragments": clause_parts},
-                                     "document_quote": None}
-            passed = clause_ok
-            if finding["document_quote"]:
-                document_ok, document_parts = match_quote(finding["document_quote"], job.document_text)
-                check["document_quote"] = {"verified": document_ok, "fragments": document_parts}
-                passed = passed and document_ok
-            findings.append({
-                "id": f"{clause.key}#{number}",
-                **finding,
-                "quote_check": {"passed": passed, **check},
-                "needs_human_review": not passed,
-                "status_text": "" if passed else QUOTE_FAILED,
-            })
-        entry.update(status="judged", status_text="", attempts=outcome["attempts"], findings=findings)
-        entries.append(entry)
-    return entries
+    return [checked_entry(job, clause, judgements[clause.key]) for clause in clauses]
+
+
+def checked_entry(job: Job, clause: Clause, outcome: dict[str, Any]) -> dict[str, Any]:
+    """一條條文連同它的判定與引述核對的結果（報告裡 clauses 的一項）。"""
+    entry: dict[str, Any] = {
+        "source_id": clause.source_id, "authority": clause.authority, "clause_id": clause.clause_id,
+        "citation": clause.citation, "heading": clause.heading, "group": clause.group,
+        "version_date": clause.version_date, "version_is_record_baseline": clause.version_is_record_baseline,
+        "amendment_history_note": clause.amendment_history_note, "checksum": clause.checksum,
+        "source_url": clause.source_url, "web_url": clause.web_url,
+        # 這一條是誰判定的：brain 是大腦；program 是程式直接標示（官方全文裡沒有內文的條文）
+        "decided_by": outcome.get("decided_by", "brain"),
+    }
+    if "failure" in outcome:
+        entry.update(status="judgement_failed", status_text=JUDGEMENT_FAILED,
+                     failure=outcome["failure"], attempts=outcome["attempts"], findings=[])
+        return entry
+    findings = []
+    for number, finding in enumerate(outcome["findings"], start=1):
+        clause_ok, clause_parts = match_quote(finding["clause_quote"], f"{clause.heading}\n{clause.text}")
+        check: dict[str, Any] = {"clause_quote": {"verified": clause_ok, "fragments": clause_parts},
+                                 "document_quote": None}
+        passed = clause_ok
+        if finding["document_quote"]:
+            document_ok, document_parts = match_quote(finding["document_quote"], job.document_text)
+            check["document_quote"] = {"verified": document_ok, "fragments": document_parts}
+            passed = passed and document_ok
+        findings.append({
+            "id": f"{clause.key}#{number}",
+            **finding,
+            "quote_check": {"passed": passed, **check},
+            "needs_human_review": not passed,
+            "status_text": "" if passed else QUOTE_FAILED,
+        })
+    entry.update(status="judged", status_text="", attempts=outcome["attempts"], findings=findings)
+    return entry
 
 
 # ════════════════════════════════════════════════════════════

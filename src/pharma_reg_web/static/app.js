@@ -73,6 +73,7 @@
     requestText: null,  // 那份文件的文字（Promise）。跑完之後要在編輯器裡打開它
     requestWord: null,  // 那份文件如果是 Word：原本的檔案（ArrayBuffer）。編輯器照原樣顯示它，下載時把修改寫回它
     editor: null,       // 編輯器裡打開的那一份文件（檔案空間裡的紀錄、審查意見、能不能改）
+    liveEditor: null,   // 比對還在跑、已經先打開的那一個編輯器（邊比對邊審）；跑完或沒跑完就清掉
     action: 'compare',  // 最近一次是直接比對、只估算，還是用真的模型
     events: [],         // 最近一次比對的進度事件（後端流程發出的，原樣收下）
     run: null,          // （本機）畫面上那一次比對的紀錄
@@ -533,9 +534,11 @@
   function onProgress(event) {
     state.events.push(event);
     applyEvent(event, $('step-list'));
+    liveProgress(event);
   }
 
-  function showRunning(name) {
+  // quiet：只把進度畫面準備好，不切過去（送出之後要直接打開編輯器的時候）
+  function showRunning(name, quiet) {
     state.events = [];
     state.run = null;
     state.current = null;
@@ -545,10 +548,10 @@
     $('running-note').hidden = false;
     $('run-failure').hidden = true;
     clear($('run-failure'));
-    goMain('running');
+    if (!quiet) goMain('running');
   }
 
-  // 讀後端串流送回來的訊息：progress 是一則進度，done 是最後一則。
+  // 讀後端串流送回來的訊息：progress 是一則進度，findings 是剛判定完的一批（報告裡 clauses 的項目），done 是最後一則。
   // 回傳 done 的內容；連線中途斷掉、沒收到最後一則，就回傳 null。
   async function follow(response) {
     let done = null;
@@ -562,6 +565,7 @@
       if (!data.length) return;
       const payload = JSON.parse(data.join('\n'));
       if (event === 'progress') onProgress(payload);
+      else if (event === 'findings') onFindings(payload);
       else if (event === 'done') done = payload;
     };
     try {
@@ -613,7 +617,10 @@
       goMain('home');
       return formError(data.error);
     }
-    showRunning(state.requestName);
+    // 送出之後直接打開編輯器：文件先顯示出來，審查意見邊比對邊出現。拿不到文件內容時才顯示步驟畫面
+    showRunning(state.requestName, true);
+    state.liveEditor = null;
+    if (!(await openLiveEditor(Boolean(extra && extra.brain === 'real')))) goMain('running');
     const done = await follow(response);
     setBusy(false);
     return showOutcome(done);
@@ -634,8 +641,10 @@
   }
 
   // 沒有跑完：停在失敗的那一步，用一句白話說明，並直接給下一步的按鈕。
+  // 編輯器已經打開（邊比對邊審）時，同樣的內容顯示在編輯器最上面。
   function showFailure(kind, detail) {
-    const box = clear($('run-failure'));
+    const live = liveEditorShown();
+    const box = clear(live ? $('editor-failure') : $('run-failure'));
     $('running-verb').textContent = '沒有跑完';
     $('running-note').hidden = true;
     const another = h('button', { type: 'button', class: 'button', text: '換一份文件', on: { click: () => goMain('home') } });
@@ -677,7 +686,8 @@
       box.append(h('details', null, h('summary', { text: '看詳細的原因' }), h('p', { text: detail })));
     }
     box.hidden = false;
-    if (state.mainView !== 'running') goMain('running');
+    stopLive();
+    if (!live && state.mainView !== 'running') goMain('running');
     const first = box.querySelector('button');
     if (first) first.focus();
   }
@@ -1734,6 +1744,8 @@
       const { entry, finding } = item;
       return {
         id: `c${index + 1}`,
+        // 同一筆判定在比對中先送來的那一份與最後報告裡的那一份，用這個認得是同一則（判定的編號；判定失敗的用條文）
+        key: finding ? finding.id : `${entry.source_id}:${entry.clause_id}#failed`,
         kind: item.kind,
         failed: item.failed,
         citation: entry.citation,
@@ -1768,7 +1780,24 @@
     return number;
   }
 
-  async function createReviewDocument(current, rawText) {
+  // 比對跑完：審查意見以最後的報告為準重新整理一次。比對中已經出現過的（同一筆判定，用 key 認）沿用原本的編號，
+  // 人在比對中做過的處理（打勾、不採納與理由、改過的意見）照樣留著；比對中沒出現過的給新的編號
+  function reconcileComments(final, live) {
+    if (!live) return final;
+    const before = new Map(live.doc.comments.map((comment) => [comment.key, comment]));
+    let counter = live.live ? live.live.counter : live.doc.comments.length;
+    return final.map((comment) => {
+      const seen = before.get(comment.key);
+      if (!seen) return { ...comment, id: `c${counter += 1}` };
+      const kept = { ...comment, id: seen.id, resolution: seen.resolution, resolution_note: seen.resolution_note,
+        resolved_by: seen.resolved_by, resolved_at: seen.resolved_at };
+      if (seen.edited) kept.edited = seen.edited;
+      return kept;
+    });
+  }
+
+  // live：比對中就打開的編輯器（沒有就是 null）。審查意見以最後的報告為準，人在比對中做過的處理照樣留著
+  async function createReviewDocument(current, rawText, live) {
     const report = current.report;
     const text = rawText.replace(/\r\n?/g, '\n');
     let folderId = Number($('folder-select').value);
@@ -1778,12 +1807,14 @@
     state.lastFolder = folderId;
     const name = report.document.name || '文件';
     const now = nowIso();
+    const early = live ? live.doc : null;
     const doc = {
-      folder_id: folderId, title: name.replace(/\.[^.]+$/, '') || name, revision_label: '', status: 'in_review',
+      folder_id: folderId, title: (early && early.title) || name.replace(/\.[^.]+$/, '') || name,
+      revision_label: early ? early.revision_label : '', status: 'in_review',
       file_name: name, created_at: now, updated_at: now, finalized_at: null, version_count: 0,
       report, markdown: typeof current.markdown === 'string' ? current.markdown : null,
-      comments: commentsFromReport(report),
-      log: [{ at: now, by: reviewerName(), action: '上傳並完成比對' }],
+      comments: reconcileComments(commentsFromReport(report), live),
+      log: [{ at: now, by: reviewerName(), action: '上傳並完成比對' }, ...(early ? early.log : [])],
       // Word：原本的檔案留在檔案空間裡（只在這個瀏覽器），編輯器照原樣顯示它，下載時把修改寫回它
       original_docx: state.requestWord && /\.docx$/i.test(name) ? state.requestWord : null,
     };
@@ -1801,14 +1832,134 @@
       text = null;
     }
     if (typeof text !== 'string') return showReport(current);
+    const live = state.liveEditor;
+    state.liveEditor = null;
     let doc;
     try {
-      doc = await createReviewDocument(current, text);
+      doc = await createReviewDocument(current, text, live);
     } catch (error) {
       showReport(current);
       return reportError(`${storageMessage(error)} 所以這一次只顯示報告。`);
     }
+    if (live && state.editor === live && state.mainView === 'editor') return finishLive(live, doc, current);
     return openEditor(doc.id, current);
+  }
+
+  // ── 邊比對邊審：送出之後馬上打開編輯器，審查意見一批一批出現 ──
+  // 比對中的文件還沒存進檔案空間（跑完、拿到最後的報告才存）；這段期間文件先不能改，也不能確認、下載。
+
+  // 送出之後：拿得到文件內容就打開編輯器，回傳 true；拿不到（例如接回別人開始的比對）回傳 false，照舊顯示步驟畫面
+  async function openLiveEditor(real) {
+    let text = null;
+    try {
+      text = state.requestText ? await state.requestText : null;
+    } catch (error) {
+      text = null;
+    }
+    if (typeof text !== 'string' || (!fileSpace.db && !fileSpace.memory)) return false;
+    const name = state.requestName || '文件';
+    const doc = {
+      folder_id: Number($('folder-select').value) || null, title: name.replace(/\.[^.]+$/, '') || name, revision_label: '',
+      status: 'in_review', file_name: name, report: { agencies: [], brain: { is_real: real } }, markdown: null,
+      comments: [], log: [], original_docx: state.requestWord && /\.docx$/i.test(name) ? state.requestWord : null,
+    };
+    $('editor-failure').hidden = true;
+    clear($('editor-failure'));
+    showEditor(doc, { text: text.replace(/\r\n?/g, '\n'), version_no: 0, docx_edits: {} }, null,
+      { keys: new Set(), counter: 0, current: 0, total: 0, step: '', failed: false });
+    state.liveEditor = state.editor;
+    return true;
+  }
+
+  function liveEditorShown() {
+    return Boolean(state.liveEditor && state.editor === state.liveEditor && state.mainView === 'editor');
+  }
+
+  // 一批判定送來：和最後的報告用同一個分類（commentsFromReport → collectItems、NEEDS_ACTION）變成審查意見，
+  // 已經有的（同一筆判定，例如接回同一次比對時從頭再送一次）不重複加
+  function onFindings(payload) {
+    const editor = state.liveEditor;
+    if (!editor || !editor.live || !payload || !Array.isArray(payload.clauses)) return;
+    const fresh = commentsFromReport(payload).filter((comment) => !editor.live.keys.has(comment.key));
+    if (!fresh.length) return;
+    for (const comment of fresh) {
+      editor.live.keys.add(comment.key);
+      comment.id = `c${editor.live.counter += 1}`;
+    }
+    editor.doc.comments.push(...fresh);
+    if (state.editor !== editor || (editor.word && !editor.word.ready)) return;  // Word 還在排版：排好時會一起畫
+    if (editor.word) markWordPaper(); else renderPaper();
+    keepTyping(renderComments);
+    updateSaveState();
+  }
+
+  // 編輯器最上面那一行：正在比對・第 n／共 m 條，加一條細的進度條
+  function liveProgress(event) {
+    const editor = state.liveEditor;
+    if (!editor || !editor.live) return;
+    const live = editor.live;
+    if (event.step === 'judge' && event.total) {
+      live.current = event.status === 'finished' ? event.total : (event.current || 0);
+      live.total = event.total;
+    }
+    live.step = event.name || '';
+    if (event.step === 'identify_agencies' && event.status === 'finished') {
+      editor.doc.report.agencies = (event.message || '').split('（')[0].split('、').filter(Boolean).map((code) => ({ authority: code }));
+      if (state.editor === editor) renderEditorMeta();
+    }
+    if (state.editor === editor) renderLiveStatus();
+  }
+
+  function renderLiveStatus() {
+    const editor = state.editor;
+    const live = editor && editor.live;
+    $('live-status').hidden = !live;
+    if (!live) return;
+    const judging = live.total && live.current < live.total;
+    $('live-text').textContent = live.failed ? '沒有跑完'
+      : (judging || live.step === '逐項判定' ? `正在比對・第 ${live.current}／共 ${live.total} 條` : `正在比對・${live.step || '準備中'}`);
+    const bar = $('live-bar');
+    bar.hidden = live.failed;
+    bar.max = live.total || 1;
+    bar.value = live.total ? live.current : 0;
+    bar.setAttribute('aria-label', live.total ? `比對進度：第 ${live.current}／共 ${live.total} 條` : '比對進度');
+  }
+
+  // 沒有跑完：留在編輯器，已經出現的意見照樣看得到，但文件不存、不能改，也不能確認、下載
+  function stopLive() {
+    const editor = state.liveEditor;
+    state.liveEditor = null;
+    if (!editor || !editor.live) return;
+    editor.live.failed = true;
+    if (state.editor === editor) {
+      if ($('live-notice')) $('live-notice').textContent = '這一次沒有比對完，文件沒有存進檔案空間。';
+      renderLiveStatus();
+      updateSaveState();
+    }
+  }
+
+  // 跑完：文件已經照最後的報告存好。就在同一個畫面換成正式的那一份（排好的 Word 不重排），文件變成可以改
+  function finishLive(editor, doc, current) {
+    Object.assign(editor, { doc, live: null, versionNo: doc.version_count });
+    state.current = current;
+    renderSidebar();
+    return renderEditor();
+  }
+
+  // 比對中有新的意見進來時，右邊整個重畫：正在打的字與游標所在的地方照樣留著
+  function keepTyping(render) {
+    const list = $('comment-list');
+    const keyOf = (node) => `${(node.closest('.comment, .bulk, .comment-group') || {}).id || ''}|${node.tagName}|${node.getAttribute('aria-label') || node.textContent}`;
+    const fields = [...list.querySelectorAll('textarea, input, select')].map((node) => [keyOf(node), node.value]);
+    const focused = list.contains(document.activeElement) ? keyOf(document.activeElement) : null;
+    render();
+    const now = [...list.querySelectorAll('textarea, input, select, button, summary')];
+    for (const [key, value] of fields) {
+      const node = now.find((item) => keyOf(item) === key);
+      if (node) node.value = value;
+    }
+    const again = focused && now.find((item) => keyOf(item) === focused);
+    if (again) again.focus({ preventScroll: true });
   }
 
   // ════════════════════════════════════════════════════════════
@@ -2207,7 +2358,7 @@
         if (paragraph) setWordParagraph(paragraph, text);
       }
       for (const paragraph of holder.querySelectorAll('p[data-wp]')) {
-        if (editor.readOnly) paragraph.removeAttribute('contenteditable');
+        if (editor.readOnly || editor.live) paragraph.removeAttribute('contenteditable');
         else paragraph.setAttribute('contenteditable', 'true');
       }
     } catch (error) {
@@ -2234,7 +2385,11 @@
       return formError('檔案空間裡找不到這份文件。');
     }
     const versions = await fileSpace.versionsOf(id);
-    const latest = versions[versions.length - 1];
+    return showEditor(doc, versions[versions.length - 1], current);
+  }
+
+  // live：比對還在跑（邊比對邊審）時的狀態；平常是 null
+  function showEditor(doc, latest, current, live) {
     const edits = latest.docx_edits || {};
     state.editor = {
       doc, text: latest.text, savedText: latest.text, versionNo: latest.version_no,
@@ -2243,28 +2398,46 @@
       edits, savedEdits: JSON.stringify(edits), wordProblem: '',
       readOnly: doc.status === 'finalized', dirty: false, anchors: new Map(),
       active: null, filter: doc.status === 'finalized' ? 'all' : 'open', rejecting: null, editing: null, menu: null, bulk: null, message: '',
+      live: live || null,
+      // 已經出現過的意見：新進來的才有出現的動畫，重畫時不會再播一次
+      shown: new Set(doc.comments.map((comment) => comment.id)),
     };
-    state.current = current || { report: doc.report, markdown: doc.markdown, hasMarkdown: typeof doc.markdown === 'string', score: null, runId: null };
+    state.current = live ? null : (current || { report: doc.report, markdown: doc.markdown, hasMarkdown: typeof doc.markdown === 'string', score: null, runId: null });
     state.agencyFilter = 'all';
     state.showAll = {};
     renderEditor();
     return goMain('editor');
   }
 
+  async function renderEditorMeta() {
+    const editor = state.editor;
+    const { doc } = editor;
+    const folder = doc.folder_id ? await fileSpace.get('folders', doc.folder_id) : null;
+    if (state.editor !== editor) return;
+    const authorities = doc.report.agencies.map((agency) => agency.authority).join('、');
+    const status = editor.live ? (authorities ? `對照 ${authorities}・比對中` : '比對中') : `對照 ${authorities}・${STATUS_TEXT[doc.status]}`;
+    $('editor-meta').textContent = `${folder ? folder.name : '（資料夾已不存在）'} ›　${status}・原始檔 ${doc.file_name}`;
+  }
+
   async function renderEditor() {
     const editor = state.editor;
     const { doc } = editor;
-    const folder = await fileSpace.get('folders', doc.folder_id);
     $('doc-title').value = doc.title;
     $('doc-rev').value = doc.revision_label;
     $('doc-rev').disabled = editor.readOnly;
     $('doc-reviewer').value = state.reviewer || '';
-    $('editor-save').hidden = editor.readOnly;
+    $('editor-save').hidden = editor.readOnly || Boolean(editor.live);
     $('editor-finalize').hidden = editor.readOnly;
     $('finalize-panel').hidden = true;
-    const authorities = doc.report.agencies.map((agency) => agency.authority).join('、');
-    $('editor-meta').textContent = `${folder ? folder.name : '（資料夾已不存在）'} ›　對照 ${authorities}・${STATUS_TEXT[doc.status]}・原始檔 ${doc.file_name}`;
-    if (editor.word && !editor.word.ready) await prepareWordPaper();
+    if (!editor.live) {  // 比對中出錯時的說明，跑完（或換一份文件）就收起來
+      $('editor-failure').hidden = true;
+      clear($('editor-failure'));
+    }
+    renderLiveStatus();
+    await renderEditorMeta();
+    if (state.editor !== editor) return;
+    // Word 只排一次：比對很快跑完時，跑完的那一次重畫會遇到還在排的這一份，等它排完就好，不要再排一份
+    if (editor.word && !editor.word.ready) await (editor.word.preparing || (editor.word.preparing = prepareWordPaper()));
     if (state.editor !== editor) return;
 
     const notices = clear($('editor-notices'));
@@ -2280,8 +2453,13 @@
       notices.append(h('p', { class: 'notice is-warning', text:
         '這個瀏覽器不讓網站儲存資料（可能是無痕模式）：檔案空間只在這一頁開著的期間有效，關掉就沒了。請記得下載。' }));
     }
+    if (editor.live) {
+      notices.append(h('p', { class: 'notice is-info', id: 'live-notice', text: editor.live.failed
+        ? '這一次沒有比對完，文件沒有存進檔案空間。'
+        : '比對還在進行：審查意見會一則一則出現，可以先看、先處理。跑完之後才能改文件、確認與下載。' }));
+    }
     if (editor.wordProblem) notices.append(h('p', { class: 'notice is-warning', text: editor.wordProblem }));
-    if (editor.word && !editor.readOnly) {
+    if (editor.word && !editor.readOnly && !editor.live) {
       notices.append(h('p', { class: 'notice is-info', text:
         'Word 照原本的樣子顯示，每一段都可以直接改。改過的段落寫回原檔時會沿用那一段第一個字的格式，同一段裡混用的粗體、顏色等可能會不見。' }));
     }
@@ -2301,7 +2479,11 @@
     $('block-style').hidden = word;  // Word 的段落樣式照原檔，這裡不換
     document.querySelector('#doc-toolbar [data-command="insertUnorderedList"]').hidden = word;
     if (word) {
-      $('doc-toolbar').hidden = editor.readOnly;
+      $('doc-toolbar').hidden = editor.readOnly || Boolean(editor.live);
+      for (const paragraph of paper.querySelectorAll('p[data-wp]')) {  // 比對跑完（live 結束）時，在這裡變成可以改
+        if (editor.readOnly || editor.live) paragraph.removeAttribute('contenteditable');
+        else paragraph.setAttribute('contenteditable', 'true');
+      }
       return markWordPaper();
     }
     paper.classList.remove('is-word');
@@ -2338,13 +2520,13 @@
       } else paper.append(runs(h(block.type), block.range));
     }
     if (!paper.childNodes.length) paper.append(h('p', null, h('br')));
-    if (editor.readOnly) {
+    if (editor.readOnly || editor.live) {  // 比對中先不能改：跑完、存好之後才改
       paper.removeAttribute('contenteditable');
     } else {
       paper.setAttribute('contenteditable', 'true');
       try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (error) { /* 舊瀏覽器沒有這個指令也沒關係 */ }
     }
-    $('doc-toolbar').hidden = editor.readOnly;
+    $('doc-toolbar').hidden = editor.readOnly || Boolean(editor.live);
     editor.renderedText = paperText(paper);  // 排版後還沒改過的樣子：和它一樣就是沒有修改
   }
 
@@ -2377,10 +2559,51 @@
     $('editor-download').disabled = locked;
     $('editor-download').textContent = locked ? '🔒 下載' : '下載';
     $('editor-download').title = locked ? `還有 ${open} 則審查意見沒處理，全部處理完才能下載` : '下載 Word（審查意見與處理經過寫成 Word 的註解）';
-    clear($('review-progress')).append(
+    // 比對還沒跑完：最後的報告還沒到，不能確認、下載，也還沒有完整報告可看
+    if (editor.live) {
+      $('editor-finalize').disabled = true;
+      $('editor-download').disabled = true;
+      $('editor-download').textContent = '🔒 下載';
+      $('editor-download').title = '比對跑完、全部審查意見都處理完，才能下載';
+    }
+    $('editor-report').disabled = Boolean(editor.live);
+    renderCommentNav();
+    clear($('review-progress')).append(...[  // 沒有意見時只有一行字（append 遇到 null 會印出「null」）
       h('span', { text: total ? `已審 ${total - open} / ${total} 則` : '沒有審查意見' }),
-      total ? h('progress', { max: String(total), value: String(total - open), 'aria-label': '審查進度' }) : null);
+      total ? h('progress', { max: String(total), value: String(total - open), 'aria-label': '審查進度' }) : null].filter(Boolean));
   }
+
+  // 最上面的「‹ n / m ›」：在還沒處理的意見之間跳（照右邊排的順序）。兩顆真的按鈕，鍵盤按得到
+  function unresolvedInOrder() {
+    const open = new Set(state.editor.doc.comments.filter((comment) => !comment.resolution).map((comment) => comment.id));
+    return [...document.querySelectorAll('#comment-list .comment[data-comment]')]
+      .map((card) => card.getAttribute('data-comment')).filter((id) => open.has(id));
+  }
+  function renderCommentNav() {
+    const editor = state.editor;
+    const ids = editor ? unresolvedInOrder() : [];
+    $('comment-nav').hidden = !ids.length;
+    const at = ids.indexOf(editor && editor.active);
+    $('comment-nav-count').textContent = `${at >= 0 ? at + 1 : '–'} / ${ids.length}`;
+  }
+  function stepComment(direction) {
+    const editor = state.editor;
+    const ids = unresolvedInOrder();
+    if (!ids.length) return;
+    const at = ids.indexOf(editor.active);
+    const next = ids[at < 0 ? (direction > 0 ? 0 : ids.length - 1) : (at + direction + ids.length) % ids.length];
+    const card = $(`comment-${next}`);
+    if (card && card.closest('details:not([open])')) {  // 收在「整份文件的意見」裡：先展開
+      editor.looseOpen = true;
+      renderComments();
+    }
+    activate(next, (editor.anchors.get(next) || {}).state === 'anchored');
+    const shown = $(`comment-${next}`);
+    if (shown) shown.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    renderCommentNav();
+  }
+  $('comment-prev').addEventListener('click', () => stepComment(-1));
+  $('comment-next').addEventListener('click', () => stepComment(1));
 
   function editorMessage(message) {
     state.editor.message = message;
@@ -2388,6 +2611,7 @@
   }
 
   async function persistDoc() {
+    if (state.editor.live) return;  // 比對中的文件還沒存進檔案空間：跑完時連同這段期間的處理一起存
     state.editor.doc.updated_at = nowIso();
     await fileSpace.write('documents', state.editor.doc);
     renderSidebar();
@@ -2403,6 +2627,7 @@
     refreshMarks();
     for (const card of document.querySelectorAll('#comment-list .comment')) card.classList.toggle('is-active', card.id === `comment-${id}`);
     layoutComments();
+    renderCommentNav();
     if (scrollToText) {
       const mark = $('doc-paper').querySelector('mark.is-active');
       if (mark) mark.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -2502,6 +2727,7 @@
     list.append(h('div', { class: 'anchored-list' }, anchored.map(commentCard)));
     if (!shown.length && comments.length) list.append(h('p', { class: 'muted', text: '沒有未處理的意見。' }));
     scheduleLayout();
+    renderCommentNav();
   }
 
   function bulkForm(kind, unresolved) {
@@ -2536,8 +2762,10 @@
       if (expanded) editor.expanded.delete(comment.id); else editor.expanded.add(comment.id);
       renderComments();
     };
+    const fresh = !editor.shown.has(comment.id);  // 比對中剛送來的：出現時有一個小動畫（只播一次）
+    editor.shown.add(comment.id);
     const card = h('article', {
-      class: `comment k-${kindOf(comment)}${comment.resolution ? ' is-resolved' : ''}${editor.active === comment.id ? ' is-active' : ''}${editor.menu === comment.id ? ' has-menu' : ''}`,
+      class: `comment k-${kindOf(comment)}${fresh ? ' is-new' : ''}${comment.resolution ? ' is-resolved' : ''}${editor.active === comment.id ? ' is-active' : ''}${editor.menu === comment.id ? ' has-menu' : ''}`,
       id: `comment-${comment.id}`, 'data-comment': comment.id,
       on: { click: (event) => {
         if (event.target.closest('button, textarea, select, label, a, summary, [role="menu"]')) return;
@@ -2865,7 +3093,7 @@
 
   async function saveDraft(note) {
     const editor = state.editor;
-    if (!editor || editor.readOnly) return null;
+    if (!editor || editor.readOnly || editor.live) return null;
     const { text, edits, key } = currentContent();
     if (editor.word && !edits) {
       editorMessage('頁面上的段落和原本的 Word 對不起來，這次沒有儲存。請重新打開這份文件。');
@@ -2907,6 +3135,7 @@
   $('editor-download').addEventListener('click', async () => {
     const editor = state.editor;
     if (!editor.readOnly && openCount()) return;  // 還有沒處理的意見：不能下載
+    if (editor.live) return;  // 比對還沒跑完
     const { text, edits } = editor.readOnly ? { text: editor.text, edits: editor.edits } : currentContent();
     const problem = await downloadDocument(editor.doc, text,
       versionFileName(editor.doc, editor.doc.revision_label, editor.versionNo, editor.dirty), true, editor.word ? edits : undefined);
@@ -2938,7 +3167,7 @@
 
   $('editor-finalize').addEventListener('click', async () => {
     const { doc } = state.editor;
-    if (openCount()) return;
+    if (openCount() || state.editor.live) return;
     const fixed = doc.comments.filter((comment) => comment.resolution === 'fixed').length;
     const rejected = doc.comments.filter((comment) => comment.resolution === 'rejected').length;
     const edited = doc.comments.filter((comment) => comment.edited).length;

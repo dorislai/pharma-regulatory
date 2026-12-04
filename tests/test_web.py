@@ -26,7 +26,7 @@ from typing import Any
 import httpx
 import pytest
 
-from conftest import Browser, ScriptedBrain, read_stream
+from conftest import Browser, ScriptedBrain, read_findings, read_stream
 from pharma_reg_compare import estimate as estimating
 from pharma_reg_compare import pipeline, prompts
 from pharma_reg_compare.brain import FakeBrain
@@ -252,6 +252,32 @@ def test_the_page_gets_progress_and_the_result_in_one_streamed_response(tmp_path
     assert browser.put("/api/settings", {"settings": document}).status_code == 200
     _, quiet = read_stream(browser.post("/api/compare", {"document": SAMPLE, "agencies": ["FDA"]}))
     assert quiet["status"] == "finished" and quiet["markdown"] is None and quiet["run"]["result"]["has_markdown"] is False
+
+
+def test_each_judged_batch_is_relayed_as_it_finishes_and_matches_the_final_report(tmp_path: Path):
+    """邊比對邊顯示：流程每判定完一批，頁面就收到那一批（findings）；網頁這一層只轉送，不加工。"""
+    app, browser = make(tmp_path)
+    response = browser.post("/api/compare", {"document": SAMPLE, "agencies": ["FDA"]})
+    progress, done = read_stream(response)
+    shared = read_findings(response)
+    key = lambda entry: (entry["source_id"], entry["clause_id"])  # noqa: E731
+    assert done["status"] == "finished" and sorted(shared, key=key) == sorted(done["report"]["clauses"], key=key)
+    assert sum(len(entry["findings"]) for entry in shared) == done["report"]["summary"]["findings"]
+    # 每一批都在 done 之前；進度事件的編號照樣從 1 連續往上數（read_stream 檢查過），findings 不佔編號
+    blocks = response.text.strip().split("\n\n")
+    assert blocks[-1].startswith("event: done") and any(block.startswith("event: findings") for block in blocks)
+    # 先後照流程原本的順序：每一批都緊接在它那一則「逐項判定・進行中」的前面
+    for number, block in enumerate(blocks):
+        if block.startswith("event: findings"):
+            following = json.loads(blocks[number + 1].split("data: ", 1)[1])
+            assert (following["step"], following["status"]) == ("judge", "progress")
+    # 接回同一次（重新整理頁面）：從頭再送一次，頁面用每一筆判定的編號認得已經有的
+    run_id = done["run"]["id"]
+    again = browser.get(f"/api/runs/{run_id}/events")
+    assert read_stream(again)[0] == progress and read_findings(again) == shared
+    # 沒有存進紀錄：存下來的只有進度與結果，報告才是依據
+    assert "findings" not in json.loads((tmp_path / "out" / "web-runs" / run_id / "run.json").read_text(encoding="utf-8"))
+    assert "findings" not in browser.get(f"/api/runs/{run_id}").json()["run"]
 
 
 def test_the_streamed_route_also_runs_one_at_a_time_and_survives_a_closed_page(tmp_path: Path):

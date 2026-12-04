@@ -618,6 +618,9 @@ def read_stream(response) -> tuple[list[dict], dict | None]:
     progress, done = [], None
     for block in response.text.strip().split("\n\n"):
         fields = dict(line.split(": ", 1) for line in block.splitlines())
+        if fields["event"] == "findings":  # 每一批判定完的結果（沒有編號、一定在 done 之前）：另外用 read_findings 讀
+            assert done is None and "id" not in fields
+            continue
         if fields["event"] == "progress":
             assert done is None and int(fields["id"]) == len(progress) + 1
             progress.append(json.loads(fields["data"]))
@@ -625,3 +628,15 @@ def read_stream(response) -> tuple[list[dict], dict | None]:
             assert fields["event"] == "done" and done is None
             done = json.loads(fields["data"])
     return progress, done
+
+
+def read_findings(response) -> list[dict]:
+    """串流裡每一批判定完的結果，攤平成一張清單（每一項就是報告裡 clauses 的一項）。"""
+    import json
+
+    entries = []
+    for block in response.text.strip().split("\n\n"):
+        fields = dict(line.split(": ", 1) for line in block.splitlines())
+        if fields["event"] == "findings":
+            entries.extend(json.loads(fields["data"])["clauses"])
+    return entries

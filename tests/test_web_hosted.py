@@ -30,7 +30,7 @@ from typing import Any
 
 import pytest
 
-from conftest import Browser, ScriptedBrain, read_stream
+from conftest import Browser, ScriptedBrain, read_findings, read_stream
 from pharma_reg_compare import estimate as estimating
 from pharma_reg_compare import pipeline, prompts
 from pharma_reg_compare.brain import FakeBrain
@@ -227,6 +227,24 @@ def test_a_comparison_streams_the_six_steps_and_ends_with_the_whole_result():
         response = post(browser, "/api/compare", body)
         assert response.status_code == status and words in response.json()["error"], body
         assert response.headers["content-type"].startswith("application/json")
+
+
+def test_each_judged_batch_is_streamed_as_it_finishes_and_matches_the_final_report():
+    """線上示範也邊比對邊送：每判定完一批就送那一批（findings），內容和最後報告裡的一模一樣，報告才是依據。"""
+    _, browser = make()
+    response = post(browser, "/api/compare", {"document": SAMPLE})
+    _, done = read_stream(response)
+    shared = read_findings(response)
+    key = lambda entry: (entry["source_id"], entry["clause_id"])  # noqa: E731
+    assert done["status"] == "finished" and len(shared) == done["report"]["summary"]["clauses"] == 75
+    assert sorted(shared, key=key) == sorted(done["report"]["clauses"], key=key)
+    assert sum(len(entry["findings"]) for entry in shared) == done["report"]["summary"]["findings"]
+    blocks = response.text.strip().split("\n\n")
+    assert blocks[-1].startswith("event: done") and sum(block.startswith("event: findings") for block in blocks) > 1
+    for number, block in enumerate(blocks):  # 每一批都緊接在它那一則「逐項判定・進行中」的前面
+        if block.startswith("event: findings"):
+            following = json.loads(blocks[number + 1].split("data: ", 1)[1])
+            assert (following["step"], following["status"]) == ("judge", "progress")
 
 
 def test_a_run_that_cannot_finish_says_why_in_the_pages_own_words():

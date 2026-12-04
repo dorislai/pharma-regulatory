@@ -14,7 +14,7 @@
     POST   /api/runs                      開始一次比對但不等結果（給腳本用；一次只能跑一個）
     GET    /api/runs                      之前跑過的測試
     GET    /api/runs/{編號}               某一次比對的狀態與進度事件
-    GET    /api/runs/{編號}/events        進度的即時串流（Server-Sent Events）
+    GET    /api/runs/{編號}/events        進度的即時串流（Server-Sent Events；比對中還有每一批判定完的結果）
     GET    /api/runs/{編號}/report.json   報告（結構化資料）；加 ?download=1 變成下載
     GET    /api/runs/{編號}/report.md     報告（Markdown）
     GET    /api/settings                  目前生效的設定與每一項的說明
@@ -243,13 +243,28 @@ def create_app(
         return JSONResponse({"run": run.public()}, status_code=202)
 
     async def follow(run: Run, sent: int, last: Callable[[str, str | None], dict[str, Any]]) -> AsyncIterator[str]:
-        """把一次比對的進度一則一則送出去，跑完時送最後一則。事件就是流程發出的 ProgressEvent，沒有另外加工。"""
+        """把一次比對的進度一則一則送出去，跑完時送最後一則。事件就是流程發出的 ProgressEvent，沒有另外加工。
+
+        每一批判定完的結果（流程的 on_findings）也原樣轉送（findings，沒有編號；接回來時從頭再送一次，
+        頁面用每一筆判定的編號認得已經有的）。
+        """
+        shared = 0
         while True:
+            batches = run.findings_since(shared)  # 先讀這個再讀進度：這裡的每一批都排在讀到的進度之內
             events, status, error = run.since(sent)
             for event in events:
+                while batches and batches[0][0] <= sent:  # 照原本的先後：那一批在這則進度之前送來
+                    shared += 1
+                    yield frame("findings", {"clauses": batches.pop(0)[1]})
                 sent += 1
                 yield frame("progress", event, sent)
+            for _, entries in batches:
+                shared += 1
+                yield frame("findings", {"clauses": entries})
             if status != "running":
+                for _, entries in run.findings_since(shared):  # 最後一次讀進度之前剛好又判定完的那幾批
+                    shared += 1
+                    yield frame("findings", {"clauses": entries})
                 yield frame("done", last(status, error))
                 return
             await asyncio.sleep(0.05)

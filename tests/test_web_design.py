@@ -312,6 +312,41 @@ def test_the_review_script_keeps_the_rules_that_make_it_auditable():
     assert set(re.findall(r"post\('(/api/word/[a-z]+)'", SCRIPT)) == {"/api/word/annotate", "/api/word/export"}
 
 
+def test_the_editor_opens_right_away_and_comments_arrive_while_comparing():
+    """送出之後直接打開編輯器，審查意見邊比對邊出現；最後的報告到了再以它為準整理一次。"""
+    # 送出之後先打開編輯器（拿不到文件內容時才顯示步驟畫面），再開始讀串流
+    run = SCRIPT[SCRIPT.index("async function runComparison(request, extra) {"):SCRIPT.index("function showOutcome(done) {")]
+    assert run.index("openLiveEditor(") < run.index("await follow(response)") and "goMain('running')" in run
+    # 串流裡的 findings 交給 onFindings；分類和報告、編輯器用的是同一套（commentsFromReport → collectItems、NEEDS_ACTION）
+    assert "else if (event === 'findings') onFindings(payload);" in SCRIPT
+    live = SCRIPT[SCRIPT.index("function onFindings(payload) {"):SCRIPT.index("function liveProgress(event) {")]
+    assert "commentsFromReport(payload)" in live and "editor.live.keys.has(comment.key)" in live
+    assert "key: finding ? finding.id : `${entry.source_id}:${entry.clause_id}#failed`," in SCRIPT
+    # 跑完：以最後的報告為準，人在比對中做過的處理用同一個 key 接回去
+    keep = SCRIPT[SCRIPT.index("function reconcileComments(final, live) {"):SCRIPT.index("async function createReviewDocument(")]
+    assert "return final.map(" in keep and "resolution: seen.resolution" in keep and "kept.edited = seen.edited" in keep
+    assert "comments: reconcileComments(commentsFromReport(report), live)," in SCRIPT
+    # 最上面一行狀態與細的進度條；比對中不能確認、下載，也不能改文件、存草稿
+    assert "`正在比對・第 ${live.current}／共 ${live.total} 條`" in SCRIPT
+    editor = HTML[HTML.index('<section id="view-editor"'):HTML.index('<section id="view-archived"')]
+    assert 'id="live-status" class="live-status" role="status" hidden' in editor and '<progress id="live-bar"' in editor
+    locked = SCRIPT[SCRIPT.index("    if (editor.live) {\n      $('editor-finalize').disabled = true;"):]
+    assert "$('editor-download').disabled = true;" in locked[:300]
+    assert "if (openCount() || state.editor.live) return;" in SCRIPT and "if (editor.live) return;  // 比對還沒跑完" in SCRIPT
+    assert "if (!editor || editor.readOnly || editor.live) return null;" in SCRIPT  # 存草稿
+    assert "if (editor.readOnly || editor.live) {  // 比對中先不能改" in SCRIPT
+    # 沒有跑完：原本的失敗說明（含重跑的按鈕）顯示在編輯器裡
+    assert 'id="editor-failure" class="failure" role="alert" hidden' in editor
+    assert "const box = clear(live ? $('editor-failure') : $('run-failure'));" in SCRIPT
+    # ‹ n / m ›：兩顆真的按鈕，有說明用途的名稱
+    assert 'aria-label="上一則意見">‹</button>' in editor and 'aria-label="下一則意見">›</button>' in editor
+    assert "$('comment-prev').addEventListener('click', () => stepComment(-1));" in SCRIPT
+    # 新進來的意見有一個出現的動畫：寫在 CSS 的類別裡、尊重「減少動態效果」，出現過的不會再播
+    motion = CSS[CSS.index("@media (prefers-reduced-motion: no-preference) {"):]
+    assert ".comment.is-new { animation: pop-in" in motion[:motion.index("\n}\n")]
+    assert "const fresh = !editor.shown.has(comment.id);" in SCRIPT and "editor.shown.add(comment.id);" in SCRIPT
+
+
 def test_each_comment_has_check_edit_and_a_more_menu():
     """審查意見的三個動作（使用者決定的）：✓ 已處理、✎ 改 AI 的意見、⋯ 更多（不採納要寫理由）。"""
     card = SCRIPT[SCRIPT.index("function commentCard(comment) {"):SCRIPT.index("function cardMenu(comment, items) {")]

@@ -580,6 +580,40 @@ def test_progress_events_report_each_step_with_countable_progress(snapshot_dir: 
     assert set(seen[0].as_dict()) == {"step", "index", "name", "status", "at", "current", "total", "message"}
 
 
+def test_each_judged_batch_is_shared_with_its_quotes_already_checked_exactly_as_the_report_has_it(snapshot_dir: Path):
+    """邊比對邊顯示用的：每一批判定完，就把那一批核對過引述的結果交出去；內容和最後報告裡的一模一樣。"""
+    timeline: list[tuple[str, object]] = []
+    job = compare_job(snapshot_dir, on_event=lambda event: timeline.append(("event", event)),
+                      on_findings=lambda entries: timeline.append(("findings", entries)))
+    report = pipeline.run(job)
+    batches = [payload for kind, payload in timeline if kind == "findings"]
+    shared = [entry for batch in batches for entry in batch]
+    # 每一條條文剛好交出一次，交出的那一項和報告裡的那一項完全相同（只是順序照判定完的先後）
+    key = lambda entry: (entry["source_id"], entry["clause_id"])  # noqa: E731
+    assert sorted(shared, key=key) == sorted(report["clauses"], key=key)
+    assert sum(len(entry["findings"]) for entry in shared) == report["summary"]["findings"]
+    # 每一批在它的「進行中」事件之前交出；進度事件與報告的 progress 裡都沒有這些內容
+    judge_progress = [i for i, (kind, payload) in enumerate(timeline)
+                      if kind == "event" and payload.step == "judge" and payload.status == "progress"]
+    findings_at = [i for i, (kind, _) in enumerate(timeline) if kind == "findings"]
+    assert len(findings_at) == len(judge_progress) and all(f == p - 1 for f, p in zip(findings_at, judge_progress))
+    assert "findings" not in json.dumps(report["progress"], ensure_ascii=False)
+    # 沒有設定就不做（也不會多核對一次）
+    assert compare_job(snapshot_dir).on_findings is None
+
+
+def test_a_failed_batch_is_shared_as_failed_too(snapshot_dir: Path):
+    def refuses(request, fake_output):
+        if any(clause.clause_id == "210.1" for clause in request.clauses):
+            raise BrainError("模型拒絕回答這個請求。")
+        return fake_output
+
+    shared: list[dict] = []
+    report = pipeline.run(compare_job(snapshot_dir, ScriptedBrain(judge=refuses), agencies=("FDA",), on_findings=shared.extend))
+    failed = [entry for entry in shared if entry["status"] == "judgement_failed"]
+    assert failed and failed == [entry for entry in report["clauses"] if entry["status"] == "judgement_failed"]
+
+
 def test_events_carry_facts_only_never_what_the_brain_wrote(snapshot_dir: Path):
     marker = "這是大腦寫的理由，不應該出現在進度事件裡"
     brain = ScriptedBrain(judge=only_11_100([finding(reason=marker)]))

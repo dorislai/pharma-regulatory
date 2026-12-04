@@ -323,9 +323,9 @@ legend, .field-label { display: block; font-weight: 600; padding: 0; margin-bott
 .step-state { grid-row: 1; grid-column: 3; font-size: 13px; color: var(--muted); white-space: nowrap; }
 /* 進度條自己畫（底是線條色、走過的部分是點綴色）：交給瀏覽器畫的話，底色會跟著色調忽深忽淺，0% 看起來像滿的 */
 .step progress { grid-column: 1 / -1; width: 100%; height: 6px; appearance: none; -webkit-appearance: none; border: 0; border-radius: 999px; overflow: hidden; background: var(--line); }
-.step progress::-webkit-progress-bar, .review-progress progress::-webkit-progress-bar { background: var(--line); }
-.step progress::-webkit-progress-value, .review-progress progress::-webkit-progress-value { background: var(--accent); }
-.step progress::-moz-progress-bar, .review-progress progress::-moz-progress-bar { background: var(--accent); }
+.step progress::-webkit-progress-bar, .review-progress progress::-webkit-progress-bar, .live-status progress::-webkit-progress-bar { background: var(--line); }
+.step progress::-webkit-progress-value, .review-progress progress::-webkit-progress-value, .live-status progress::-webkit-progress-value { background: var(--accent); }
+.step progress::-moz-progress-bar, .review-progress progress::-moz-progress-bar, .live-status progress::-moz-progress-bar { background: var(--accent); }
 .step.is-waiting .step-name, .step.is-waiting .step-state { color: var(--muted); font-weight: 500; }
 .step.is-waiting .dot { opacity: 0.35; }
 .step.is-started { background: var(--fill-quiet); box-shadow: inset 4px 0 0 var(--accent); }
@@ -515,6 +515,14 @@ input.doc-title:hover, input.doc-title:focus { border-color: var(--hairline); ba
 .editor-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
 .review-progress { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); white-space: nowrap; }
 .review-progress progress { width: 110px; height: 6px; appearance: none; -webkit-appearance: none; border: 0; border-radius: 999px; overflow: hidden; background: var(--line); }
+/* 比對中：最上面一行「正在比對・第 n／共 m 條」與一條細的進度條（佔滿整條玻璃的寬） */
+.live-status { flex: 1 1 100%; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.live-status progress { flex: 1; height: 3px; appearance: none; -webkit-appearance: none; border: 0; border-radius: 999px; overflow: hidden; background: var(--line); }
+/* ‹ n / m ›：在還沒處理的意見之間跳 */
+.comment-nav { display: inline-flex; align-items: center; gap: 4px; }
+.comment-nav .icon-button { width: 32px; height: 32px; }
+.comment-nav-count { min-width: 52px; text-align: center; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+#editor-failure { margin: 10px 0 0; }
 .save-state { color: var(--muted); font-size: 12px; }
 .save-state.is-dirty { color: var(--partial-fg); font-weight: 600; }
 #editor-notices .notice { margin: 8px 0; }
@@ -656,4 +664,7 @@ mark.anchor.is-active { outline: 2px solid var(--role-ai); outline-offset: 1px; 
 @media (prefers-reduced-motion: no-preference) {
   .step.is-started .dot { animation: pulse 1.1s ease-in-out infinite; }
   @keyframes pulse { 50% { transform: scale(1.5); } }
+  /* 比對中剛送來的審查意見：輕輕浮出來一次（頁面記得哪些已經出現過，重畫時不會再播） */
+  .comment.is-new { animation: pop-in 0.28s ease-out; }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
 }

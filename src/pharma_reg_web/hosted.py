@@ -4,8 +4,8 @@
 
 - **伺服器不存任何東西。** 不寫檔、沒有「之前跑過的測試」、沒有設定的覆寫檔。上傳的文件只在處理那一次
   請求時留在記憶體裡；這個檔案裡沒有任何一行會把文件、補充說明或報告的內容印出來或寫進日誌。
-- **一次比對在同一個請求裡跑完。** 進度用串流一則一則送回去（就是流程發出的 ProgressEvent），最後一則帶著
-  完整的報告、Markdown 文字與範例文件的評分。不靠背景工作，也不靠下一個請求讀得到上一個請求留下的東西。
+- **一次比對在同一個請求裡跑完。** 進度用串流一則一則送回去（就是流程發出的 ProgressEvent，加上每一批判定完的
+  結果），最後一則帶著完整的報告、Markdown 文字與範例文件的評分。不靠背景工作，也不靠下一個請求讀得到上一個請求留下的東西。
 - **只有假大腦。** 真的模型在這裡是寫死關掉的：不看環境變數、不管請求怎麼寫，而且這個檔案根本不載入
   真大腦的接線。
 - **設定只影響自己。** 訪客調整的設定存在他自己的瀏覽器裡，每次比對時連同文件一起送來，照樣整份交給
@@ -71,8 +71,10 @@ STOP_WAIT_SECONDS = 30  # 訪客中途離開時，最多等流程收尾多久
 # 公開的網站不能讓一個請求把整份法規都讀進來，也不能讓最後那一則回應大到送不出去。
 # 取 400 的理由（2026-12-02 用假大腦實測；回應是串流，但最後一則帶著整份報告）：
 # - 夠用：預設的範圍是 75 條；21 CFR 最大的一個 Part（Part 520）是 320 條，任何單獨一個 Part 都放得下。
-# - 回應的大小是真正的限制：代管平台一次回應的上限是 4.5 MB。400 條的回應一般約 1.4 MB，
-#   挑文字最密的 Part 湊滿 400 條也只有 1.5 MB（上限的三分之一）；800 條是 2.8～3.0 MB，1200 條就到 4.5 MB 了。
+# - 回應的大小是真正的限制：代管平台一次回應的上限是 4.5 MB。最後那一則（整份報告）400 條一般約 1.4 MB，
+#   挑文字最密的 Part 湊滿 400 條也只有 1.5 MB；800 條是 2.8～3.0 MB，1200 條就到 4.5 MB 了。
+#   邊比對邊送的每一批結果（和報告裡的是同一份內容）會讓整個回應變大：2026-12-04 實測 400 條左右一般約 1.6 MB，
+#   最密的約 2.6 MB（上限的六成）。800 條加上這一部分就會超過上限。
 # - 時間不是問題：400 條伺服器約 0.1～0.3 秒，瀏覽器收下並畫出報告約 0.2 秒；800 條兩邊都還在 0.5 秒以內。
 MAX_CLAUSES = 400
 
@@ -206,6 +208,11 @@ def create_hosted_app(
                 raise _Stopped
             waiting.put(("progress", event.as_dict()))
 
+        def on_findings(entries: list[dict[str, Any]]) -> None:  # 每一批判定完的結果，原樣轉送給頁面
+            if gone.is_set():
+                raise _Stopped
+            waiting.put(("findings", {"clauses": entries}))
+
         def work() -> None:
             failed = {"status": "failed", "run": None, "report": None, "markdown": None, "score": None}
             try:
@@ -225,6 +232,7 @@ def create_hosted_app(
             waiting.put(("done", result))
 
         job.on_event = on_event
+        job.on_findings = on_findings
         worker = threading.Thread(target=work, name="compare", daemon=True)
         worker.start()
         try:
@@ -235,6 +243,9 @@ def create_hosted_app(
                     if payload is not None:
                         yield frame("done", payload)
                     return
+                if kind == "findings":
+                    yield frame("findings", payload)  # 沒有編號：線上示範斷了就重來，不會接回去
+                    continue
                 number += 1
                 yield frame("progress", payload, number)
         finally:
