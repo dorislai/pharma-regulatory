@@ -1,7 +1,9 @@
 // 法規比對頁面的前端程式。同一份程式用在兩個地方：自己電腦上的測試頁面（local），
 // 和放到網路上的線上示範網站（hosted）。是哪一種由後端告訴它；兩邊不同的地方都標了「本機」或「線上示範」。
 //
-// 一次只顯示一個畫面：首頁（丟文件）→ 丟進去之後（六個步驟）→ 比對報告。另外有「設定」，本機還有「之前的比對」。
+// 一次只顯示一個畫面：首頁（丟文件）→ 丟進去之後（六個步驟）→ 文件編輯器（審查意見像留言一樣標在文件上）
+// → 確認定稿、歸檔。比對報告隨時可以從編輯器打開。另外有「檔案空間」「設定」，本機還有「之前的比對」。
+// 檔案空間（資料夾、文件、每一個系統版本）存在瀏覽器的 IndexedDB 裡，不送到伺服器：線上示範網站的伺服器仍然不存任何東西。
 //
 // 這個檔案只做畫面：它透過 /api/ 底下的介面向後端要資料、送出請求，自己不做任何比對或檢查。
 // 報告最上面那句結論是用報告裡的數字組出來的，沒有另外叫模型寫。
@@ -63,10 +65,12 @@
     mode: document.body.dataset.mode || 'local',  // local：自己電腦上的測試頁面；hosted：公開的線上示範網站
     config: null,       // /api/config 的內容
     settings: null,     // 設定頁面要顯示的資料
-    mainView: 'home',   // 主要動線現在在哪個畫面：home、running、estimate、report
+    mainView: 'home',   // 主要動線現在在哪個畫面：home、running、estimate、report、editor、archived
     busy: false,        // 有比對正在跑
     request: null,      // 最近一次要比對的東西（文件、機構、補充說明）。文件留在這裡，重跑時不用重新上傳
     requestName: '',    // 那份文件的名稱（顯示用）
+    requestText: null,  // 那份文件的文字（Promise）。跑完之後要在編輯器裡打開它
+    editor: null,       // 編輯器裡打開的那一份文件（檔案空間裡的紀錄、審查意見、能不能改）
     action: 'compare',  // 最近一次是直接比對、只估算，還是用真的模型
     events: [],         // 最近一次比對的進度事件（後端流程發出的，原樣收下）
     run: null,          // （本機）畫面上那一次比對的紀錄
@@ -150,10 +154,12 @@
   // 一次只顯示一個畫面
   // ════════════════════════════════════════════════════════════
 
-  const VIEWS = ['home', 'running', 'estimate', 'report', 'history', 'settings'];
+  const VIEWS = ['home', 'running', 'estimate', 'report', 'editor', 'archived', 'history', 'files', 'settings'];
+  const WIDE_VIEWS = new Set(['editor', 'files']);  // 這兩個畫面要比較寬：左右兩欄
 
   function show(name, focus) {
     for (const view of VIEWS) $(`view-${view}`).hidden = view !== name;
+    document.body.classList.toggle('is-wide', WIDE_VIEWS.has(name));
     for (const link of document.querySelectorAll('.topnav a')) {
       if (link.getAttribute('href') === `#${name}`) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -169,7 +175,8 @@
   function goMain(name) {
     state.mainView = name;
     $('back-to-report').hidden = !(name === 'home' && state.current);  // 手上還有一份報告時，首頁給一個回去看的連結
-    if (location.hash === '#settings' || location.hash === '#history') history.replaceState(null, '', '#home');
+    $('to-editor').hidden = !(name === 'report' && state.editor);      // 從編輯器打開報告時，給一個回去的按鈕
+    if (['#settings', '#history', '#files'].includes(location.hash)) history.replaceState(null, '', '#home');
     show(name, true);
   }
 
@@ -180,6 +187,9 @@
     } else if (location.hash === '#history' && !hosted()) {
       show('history', true);
       loadHistory();
+    } else if (location.hash === '#files') {
+      show('files', true);
+      renderFiles();
     } else {
       show(state.mainView, false);
     }
@@ -193,6 +203,7 @@
   });
   $('back-to-report-button').addEventListener('click', () => goMain('report'));
   $('again').addEventListener('click', () => goMain('home'));
+  $('to-editor').addEventListener('click', () => goMain('editor'));
   $('estimate-back').addEventListener('click', () => goMain('home'));
 
   // ════════════════════════════════════════════════════════════
@@ -331,6 +342,7 @@
     }
     state.request = { document: documentSpec, agencies, note: $('note-input').value };
     state.requestName = name;
+    state.requestText = documentText(documentSpec);
     state.action = hosted() ? 'compare' : (checkedValue('action') || 'compare');
     if (state.action === 'compare') return runComparison(state.request, { brain: 'fake' });
     return showEstimate(state.request, state.action === 'real');
@@ -555,10 +567,11 @@
       const failed = [...state.events].reverse().find((event) => event.status === 'failed');
       return showFailure(failed && failed.step === 'identify_agencies' ? 'agency' : 'other', done.error || '');
     }
-    return showReport({
+    const current = {
       report: done.report, markdown: done.markdown, hasMarkdown: typeof done.markdown === 'string',
       score: done.score, runId: done.run ? done.run.id : null,
-    });
+    };
+    return startReview(current);  // 跑完：直接在編輯器裡打開文件；拿不到文件內容時才只顯示報告
   }
 
   // 沒有跑完：停在失敗的那一步，用一句白話說明，並直接給下一步的按鈕。
@@ -622,6 +635,7 @@
     setBusy(true);
     showRunning('');
     state.request = null;
+    state.requestText = null;
     let response = null;
     try {
       response = await fetch(`/api/runs/${runId}/events`);
@@ -643,6 +657,7 @@
     const run = result.data.run;
     if (run.status === 'running') return followExisting(run.id);
     state.request = null;  // 那份文件已經不在這一頁的記憶體裡了
+    state.requestText = null;
     state.requestName = run.document_name;
     state.run = run;
     state.events = run.events || [];
@@ -1425,6 +1440,993 @@
   });
 
   // ════════════════════════════════════════════════════════════
+  // 檔案空間：資料夾、文件、每一個系統版本
+  // ════════════════════════════════════════════════════════════
+  //
+  // 存在這個瀏覽器的 IndexedDB，不送到伺服器（線上示範網站的伺服器仍然不存任何東西）。四張表：
+  //   folders    資料夾
+  //   documents  文件：標題、文件版次（使用者填，例如 Rev.03）、狀態、比對報告、審查意見與處理紀錄
+  //   versions   系統版本：每次儲存新增一筆（v1、v2…），只新增、不修改、不刪除
+  //   meta       審閱者的名字
+  // 瀏覽器不給用 IndexedDB 時（例如某些無痕模式），改存在這一頁的記憶體裡，並在畫面上講清楚關掉就沒了。
+
+  const FILES_DB = 'pharma-reg-web.files.v1';
+  const DEFAULT_FOLDER = '未分類';
+  const RESOLUTION_LABEL = { fixed: '已修正', rejected: '不採納' };
+  const SEVERITY = ['fail', 'partial', 'review', 'silent'];  // 一段文字被好幾則意見標到時，用最嚴重的那一種顏色
+  const STATUS_TEXT = { in_review: '審閱中', finalized: '已定稿' };
+
+  const nowIso = () => new Date().toISOString();
+  const byName = (a, b) => a.name.localeCompare(b.name, 'zh-Hant');
+
+  function idbDone(request) {
+    return new Promise((resolve, reject) => {
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  const fileSpace = {
+    db: null,
+    memory: null,  // 不能用 IndexedDB 時的替代品（只在這一頁開著的期間有效）
+    nextId: 1,
+    async open() {
+      try {
+        if (!window.indexedDB) throw new Error('這個瀏覽器沒有 IndexedDB');
+        const request = window.indexedDB.open(FILES_DB, 1);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          db.createObjectStore('folders', { keyPath: 'id', autoIncrement: true });
+          db.createObjectStore('documents', { keyPath: 'id', autoIncrement: true }).createIndex('folder', 'folder_id');
+          db.createObjectStore('versions', { keyPath: 'id', autoIncrement: true }).createIndex('document', 'document_id');
+          db.createObjectStore('meta', { keyPath: 'key' });
+        };
+        this.db = await idbDone(request);
+      } catch (error) {
+        this.db = null;
+        this.memory = { folders: new Map(), documents: new Map(), versions: new Map(), meta: new Map() };
+      }
+    },
+    persistent() {
+      return Boolean(this.db);
+    },
+    async all(store) {
+      if (!this.db) return [...this.memory[store].values()].map((item) => structuredClone(item));
+      return idbDone(this.db.transaction(store).objectStore(store).getAll());
+    },
+    async get(store, key) {
+      if (!this.db) {
+        const item = this.memory[store].get(key);
+        return item ? structuredClone(item) : undefined;
+      }
+      return idbDone(this.db.transaction(store).objectStore(store).get(key));
+    },
+    async versionsOf(documentId) {
+      const rows = this.db
+        ? await idbDone(this.db.transaction('versions').objectStore('versions').index('document').getAll(documentId))
+        : (await this.all('versions')).filter((row) => row.document_id === documentId);
+      return rows.sort((a, b) => a.version_no - b.version_no);
+    },
+    // onlyAdd：只新增，已經有同一個編號就失敗。系統版本一律用這個，既有的版本不會被蓋掉。
+    async write(store, value, onlyAdd) {
+      if (!this.db) {
+        const keyPath = store === 'meta' ? 'key' : 'id';
+        const item = structuredClone(value);
+        if (item[keyPath] === undefined) item[keyPath] = this.nextId++;
+        if (onlyAdd && this.memory[store].has(item[keyPath])) throw new Error('這一筆已經存在，不能覆蓋。');
+        this.memory[store].set(item[keyPath], item);
+        return item[keyPath];
+      }
+      const objects = this.db.transaction(store, 'readwrite').objectStore(store);
+      return idbDone(onlyAdd ? objects.add(value) : objects.put(value));
+    },
+  };
+
+  function storageMessage(error) {
+    return `檔案空間存不進去：${(error && error.message) || error}。可能是瀏覽器的儲存空間滿了，或不讓網站儲存資料。`;
+  }
+
+  function reviewerName() {
+    return (state.reviewer || '').trim() || '未填名稱';
+  }
+
+  async function openFileSpace() {
+    await fileSpace.open();
+    try {
+      if (!(await fileSpace.all('folders')).length) {
+        await fileSpace.write('folders', { name: DEFAULT_FOLDER, created_at: nowIso() });
+      }
+      const reviewer = await fileSpace.get('meta', 'reviewer');
+      state.reviewer = reviewer ? reviewer.value : '';
+      await renderFolderSelect();
+    } catch (error) {
+      $('page-problems').append(h('p', { class: 'notice is-error', text: storageMessage(error) }));
+    }
+  }
+
+  async function createFolder(rawName) {
+    const name = String(rawName || '').trim().slice(0, 60);
+    if (!name) throw new Error('資料夾的名稱不可以是空白。');
+    if ((await fileSpace.all('folders')).some((folder) => folder.name === name)) throw new Error(`已經有一個叫「${name}」的資料夾。`);
+    return fileSpace.write('folders', { name, created_at: nowIso() });
+  }
+
+  // ── 首頁：比對完的文件要存到哪個資料夾 ──
+
+  async function renderFolderSelect(selectId) {
+    const folders = (await fileSpace.all('folders')).sort(byName);
+    const select = clear($('folder-select'));
+    for (const folder of folders) select.append(h('option', { value: String(folder.id), text: folder.name }));
+    const wanted = selectId || state.lastFolder;
+    if (wanted && folders.some((folder) => folder.id === wanted)) select.value = String(wanted);
+  }
+
+  function toggleNewFolder(open) {
+    $('folder-new-row').hidden = !open;
+    $('folder-new').hidden = open;
+    if (open) {
+      $('folder-new-name').value = '';
+      $('folder-new-name').focus();
+    }
+  }
+  $('folder-new').addEventListener('click', () => toggleNewFolder(true));
+  $('folder-new-cancel').addEventListener('click', () => toggleNewFolder(false));
+  async function saveNewFolder() {
+    try {
+      const id = await createFolder($('folder-new-name').value);
+      state.lastFolder = id;
+      await renderFolderSelect(id);
+      toggleNewFolder(false);
+      formError('');
+    } catch (error) {
+      formError(error.message || String(error));
+    }
+  }
+  $('folder-new-save').addEventListener('click', saveNewFolder);
+  $('folder-new-name').addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') saveNewFolder();
+    if (event.key === 'Escape') toggleNewFolder(false);
+  });
+  $('folder-select').addEventListener('change', () => { state.lastFolder = Number($('folder-select').value) || null; });
+
+  // ── 文件的文字：跑完之後要在編輯器裡打開它 ──
+
+  function documentText(spec) {
+    if (spec.kind === 'text') return Promise.resolve(spec.text);
+    if (spec.kind === 'file') {
+      try {
+        const bytes = Uint8Array.from(atob(spec.content_base64), (char) => char.charCodeAt(0));
+        return Promise.resolve(new TextDecoder('utf-8', { fatal: true }).decode(bytes));  // 和後端一樣去掉開頭的 BOM
+      } catch (error) {
+        return Promise.resolve(null);
+      }
+    }
+    if (spec.kind === 'example') {
+      return api('GET', `/api/examples/${encodeURIComponent(spec.id)}`).then((result) => (result.ok ? result.data.text : null));
+    }
+    return Promise.resolve(null);
+  }
+
+  // 報告裡「需要處理的項目」，每一項變成一則審查意見。和報告畫面用同一份分類（collectItems），沒有另外判斷。
+  // 有通過引述核對的文件原句，就標在那一句上；其餘（文件未提及、引述核對未通過、判定失敗）是整份文件的意見。
+  function commentsFromReport(report) {
+    return collectItems(report).filter((item) => NEEDS_ACTION.includes(item.kind)).map((item, index) => {
+      const { entry, finding } = item;
+      return {
+        id: `c${index + 1}`,
+        kind: item.kind,
+        failed: item.failed,
+        citation: entry.citation,
+        web_url: entry.web_url || '',
+        requirement: finding ? finding.requirement : (entry.heading || entry.citation),
+        verdict: finding ? finding.verdict : '判定失敗',
+        document_quote: finding && finding.quote_check.passed ? finding.document_quote : '',
+        clause_quote: finding ? finding.clause_quote : '',
+        reason: finding ? finding.reason : `大腦沒有交回合格的結果，這一條等於沒有比對，需要重跑或人工判讀。${(entry.failure || []).join('；')}`,
+        suggestion: finding ? finding.suggestion : '',
+        quote_failed: Boolean(finding && !finding.quote_check.passed),
+        resolution: null,
+        resolution_note: '',
+        resolved_by: '',
+        resolved_at: '',
+      };
+    });
+  }
+
+  async function addVersion(doc, text, note) {
+    const versions = await fileSpace.versionsOf(doc.id);
+    const number = versions.length ? versions[versions.length - 1].version_no + 1 : 1;
+    await fileSpace.write('versions', {
+      document_id: doc.id, version_no: number, revision_label: doc.revision_label, text, note,
+      created_by: reviewerName(), created_at: nowIso(),
+    }, true);
+    doc.version_count = number;
+    doc.updated_at = nowIso();
+    await fileSpace.write('documents', doc);
+    return number;
+  }
+
+  async function createReviewDocument(current, rawText) {
+    const report = current.report;
+    const text = rawText.replace(/\r\n?/g, '\n');
+    let folderId = Number($('folder-select').value);
+    if (!folderId || !(await fileSpace.get('folders', folderId))) {
+      folderId = (await fileSpace.all('folders')).sort(byName)[0].id;
+    }
+    state.lastFolder = folderId;
+    const name = report.document.name || '文件';
+    const now = nowIso();
+    const doc = {
+      folder_id: folderId, title: name.replace(/\.[^.]+$/, '') || name, revision_label: '', status: 'in_review',
+      file_name: name, created_at: now, updated_at: now, finalized_at: null, version_count: 0,
+      report, markdown: typeof current.markdown === 'string' ? current.markdown : null,
+      comments: commentsFromReport(report),
+      log: [{ at: now, by: reviewerName(), action: '上傳並完成比對' }],
+    };
+    doc.id = await fileSpace.write('documents', doc);
+    await addVersion(doc, text, '上傳後的原文');
+    return doc;
+  }
+
+  // 比對跑完：把文件存進選好的資料夾，然後直接在編輯器裡打開。拿不到文件內容時（例如從「之前的比對」打開）只顯示報告。
+  async function startReview(current) {
+    let text = null;
+    try {
+      text = state.requestText ? await state.requestText : null;
+    } catch (error) {
+      text = null;
+    }
+    if (typeof text !== 'string') return showReport(current);
+    let doc;
+    try {
+      doc = await createReviewDocument(current, text);
+    } catch (error) {
+      showReport(current);
+      return reportError(`${storageMessage(error)} 所以這一次只顯示報告。`);
+    }
+    return openEditor(doc.id, current);
+  }
+
+  // ════════════════════════════════════════════════════════════
+  // 畫面 4：文件編輯器——審查意見像留言一樣標在文件上
+  // ════════════════════════════════════════════════════════════
+
+  // 和後端核對引述的規則一樣（pharma_reg_mcp.library.split_quote）：去掉最外層的引號、在刪節號分段、連續空白當一個空白。
+  const QUOTE_MARKS = '"\'“”‘’「」『』';
+  function splitQuote(quote) {
+    let text = String(quote || '').trim();
+    while (text.length >= 2 && QUOTE_MARKS.includes(text[0]) && QUOTE_MARKS.includes(text[text.length - 1])) {
+      text = text.slice(1, -1).trim();
+    }
+    return text.split(/\s*(?:…+|\.{3,})\s*/).map((part) => part.split(/\s+/).filter(Boolean).join(' ')).filter(Boolean);
+  }
+
+  // 把文件的空白正規化，並記住正規化後每一個字在原文的位置，找到引述之後才能標回原文。
+  function flatten(text) {
+    let flat = '';
+    const map = [];
+    let space = false;
+    for (let index = 0; index < text.length; index += 1) {
+      if (/\s/.test(text[index])) {
+        if (flat) space = true;
+        continue;
+      }
+      if (space) {
+        flat += ' ';
+        map.push(index - 1);
+        space = false;
+      }
+      flat += text[index];
+      map.push(index);
+    }
+    return { flat, map };
+  }
+
+  // 每一則意見標在文件的哪裡：anchored（找到原句）、missing（原句已經不在文件裡）、document（整份文件的意見）
+  function anchorComments(text, comments) {
+    const { flat, map } = flatten(text);
+    const anchors = new Map();
+    for (const comment of comments) {
+      const fragments = splitQuote(comment.document_quote);
+      if (!fragments.length) {
+        anchors.set(comment.id, { state: 'document', ranges: [] });
+        continue;
+      }
+      const ranges = [];
+      let position = 0;
+      for (const fragment of fragments) {
+        const found = flat.indexOf(fragment, position);
+        if (found < 0) break;
+        ranges.push([map[found], map[found + fragment.length - 1] + 1]);
+        position = found + fragment.length;
+      }
+      anchors.set(comment.id, ranges.length === fragments.length ? { state: 'anchored', ranges } : { state: 'missing', ranges: [] });
+    }
+    return anchors;
+  }
+
+  // 從編輯區取回純文字。瀏覽器按 Enter 可能插入換行字元、<br> 或新的一段，三種都當成換行。
+  function paperText(paper) {
+    let out = '';
+    const walk = (node) => {
+      for (const child of node.childNodes) {
+        if (child.nodeType === Node.TEXT_NODE) out += child.data;
+        else if (child.nodeName === 'BR') {
+          if (!(child === paper.lastChild && out.endsWith('\n'))) out += '\n';  // 結尾那個只是讓游標有地方放的 <br>
+        } else {
+          if ((child.nodeName === 'DIV' || child.nodeName === 'P') && out && !out.endsWith('\n')) out += '\n';
+          walk(child);
+        }
+      }
+    };
+    walk(paper);
+    return out;
+  }
+
+  function mostSevere(comments) {
+    const open = comments.filter((comment) => !comment.resolution);
+    if (!open.length) return null;
+    return SEVERITY.find((kind) => open.some((comment) => comment.kind === kind)) || 'partial';
+  }
+
+  function markClass(comments, active) {
+    const kind = mostSevere(comments);
+    const ids = comments.map((comment) => comment.id);
+    return `anchor ${kind ? `k-${kind}` : 'is-resolved'}${active && ids.includes(active) ? ' is-active' : ''}`;
+  }
+
+  async function openEditor(id, current) {
+    const doc = await fileSpace.get('documents', id);
+    if (!doc) {
+      goMain('home');
+      return formError('檔案空間裡找不到這份文件。');
+    }
+    const versions = await fileSpace.versionsOf(id);
+    const latest = versions[versions.length - 1];
+    state.editor = {
+      doc, text: latest.text, savedText: latest.text, versionNo: latest.version_no,
+      readOnly: doc.status === 'finalized', dirty: false, anchors: new Map(),
+      active: null, filter: 'all', rejecting: null, bulk: null, message: '',
+    };
+    state.current = current || { report: doc.report, markdown: doc.markdown, hasMarkdown: typeof doc.markdown === 'string', score: null, runId: null };
+    state.agencyFilter = 'all';
+    state.showAll = {};
+    renderEditor();
+    return goMain('editor');
+  }
+
+  async function renderEditor() {
+    const editor = state.editor;
+    const { doc } = editor;
+    const folder = await fileSpace.get('folders', doc.folder_id);
+    $('doc-title').value = doc.title;
+    $('doc-rev').value = doc.revision_label;
+    $('doc-rev').disabled = editor.readOnly;
+    $('doc-reviewer').value = state.reviewer || '';
+    $('editor-save').hidden = editor.readOnly;
+    $('editor-finalize').hidden = editor.readOnly;
+    $('finalize-panel').hidden = true;
+    const authorities = doc.report.agencies.map((agency) => agency.authority).join('、');
+    $('editor-meta').textContent = `資料夾「${folder ? folder.name : '（已不存在）'}」・對照 ${authorities}・${STATUS_TEXT[doc.status]}・原始檔 ${doc.file_name}`;
+
+    const notices = clear($('editor-notices'));
+    if (editor.readOnly) {
+      notices.append(h('p', { class: 'notice is-ok', text:
+        `已定稿（${doc.revision_label || '未填文件版次'}，系統版本 v${editor.versionNo}，${localTime(doc.finalized_at)}）。只能看、不能改。` }));
+    }
+    if (!doc.report.brain.is_real) {
+      notices.append(h('p', { class: 'notice is-warning', text:
+        `${hosted() ? NOT_REAL_HOSTED : NOT_REAL_LOCAL}：下面的審查意見是示範用的，不能當作合規判斷的依據。` }));
+    }
+    if (!fileSpace.persistent()) {
+      notices.append(h('p', { class: 'notice is-warning', text:
+        '這個瀏覽器不讓網站儲存資料（可能是無痕模式）：檔案空間只在這一頁開著的期間有效，關掉就沒了。請記得下載。' }));
+    }
+    if (!editor.readOnly && !(state.reviewer || '').trim()) {
+      notices.append(h('p', { class: 'notice is-info', id: 'reviewer-hint', text:
+        '先在上面填「審閱者」：每一次儲存、每一則意見的處理都會記下名字，定稿時一定要有。' }));
+    }
+    renderPaper();
+    renderComments();
+    updateSaveState();
+  }
+
+  function renderPaper() {
+    const editor = state.editor;
+    const paper = $('doc-paper');
+    const top = paper.scrollTop;
+    clear(paper);
+    const { text } = editor;
+    const comments = editor.doc.comments;
+    editor.anchors = anchorComments(text, comments);
+    const cuts = new Set([0, text.length]);
+    for (const anchor of editor.anchors.values()) for (const [from, to] of anchor.ranges) { cuts.add(from); cuts.add(to); }
+    const points = [...cuts].sort((a, b) => a - b);
+    for (let index = 0; index < points.length - 1; index += 1) {
+      const [from, to] = [points[index], points[index + 1]];
+      if (from === to) continue;
+      const piece = text.slice(from, to);
+      const covering = comments.filter((comment) => editor.anchors.get(comment.id).ranges.some(([a, b]) => a <= from && to <= b));
+      if (!covering.length) {
+        paper.append(document.createTextNode(piece));
+      } else {
+        paper.append(h('mark', {
+          class: markClass(covering, editor.active), 'data-comments': covering.map((comment) => comment.id).join(' '), text: piece,
+        }));
+      }
+    }
+    if (editor.readOnly) {
+      paper.removeAttribute('contenteditable');
+    } else {
+      paper.setAttribute('contenteditable', 'plaintext-only');
+      if (paper.contentEditable !== 'plaintext-only') paper.setAttribute('contenteditable', 'true');
+    }
+    paper.scrollTop = top;
+  }
+
+  // 意見的處理狀態變了，只換標記的顏色，不重排文件（正在改的內容和游標都不動）。
+  function refreshMarks() {
+    const editor = state.editor;
+    const byId = new Map(editor.doc.comments.map((comment) => [comment.id, comment]));
+    for (const mark of $('doc-paper').querySelectorAll('mark[data-comments]')) {
+      const covering = (mark.getAttribute('data-comments') || '').split(' ').map((id) => byId.get(id)).filter(Boolean);
+      mark.className = markClass(covering, editor.active);
+    }
+  }
+
+  function openCount() {
+    return state.editor.doc.comments.filter((comment) => !comment.resolution).length;
+  }
+
+  function updateSaveState() {
+    const editor = state.editor;
+    if (!editor) return;
+    const line = $('save-state');
+    line.classList.toggle('is-dirty', editor.dirty);
+    line.textContent = editor.dirty ? '有還沒儲存的修改' : (editor.message || `系統版本 v${editor.versionNo}`);
+    const open = openCount();
+    $('editor-finalize').disabled = open > 0;
+    $('editor-finalize').textContent = open ? `確認定稿（還有 ${open} 則）` : '確認定稿';
+  }
+
+  function editorMessage(message) {
+    state.editor.message = message;
+    updateSaveState();
+  }
+
+  async function persistDoc() {
+    state.editor.doc.updated_at = nowIso();
+    await fileSpace.write('documents', state.editor.doc);
+  }
+
+  function logAction(action) {
+    state.editor.doc.log.push({ at: nowIso(), by: reviewerName(), action });
+  }
+
+  function activate(id, scrollToText) {
+    const editor = state.editor;
+    editor.active = id;
+    refreshMarks();
+    for (const card of document.querySelectorAll('#comment-list .comment')) card.classList.toggle('is-active', card.id === `comment-${id}`);
+    if (scrollToText) {
+      const mark = $('doc-paper').querySelector('mark.is-active');
+      if (mark) mark.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    } else {
+      const card = $(`comment-${id}`);
+      if (card) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }
+
+  // ── 右邊的審查意見 ──
+
+  function renderComments() {
+    const editor = state.editor;
+    const list = clear($('comment-list'));
+    const comments = editor.doc.comments;
+    const open = openCount();
+    list.append(h('div', { class: 'comment-head' },
+      h('h2', { text: '審查意見' }),
+      h('p', { class: 'meta', text: comments.length
+        ? (open ? `還有 ${open} 則未處理，共 ${comments.length} 則。每一則都要標「已修正」或「不採納」才能定稿。` : `${comments.length} 則都處理完了，可以定稿。`)
+        : '這次比對沒有需要處理的項目。' }),
+      comments.length ? h('span', { class: 'chip-row', role: 'group', 'aria-label': '顯示哪些意見' },
+        [['all', '全部'], ['open', '未處理']].map(([value, label]) => h('button', {
+          type: 'button', class: 'chip', 'aria-pressed': String(editor.filter === value), text: label,
+          on: { click: () => { editor.filter = value; renderComments(); } },
+        }))) : null));
+
+    const shown = comments.filter((comment) => editor.filter === 'all' || !comment.resolution);
+    const anchorOf = (comment) => editor.anchors.get(comment.id) || { state: 'document', ranges: [] };
+    const anchored = shown.filter((comment) => anchorOf(comment).state === 'anchored')
+      .sort((a, b) => anchorOf(a).ranges[0][0] - anchorOf(b).ranges[0][0]);
+    anchored.forEach((comment) => list.append(commentCard(comment)));
+
+    // 沒有標在文件上的意見，依判定分組；同一組可以一次處理（例如「文件未提及」常常有幾十項）
+    const loose = shown.filter((comment) => anchorOf(comment).state !== 'anchored');
+    for (const kind of SEVERITY) {
+      const group = loose.filter((comment) => comment.kind === kind);
+      if (!group.length) continue;
+      const unresolved = group.filter((comment) => !comment.resolution);
+      list.append(h('div', { class: 'comment-group' },
+        h('span', { text: `${KIND_LABEL[kind]}・沒有對應的句子（${group.length}）` }),
+        !editor.readOnly && unresolved.length > 1 && editor.bulk !== kind
+          ? h('button', { type: 'button', class: 'link-button', text: `這 ${unresolved.length} 項一次處理`, on: { click: () => { editor.bulk = kind; renderComments(); } } })
+          : null));
+      if (editor.bulk === kind && !editor.readOnly) list.append(bulkForm(kind, unresolved));
+      group.forEach((comment) => list.append(commentCard(comment)));
+    }
+    if (!shown.length && comments.length) list.append(h('p', { class: 'muted', text: '沒有未處理的意見。' }));
+  }
+
+  function bulkForm(kind, unresolved) {
+    const editor = state.editor;
+    const note = h('textarea', { rows: '2', 'aria-label': '一次處理的理由', placeholder: '理由（不採納時必填），例如：這份 SOP 的範圍不包含這些要求' });
+    const error = h('p', { class: 'comment-flag', role: 'alert', hidden: true });
+    const ids = unresolved.map((comment) => comment.id);
+    return h('div', { class: 'bulk' },
+      h('p', { class: 'help', text: `會套用到這一組還沒處理的 ${ids.length} 項，每一項都會記下審閱者與時間。` }),
+      note, error,
+      h('div', { class: 'button-row' },
+        h('button', { type: 'button', class: 'button is-small', text: '都已補上', on: { click: () => resolveComments(ids, 'fixed', note.value) } }),
+        h('button', { type: 'button', class: 'button is-small', text: '都不採納', on: { click: () => {
+          if (!note.value.trim()) { error.hidden = false; error.textContent = '不採納要寫理由。'; return undefined; }
+          return resolveComments(ids, 'rejected', note.value);
+        } } }),
+        h('button', { type: 'button', class: 'button is-quiet is-small', text: '取消', on: { click: () => { editor.bulk = null; renderComments(); } } })));
+  }
+
+  function commentCard(comment) {
+    const editor = state.editor;
+    const anchor = editor.anchors.get(comment.id) || { state: 'document' };
+    let flag = null;
+    if (anchor.state === 'missing') flag = '文件裡已經找不到原本被指出的句子（可能已經改掉了）。';
+    else if (anchor.state === 'document') {
+      if (comment.quote_failed) flag = `引述核對未通過：大腦給的判定是「${comment.verdict}」，但它引用的文字和原文對不起來，請人工確認。`;
+      else if (comment.failed) flag = '這一條沒有比對成功，需要重跑或人工判讀。';
+      else flag = '文件裡沒有對應的句子，屬於整份文件的意見。';
+    }
+    return h('article', {
+      class: `comment k-${comment.kind}${comment.resolution ? ' is-resolved' : ''}${editor.active === comment.id ? ' is-active' : ''}`,
+      id: `comment-${comment.id}`,
+      on: { click: (event) => {
+        if (event.target.closest('button, textarea, a, summary')) return;
+        activate(comment.id, true);
+      } },
+    },
+      h('div', { class: 'comment-top' }, tag(comment.kind, comment.failed ? '判定失敗' : undefined), h('span', { class: 'comment-cite', text: comment.citation })),
+      h('p', { class: 'comment-req', text: comment.requirement }),
+      flag ? h('p', { class: 'comment-flag', text: flag }) : null,
+      comment.suggestion ? h('p', { class: 'comment-suggest' }, h('strong', { text: '建議：' }), comment.suggestion) : null,
+      h('details', { class: 'comment-more' },
+        h('summary', { text: '法規原文與理由' }),
+        comment.clause_quote ? h('p', { class: 'quote is-clause', text: comment.clause_quote }) : null,
+        comment.reason ? h('p', { text: comment.reason }) : null,
+        comment.web_url ? h('a', { href: comment.web_url, target: '_blank', rel: 'noopener noreferrer', text: '官方頁面' }) : null),
+      resolutionBlock(comment));
+  }
+
+  function resolutionBlock(comment) {
+    const editor = state.editor;
+    if (comment.resolution) {
+      return h('div', null,
+        h('p', { class: `comment-res${comment.resolution === 'rejected' ? ' is-rejected' : ''}`, text:
+          `${comment.resolution === 'fixed' ? '✓ 已修正' : '不採納'}${comment.resolution_note ? `：${comment.resolution_note}` : ''}`
+          + `（${comment.resolved_by}，${localTime(comment.resolved_at)}）` }),
+        editor.readOnly ? null : h('button', { type: 'button', class: 'link-button', text: '撤銷', on: { click: () => resolveComments([comment.id], null, '') } }));
+    }
+    if (editor.readOnly) return null;
+    if (editor.rejecting === comment.id) {
+      const note = h('textarea', { rows: '2', 'aria-label': '不採納的理由', placeholder: '為什麼不採納？例如：本公司不生產無菌製劑' });
+      const error = h('p', { class: 'comment-flag', role: 'alert', hidden: true });
+      setTimeout(() => note.focus(), 0);
+      return h('div', null, note, error, h('div', { class: 'button-row' },
+        h('button', { type: 'button', class: 'button is-small', text: '確認不採納', on: { click: () => {
+          if (!note.value.trim()) { error.hidden = false; error.textContent = '不採納要寫理由，稽核時才看得懂。'; return undefined; }
+          return resolveComments([comment.id], 'rejected', note.value);
+        } } }),
+        h('button', { type: 'button', class: 'button is-quiet is-small', text: '取消', on: { click: () => { editor.rejecting = null; renderComments(); } } })));
+    }
+    return h('div', { class: 'button-row' },
+      h('button', { type: 'button', class: 'button is-small', text: '已修正', on: { click: () => markFixed(comment) } }),
+      h('button', { type: 'button', class: 'button is-small', text: '不採納…', on: { click: () => { editor.rejecting = comment.id; renderComments(); } } }));
+  }
+
+  // 按「已修正」時，被指出的那一句如果還一字不差地在文件裡，先問一次：避免只按掉意見、沒有真的改。
+  function markFixed(comment) {
+    const anchor = anchorComments(paperText($('doc-paper')), [comment]).get(comment.id);
+    if (anchor.state === 'anchored' && !window.confirm('被指出的那一句還在文件裡、一個字都沒改。確定要標成「已修正」嗎？')) return undefined;
+    return resolveComments([comment.id], 'fixed', '');
+  }
+
+  async function resolveComments(ids, resolution, note) {
+    const editor = state.editor;
+    const now = nowIso();
+    const by = reviewerName();
+    const text = String(note || '').trim();
+    for (const comment of editor.doc.comments) {
+      if (!ids.includes(comment.id)) continue;
+      comment.resolution = resolution;
+      comment.resolution_note = resolution ? text : '';
+      comment.resolved_by = resolution ? by : '';
+      comment.resolved_at = resolution ? now : '';
+    }
+    logAction(resolution
+      ? `${RESOLUTION_LABEL[resolution]}：${ids.join('、')}${text ? `（${text}）` : ''}`
+      : `撤銷處理：${ids.join('、')}`);
+    editor.rejecting = null;
+    editor.bulk = null;
+    try {
+      await persistDoc();
+    } catch (error) {
+      editorMessage(storageMessage(error));
+    }
+    refreshMarks();
+    renderComments();
+    updateSaveState();
+  }
+
+  // ── 編輯區 ──
+
+  $('doc-paper').addEventListener('input', () => {
+    if (!state.editor || state.editor.readOnly) return;
+    state.editor.dirty = true;
+    state.editor.message = '';
+    updateSaveState();
+  });
+  $('doc-paper').addEventListener('paste', (event) => {
+    if (!state.editor || state.editor.readOnly) return;
+    event.preventDefault();  // 只貼純文字，不把別的網頁的格式帶進來
+    const text = event.clipboardData ? event.clipboardData.getData('text/plain') : '';
+    document.execCommand('insertText', false, text);
+  });
+  $('doc-paper').addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && $('doc-paper').getAttribute('contenteditable') === 'true') {
+      event.preventDefault();
+      document.execCommand('insertLineBreak');
+    }
+  });
+  $('doc-paper').addEventListener('click', (event) => {
+    const mark = event.target.closest && event.target.closest('mark[data-comments]');
+    if (!mark) return;
+    const ids = (mark.getAttribute('data-comments') || '').split(' ');
+    const byId = new Map(state.editor.doc.comments.map((comment) => [comment.id, comment]));
+    const first = ids.find((id) => byId.get(id) && !byId.get(id).resolution) || ids[0];
+    if (state.editor.filter === 'open' && byId.get(first) && byId.get(first).resolution) {
+      state.editor.filter = 'all';
+      renderComments();
+    }
+    activate(first, false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key === 's' && state.mainView === 'editor' && !$('view-editor').hidden) {
+      event.preventDefault();
+      saveDraft('草稿');
+    }
+  });
+  window.addEventListener('beforeunload', (event) => {
+    if (state.editor && state.editor.dirty) event.preventDefault();
+  });
+
+  async function saveDraft(note) {
+    const editor = state.editor;
+    if (!editor || editor.readOnly) return null;
+    const text = paperText($('doc-paper'));
+    if (text === editor.savedText) {
+      editor.dirty = false;
+      editorMessage(`沒有新的修改（系統版本 v${editor.versionNo}）`);
+      return editor.versionNo;
+    }
+    try {
+      const number = await addVersion(editor.doc, text, note);
+      Object.assign(editor, { text, savedText: text, versionNo: number, dirty: false });
+      renderPaper();
+      renderComments();
+      editorMessage(`已儲存成 v${number}`);
+      return number;
+    } catch (error) {
+      editorMessage(storageMessage(error));
+      return null;
+    }
+  }
+
+  // 離開編輯器（回首頁、看報告、到檔案空間）時，有改過就先自動存成一個版本，不會弄丟。
+  function autosave() {
+    if (state.editor && state.editor.dirty && !state.editor.readOnly) saveDraft('離開編輯器時自動儲存');
+  }
+  window.addEventListener('hashchange', autosave);
+  document.querySelector('.brand').addEventListener('click', autosave);
+
+  $('editor-save').addEventListener('click', () => saveDraft('草稿'));
+  $('editor-report').addEventListener('click', () => {
+    autosave();
+    renderReport();
+    goMain('report');
+  });
+  $('editor-download').addEventListener('click', () => {
+    const editor = state.editor;
+    const text = editor.readOnly ? editor.text : paperText($('doc-paper'));
+    saveFile(versionFileName(editor.doc, editor.doc.revision_label, editor.versionNo, editor.dirty), text, mimeOf(editor.doc));
+  });
+
+  $('doc-title').addEventListener('change', async () => {
+    const editor = state.editor;
+    const title = $('doc-title').value.trim();
+    if (!title) { $('doc-title').value = editor.doc.title; return; }
+    logAction(`改標題：${editor.doc.title} → ${title}`);
+    editor.doc.title = title;
+    try { await persistDoc(); editorMessage('標題已更新'); } catch (error) { editorMessage(storageMessage(error)); }
+  });
+  $('doc-rev').addEventListener('change', async () => {
+    const editor = state.editor;
+    const label = $('doc-rev').value.trim();
+    logAction(`改文件版次：${editor.doc.revision_label || '（未填）'} → ${label || '（未填）'}`);
+    editor.doc.revision_label = label;
+    try { await persistDoc(); editorMessage('文件版次已更新'); } catch (error) { editorMessage(storageMessage(error)); }
+  });
+  $('doc-reviewer').addEventListener('change', async () => {
+    state.reviewer = $('doc-reviewer').value.trim();
+    if ($('reviewer-hint')) $('reviewer-hint').hidden = Boolean(state.reviewer);
+    try { await fileSpace.write('meta', { key: 'reviewer', value: state.reviewer }); } catch (error) { editorMessage(storageMessage(error)); }
+  });
+
+  // ── 確認定稿 ──
+
+  $('editor-finalize').addEventListener('click', () => {
+    const { doc } = state.editor;
+    if (openCount()) return;
+    const fixed = doc.comments.filter((comment) => comment.resolution === 'fixed').length;
+    const rejected = doc.comments.filter((comment) => comment.resolution === 'rejected').length;
+    $('finalize-summary').textContent = `${doc.comments.length} 則審查意見：已修正 ${fixed}、不採納 ${rejected}。`
+      + `文件版次：${doc.revision_label || '（未填）'}；審閱者：${(state.reviewer || '').trim() || '（未填）'}。`;
+    $('finalize-error').hidden = true;
+    $('finalize-panel').hidden = false;
+    $('finalize-confirm').focus();
+  });
+  $('finalize-cancel').addEventListener('click', () => { $('finalize-panel').hidden = true; });
+  $('finalize-confirm').addEventListener('click', async () => {
+    const editor = state.editor;
+    const error = (message) => { $('finalize-error').hidden = false; $('finalize-error').textContent = message; };
+    if (!(state.reviewer || '').trim()) return error('請先在上面填「審閱者」的名字：定稿紀錄要寫明是誰確認的。');
+    if (openCount()) return error('還有沒處理的審查意見。');
+    const text = paperText($('doc-paper'));
+    try {
+      const number = await addVersion(editor.doc, text, '確認定稿');
+      editor.doc.status = 'finalized';
+      editor.doc.finalized_at = nowIso();
+      logAction(`確認定稿（系統版本 v${number}，文件版次 ${editor.doc.revision_label || '未填'}）`);
+      await persistDoc();
+      Object.assign(editor, { text, savedText: text, versionNo: number, dirty: false, readOnly: true });
+    } catch (problem) {
+      return error(storageMessage(problem));
+    }
+    return showArchived();
+  });
+
+  // ════════════════════════════════════════════════════════════
+  // 畫面 5：定稿完成、已歸檔
+  // ════════════════════════════════════════════════════════════
+
+  async function showArchived() {
+    const { doc, versionNo } = state.editor;
+    const folder = await fileSpace.get('folders', doc.folder_id);
+    const fixed = doc.comments.filter((comment) => comment.resolution === 'fixed').length;
+    const rejected = doc.comments.filter((comment) => comment.resolution === 'rejected').length;
+    $('archived-title').textContent = `已定稿，歸檔到「${folder ? folder.name : DEFAULT_FOLDER}」`;
+    clear($('archived-facts')).append(...[
+      ['標題', doc.title], ['文件版次', doc.revision_label || '（未填）'], ['系統版本', `v${versionNo}（確認定稿）`],
+      ['審閱者', reviewerName()], ['定稿時間', localTime(doc.finalized_at)],
+      ['審查意見', `${doc.comments.length} 則：已修正 ${fixed}、不採納 ${rejected}`],
+    ].flatMap(([term, value]) => [h('dt', { text: term }), h('dd', { text: value })]));
+    state.filesFolder = doc.folder_id;
+    goMain('archived');
+  }
+
+  $('archived-download').addEventListener('click', () => {
+    const { doc, text, versionNo } = state.editor;
+    saveFile(versionFileName(doc, doc.revision_label, versionNo, false), text, mimeOf(doc));
+  });
+  $('archived-record').addEventListener('click', () => downloadRecord(state.editor.doc));
+  $('archived-folder-link').addEventListener('click', () => { if (state.editor) state.filesFolder = state.editor.doc.folder_id; });
+  $('archived-again').addEventListener('click', () => goMain('home'));
+
+  // ── 下載 ──
+
+  function safeName(text) {
+    return String(text || '').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').trim() || '文件';
+  }
+
+  function mimeOf(doc) {
+    return /\.txt$/i.test(doc.file_name) ? 'text/plain' : 'text/markdown';
+  }
+
+  function versionFileName(doc, revision, number, unsaved) {
+    const extension = /\.txt$/i.test(doc.file_name) ? '.txt' : '.md';
+    return `${safeName(doc.title)}${revision ? `_${safeName(revision)}` : ''}_v${number}${unsaved ? '_未儲存' : ''}${extension}`;
+  }
+
+  // 審閱紀錄：每一則意見怎麼處理、誰、什麼時候，加上版本與操作紀錄。用 Markdown，給人看也給稽核留底。
+  async function downloadRecord(doc) {
+    const versions = await fileSpace.versionsOf(doc.id);
+    const report = doc.report;
+    const lines = [
+      `# 審閱紀錄：${doc.title}`, '',
+      `- 文件版次：${doc.revision_label || '（未填）'}`,
+      `- 狀態：${STATUS_TEXT[doc.status]}${doc.finalized_at ? `（${localTime(doc.finalized_at)} 定稿）` : ''}`,
+      `- 原始檔：${doc.file_name}`,
+      `- 比對：對照 ${report.agencies.map((agency) => agency.authority).join('、')}；判定的大腦 ${report.brain.name}／${report.brain.model}`
+        + `${report.brain.is_real ? '' : '（示範用，判定不是真的）'}；報告產生於 ${localTime(report.generated_at)}`,
+      '- 這是輔助比對的結果，不是合規意見，必須由具資格的人審閱後才能採用。', '',
+      `## 審查意見（${doc.comments.length}）`, '',
+    ];
+    doc.comments.forEach((comment, index) => {
+      lines.push(`### ${index + 1}. 【${comment.failed ? '判定失敗' : KIND_LABEL[comment.kind]}】${comment.citation}：${comment.requirement}`, '');
+      if (comment.document_quote) lines.push(`- 文件原句：「${comment.document_quote}」`);
+      if (comment.clause_quote) lines.push(`- 法規原文：「${comment.clause_quote}」`);
+      if (comment.reason) lines.push(`- 理由：${comment.reason}`);
+      if (comment.suggestion) lines.push(`- 建議：${comment.suggestion}`);
+      lines.push(comment.resolution
+        ? `- 處理：${RESOLUTION_LABEL[comment.resolution]}${comment.resolution_note ? `（${comment.resolution_note}）` : ''}，${comment.resolved_by}，${localTime(comment.resolved_at)}`
+        : '- 處理：未處理', '');
+    });
+    lines.push('## 系統版本', '', '| 版本 | 文件版次 | 說明 | 建立者 | 時間 |', '| --- | --- | --- | --- | --- |');
+    for (const version of versions) {
+      lines.push(`| v${version.version_no} | ${version.revision_label || '—'} | ${version.note} | ${version.created_by} | ${localTime(version.created_at)} |`);
+    }
+    lines.push('', '## 操作紀錄', '');
+    for (const entry of doc.log) lines.push(`- ${localTime(entry.at)}　${entry.by}　${entry.action}`);
+    saveFile(`${safeName(doc.title)}_審閱紀錄.md`, `${lines.join('\n')}\n`, 'text/markdown');
+  }
+
+  // ════════════════════════════════════════════════════════════
+  // 檔案空間的畫面
+  // ════════════════════════════════════════════════════════════
+
+  // 表格裡可以點一下就改的字（標題、文件版次）
+  function inlineEdit(cell, value, placeholder, save) {
+    const showValue = () => clear(cell).append(h('button', {
+      type: 'button', class: 'link-button inline-edit', text: value || placeholder, title: '點一下修改', on: { click: edit },
+    }));
+    function edit() {
+      const input = h('input', { type: 'text', value, maxlength: '200', 'aria-label': placeholder });
+      clear(cell).append(input);
+      input.focus();
+      input.select();
+      let finished = false;
+      const finish = async (commit) => {
+        if (finished) return;
+        finished = true;
+        if (commit && input.value.trim() !== value) await save(input.value.trim());
+        else showValue();
+      };
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') finish(true);
+        if (event.key === 'Escape') finish(false);
+      });
+      input.addEventListener('blur', () => finish(true));
+    }
+    showValue();
+  }
+
+  async function updateDocument(id, change, action) {
+    try {
+      const doc = await fileSpace.get('documents', id);
+      change(doc);
+      doc.log.push({ at: nowIso(), by: reviewerName(), action });
+      doc.updated_at = nowIso();
+      await fileSpace.write('documents', doc);
+    } catch (error) {
+      $('files-problem').append(h('p', { class: 'notice is-error', text: storageMessage(error) }));
+    }
+    return renderFiles();
+  }
+
+  async function renderFiles() {
+    const problem = clear($('files-problem'));
+    if (!fileSpace.persistent()) {
+      problem.append(h('p', { class: 'notice is-warning', text:
+        '這個瀏覽器不讓網站儲存資料（可能是無痕模式）：檔案空間只在這一頁開著的期間有效，關掉就沒了。' }));
+    }
+    let folders;
+    let docs;
+    try {
+      [folders, docs] = await Promise.all([fileSpace.all('folders'), fileSpace.all('documents')]);
+    } catch (error) {
+      problem.append(h('p', { class: 'notice is-error', text: storageMessage(error) }));
+      return;
+    }
+    folders.sort(byName);
+    if (!folders.some((folder) => folder.id === state.filesFolder)) {
+      // 還沒選過：打開最近有文件更新的那個資料夾，沒有文件就打開第一個
+      const latest = [...docs].sort((a, b) => b.updated_at.localeCompare(a.updated_at))[0];
+      state.filesFolder = latest ? latest.folder_id : (folders.length ? folders[0].id : null);
+    }
+
+    const nav = clear($('folder-list'));
+    for (const folder of folders) {
+      const count = docs.filter((doc) => doc.folder_id === folder.id).length;
+      nav.append(h('button', {
+        type: 'button', class: 'folder-item', 'aria-pressed': String(folder.id === state.filesFolder),
+        on: { click: () => { state.filesFolder = folder.id; renderFiles(); } },
+      }, h('span', { text: folder.name }), h('span', { class: 'folder-count', text: String(count) })));
+    }
+    const addRow = h('div', { class: 'folder-add' });
+    const showAdd = () => clear(addRow).append(h('button', {
+      type: 'button', class: 'link-button', text: '＋ 新增資料夾', on: { click: () => {
+        const input = h('input', { type: 'text', maxlength: '60', placeholder: '資料夾名稱', 'aria-label': '新資料夾的名稱' });
+        const error = h('p', { class: 'comment-flag', role: 'alert', hidden: true });
+        const create = async () => {
+          try {
+            state.filesFolder = await createFolder(input.value);
+            await renderFolderSelect();
+            renderFiles();
+          } catch (problemError) {
+            error.hidden = false;
+            error.textContent = problemError.message || String(problemError);
+          }
+        };
+        input.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter') create();
+          if (event.key === 'Escape') showAdd();
+        });
+        clear(addRow).append(input, error, h('div', { class: 'button-row' },
+          h('button', { type: 'button', class: 'button is-primary is-small', text: '建立', on: { click: create } }),
+          h('button', { type: 'button', class: 'button is-quiet is-small', text: '取消', on: { click: showAdd } })));
+        input.focus();
+      } },
+    }));
+    showAdd();
+    nav.append(addRow);
+
+    const box = clear($('doc-list'));
+    const inFolder = docs.filter((doc) => doc.folder_id === state.filesFolder).sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+    if (!inFolder.length) {
+      box.append(h('p', { class: 'muted empty-line', text: '這個資料夾裡還沒有文件。回首頁選這個資料夾、丟一份文件進來，比對完就會出現在這裡。' }));
+      return;
+    }
+    const rows = [];
+    for (const doc of inFolder) {
+      const open = doc.comments.filter((comment) => !comment.resolution).length;
+      const titleCell = h('td', { class: 'title-cell' });
+      inlineEdit(titleCell, doc.title, '文件標題', (title) => (title
+        ? updateDocument(doc.id, (record) => { record.title = title; }, `改標題：${doc.title} → ${title}`)
+        : renderFiles()));
+      const revisionCell = h('td');
+      if (doc.status === 'finalized') revisionCell.append(doc.revision_label || '—');
+      else inlineEdit(revisionCell, doc.revision_label, '填文件版次', (label) => updateDocument(doc.id, (record) => { record.revision_label = label; },
+        `改文件版次：${doc.revision_label || '（未填）'} → ${label || '（未填）'}`));
+      const versionsRow = h('tr', { class: 'version-row', hidden: true }, h('td', { colspan: '7' }));
+      rows.push(h('tr', null,
+        titleCell, revisionCell,
+        h('td', { text: `v${doc.version_count}` }),
+        h('td', null, doc.status === 'finalized' ? tag('pass', '已定稿') : tag('partial', open ? `審閱中・剩 ${open} 則` : '審閱中・可定稿')),
+        h('td', { text: localTime(doc.updated_at) }),
+        h('td', null, h('span', { class: 'row-actions' },
+          h('button', { type: 'button', class: 'button is-small', text: doc.status === 'finalized' ? '查看' : '繼續審閱', on: { click: () => openEditor(doc.id) } }),
+          h('button', { type: 'button', class: 'button is-small', text: '版本紀錄', 'aria-expanded': 'false', on: { click: async (event) => {
+            const opening = versionsRow.hidden;
+            event.currentTarget.setAttribute('aria-expanded', String(opening));
+            versionsRow.hidden = !opening;
+            if (opening) await renderVersionList(doc, versionsRow.firstChild);
+          } } })))),
+        versionsRow);
+    }
+    box.append(h('div', { class: 'table-scroll', tabindex: '0' }, h('table', { class: 'doc-table' },
+      h('thead', null, h('tr', null, ['標題', '文件版次', '系統版本', '狀態', '更新時間', ''].map((text) => h('th', { scope: 'col', text })))),
+      h('tbody', null, rows))));
+  }
+
+  async function renderVersionList(doc, cell) {
+    const versions = await fileSpace.versionsOf(doc.id);
+    clear(cell).append(
+      h('ul', { class: 'plain-list' }, [...versions].reverse().map((version) => h('li', { class: 'version-line' },
+        h('span', { text: `v${version.version_no}　${version.revision_label || '—'}　${version.note}　${version.created_by}　${localTime(version.created_at)}` }),
+        h('button', { type: 'button', class: 'link-button', text: '下載這一版', on: { click: () =>
+          saveFile(versionFileName(doc, version.revision_label, version.version_no, false), version.text, mimeOf(doc)) } })))),
+      h('div', { class: 'button-row' },
+        h('button', { type: 'button', class: 'button is-small', text: '下載審閱紀錄', on: { click: () => downloadRecord(doc) } })));
+  }
+
+  // ════════════════════════════════════════════════════════════
   // 啟動
   // ════════════════════════════════════════════════════════════
 
@@ -1445,6 +2447,7 @@
   }
 
   async function start() {
+    await openFileSpace();
     const ready = await loadConfig();
     if (ready && hosted()) await useBrowserSettings();
     route();

@@ -171,13 +171,14 @@ def test_the_home_screen_is_one_column_with_one_thing_to_do():
     # 一次只有一個畫面：其他畫面一開始都是藏著的
     views = re.findall(r'<section id="view-([a-z]+)"[^>]*?( hidden)?>', HTML)
     assert views == [("home", ""), ("running", " hidden"), ("estimate", " hidden"), ("report", " hidden"),
-                     ("history", " hidden"), ("settings", " hidden")]
+                     ("editor", " hidden"), ("archived", " hidden"), ("history", " hidden"), ("files", " hidden"),
+                     ("settings", " hidden")]
     assert "sticky-notices" not in HTML and "brain-banner" not in HTML and 'role="tablist"' not in HTML
 
 
 def test_the_running_and_report_screens_have_their_fixed_parts():
     running = HTML[HTML.index('<section id="view-running"'):HTML.index('<section id="view-estimate"')]
-    assert "正在比對" in running and "不用做任何事，跑完會直接顯示報告。" in running
+    assert "正在比對" in running and "不用做任何事，跑完會直接打開文件編輯器，不符合的地方會標好。" in running
     assert '<ol id="step-list" class="steps"' in running and "程式做的" in running and "AI 做的" in running
     assert 'id="run-failure" class="failure" role="alert" hidden' in running
     report = HTML[HTML.index('<section id="view-report"'):HTML.index('<section id="view-history"')]
@@ -239,3 +240,47 @@ def test_setting_descriptions_come_in_a_short_line_and_a_longer_detail():
         assert 6 <= len(field["short"]) <= 26 and field["short"].endswith("。"), field["key"]
         assert len(field["help"]) > len(field["short"])
     assert "h('p', { class: 'setting-short'" in SCRIPT and "h('summary', { text: '調了會怎樣' })" in SCRIPT
+
+
+def test_the_review_flow_has_its_fixed_parts():
+    """丟文件 → 編輯器（審查意見標在文件上）→ 確認定稿 → 歸檔到資料夾。這裡確認畫面上的零件都在。"""
+    home = HTML[HTML.index('<section id="view-home"'):HTML.index('<section id="view-running"')]
+    # 首頁：丟文件之前先選資料夾，可以當場新增；資料夾的選單排在上傳區前面
+    assert home.index('id="folder-select"') < home.index('id="dropzone"')
+    assert 'id="folder-new"' in home and 'id="folder-new-row" class="folder-row" hidden' in home
+    top = HTML[HTML.index('<header class="topbar">'):HTML.index("</header>")]
+    assert '<a href="#files">檔案空間</a>' in top  # 兩種模式都有（存在瀏覽器裡，伺服器不存）
+    editor = HTML[HTML.index('<section id="view-editor"'):HTML.index('<section id="view-archived"')]
+    for part in ('id="doc-title"', 'id="doc-rev"', 'id="doc-reviewer"', 'id="doc-paper"', 'id="comment-list"',
+                 'id="editor-save"', 'id="editor-finalize"', 'id="finalize-panel" class="card" hidden', ">完整報告</button>"):
+        assert part in editor, part
+    assert "必須由具資格的人審閱後才能採用" in editor
+    archived = HTML[HTML.index('<section id="view-archived"'):HTML.index('<section id="view-history"')]
+    assert ">下載文件</button>" in archived and ">下載審閱紀錄</button>" in archived and 'href="#files"' in archived
+    files = HTML[HTML.index('<section id="view-files"'):HTML.index('<section id="view-settings"')]
+    assert "不會送到伺服器" in files and 'id="folder-list"' in files and 'id="doc-list"' in files
+
+
+def test_the_review_script_keeps_the_rules_that_make_it_auditable():
+    # 比對跑完直接打開編輯器；拿不到文件內容時才退回只看報告
+    assert "return startReview(current);" in SCRIPT and "if (typeof text !== 'string') return showReport(current);" in SCRIPT
+    # 審查意見和報告畫面用同一份分類，沒有另外判斷
+    assert "return collectItems(report).filter((item) => NEEDS_ACTION.includes(item.kind)).map(" in SCRIPT
+    # 只有通過引述核對的文件原句才標在文件上
+    assert "document_quote: finding && finding.quote_check.passed ? finding.document_quote : ''," in SCRIPT
+    # 標記的規則和後端核對引述一樣：引號、刪節號、空白
+    assert "const QUOTE_MARKS = '\"\\'“”‘’「」『』';" in SCRIPT
+    assert "text.split(/\\s*(?:…+|\\.{3,})\\s*/)" in SCRIPT
+    # 每一則都要處理才能定稿；不採納一定要寫理由；定稿要寫明審閱者
+    assert "$('editor-finalize').disabled = open > 0;" in SCRIPT
+    assert SCRIPT.count("不採納要寫理由") == 2
+    assert "請先在上面填「審閱者」的名字" in SCRIPT
+    # 被指出的句子一字沒改就按「已修正」，要先問一次
+    assert "被指出的那一句還在文件裡、一個字都沒改。確定要標成「已修正」嗎？" in SCRIPT
+    # 系統版本只新增、不覆蓋；離開編輯器時有改過就自動存一版
+    assert "}, true);" in SCRIPT and "return idbDone(onlyAdd ? objects.add(value) : objects.put(value));" in SCRIPT
+    assert "saveDraft('離開編輯器時自動儲存')" in SCRIPT
+    # 檔案空間存在瀏覽器（IndexedDB），不呼叫任何新的後端介面
+    assert "window.indexedDB.open(FILES_DB, 1)" in SCRIPT
+    assert set(re.findall(r"api\('[A-Z]+', `?'?(/api/[a-z/]+)", SCRIPT)) <= {
+        "/api/config", "/api/estimate", "/api/runs", "/api/runs/", "/api/settings", "/api/settings/check", "/api/examples/"}

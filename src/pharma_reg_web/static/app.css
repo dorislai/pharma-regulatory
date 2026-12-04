@@ -381,6 +381,100 @@ tr:last-child td { border-bottom: 0; }
   .step { padding: 12px 14px; }
 }
 
+/* ════════════════════════════════════════════════════════════
+   文件編輯器、定稿、檔案空間
+   ════════════════════════════════════════════════════════════ */
+
+/* 編輯器與檔案空間要左右兩欄，畫面放寬 */
+body.is-wide .wrap { max-width: 1320px; }
+
+.folder-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 12px; }
+.folder-row .field-label { margin: 0; }
+.folder-row select, .folder-row input[type="text"] { width: auto; flex: 0 1 280px; min-width: 180px; }
+
+.editor-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; margin-bottom: 4px; }
+.editor-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; flex: 1 1 100%; }
+.editor-fields input.doc-title { flex: 1 1 280px; width: auto; font-size: 1.2rem; font-weight: 800; border-color: transparent; background: transparent; }
+.editor-fields input.doc-title:hover, .editor-fields input.doc-title:focus { border-color: var(--line); background: var(--card); }
+.editor-fields input.doc-rev { width: 150px; flex: none; min-height: 40px; padding: 6px 10px; }
+.field-inline { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+.editor-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+.save-state { color: var(--muted); font-size: 0.88rem; }
+.save-state.is-dirty { color: var(--partial-fg); font-weight: 700; }
+#editor-notices .notice { margin: 8px 0; }
+
+/* 左邊是文件、右邊是審查意見；兩邊各自捲動，意見一直在文件旁邊 */
+.editor-body { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; height: calc(100vh - 240px); min-height: 440px; margin-top: 10px; }
+.doc-paper {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 28px 32px; overflow: auto;
+  white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Noto Sans TC", monospace;
+  font-size: 0.95rem; line-height: 1.85;
+}
+mark.anchor { color: inherit; background: var(--partial-bg); border-bottom: 2px solid var(--partial-fg); border-radius: 2px; cursor: pointer; }
+mark.anchor.k-fail { background: var(--fail-bg); border-bottom-color: var(--fail-fg); }
+mark.anchor.k-silent { background: var(--silent-bg); border-bottom-color: var(--silent-fg); }
+mark.anchor.k-review { background: var(--review-bg); border-bottom-color: var(--review-fg); }
+mark.anchor.is-resolved { background: transparent; border-bottom: 2px dotted var(--pass-fg); }
+mark.anchor.is-active { outline: 2px solid var(--role-ai); outline-offset: 1px; }
+
+.comment-list { overflow: auto; display: grid; align-content: start; gap: 10px; padding: 0 4px 12px 0; }
+.comment-head h2 { margin: 0 0 2px; }
+.comment-head .meta { margin-bottom: 6px; }
+.comment {
+  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--partial-fg); border-radius: 10px;
+  padding: 10px 12px; font-size: 0.92rem; line-height: 1.6; cursor: pointer;
+}
+.comment.k-fail { border-left-color: var(--fail-fg); }
+.comment.k-silent { border-left-color: var(--silent-fg); }
+.comment.k-review { border-left-color: var(--review-fg); }
+.comment.is-resolved { border-left-color: var(--pass-fg); }
+.comment.is-active { box-shadow: 0 0 0 2px var(--role-ai); }
+.comment-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.comment-cite { color: var(--muted); font-size: 0.82rem; text-align: right; }
+.comment-req { font-weight: 700; margin: 6px 0 4px; overflow-wrap: anywhere; }
+.comment-flag { color: var(--review-fg); font-size: 0.85rem; margin: 4px 0; }
+.comment-suggest { margin: 4px 0; overflow-wrap: anywhere; }
+.comment-more { margin-top: 4px; color: var(--muted); font-size: 0.86rem; }
+.comment-more > summary { cursor: pointer; width: fit-content; }
+.comment-more .quote { margin: 6px 0; }
+.comment-more p { overflow-wrap: anywhere; }
+.comment-res { margin: 8px 0 0; font-size: 0.86rem; font-weight: 600; color: var(--pass-fg); overflow-wrap: anywhere; }
+.comment-res.is-rejected { color: var(--na-fg); }
+.comment .button-row { margin-top: 8px; gap: 6px; }
+.comment textarea, .bulk textarea { margin-top: 8px; min-height: 0; }
+.comment-group { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; margin: 12px 2px 0; color: var(--muted); font-size: 0.85rem; font-weight: 700; }
+.bulk { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+
+.archived { max-width: 600px; margin: 32px auto; text-align: center; }
+.archived .kv { text-align: left; margin: 18px 0; }
+.archived .button-row { justify-content: center; }
+.archived-mark { width: 56px; height: 56px; line-height: 56px; margin: 0 auto 10px; border-radius: 50%; background: var(--pass-bg); color: var(--pass-fg); font-size: 1.7rem; font-weight: 800; }
+
+.files-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 18px; align-items: start; }
+.folder-list { display: grid; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+.folder-item {
+  appearance: none; border: 0; background: transparent; font: inherit; color: var(--text); text-align: left; cursor: pointer;
+  display: flex; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 8px; overflow-wrap: anywhere;
+}
+.folder-item:hover { background: var(--bg); }
+.folder-item[aria-pressed="true"] { background: var(--silent-bg); color: var(--silent-fg); font-weight: 700; }
+.folder-count { font-size: 0.85rem; }
+.folder-add { padding: 4px 10px 6px; }
+.folder-add input[type="text"] { margin-top: 6px; }
+.doc-table .title-cell { min-width: 200px; }
+.inline-edit { text-align: left; font-weight: 700; overflow-wrap: anywhere; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.version-row td { background: var(--bg); }
+.version-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.empty-line { padding: 24px 0; }
+
+@media (max-width: 900px) {
+  .editor-body { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .doc-paper { max-height: 70vh; padding: 20px; }
+  .comment-list { overflow: visible; }
+  .files-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .step.is-started .dot { animation: pulse 1.1s ease-in-out infinite; }
   @keyframes pulse { 50% { transform: scale(1.5); } }
