@@ -27,6 +27,11 @@ PALETTE = {"bg", "card", "text", "muted", "line", "primary", "on-primary", "prim
            "role-ai", "role-code", "role-human"} | {
     f"{kind}-{part}" for kind in VERDICTS for part in ("bg", "fg")}
 
+# 毛玻璃的材質（半透明的底、玻璃的邊、分隔線、背景場、陰影、模糊程度）：寫成 rgba() 或長度，不算在上面那組色調裡。
+# 新的設計（Apple Pages 加毛玻璃）決定加這一組；它們也只能寫在兩個 :root 裡，其他樣式一樣只能用名字。
+GLASS = {"glass", "glass-strong", "glass-edge", "fill-quiet", "hairline", "bg-tint-a", "bg-tint-b", "bg-tint-c",
+         "shadow-glass", "shadow-paper", "glass-blur"}
+
 HEADLINE = '<h1 id="home-title" class="headline" tabindex="-1">今天要審哪一份文件？</h1>'
 
 TEXT = 4.5     # 一般大小的文字：字色和底色的對比至少要這麼多（WCAG 2 的 AA 標準）
@@ -68,15 +73,20 @@ def test_both_colour_schemes_define_the_same_small_set_of_variables():
     for name, colours in schemes.items():
         assert set(colours) == PALETTE, (name, set(colours) ^ PALETTE)
     assert schemes["淺色"] != schemes["深色"]
-    # 現在的色調是選定的那一組「薄荷配深海藍」：下面這些顏色是選定的色票，其餘是照它配出來的
+    # 現在的色調是選定的那一組「Apple Pages 加毛玻璃」：淡灰的底、白紙、藍色主色、青綠打勾（原本是「薄荷配深海藍」）
     light = schemes["淺色"]
     assert [light[name] for name in ("bg", "card", "text", "muted", "line", "primary", "on-primary", "accent")] == [
-        "#eef6f3", "#ffffff", "#0f2a3d", "#587080", "#d2e3dd", "#0f4c75", "#ffffff", "#2bb3a3"]
+        "#f3f5f8", "#ffffff", "#1d1d1f", "#5f6b76", "#d9dee4", "#0a64c8", "#ffffff", "#1f8f84"]
     assert [(light[f"{kind}-bg"], light[f"{kind}-fg"]) for kind in ("fail", "partial", "pass")] == [
         ("#fbe4e1", "#8e2a22"), ("#f7ebcb", "#6a4a07"), ("#d8f0ea", "#0f5a50")]
-    # 深色版：深海藍黑的底，主色換成青綠（上面的字用深色）
+    # 深色版：近黑的底，主色是亮一點的藍（上面的字用深色）；原本是青綠 #2bb3a3
     dark = schemes["深色"]
-    assert luminance(dark["bg"]) < 0.02 and dark["primary"] == "#2bb3a3" and luminance(dark["on-primary"]) < 0.02
+    assert luminance(dark["bg"]) < 0.02 and dark["primary"] == "#4c9bff" and luminance(dark["on-primary"]) < 0.02
+    # 玻璃的材質兩種模式各有一組（模糊程度兩種模式一樣，只寫在淺色那一組）
+    light_block = re.search(r"^:root \{(.*?)^\}", CSS, flags=re.S | re.M).group(1)
+    dark_block = re.search(r"@media \(prefers-color-scheme: dark\) \{\s*:root \{(.*?)\}\s*\}", CSS, flags=re.S).group(1)
+    assert set(re.findall(r"--([a-z-]+):\s*[^#\s]", light_block)) == GLASS
+    assert set(re.findall(r"--([a-z-]+):\s*[^#\s]", dark_block)) == GLASS - {"glass-blur"}
 
 
 def test_colours_are_only_written_in_the_variable_blocks():
@@ -86,15 +96,15 @@ def test_colours_are_only_written_in_the_variable_blocks():
     rest = re.sub(r"/\*.*?\*/", "", rest, flags=re.S)
     assert not re.findall(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|:\s*(?:white|black|red|gray|grey)\b", rest)
     used = set(re.findall(r"var\(--([a-z-]+)\)", rest))
-    assert used == PALETTE  # 樣式只用這一組變數，而且每一個都真的有用到
+    assert used == PALETTE | GLASS  # 樣式只用色調和玻璃材質這兩組變數，而且每一個都真的有用到
     assert "style=" not in HTML and "style:" not in SCRIPT  # 頁面與程式裡也沒有另外指定顏色
     # 程式只用 style 排審查意見卡片的位置（對齊文件裡的句子），不碰顏色
     assert set(re.findall(r"\.style\.(?:setProperty|removeProperty)\('([a-z-]+)'", SCRIPT)) == {"top", "height"}
     assert not re.findall(r"\.style\.(?!setProperty\('(?:top|height)'|removeProperty\('(?:top|height)')", SCRIPT)
     assert "color-scheme: light dark" in CSS  # 深色模式保留
-    # 點綴色比較淺，只拿來當小面積的裝飾（小色塊、色條、進度條、外框的光暈）：不當字的顏色，上面也不放字
+    # 點綴色比較淺，只拿來當小面積的裝飾（色條、進度條、外框的光暈）：不當字的顏色，上面也不放字
     accent_rules = re.findall(r"([^{}]+)\{([^{}]*var\(--accent\)[^{}]*)\}", rest)
-    assert len(accent_rules) == 5
+    assert len(accent_rules) == 4  # 新設計：側欄名稱前的小方塊改成深色底的文件圖示，不再用點綴色（原本 5 處）
     for selector, body in accent_rules:
         for declaration in body.split(";"):
             if "var(--accent)" in declaration:
@@ -128,7 +138,8 @@ def test_every_text_and_background_pair_is_readable(scheme: str):
     too_faint = [f"{name} {first} 配 {second}：{contrast(first, second):.2f}（至少 {need}）"
                  for name, first, second, need in pairs if contrast(first, second) < need]
     assert not too_faint, "\n".join(too_faint)
-    assert contrast(c["on-primary"], c["primary"]) == pytest.approx(9.09, abs=0.01) or c["primary"] != "#0f4c75"
+    # 新的主色 #0a64c8 配白字是 5.72（原本深海藍 #0f4c75 是 9.09）
+    assert contrast(c["on-primary"], c["primary"]) == pytest.approx(5.72, abs=0.01) or c["primary"] != "#0a64c8"
     # 三個角色的顏色要彼此分得出來：兩兩不是同一個顏色，明暗也有差
     roles = [c["role-ai"], c["role-code"], c["role-human"]]
     assert len(set(roles)) == 3 and all(contrast(a, b) >= 1.15 for a in roles for b in roles if a != b)
