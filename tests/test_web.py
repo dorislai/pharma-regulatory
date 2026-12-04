@@ -100,7 +100,7 @@ def test_the_page_always_says_the_brain_is_fake_and_loads_nothing_from_outside(t
     notice = re.search(r'<p class="notice-line" id="notice-local"[^>]*>(.*?)</p>', html)
     assert notice.group(1) == "目前是假大腦，判定不是真的。" and " hidden" not in notice.group(0)
     assert html.index('id="dropzone"') < notice.start() < html.index('id="example-buttons"') < html.index('id="options"')
-    assert 'lang="zh-Hant"' in html and '把文件丟進來，拿回一份<span class="headline-accent">法規比對報告</span>' in html and 'href="#settings"' in html
+    assert 'lang="zh-Hant"' in html and '今天要審哪一份文件？' in html and 'href="#settings"' in html
     # 線上才有的那一行，在本機的頁面裡是藏著的
     assert re.search(r'<p class="notice-line" data-only="hosted" hidden>', html) and '<body data-mode="local">' in html
     # 頁面只能載入自己的檔案：瀏覽器會照這個政策擋掉任何外部資源

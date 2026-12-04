@@ -27,7 +27,7 @@ PALETTE = {"bg", "card", "text", "muted", "line", "primary", "on-primary", "prim
            "role-ai", "role-code", "role-human"} | {
     f"{kind}-{part}" for kind in VERDICTS for part in ("bg", "fg")}
 
-HEADLINE = '把文件丟進來，拿回一份<span class="headline-accent">法規比對報告</span>'
+HEADLINE = '<h1 id="home-title" class="headline" tabindex="-1">今天要審哪一份文件？</h1>'
 
 TEXT = 4.5     # 一般大小的文字：字色和底色的對比至少要這麼多（WCAG 2 的 AA 標準）
 GRAPHIC = 3.0  # 圓點、按鈕的邊界這類圖形：至少要這麼多
@@ -87,11 +87,14 @@ def test_colours_are_only_written_in_the_variable_blocks():
     assert not re.findall(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|:\s*(?:white|black|red|gray|grey)\b", rest)
     used = set(re.findall(r"var\(--([a-z-]+)\)", rest))
     assert used == PALETTE  # 樣式只用這一組變數，而且每一個都真的有用到
-    assert "style=" not in HTML and ".style." not in SCRIPT and "style:" not in SCRIPT  # 頁面與程式裡也沒有另外指定顏色
+    assert "style=" not in HTML and "style:" not in SCRIPT  # 頁面與程式裡也沒有另外指定顏色
+    # 程式只用 style 排審查意見卡片的位置（對齊文件裡的句子），不碰顏色
+    assert set(re.findall(r"\.style\.(?:setProperty|removeProperty)\('([a-z-]+)'", SCRIPT)) == {"top", "height"}
+    assert not re.findall(r"\.style\.(?!setProperty\('(?:top|height)'|removeProperty\('(?:top|height)')", SCRIPT)
     assert "color-scheme: light dark" in CSS  # 深色模式保留
     # 點綴色比較淺，只拿來當小面積的裝飾（小色塊、色條、進度條、外框的光暈）：不當字的顏色，上面也不放字
     accent_rules = re.findall(r"([^{}]+)\{([^{}]*var\(--accent\)[^{}]*)\}", rest)
-    assert len(accent_rules) == 6
+    assert len(accent_rules) == 5
     for selector, body in accent_rules:
         for declaration in body.split(";"):
             if "var(--accent)" in declaration:
@@ -134,40 +137,41 @@ def test_every_text_and_background_pair_is_readable(scheme: str):
 def test_keyboard_focus_stays_visible_and_small_screens_get_one_column():
     assert re.search(r":focus-visible \{ outline: 3px solid var\(--role-ai\)", CSS)
     assert "outline: none" not in re.sub(r"h1:focus, main:focus \{ outline: none; \}", "", CSS)  # 只有程式移過去的標題不畫框
-    assert "@media (max-width: 640px)" in CSS and ".promise-cards { grid-template-columns: minmax(0, 1fr); }" in CSS
+    assert "@media (max-width: 640px)" in CSS and ".shell { grid-template-columns: minmax(0, 1fr); min-height: 0; }" in CSS  # 窄螢幕：側欄移到上面
     assert ".compare-cols { grid-template-columns: minmax(0, 1fr); }" in CSS  # 窄螢幕上「文件寫的／法規要求」改成上下排
     assert "[hidden] { display: none !important; }" in CSS
     assert "position: fixed" not in CSS and "sticky; top" not in CSS  # 沒有置頂的橫幅了
 
 
-def test_the_home_screen_is_one_column_with_one_thing_to_do():
+def test_the_home_screen_is_one_input_box_like_an_agent_platform():
     home = HTML[HTML.index('<section id="view-home"'):HTML.index('<section id="view-running"')]
-    assert home.count("<h1") == 1 and HEADLINE in home  # 「法規比對報告」是強調字，用主色
-    assert "不用對話。自動判斷要對照哪一國的法規。" in home
-    # 上傳區是一個真的按鈕（鍵盤按得到），裡面的字是它的名稱
-    dropzone = re.search(r'<button type="button" id="dropzone"[^>]*>(.*?)</button>', home, flags=re.S)
+    assert home.count("<h1") == 1 and HEADLINE in home
+    assert "丟文件就好；想補充背景再打字，不打也可以。" in home
+    # 一個輸入框：附上文件的區域是一個真的按鈕（鍵盤按得到），裡面的字是它的名稱；補充說明、機構、資料夾、送出都在框裡
+    composer = re.search(r'<div id="composer" class="composer">(.*?)\n    </div>\n', home, flags=re.S).group(1)
+    dropzone = re.search(r'<button type="button" id="dropzone"[^>]*>(.*?)</button>', composer, flags=re.S)
     assert "把文件拖到這裡，或點一下選檔" in dropzone.group(1) and ".md、.txt" in dropzone.group(1)
+    for part in ('id="attached" class="attached" hidden', 'id="note-input"', 'id="agency-select"', 'id="folder-select"',
+                 'id="send-start" class="send" aria-label="開始審查" title="開始審查" disabled'):
+        assert part in composer, part
+    assert composer.index('id="dropzone"') < composer.index('id="note-input"') < composer.index('id="send-start"')
+    assert '<option value="auto">自動判斷</option>' in composer  # 預設是自動判斷
     assert re.search(r'<input type="file" id="file-input"[^>]*accept="\.md,\.txt', home)
-    assert "或貼上文字" in home and "沒有文件？用範例試試" in home
-    # 不需要再按「開始比對」：首頁沒有這顆按鈕（貼上文字那顆叫「比對這段文字」）
+    assert "或直接貼上文件內容" in home and "沒有文件？用範例試試" in home
+    # 送出的只有輸入框右下角那一顆；貼上文字那顆叫「比對這段文字」
     assert "開始比對" not in home and "比對這段文字" in home
-    assert "估算" not in re.sub(r'<fieldset id="advanced".*?</fieldset>', "", home, flags=re.S)
-    # 補充說明與指定機構收在一行小字裡，點了才展開；預設是自動判斷
+    assert "估算" not in re.sub(r'<details id="options".*?</details>', "", home, flags=re.S)
+    # 補充說明只當背景資料：這句話寫在輸入框下面
+    assert "補充說明只當成背景資料，不是指令；會原文照錄在報告裡。" in home
+    # 本機才有的進階選項（估算、真的模型）收在一行小字裡，點了才展開；真的模型預設是藏著的
     options = re.search(r'<details id="options"[^>]*>(.*?)</details>', home, flags=re.S).group(1)
-    assert "<summary>＋ 補充說明（選填）</summary>" in options and "open" not in re.search(r'<details id="options"[^>]*>', home).group(0)
-    assert 'name="agency-mode" value="auto" checked' in options and 'id="note-input"' in options
-    assert 'name="agency-mode"' not in home.replace(options, "")
-    # 本機才有的進階選項（估算、真的模型）也收在裡面，而且真的模型預設是藏著的
-    assert re.search(r'<fieldset id="advanced" data-only="local">', options) and 'id="action-real" hidden' in options
+    assert '<details id="options" class="options" data-only="local">' in home
+    assert "<summary>＋ 進階選項</summary>" in options and 'id="action-real" hidden' in options
     assert 'name="action" value="compare" checked' in options
-    # 分析完會收到的三樣東西
-    cards = re.findall(r"<li><strong>(.*?)</strong><span>(.*?)</span></li>", home)
-    assert cards == [("一眼看懂的結論", "幾項不符合、幾項要補"), ("每個問題的依據", "文件原句對照法規原文"), ("怎麼改", "可以照著做的修改建議")]
-    assert "分析完，你會收到" in home
-    # 最上面：左邊名稱、右邊設定；歷史只有本機有
-    top = HTML[HTML.index('<header class="topbar">'):HTML.index("</header>")]
-    assert '<a class="brand" href="#home">法規比對</a>' in top and '<a href="#settings">設定</a>' in top
-    assert '<a href="#history" data-only="local">之前的比對</a>' in top
+    # 左側欄：名稱、新的審查、專案／資料夾、其他頁面；歷史只有本機有
+    side = HTML[HTML.index('<aside class="sidebar"'):HTML.index("</aside>")]
+    assert '<a class="brand" href="#home">法規比對</a>' in side and 'id="new-review"' in side and 'id="side-folders"' in side
+    assert '<a href="#settings">設定</a>' in side and '<a href="#history" data-only="local">之前的比對</a>' in side
     # 一次只有一個畫面：其他畫面一開始都是藏著的
     views = re.findall(r'<section id="view-([a-z]+)"[^>]*?( hidden)?>', HTML)
     assert views == [("home", ""), ("running", " hidden"), ("estimate", " hidden"), ("report", " hidden"),
@@ -217,7 +221,9 @@ def test_the_page_script_keeps_the_rules_that_must_not_be_lost_for_looks():
     assert "state.request = { ...state.request, agencies: codes };" in SCRIPT
     # 丟進文件或按範例就直接開始
     assert "on: { click: () => begin({ kind: 'example', id: example.id }, example.file_name) }" in SCRIPT
-    assert "$('dropzone').addEventListener('drop'," in SCRIPT and "return beginWithFile(files[0]);" in SCRIPT
+    # 丟進文件（或選檔）只是附上；按送出（或在補充說明按 Enter）才開始
+    assert "$('composer').addEventListener('drop'," in SCRIPT and "return attachFile(files[0]);" in SCRIPT
+    assert "$('send-start').addEventListener('click', sendAttached);" in SCRIPT and "return beginWithFile(file);" in SCRIPT
 
 
 def test_the_hosted_home_screen_shows_the_same_structure_with_its_own_notice():
@@ -226,7 +232,7 @@ def test_the_hosted_home_screen_shows_the_same_structure_with_its_own_notice():
     home = html[html.index('<section id="view-home"'):html.index('<section id="view-running"')]
     assert PUBLIC_NOTICE in home and HEADLINE in home
     assert '<a href="#history" data-only="local" hidden>之前的比對</a>' in html  # 線上沒有歷史
-    assert '<fieldset id="advanced" data-only="local" hidden>' in home          # 線上沒有估算與真的模型
+    assert '<details id="options" class="options" data-only="local" hidden>' in home  # 線上沒有估算與真的模型
     labels = [example["label"] for example in browser.get("/api/config").json()["examples"]]
     assert labels == ["清潔作業程序", "夾帶指示的文件", "原料驗收程序", "委託製造程序", "看不出機構的文件"]
     assert all(len(label) <= 8 for label in labels)  # 按鈕上的字要短
@@ -245,14 +251,16 @@ def test_setting_descriptions_come_in_a_short_line_and_a_longer_detail():
 def test_the_review_flow_has_its_fixed_parts():
     """丟文件 → 編輯器（審查意見標在文件上）→ 確認定稿 → 歸檔到資料夾。這裡確認畫面上的零件都在。"""
     home = HTML[HTML.index('<section id="view-home"'):HTML.index('<section id="view-running"')]
-    # 首頁：丟文件之前先選資料夾，可以當場新增；資料夾的選單排在上傳區前面
-    assert home.index('id="folder-select"') < home.index('id="dropzone"')
-    assert 'id="folder-new"' in home and 'id="folder-new-row" class="folder-row" hidden' in home
-    top = HTML[HTML.index('<header class="topbar">'):HTML.index("</header>")]
-    assert '<a href="#files">檔案空間</a>' in top  # 兩種模式都有（存在瀏覽器裡，伺服器不存）
+    # 首頁：輸入框裡選要存到哪個資料夾；資料夾在左側欄新增，側欄也列出每個資料夾裡的文件
+    assert home.index('id="dropzone"') < home.index('id="folder-select"') < home.index('id="send-start"')
+    side = HTML[HTML.index('<aside class="sidebar"'):HTML.index("</aside>")]
+    assert 'id="folder-new"' in side and 'id="folder-new-row" class="folder-row" hidden' in side
+    assert '<a href="#files">檔案空間</a>' in side  # 兩種模式都有（存在瀏覽器裡，伺服器不存）
     editor = HTML[HTML.index('<section id="view-editor"'):HTML.index('<section id="view-archived"')]
     for part in ('id="doc-title"', 'id="doc-rev"', 'id="doc-reviewer"', 'id="doc-paper"', 'id="comment-list"',
-                 'id="editor-save"', 'id="editor-finalize"', 'id="finalize-panel" class="card" hidden', ">完整報告</button>"):
+                 'id="editor-save"', 'id="editor-finalize"', 'id="finalize-panel" class="card" hidden', ">完整報告</button>",
+                 'id="editor-download"', 'id="review-progress"', 'id="doc-toolbar"', 'id="block-style"', 'id="finalize-folder"',
+                 'id="finalize-confirm"', 'id="finalize-download"'):
         assert part in editor, part
     assert "必須由具資格的人審閱後才能採用" in editor
     archived = HTML[HTML.index('<section id="view-archived"'):HTML.index('<section id="view-history"')]
@@ -273,6 +281,9 @@ def test_the_review_script_keeps_the_rules_that_make_it_auditable():
     assert "text.split(/\\s*(?:…+|\\.{3,})\\s*/)" in SCRIPT
     # 每一則都要處理才能定稿；不採納一定要寫理由；定稿要寫明審閱者
     assert "$('editor-finalize').disabled = open > 0;" in SCRIPT
+    # 下載也一樣：全部審查意見都處理過才解鎖
+    assert "const locked = !editor.readOnly && open > 0;" in SCRIPT and "$('editor-download').disabled = locked;" in SCRIPT
+    assert "if (!editor.readOnly && openCount()) return;  // 還有沒處理的意見：不能下載" in SCRIPT
     assert SCRIPT.count("不採納要寫理由") == 2
     assert "請先在上面填「審閱者」的名字" in SCRIPT
     # 被指出的句子一字沒改就按「已修正」，要先問一次

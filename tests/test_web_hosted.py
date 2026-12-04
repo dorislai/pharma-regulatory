@@ -84,15 +84,15 @@ def test_the_notice_sits_by_the_upload_area_and_the_local_only_parts_are_gone():
     notice = re.search(r'<p class="notice-line" data-only="hosted"[^>]*>(.*?)</p>', html)
     assert notice.group(1) == PUBLIC_NOTICE and "hidden" not in notice.group(0)
     # 位置：緊接在上傳區下面，在範例與其他東西之前（一般螢幕不用捲動就看得到）
-    assert html.index('id="dropzone"') < notice.start() < html.index('id="example-buttons"') < html.index('id="options"')
-    assert len(html[html.index('id="dropzone"'):notice.start()]) < 900
+    assert html.index('id="composer"') < notice.start() < html.index('id="example-buttons"') < html.index('id="options"')
+    assert len(html[html.index('id="file-input"'):notice.start()]) < 600  # 緊接在輸入框下面
     # 線上不說「假大腦」，說的是「示範用」
     visible = re.sub(r'<([a-z0-9]+)\b[^>]*data-only="local" hidden[^>]*>.*?</\1>', "", html, flags=re.S)
     assert "假大腦" not in visible and "示範用，不是真的" in visible
     # 只給本機用的東西（之前的比對、進階選項、存在這台電腦的說明）都藏起來了
     local_only = re.findall(r'<[a-z0-9]+\b[^>]*data-only="local"[^>]*>', html)
     assert len(local_only) == 5 and all(" hidden" in tag for tag in local_only)
-    assert any('href="#history"' in tag for tag in local_only) and any('id="advanced"' in tag for tag in local_only)
+    assert any('href="#history"' in tag for tag in local_only) and any('id="options"' in tag for tag in local_only)
     assert "<title>法規比對</title>" in html
     assert "只影響你這台瀏覽器的比對，不會改到網站的預設，也不會影響其他人" in html
     # 頁尾：專案連結與作者名字，沒有其他個人資訊
