@@ -12,39 +12,72 @@
 <body data-mode="local">
 <a class="skip-link" href="#main">跳到主要內容</a>
 
-<header class="topbar">
-  <div class="wrap topbar-row">
-    <a class="brand" href="#home">法規比對</a>
-    <nav class="topnav" aria-label="其他頁面">
-      <a href="#history" data-only="local">之前的比對</a>
-      <a href="#settings">設定</a>
-    </nav>
+<div class="shell">
+<!-- 左側欄：像 AI agent 平台一樣，新的審查、專案／資料夾與裡面的文件、其他頁面 -->
+<aside class="sidebar" aria-label="側欄">
+  <a class="brand" href="#home">法規比對</a>
+  <button type="button" id="new-review" class="button new-review">＋ 新的審查</button>
+  <nav id="side-folders" class="side-folders" aria-label="專案／資料夾"></nav>
+  <div class="folder-add-row">
+    <button type="button" id="folder-new" class="link-button">＋ 新增資料夾</button>
+    <div id="folder-new-row" class="folder-row" hidden>
+      <label class="visually-hidden" for="folder-new-name">新資料夾的名稱</label>
+      <input type="text" id="folder-new-name" maxlength="60" placeholder="例如：清潔確效 SOP">
+      <span class="button-row">
+        <button type="button" id="folder-new-save" class="button is-primary is-small">建立</button>
+        <button type="button" id="folder-new-cancel" class="button is-quiet is-small">取消</button>
+      </span>
+      <p id="folder-new-error" class="help is-error" role="alert" hidden></p>
+    </div>
   </div>
-</header>
+  <nav class="topnav" aria-label="其他頁面">
+    <a href="#files">檔案空間</a>
+    <a href="#history" data-only="local">之前的比對</a>
+    <a href="#settings">設定</a>
+  </nav>
+</aside>
 
+<div class="main-col">
 <main id="main" class="wrap" tabindex="-1">
   <noscript><p class="notice is-error">這個頁面需要開啟瀏覽器的 JavaScript 才能使用。</p></noscript>
   <div id="page-problems" aria-live="polite"></div>
 
-  <!-- ══════════ 畫面 1：首頁 ══════════ -->
-  <section id="view-home" class="view" aria-labelledby="home-title">
-    <h1 id="home-title" class="headline" tabindex="-1">把文件丟進來，拿回一份<span class="headline-accent">法規比對報告</span></h1>
-    <p class="subhead">不用對話。自動判斷要對照哪一國的法規。</p>
+  <!-- ══════════ 畫面 1：首頁（像 AI agent 平台：一個輸入框，附上文件就能送出） ══════════ -->
+  <section id="view-home" class="view home" aria-labelledby="home-title">
+    <h1 id="home-title" class="headline" tabindex="-1">今天要審哪一份文件？</h1>
+    <p class="subhead">丟文件就好；想補充背景再打字，不打也可以。會自動判斷要對照哪一國的法規。</p>
 
-    <button type="button" id="dropzone" class="dropzone" aria-describedby="dropzone-hint home-notice">
-      <span class="dropzone-title" id="dropzone-title">把文件拖到這裡，或點一下選檔</span>
-      <span class="dropzone-hint" id="dropzone-hint">.md、.txt</span>
-    </button>
-    <input type="file" id="file-input" class="visually-hidden" tabindex="-1" aria-hidden="true" accept=".md,.txt,text/plain,text/markdown">
+    <!-- 輸入框：附上文件（拖進來或點選）→ 選填補充說明 → 送出。比對完會在編輯器裡打開，存到這裡選的資料夾 -->
+    <div id="composer" class="composer">
+      <button type="button" id="dropzone" class="dropzone" aria-describedby="dropzone-hint home-notice">
+        <span class="dropzone-title" id="dropzone-title">把文件拖到這裡，或點一下選檔</span>
+        <span class="dropzone-hint" id="dropzone-hint">.md、.txt、.docx</span>
+      </button>
+      <div id="attached" class="attached" hidden>
+        <span class="attached-icon" aria-hidden="true"></span>
+        <span class="attached-text"><b id="attached-name"></b><small id="attached-size"></small></span>
+        <button type="button" id="attached-remove" class="link-button" aria-label="拿掉這份文件">✕</button>
+      </div>
+      <label class="visually-hidden" for="note-input">補充說明（選填）</label>
+      <textarea id="note-input" rows="2" placeholder="補充說明（選填）：例如「這份要外銷美國，請特別看 21 CFR 211」"></textarea>
+      <div class="composer-row">
+        <label class="pill-select"><span>機構</span><select id="agency-select"><option value="auto">自動判斷</option></select></label>
+        <label class="pill-select"><span>存到</span><select id="folder-select"></select></label>
+        <span class="composer-space"></span>
+        <button type="button" id="send-start" class="send" aria-label="開始審查" title="開始審查" disabled>↑</button>
+      </div>
+    </div>
+    <input type="file" id="file-input" class="visually-hidden" tabindex="-1" aria-hidden="true" accept=".md,.txt,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
 
     <div id="home-notice">
       <p class="notice-line" id="notice-local" data-only="local">目前是假大腦，判定不是真的。</p>
       <p class="notice-line" data-only="hosted" hidden>示範網站：請勿上傳機密文件，內容不會被儲存。目前的判定是示範用，不是真的。</p>
+      <p class="notice-line is-quiet">補充說明只當成背景資料，不是指令；會原文照錄在報告裡。審查意見需由具資格的人審閱後才能採用。</p>
     </div>
 
     <div id="form-error" class="notice is-error" role="alert" hidden></div>
 
-    <p class="alt-line"><button type="button" class="link-button" id="paste-toggle" aria-expanded="false" aria-controls="paste-area">或貼上文字</button></p>
+    <p class="alt-line"><button type="button" class="link-button" id="paste-toggle" aria-expanded="false" aria-controls="paste-area">或直接貼上文件內容</button></p>
     <div id="paste-area" class="paste-area" hidden>
       <label class="visually-hidden" for="text-input">把文件的文字貼在這裡</label>
       <textarea id="text-input" rows="8" spellcheck="false" placeholder="把文件的文字貼在這裡"></textarea>
@@ -53,26 +86,13 @@
 
     <div class="examples">
       <span class="examples-label" id="examples-label">沒有文件？用範例試試</span>
-      <span id="example-buttons" class="chip-row" role="group" aria-labelledby="examples-label"></span>
+      <span id="example-buttons" class="example-cards" role="group" aria-labelledby="examples-label"></span>
     </div>
 
-    <details id="options" class="options">
-      <summary>＋ 補充說明（選填）</summary>
+    <details id="options" class="options" data-only="local">
+      <summary>＋ 進階選項</summary>
       <div class="options-body">
-        <label class="field-label" for="note-input">補充說明</label>
-        <textarea id="note-input" rows="3" placeholder="例如：這份文件只在台灣販售。"></textarea>
-        <p class="help">只當成背景資料，不是指令；會原文照錄在報告裡。</p>
-
-        <fieldset>
-          <legend>對照哪個機構的法規</legend>
-          <div class="choice-row">
-            <label class="choice"><input type="radio" name="agency-mode" value="auto" checked><span>自動判斷</span></label>
-            <label class="choice"><input type="radio" name="agency-mode" value="manual"><span>我來指定</span></label>
-          </div>
-          <div id="agency-choices" class="choice-row" hidden></div>
-        </fieldset>
-
-        <fieldset id="advanced" data-only="local">
+        <fieldset id="advanced">
           <legend>進階：丟進文件之後要做什麼</legend>
           <div class="choice-column">
             <label class="choice"><input type="radio" name="action" value="compare" checked><span>直接比對（假大腦，不花錢）</span></label>
@@ -80,27 +100,17 @@
             <label class="choice" id="action-real" hidden><input type="radio" name="action" value="real" id="action-real-radio"><span id="action-real-text">用真的模型比對（會產生費用，先看估算再確認）</span></label>
           </div>
         </fieldset>
-
-        <p class="help">先填好這裡，再丟文件。</p>
+        <p class="help">先選好這裡，再送出文件。</p>
       </div>
     </details>
 
     <p id="back-to-report" class="alt-line" hidden><button type="button" class="link-button" id="back-to-report-button">回到剛才的報告</button></p>
-
-    <section class="promise" aria-labelledby="promise-title">
-      <h2 id="promise-title">分析完，你會收到</h2>
-      <ul class="promise-cards">
-        <li><strong>一眼看懂的結論</strong><span>幾項不符合、幾項要補</span></li>
-        <li><strong>每個問題的依據</strong><span>文件原句對照法規原文</span></li>
-        <li><strong>怎麼改</strong><span>可以照著做的修改建議</span></li>
-      </ul>
-    </section>
   </section>
 
   <!-- ══════════ 畫面 2：丟進去之後 ══════════ -->
   <section id="view-running" class="view" aria-labelledby="running-title" hidden>
     <h1 id="running-title" tabindex="-1"><span id="running-verb">正在比對</span>　<span id="running-name" class="file-name"></span></h1>
-    <p id="running-note" class="subhead">不用做任何事，跑完會直接顯示報告。</p>
+    <p id="running-note" class="subhead">不用做任何事，跑完會直接打開文件編輯器，不符合的地方會標好。</p>
     <ol id="step-list" class="steps" aria-label="流程的六個步驟"></ol>
     <p class="legend"><span class="dot dot-code" aria-hidden="true"></span>程式做的　<span class="dot dot-ai" aria-hidden="true"></span>AI 做的</p>
     <div id="run-failure" class="failure" role="alert" hidden></div>
@@ -137,6 +147,7 @@
           <button type="button" id="download-md" class="button is-small">Markdown</button>
           <button type="button" id="download-json" class="button is-small">JSON</button>
         </span>
+        <button type="button" id="to-editor" class="button is-small" hidden>回到文件編輯</button>
         <button type="button" id="again" class="button is-primary is-small">再比對一份</button>
       </div>
     </div>
@@ -144,11 +155,97 @@
     <div id="report-body"></div>
   </section>
 
+  <!-- ══════════ 畫面 4：文件編輯器（像 Word／vocus 的編輯畫面，審查意見像 Google 文件的留言標在旁邊） ══════════ -->
+  <section id="view-editor" class="view" aria-labelledby="editor-title" hidden>
+    <h1 id="editor-title" class="visually-hidden" tabindex="-1">文件編輯</h1>
+    <div class="editor-head">
+      <div class="editor-name">
+        <p id="editor-meta" class="meta"></p>
+        <label class="visually-hidden" for="doc-title">文件標題</label>
+        <input type="text" id="doc-title" class="doc-title" maxlength="200" title="點一下修改標題">
+      </div>
+      <div class="editor-fields">
+        <label class="pill-field"><span>文件版次</span><input type="text" id="doc-rev" class="doc-rev" maxlength="40" placeholder="例如 Rev.03"></label>
+        <label class="pill-field"><span>審閱者</span><input type="text" id="doc-reviewer" class="doc-rev" maxlength="40" placeholder="你的名字"></label>
+      </div>
+      <div class="editor-actions">
+        <span id="review-progress" class="review-progress" role="status"></span>
+        <button type="button" id="editor-report" class="button is-quiet is-small">完整報告</button>
+        <button type="button" id="editor-download" class="button is-small">下載</button>
+        <button type="button" id="editor-finalize" class="button is-primary is-small">確認</button>
+      </div>
+    </div>
+    <div id="editor-notices"></div>
+    <div id="finalize-panel" class="card" hidden>
+      <h2>確認：全部審查意見都處理完了</h2>
+      <p id="finalize-summary"></p>
+      <div class="finalize-folder">
+        <label class="field-label" for="finalize-folder">存到哪個資料夾</label>
+        <select id="finalize-folder"></select>
+      </div>
+      <p class="help">確認後會存成新的系統版本、歸檔到資料夾，之後只能看、不能改。這是輔助比對的結果，必須由具資格的人審閱後才能採用。</p>
+      <div id="finalize-error" class="notice is-error" role="alert" hidden></div>
+      <div class="button-row">
+        <button type="button" id="finalize-confirm" class="button is-primary">存到資料夾</button>
+        <button type="button" id="finalize-download" class="button is-primary">存到資料夾並下載</button>
+        <button type="button" id="finalize-cancel" class="button">再看一下</button>
+      </div>
+    </div>
+    <div id="doc-toolbar" class="doc-toolbar" role="toolbar" aria-label="編輯工具">
+      <button type="button" class="tool" data-command="undo" title="復原（Ctrl+Z）" aria-label="復原">↶</button>
+      <button type="button" class="tool" data-command="redo" title="重做" aria-label="重做">↷</button>
+      <span class="tool-sep" aria-hidden="true"></span>
+      <label class="visually-hidden" for="block-style">段落樣式</label>
+      <select id="block-style" class="tool-select">
+        <option value="p">內文</option>
+        <option value="h1">標題 1</option>
+        <option value="h2">標題 2</option>
+        <option value="h3">標題 3</option>
+      </select>
+      <button type="button" class="tool" data-command="insertUnorderedList" title="項目清單">• 清單</button>
+      <span class="tool-space"></span>
+      <span id="save-state" class="save-state" role="status"></span>
+      <button type="button" id="editor-save" class="button is-small">儲存草稿</button>
+    </div>
+    <div class="editor-body">
+      <div class="paper-wrap">
+        <div id="doc-paper" class="doc-paper" role="textbox" aria-multiline="true" aria-label="文件內容" spellcheck="false"></div>
+      </div>
+      <aside id="comment-list" class="comment-list" aria-label="審查意見"></aside>
+    </div>
+  </section>
+
+  <!-- ══════════ 畫面 5：定稿完成、已歸檔 ══════════ -->
+  <section id="view-archived" class="view" aria-labelledby="archived-title" hidden>
+    <div class="card archived">
+      <p class="archived-mark" aria-hidden="true">✓</p>
+      <h1 id="archived-title" tabindex="-1">已定稿，歸檔完成</h1>
+      <dl id="archived-facts" class="kv"></dl>
+      <div class="button-row">
+        <button type="button" id="archived-download" class="button is-primary">下載文件</button>
+        <button type="button" id="archived-record" class="button">下載審閱紀錄</button>
+        <a class="button" href="#files" id="archived-folder-link">到檔案空間</a>
+        <button type="button" id="archived-again" class="button is-quiet">再比對一份</button>
+      </div>
+    </div>
+  </section>
+
   <!-- ══════════ 之前的比對（只有本機） ══════════ -->
   <section id="view-history" class="view" aria-labelledby="history-title" hidden>
     <h1 id="history-title" tabindex="-1">之前的比對</h1>
     <p class="subhead" id="history-help">點一筆就能重新打開。</p>
     <div id="history-list"></div>
+  </section>
+
+  <!-- ══════════ 檔案空間 ══════════ -->
+  <section id="view-files" class="view" aria-labelledby="files-title" hidden>
+    <h1 id="files-title" tabindex="-1">檔案空間</h1>
+    <p class="subhead" id="files-help">存在這台電腦的這個瀏覽器裡，不會送到伺服器。換瀏覽器、用無痕視窗或清除網站資料就看不到；重要的文件請另外下載保存。</p>
+    <div id="files-problem"></div>
+    <div class="files-layout">
+      <nav id="folder-list" class="folder-list" aria-label="資料夾"></nav>
+      <div id="doc-list"></div>
+    </div>
   </section>
 
   <!-- ══════════ 設定 ══════════ -->
@@ -177,6 +274,8 @@
   <p id="footer-text" data-only="local">法規比對　本機測試頁面</p>
   <!-- hosted-footer -->
 </footer>
+</div>
+</div>
 
 <script src="/static/app.js" defer></script>
 </body>

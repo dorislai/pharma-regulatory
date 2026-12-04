@@ -32,6 +32,7 @@ from pharma_reg_compare.settings import LIMITS, LOCKED_STEPS, default_settings_b
 from pharma_reg_web import cli as web_cli
 from pharma_reg_web.app import SAMPLE_EXAMPLE, WebConfig, create_app
 from pharma_reg_web.overrides import FIELDS, render_toml
+from pharma_reg_web.word import text_to_docx
 
 ROOT = Path(__file__).parent.parent
 ORIGIN = "http://127.0.0.1:8765"
@@ -99,7 +100,7 @@ def test_the_page_always_says_the_brain_is_fake_and_loads_nothing_from_outside(t
     notice = re.search(r'<p class="notice-line" id="notice-local"[^>]*>(.*?)</p>', html)
     assert notice.group(1) == "目前是假大腦，判定不是真的。" and " hidden" not in notice.group(0)
     assert html.index('id="dropzone"') < notice.start() < html.index('id="example-buttons"') < html.index('id="options"')
-    assert 'lang="zh-Hant"' in html and '把文件丟進來，拿回一份<span class="headline-accent">法規比對報告</span>' in html and 'href="#settings"' in html
+    assert 'lang="zh-Hant"' in html and '今天要審哪一份文件？' in html and 'href="#settings"' in html
     # 線上才有的那一行，在本機的頁面裡是藏著的
     assert re.search(r'<p class="notice-line" data-only="hosted" hidden>', html) and '<body data-mode="local">' in html
     # 頁面只能載入自己的檔案：瀏覽器會照這個政策擋掉任何外部資源
@@ -145,7 +146,7 @@ def test_the_page_is_told_what_it_can_offer(tmp_path: Path):
         ("sample-sop", True, True), ("injection-test", True, False)]
     assert config["brain"] == {"real": {"available": False}}
     assert [agency["code"] for agency in config["agencies"]] == ["FDA", "TFDA"]
-    assert config["accepted_extensions"] == [".md", ".txt"] and config["running"] is None
+    assert config["accepted_extensions"] == [".md", ".txt", ".docx"] and config["running"] is None
     assert config["settings"]["using"] == "default" and config["settings_problem"] is None
     example = browser.get("/api/examples/injection-test").json()
     assert "SOP-QA-099" in example["text"] and example["characters"] == len(example["text"])
@@ -294,10 +295,15 @@ def test_documents_can_be_uploaded_or_pasted_and_other_formats_are_refused_plain
             "agencies": ["FDA"],
         })
 
+    # 壞掉的 Word 檔照實說讀不出來，並說怎麼辦；舊版的 .doc 還不支援
     word = upload("作業程序.docx", b"PK\x03\x04 not really a document")
     assert word.status_code == 415
-    for phrase in ("作業程序.docx", "還不支援", ".md 與 .txt", "Word（.docx）", "貼上文字"):
+    for phrase in ("作業程序.docx", "讀不出來", "另存成 .docx"):
         assert phrase in word.json()["error"], phrase
+    old_word = upload("舊格式.doc", b"\xd0\xcf\x11\xe0")
+    assert old_word.status_code == 415
+    for phrase in ("還不支援", "Word（.docx）", ".doc", "貼上文字"):
+        assert phrase in old_word.json()["error"], phrase
     assert upload("掃描檔.pdf", b"%PDF-1.7").status_code == 415 and upload("沒有副檔名", b"abc").status_code == 415
     big5 = upload("舊檔.txt", "清潔程序".encode("big5"))
     assert big5.status_code == 415 and "不是 UTF-8" in big5.json()["error"]
@@ -319,6 +325,10 @@ def test_documents_can_be_uploaded_or_pasted_and_other_formats_are_refused_plain
     pasted = run_to_the_end(app, browser, {"document": {"kind": "text", "text": SHORT_DOCUMENT}, "agencies": ["FDA"]})
     assert pasted["status"] == "finished" and pasted["document_name"] == "貼上的文字.md"
     assert pasted["result"]["score"] is None  # 不是內建範例，沒有對照表可以評分
+    # Word：內文取成純文字之後走同一條路
+    word_upload = {"kind": "file", "name": "清潔程序.docx", "content_base64": base64.b64encode(text_to_docx(SHORT_DOCUMENT)).decode("ascii")}
+    from_word = run_to_the_end(app, browser, {"document": word_upload, "agencies": ["FDA"]})
+    assert from_word["status"] == "finished" and from_word["document_name"] == "清潔程序.docx"
 
 
 def test_a_second_run_is_refused_with_a_clear_message_while_one_is_running(tmp_path: Path):

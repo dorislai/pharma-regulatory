@@ -50,7 +50,7 @@ from pharma_reg_compare.settings import Settings, SettingsError, changes_from_de
 from . import __version__
 from .common import (
     ACCEPTED_EXTENSIONS, EXAMPLES, EXCEPTION_HANDLERS, MAX_NOTE_CHARACTERS, MORE_EXAMPLES, NAME_AGENCY_ON_THE_PAGE,
-    STATIC, STREAM_HEADERS, Documents, Problem, SameOriginGuard, frame, read_json, utc_now,
+    STATIC, STREAM_HEADERS, Documents, Problem, SameOriginGuard, export_word, extract_handler, frame, read_json, utc_now,
 )
 from .overrides import describe_settings, scope_sizes, settings_from_document
 
@@ -336,6 +336,8 @@ def create_hosted_app(
             Route("/api/compare", _safely(post_compare), methods=["POST"]),
             Route("/api/settings", _safely(get_settings)),
             Route("/api/settings/check", _safely(check_settings), methods=["POST"]),
+            Route("/api/word/extract", _safely(extract_handler(documents)), methods=["POST"]),
+            Route("/api/word/export", _safely(export_word), methods=["POST"]),
         ],
         exception_handlers=EXCEPTION_HANDLERS,
     )

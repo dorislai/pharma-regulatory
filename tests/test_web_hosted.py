@@ -39,6 +39,7 @@ from pharma_reg_compare.settings import LOCKED_STEPS, load_settings
 from pharma_reg_web import cli as web_cli
 from pharma_reg_web import hosted
 from pharma_reg_web.app import WebConfig, create_app
+from pharma_reg_web.word import text_to_docx
 from pharma_reg_web.hosted import AUTHOR, DEMO_VERDICT_NOTICE, PROJECT_URL, PUBLIC_NOTICE, create_hosted_app
 
 ROOT = Path(__file__).parent.parent
@@ -83,15 +84,15 @@ def test_the_notice_sits_by_the_upload_area_and_the_local_only_parts_are_gone():
     notice = re.search(r'<p class="notice-line" data-only="hosted"[^>]*>(.*?)</p>', html)
     assert notice.group(1) == PUBLIC_NOTICE and "hidden" not in notice.group(0)
     # 位置：緊接在上傳區下面，在範例與其他東西之前（一般螢幕不用捲動就看得到）
-    assert html.index('id="dropzone"') < notice.start() < html.index('id="example-buttons"') < html.index('id="options"')
-    assert len(html[html.index('id="dropzone"'):notice.start()]) < 900
+    assert html.index('id="composer"') < notice.start() < html.index('id="example-buttons"') < html.index('id="options"')
+    assert len(html[html.index('id="file-input"'):notice.start()]) < 600  # 緊接在輸入框下面
     # 線上不說「假大腦」，說的是「示範用」
     visible = re.sub(r'<([a-z0-9]+)\b[^>]*data-only="local" hidden[^>]*>.*?</\1>', "", html, flags=re.S)
     assert "假大腦" not in visible and "示範用，不是真的" in visible
     # 只給本機用的東西（之前的比對、進階選項、存在這台電腦的說明）都藏起來了
     local_only = re.findall(r'<[a-z0-9]+\b[^>]*data-only="local"[^>]*>', html)
     assert len(local_only) == 5 and all(" hidden" in tag for tag in local_only)
-    assert any('href="#history"' in tag for tag in local_only) and any('id="advanced"' in tag for tag in local_only)
+    assert any('href="#history"' in tag for tag in local_only) and any('id="options"' in tag for tag in local_only)
     assert "<title>法規比對</title>" in html
     assert "只影響你這台瀏覽器的比對，不會改到網站的預設，也不會影響其他人" in html
     # 頁尾：專案連結與作者名字，沒有其他個人資訊
@@ -202,12 +203,16 @@ def test_a_comparison_streams_the_six_steps_and_ends_with_the_whole_result():
     _, uploaded = compare(browser, {"document": upload})
     assert uploaded["report"]["document"]["name"] == "草稿.TXT" and uploaded["score"] is None
     assert [a["authority"] for a in uploaded["report"]["agencies"]] == ["FDA"] and uploaded["report"]["summary"]["clauses"] == 60
+    word = {"kind": "file", "name": "清潔程序.docx", "content_base64": base64.b64encode(text_to_docx(SHORT_DOCUMENT)).decode("ascii")}
+    _, from_word = compare(browser, {"document": word, "agencies": ["FDA"]})
+    assert from_word["status"] == "finished" and from_word["report"]["document"]["name"] == "清潔程序.docx"
     _, pasted = compare(browser, {"document": {"kind": "text", "text": SHORT_DOCUMENT}, "agencies": ["tfda"]})
     assert [(a["authority"], a["basis"]) for a in pasted["report"]["agencies"]] == [("TFDA", "user")]
 
     # 被拒絕的請求是一般的錯誤回應（一句白話），不會開始串流
     refusals = [
-        ({"document": {"kind": "file", "name": "程序.docx", "content_base64": "UEs="}}, 415, "還不支援"),
+        ({"document": {"kind": "file", "name": "程序.docx", "content_base64": "UEs="}}, 415, "讀不出來"),
+        ({"document": {"kind": "file", "name": "程序.doc", "content_base64": "UEs="}}, 415, "還不支援"),
         ({"document": {"kind": "file", "name": "舊檔.txt", "content_base64": base64.b64encode("清潔".encode("big5")).decode()}}, 415, "不是 UTF-8"),
         ({"document": {"kind": "text", "text": "   "}}, 400, "是空的"),
         ({"document": SAMPLE, "agencies": ["EMA"]}, 400, "EMA"),
@@ -295,6 +300,15 @@ def test_the_whole_flow_writes_nothing_and_logs_none_of_the_content(
     assert compare(browser, {"document": SAMPLE})[1]["score"] is not None
     assert compare(browser, {"document": {"kind": "example", "id": "no-agency"}})[1]["status"] == "failed"
     assert post(browser, "/api/compare", {"document": {"kind": "file", "name": "a.docx", "content_base64": ""}}).status_code == 415
+    # Word：上傳、取出文字、比對、組回 Word（含註解），全部在記憶體裡
+    word = {"kind": "file", "name": "機密草稿 5f3a.docx", "content_base64": base64.b64encode(text_to_docx(text)).decode("ascii")}
+    extracted = post(browser, "/api/word/extract", {"document": word})
+    assert extracted.status_code == 200 and secret in extracted.json()["text"]
+    assert compare(browser, {"document": word})[1]["status"] == "finished"
+    exported = post(browser, "/api/word/export", {"text": text, "file_name": "機密草稿.docx",
+                                                  "comments": [{"quote": f"設備每次使用後清潔並填寫紀錄。{secret}", "text": note}]})
+    assert exported.status_code == 200 and exported.content.startswith(b"PK")
+    assert exported.headers["content-type"] == "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
     # 沒有任何一次寫檔的嘗試，暫存的工作目錄也還是空的
     assert no_writes == [] and list(tmp_path.iterdir()) == []
@@ -348,6 +362,7 @@ def test_there_is_no_history_and_nothing_can_be_stored_on_the_server():
         ("/api/config", ("GET",)), ("/api/examples/{example_id}", ("GET",)),
         ("/api/estimate", ("POST",)), ("/api/compare", ("POST",)),
         ("/api/settings", ("GET",)), ("/api/settings/check", ("POST",)),
+        ("/api/word/extract", ("POST",)), ("/api/word/export", ("POST",)),  # 兩個都只在記憶體裡轉換，不存任何東西
     }
     assert not hasattr(app.state, "manager") and not hasattr(app.state, "store")
     config = browser.get("/api/config").json()

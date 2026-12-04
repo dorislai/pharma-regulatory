@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
+from urllib.parse import quote
 
 from starlette.datastructures import Headers, MutableHeaders
 from starlette.requests import Request
@@ -25,8 +26,10 @@ from pharma_reg_compare import scoring
 from pharma_reg_compare.pipeline import MAX_DOCUMENT_CHARACTERS
 from pharma_reg_compare.settings import Settings
 
+from .word import DOCX_MEDIA_TYPE, WordComment, WordError, docx_to_text, text_to_docx
+
 STATIC = Path(__file__).parent / "static"
-ACCEPTED_EXTENSIONS = (".md", ".txt")
+ACCEPTED_EXTENSIONS = (".md", ".txt", ".docx")
 MAX_BODY_BYTES = 3_000_000    # 一次請求最大多少（文件上限 40 萬字元，UTF-8 再轉成 base64 之後不會超過這個數）
 MAX_NOTE_CHARACTERS = 20_000  # 補充說明的長度上限
 SAMPLE_EXAMPLE = "sample-sop"
@@ -278,13 +281,18 @@ class Documents:
             if not name.lower().endswith(ACCEPTED_EXTENSIONS):
                 raise Problem(
                     415,
-                    f"「{name or '這個檔案'}」的格式還不支援。目前只收 .md 與 .txt 的純文字檔（UTF-8）；"
-                    "Word（.docx）、PDF、Excel、圖片都還不支援。請先把內容另存成純文字，或改用「貼上文字」。",
+                    f"「{name or '這個檔案'}」的格式還不支援。目前只收 Word（.docx）與 .md、.txt 的純文字檔（UTF-8）；"
+                    "舊版的 .doc、PDF、Excel、圖片都還不支援。請先用 Word 另存成 .docx，或改用「貼上文字」。",
                 )
             try:
                 raw = base64.b64decode(document.get("content_base64") or "", validate=True)
             except (binascii.Error, ValueError, TypeError) as exc:
                 raise Problem(400, "上傳的檔案內容讀不出來，請重新選一次檔案。") from exc
+            if name.lower().endswith(".docx"):
+                try:
+                    return name, docx_to_text(raw)  # 只在記憶體裡讀，不寫檔
+                except WordError as exc:
+                    raise Problem(415, f"「{name}」讀不出來：{exc}") from exc
             try:
                 return name, raw.decode("utf-8-sig")
             except UnicodeDecodeError as exc:
@@ -340,6 +348,50 @@ class Documents:
             return {**result, "labels": {"results": scoring.RESULT_TEXT, "statuses": scoring.STATUS_TEXT}}
 
         return score
+
+
+# ════════════════════════════════════════════════════════════
+# Word：取出文字、組回 Word（兩種模式共用；都只在記憶體裡做，不寫檔、不印出內容）
+# ════════════════════════════════════════════════════════════
+
+MAX_EXPORT_COMMENTS = 2_000
+MAX_COMMENT_CHARACTERS = 5_000
+
+
+def extract_handler(documents: Documents) -> Callable[[Request], Any]:
+    """POST /api/word/extract：把上傳的文件取成純文字，頁面拿它去比對，比對完在編輯器裡打開的就是同一份文字。"""
+
+    async def extract(request: Request) -> Response:
+        name, text = documents.read_document(await read_json(request))
+        if len(text) > MAX_DOCUMENT_CHARACTERS:
+            raise Problem(413, f"文件有 {len(text):,} 個字元，超過上限 {MAX_DOCUMENT_CHARACTERS:,}。"
+                               "為了不默默截斷內容，請先把文件拆成幾份分開比對。")
+        return JSONResponse({"name": name, "text": text, "characters": len(text)})
+
+    return extract
+
+
+async def export_word(request: Request) -> Response:
+    """POST /api/word/export：把編輯器裡的文字組成一份 Word，審查意見寫成 Word 的註解。"""
+    body = await read_json(request)
+    text, title, raw_comments = body.get("text"), body.get("title") or "", body.get("comments") or []
+    if not isinstance(text, str) or not isinstance(title, str) or not isinstance(raw_comments, list):
+        raise Problem(400, "要組成 Word 的內容格式不對。")
+    if len(text) > 2 * MAX_DOCUMENT_CHARACTERS or len(title) > 200 or len(raw_comments) > MAX_EXPORT_COMMENTS:
+        raise Problem(413, "要組成 Word 的內容太大了。")
+    comments = []
+    for item in raw_comments:
+        if not isinstance(item, dict) or not all(isinstance(item.get(key, ""), str) for key in ("quote", "text", "author")):
+            raise Problem(400, "審查意見的格式不對。")
+        if len(item.get("text", "")) > MAX_COMMENT_CHARACTERS or len(item.get("quote", "")) > MAX_COMMENT_CHARACTERS:
+            raise Problem(413, "有一則審查意見太長了。")
+        comments.append(WordComment(quote=item.get("quote", ""), text=item.get("text", ""), author=(item.get("author") or "法規比對")[:60]))
+    data = text_to_docx(text, title=title, comments=comments)
+    name = clean_name(body.get("file_name"), "文件.docx")
+    if not name.lower().endswith(".docx"):
+        name += ".docx"
+    return Response(data, media_type=DOCX_MEDIA_TYPE,
+                    headers={"Content-Disposition": f"attachment; filename*=UTF-8''{quote(name)}"})
 
 
 # ════════════════════════════════════════════════════════════
