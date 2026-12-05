@@ -14,16 +14,19 @@
 from __future__ import annotations
 
 import base64
+import hashlib
+import io
 import json
 import re
 import threading
+import zipfile
 from pathlib import Path
 from typing import Any
 
 import httpx
 import pytest
 
-from conftest import Browser, ScriptedBrain, read_stream
+from conftest import Browser, ScriptedBrain, read_findings, read_stream
 from pharma_reg_compare import estimate as estimating
 from pharma_reg_compare import pipeline, prompts
 from pharma_reg_compare.brain import FakeBrain
@@ -32,7 +35,7 @@ from pharma_reg_compare.settings import LIMITS, LOCKED_STEPS, default_settings_b
 from pharma_reg_web import cli as web_cli
 from pharma_reg_web.app import SAMPLE_EXAMPLE, WebConfig, create_app
 from pharma_reg_web.overrides import FIELDS, render_toml
-from pharma_reg_web.word import text_to_docx
+from pharma_reg_web.word import docx_to_text, text_to_docx
 
 ROOT = Path(__file__).parent.parent
 ORIGIN = "http://127.0.0.1:8765"
@@ -111,12 +114,35 @@ def test_the_page_always_says_the_brain_is_fake_and_loads_nothing_from_outside(t
     for name in ("app.css", "app.js"):
         assert browser.get(f"/static/{name}").status_code == 200
     for path in STATIC.iterdir():
+        # static/vendor/ 是顯示 Word 用的第三方程式庫（固定版本、照 npm 上的原檔放、看過才放進來）：裡面寫著命名空間網址
+        # 這類字串，但它們也只會從這個網站自己載入（下面的內容安全政策照樣擋外部資源）。這裡只檢查我們自己寫的檔案，
+        # 第三方的檔案改由下一個測試核對版本與內容沒被動過
+        if path.name == "vendor":
+            continue
         source = path.read_text(encoding="utf-8")
         assert not re.search(r"https?://|(?:src|href)\s*=\s*[\"']//|@import|url\(", source), path.name
     html = (STATIC / "index.html").read_text(encoding="utf-8")
     assert re.findall(r'(?:src|href)="([^"#]+)"', html) == ["data:,", "/static/app.css", "/static/app.js"]
     script = (STATIC / "app.js").read_text(encoding="utf-8")
     assert "innerHTML" not in script and "eval(" not in script  # 報告裡的文字一律當純文字放進畫面
+
+
+def test_the_word_libraries_are_the_pinned_files_served_by_the_page_itself(tmp_path: Path):
+    """顯示 Word 用的兩個第三方程式庫：只有說明裡列的那幾個檔案，內容和說明寫的 SHA-256 一致，而且由這個網站自己送出。"""
+    vendor = STATIC / "vendor"
+    assert sorted(path.name for path in vendor.iterdir()) == [
+        "LICENSE-docx-preview.txt", "LICENSE-jszip.md", "README.md", "docx-preview.min.js", "jszip.min.js"]
+    readme = (vendor / "README.md").read_text(encoding="utf-8")
+    assert "docx-preview（docxjs） | 0.3.7 | Apache-2.0" in readme and "JSZip（內含 pako） | 3.10.1 | MIT" in readme
+    for name in ("docx-preview.min.js", "jszip.min.js"):
+        assert f"{hashlib.sha256((vendor / name).read_bytes()).hexdigest()}  {name}" in readme, name
+    _, browser = make(tmp_path)
+    for name in ("docx-preview.min.js", "jszip.min.js"):
+        response = browser.get(f"/static/vendor/{name}")
+        assert response.status_code == 200 and response.content == (vendor / name).read_bytes()
+    # 頁面是在打開 Word 時才載入它們，路徑寫死在程式裡，而且都是這個網站自己的位址
+    script = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert re.findall(r"load\('(/static/[^']+)'\)", script) == ["/static/vendor/jszip.min.js", "/static/vendor/docx-preview.min.js"]
 
 
 def test_only_requests_from_the_page_itself_are_accepted(tmp_path: Path):
@@ -228,6 +254,32 @@ def test_the_page_gets_progress_and_the_result_in_one_streamed_response(tmp_path
     assert quiet["status"] == "finished" and quiet["markdown"] is None and quiet["run"]["result"]["has_markdown"] is False
 
 
+def test_each_judged_batch_is_relayed_as_it_finishes_and_matches_the_final_report(tmp_path: Path):
+    """邊比對邊顯示：流程每判定完一批，頁面就收到那一批（findings）；網頁這一層只轉送，不加工。"""
+    app, browser = make(tmp_path)
+    response = browser.post("/api/compare", {"document": SAMPLE, "agencies": ["FDA"]})
+    progress, done = read_stream(response)
+    shared = read_findings(response)
+    key = lambda entry: (entry["source_id"], entry["clause_id"])  # noqa: E731
+    assert done["status"] == "finished" and sorted(shared, key=key) == sorted(done["report"]["clauses"], key=key)
+    assert sum(len(entry["findings"]) for entry in shared) == done["report"]["summary"]["findings"]
+    # 每一批都在 done 之前；進度事件的編號照樣從 1 連續往上數（read_stream 檢查過），findings 不佔編號
+    blocks = response.text.strip().split("\n\n")
+    assert blocks[-1].startswith("event: done") and any(block.startswith("event: findings") for block in blocks)
+    # 先後照流程原本的順序：每一批都緊接在它那一則「逐項判定・進行中」的前面
+    for number, block in enumerate(blocks):
+        if block.startswith("event: findings"):
+            following = json.loads(blocks[number + 1].split("data: ", 1)[1])
+            assert (following["step"], following["status"]) == ("judge", "progress")
+    # 接回同一次（重新整理頁面）：從頭再送一次，頁面用每一筆判定的編號認得已經有的
+    run_id = done["run"]["id"]
+    again = browser.get(f"/api/runs/{run_id}/events")
+    assert read_stream(again)[0] == progress and read_findings(again) == shared
+    # 沒有存進紀錄：存下來的只有進度與結果，報告才是依據
+    assert "findings" not in json.loads((tmp_path / "out" / "web-runs" / run_id / "run.json").read_text(encoding="utf-8"))
+    assert "findings" not in browser.get(f"/api/runs/{run_id}").json()["run"]
+
+
 def test_the_streamed_route_also_runs_one_at_a_time_and_survives_a_closed_page(tmp_path: Path):
     brain = BlockingBrain()
     app, browser = make(tmp_path, fake_brain=lambda: brain)
@@ -329,6 +381,39 @@ def test_documents_can_be_uploaded_or_pasted_and_other_formats_are_refused_plain
     word_upload = {"kind": "file", "name": "清潔程序.docx", "content_base64": base64.b64encode(text_to_docx(SHORT_DOCUMENT)).decode("ascii")}
     from_word = run_to_the_end(app, browser, {"document": word_upload, "agencies": ["FDA"]})
     assert from_word["status"] == "finished" and from_word["document_name"] == "清潔程序.docx"
+
+
+def test_edits_and_comments_are_written_back_into_the_uploaded_word_file(tmp_path: Path):
+    """下載 Word：改過的段落寫回原本那一份（原檔由頁面送來，不寫檔）；寫不回去時回一句白話，頁面改走照文字重新組的那一條路。"""
+    app, browser = make(tmp_path)
+    original = text_to_docx("# 設備清潔\n\n設備每次使用後清潔。\n\n| 項目 | 內容 |\n| --- | --- |\n| 版次 | 03 |\n")
+    body = {"content_base64": base64.b64encode(original).decode("ascii"), "file_name": "../清潔程序_v2.docx",
+            "edits": {"5": "04"}, "comments": [{"quote": "設備每次使用後清潔", "text": "請寫明頻率", "author": "王"}],
+            "paragraph_count": 6}
+    written = browser.post("/api/word/annotate", body)
+    assert written.status_code == 200 and written.headers["content-type"].startswith("application/vnd.openxmlformats")
+    assert "filename*=UTF-8''%E6%B8%85" in written.headers["content-disposition"]  # 只留檔名本身
+    assert "| 版次 | 04 |" in docx_to_text(written.content)
+    archive = zipfile.ZipFile(io.BytesIO(written.content))
+    assert "請寫明頻率" in archive.read("word/comments.xml").decode("utf-8")
+    assert not (tmp_path / "out").exists()  # 只在記憶體裡做，沒有寫進輸出資料夾
+    # 頁面數到的段落和原檔不一樣：不猜，回 422 讓頁面改走另一條路
+    mismatch = browser.post("/api/word/annotate", {**body, "paragraph_count": 9})
+    assert mismatch.status_code == 422 and "對不起來" in mismatch.json()["error"]
+    refusals = [
+        ({**body, "content_base64": base64.b64encode(b"not a zip").decode("ascii")}, 422, "不是有效的 Word"),
+        ({**body, "content_base64": "%%%"}, 400, "讀不出來"),
+        ({**body, "edits": {"第一段": "字"}}, 400, "改過的段落"),
+        ({**body, "edits": ["字"]}, 400, "改過的段落"),
+        ({**body, "edits": {"99": "字"}, "paragraph_count": None}, 422, "對不起來"),
+        ({**body, "comments": [{"quote": 1}]}, 400, "審查意見的格式不對"),
+        ({**body, "paragraph_count": "6"}, 400, "段落的數目"),
+    ]
+    for request, status, words in refusals:
+        response = browser.post("/api/word/annotate", request)
+        assert response.status_code == status and words in response.json()["error"], request
+    huge = base64.b64encode(b"PK" + b"\x00" * 2_100_000).decode("ascii")
+    assert browser.post("/api/word/annotate", {**body, "content_base64": huge}).status_code == 413
 
 
 def test_a_second_run_is_refused_with_a_clear_message_while_one_is_running(tmp_path: Path):

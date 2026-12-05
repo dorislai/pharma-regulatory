@@ -4,8 +4,8 @@
 
 - **伺服器不存任何東西。** 不寫檔、沒有「之前跑過的測試」、沒有設定的覆寫檔。上傳的文件只在處理那一次
   請求時留在記憶體裡；這個檔案裡沒有任何一行會把文件、補充說明或報告的內容印出來或寫進日誌。
-- **一次比對在同一個請求裡跑完。** 進度用串流一則一則送回去（就是流程發出的 ProgressEvent），最後一則帶著
-  完整的報告、Markdown 文字與範例文件的評分。不靠背景工作，也不靠下一個請求讀得到上一個請求留下的東西。
+- **一次比對在同一個請求裡跑完。** 進度用串流一則一則送回去（就是流程發出的 ProgressEvent，加上每一批判定完的
+  結果），最後一則帶著完整的報告、Markdown 文字與範例文件的評分。不靠背景工作，也不靠下一個請求讀得到上一個請求留下的東西。
 - **只有假大腦。** 真的模型在這裡是寫死關掉的：不看環境變數、不管請求怎麼寫，而且這個檔案根本不載入
   真大腦的接線。
 - **設定只影響自己。** 訪客調整的設定存在他自己的瀏覽器裡，每次比對時連同文件一起送來，照樣整份交給
@@ -21,6 +21,9 @@
     POST   /api/compare           跑一次比對：串流送回進度，最後一則是結果
     GET    /api/settings          網站預設的設定與每一項的說明
     POST   /api/settings/check    檢查訪客的設定（不儲存；通過了由瀏覽器自己存）
+    POST   /api/word/extract      把上傳的 Word 取成純文字（只在記憶體裡）
+    POST   /api/word/export       把編輯器裡的文字組成 Word，審查意見寫成註解（只在記憶體裡）
+    POST   /api/word/annotate     把改過的段落寫回訪客自己送來的原檔，審查意見寫成註解（只在記憶體裡）
 """
 
 from __future__ import annotations
@@ -50,7 +53,8 @@ from pharma_reg_compare.settings import Settings, SettingsError, changes_from_de
 from . import __version__
 from .common import (
     ACCEPTED_EXTENSIONS, EXAMPLES, EXCEPTION_HANDLERS, MAX_NOTE_CHARACTERS, MORE_EXAMPLES, NAME_AGENCY_ON_THE_PAGE,
-    STATIC, STREAM_HEADERS, Documents, Problem, SameOriginGuard, export_word, extract_handler, frame, read_json, utc_now,
+    STATIC, STREAM_HEADERS, Documents, Problem, SameOriginGuard, annotate_word, export_word, extract_handler, frame,
+    read_json, utc_now,
 )
 from .overrides import describe_settings, scope_sizes, settings_from_document
 
@@ -67,10 +71,14 @@ STOP_WAIT_SECONDS = 30  # 訪客中途離開時，最多等流程收尾多久
 # 公開的網站不能讓一個請求把整份法規都讀進來，也不能讓最後那一則回應大到送不出去。
 # 取 400 的理由（2026-12-02 用假大腦實測；回應是串流，但最後一則帶著整份報告）：
 # - 夠用：預設的範圍是 75 條；21 CFR 最大的一個 Part（Part 520）是 320 條，任何單獨一個 Part 都放得下。
-# - 回應的大小是真正的限制：代管平台一次回應的上限是 4.5 MB。400 條的回應一般約 1.4 MB，
-#   挑文字最密的 Part 湊滿 400 條也只有 1.5 MB（上限的三分之一）；800 條是 2.8～3.0 MB，1200 條就到 4.5 MB 了。
+# - 回應的大小是真正的限制：代管平台一次回應的上限是 4.5 MB。最後那一則（整份報告）400 條一般約 1.4 MB，
+#   挑文字最密的 Part 湊滿 400 條也只有 1.5 MB；800 條是 2.8～3.0 MB，1200 條就到 4.5 MB 了。
+#   邊比對邊送的每一批結果（和報告裡的是同一份內容）會讓整個回應變大：2026-12-04 實測 400 條左右一般約 1.6 MB，
+#   最密的約 2.6 MB（上限的六成）。800 條加上這一部分就會超過上限。
 # - 時間不是問題：400 條伺服器約 0.1～0.3 秒，瀏覽器收下並畫出報告約 0.2 秒；800 條兩邊都還在 0.5 秒以內。
 MAX_CLAUSES = 400
+
+VENDOR_SCRIPTS = ("jszip.min.js", "docx-preview.min.js")  # 頁面顯示 Word 時才載入；說明在 static/vendor/README.md
 SHRINK_SCOPE = "請到右上角的「設定」，把「對照哪些法規」勾選的範圍縮小之後再試一次。"
 
 
@@ -142,6 +150,8 @@ def create_hosted_app(
         "app.css": ((STATIC / "app.css").read_bytes(), "text/css; charset=utf-8"),
         "app.js": ((STATIC / "app.js").read_bytes(), "text/javascript; charset=utf-8"),
     }
+    # 顯示 Word 用的兩個第三方程式庫（固定版本，跟著專案放在 static/vendor/）：一樣是啟動時讀進記憶體、照名字送出
+    vendor = {name: ((STATIC / "vendor" / name).read_bytes(), "text/javascript; charset=utf-8") for name in VENDOR_SCRIPTS}
 
     # ── 共用的小工具 ────────────────────────────────────────────
 
@@ -198,6 +208,11 @@ def create_hosted_app(
                 raise _Stopped
             waiting.put(("progress", event.as_dict()))
 
+        def on_findings(entries: list[dict[str, Any]]) -> None:  # 每一批判定完的結果，原樣轉送給頁面
+            if gone.is_set():
+                raise _Stopped
+            waiting.put(("findings", {"clauses": entries}))
+
         def work() -> None:
             failed = {"status": "failed", "run": None, "report": None, "markdown": None, "score": None}
             try:
@@ -217,6 +232,7 @@ def create_hosted_app(
             waiting.put(("done", result))
 
         job.on_event = on_event
+        job.on_findings = on_findings
         worker = threading.Thread(target=work, name="compare", daemon=True)
         worker.start()
         try:
@@ -227,6 +243,9 @@ def create_hosted_app(
                     if payload is not None:
                         yield frame("done", payload)
                     return
+                if kind == "findings":
+                    yield frame("findings", payload)  # 沒有編號：線上示範斷了就重來，不會接回去
+                    continue
                 number += 1
                 yield frame("progress", payload, number)
         finally:
@@ -241,6 +260,12 @@ def create_hosted_app(
 
     async def asset(request: Request) -> Response:
         found = assets.get(request.path_params["name"])
+        if found is None:
+            raise Problem(404, "沒有這個位址。")
+        return Response(found[0], media_type=found[1])
+
+    async def vendor_asset(request: Request) -> Response:
+        found = vendor.get(request.path_params["name"])
         if found is None:
             raise Problem(404, "沒有這個位址。")
         return Response(found[0], media_type=found[1])
@@ -330,6 +355,7 @@ def create_hosted_app(
         routes=[
             Route("/", index),
             Route("/static/{name}", asset),
+            Route("/static/vendor/{name}", vendor_asset),
             Route("/api/config", _safely(get_config)),
             Route("/api/examples/{example_id}", _safely(get_example)),
             Route("/api/estimate", _safely(post_estimate), methods=["POST"]),
@@ -338,6 +364,7 @@ def create_hosted_app(
             Route("/api/settings/check", _safely(check_settings), methods=["POST"]),
             Route("/api/word/extract", _safely(extract_handler(documents)), methods=["POST"]),
             Route("/api/word/export", _safely(export_word), methods=["POST"]),
+            Route("/api/word/annotate", _safely(annotate_word), methods=["POST"]),
         ],
         exception_handlers=EXCEPTION_HANDLERS,
     )

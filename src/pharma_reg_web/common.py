@@ -26,7 +26,9 @@ from pharma_reg_compare import scoring
 from pharma_reg_compare.pipeline import MAX_DOCUMENT_CHARACTERS
 from pharma_reg_compare.settings import Settings
 
-from .word import DOCX_MEDIA_TYPE, WordComment, WordError, docx_to_text, text_to_docx
+from .word import (
+    DOCX_MEDIA_TYPE, MAX_DOCX_BYTES, WordComment, WordError, annotate_docx, docx_to_text, paragraph_count, text_to_docx,
+)
 
 STATIC = Path(__file__).parent / "static"
 ACCEPTED_EXTENSIONS = (".md", ".txt", ".docx")
@@ -371,13 +373,11 @@ def extract_handler(documents: Documents) -> Callable[[Request], Any]:
     return extract
 
 
-async def export_word(request: Request) -> Response:
-    """POST /api/word/export：把編輯器裡的文字組成一份 Word，審查意見寫成 Word 的註解。"""
-    body = await read_json(request)
-    text, title, raw_comments = body.get("text"), body.get("title") or "", body.get("comments") or []
-    if not isinstance(text, str) or not isinstance(title, str) or not isinstance(raw_comments, list):
-        raise Problem(400, "要組成 Word 的內容格式不對。")
-    if len(text) > 2 * MAX_DOCUMENT_CHARACTERS or len(title) > 200 or len(raw_comments) > MAX_EXPORT_COMMENTS:
+def _word_comments(raw_comments: Any) -> list[WordComment]:
+    """請求裡的審查意見 → Word 註解。格式或長度不對就丟出 Problem。"""
+    if not isinstance(raw_comments, list):
+        raise Problem(400, "審查意見的格式不對。")
+    if len(raw_comments) > MAX_EXPORT_COMMENTS:
         raise Problem(413, "要組成 Word 的內容太大了。")
     comments = []
     for item in raw_comments:
@@ -386,12 +386,60 @@ async def export_word(request: Request) -> Response:
         if len(item.get("text", "")) > MAX_COMMENT_CHARACTERS or len(item.get("quote", "")) > MAX_COMMENT_CHARACTERS:
             raise Problem(413, "有一則審查意見太長了。")
         comments.append(WordComment(quote=item.get("quote", ""), text=item.get("text", ""), author=(item.get("author") or "法規比對")[:60]))
-    data = text_to_docx(text, title=title, comments=comments)
-    name = clean_name(body.get("file_name"), "文件.docx")
+    return comments
+
+
+def _word_download(data: bytes, raw_name: Any) -> Response:
+    name = clean_name(raw_name, "文件.docx")
     if not name.lower().endswith(".docx"):
         name += ".docx"
     return Response(data, media_type=DOCX_MEDIA_TYPE,
                     headers={"Content-Disposition": f"attachment; filename*=UTF-8''{quote(name)}"})
+
+
+async def export_word(request: Request) -> Response:
+    """POST /api/word/export：把編輯器裡的文字組成一份 Word，審查意見寫成 Word 的註解。"""
+    body = await read_json(request)
+    text, title, raw_comments = body.get("text"), body.get("title") or "", body.get("comments") or []
+    if not isinstance(text, str) or not isinstance(title, str) or not isinstance(raw_comments, list):
+        raise Problem(400, "要組成 Word 的內容格式不對。")
+    if len(text) > 2 * MAX_DOCUMENT_CHARACTERS or len(title) > 200:
+        raise Problem(413, "要組成 Word 的內容太大了。")
+    comments = _word_comments(raw_comments)
+    return _word_download(text_to_docx(text, title=title, comments=comments), body.get("file_name"))
+
+
+async def annotate_word(request: Request) -> Response:
+    """POST /api/word/annotate：把編輯器裡改過的段落寫回使用者上傳的那一份 Word，審查意見寫成 Word 的註解。
+
+    原檔由頁面送來（頁面自己留著，伺服器不存）；沒改的段落一個位元組都不動。寫不回去時回 422，
+    頁面改用 /api/word/export 照文字重新組一份，並告訴使用者。
+    """
+    body = await read_json(request)
+    raw_edits, raw_comments = body.get("edits") or {}, body.get("comments") or []
+    if not isinstance(raw_edits, dict) or not all(
+            isinstance(key, str) and key.isdigit() and isinstance(value, str) for key, value in raw_edits.items()):
+        raise Problem(400, "改過的段落格式不對。")
+    if sum(len(value) for value in raw_edits.values()) > 2 * MAX_DOCUMENT_CHARACTERS:
+        raise Problem(413, "要寫回 Word 的內容太大了。")
+    count = body.get("paragraph_count")
+    if count is not None and (not isinstance(count, int) or isinstance(count, bool)):
+        raise Problem(400, "段落的數目格式不對。")
+    comments = _word_comments(raw_comments)
+    try:
+        original = base64.b64decode(body.get("content_base64") or "", validate=True)
+    except (binascii.Error, ValueError, TypeError) as exc:
+        raise Problem(400, "原本的 Word 檔讀不出來。") from exc
+    if len(original) > MAX_DOCX_BYTES:
+        raise Problem(413, "原本的 Word 檔太大了，沒辦法寫回。")
+    edits = {int(key): value for key, value in raw_edits.items()}
+    try:
+        if count is not None and count != paragraph_count(original):
+            raise WordError("頁面上的段落和這份 Word 文件對不起來，沒辦法寫回原檔。")
+        data = annotate_docx(original, edits, comments)  # 只在記憶體裡改，不寫檔
+    except WordError as exc:
+        raise Problem(422, str(exc)) from exc
+    return _word_download(data, body.get("file_name"))
 
 
 # ════════════════════════════════════════════════════════════

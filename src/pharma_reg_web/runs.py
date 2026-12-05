@@ -59,6 +59,10 @@ class Run:
     finished_at: str | None = None
     error: str | None = None
     events: list[dict[str, Any]] = field(default_factory=list)
+    # 每一批判定完、核對過引述的結果（流程的 on_findings 原樣交來的）。只給正在看的頁面邊跑邊顯示，
+    # 只留在記憶體裡（下一次比對開始就換掉），不寫進 run.json：跑完之後報告就是唯一的依據。
+    # 每一批記著它送來時已經有幾則進度事件，送給頁面時才排得回原本的先後
+    findings: list[tuple[int, list[dict[str, Any]]]] = field(default_factory=list)
     result: dict[str, Any] | None = None  # 跑完之後的摘要：機構、各判定的筆數、警告、評分
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
@@ -66,10 +70,19 @@ class Run:
         with self._lock:
             self.events.append(event)
 
+    def add_findings(self, entries: list[dict[str, Any]]) -> None:
+        with self._lock:
+            self.findings.append((len(self.events), entries))
+
     def since(self, count: int) -> tuple[list[dict[str, Any]], str, str | None]:
         """第 count 則之後的進度事件，以及此刻的狀態與錯誤訊息（同一把鎖裡讀，不會漏掉最後幾則）。"""
         with self._lock:
             return self.events[count:], self.status, self.error
+
+    def findings_since(self, count: int) -> list[tuple[int, list[dict[str, Any]]]]:
+        """第 count 批之後、每一批判定完的結果：（送來時已經有幾則進度事件, 那一批）。"""
+        with self._lock:
+            return self.findings[count:]
 
     def finish(self, status: str, at: str, error: str | None, result: dict[str, Any] | None) -> None:
         with self._lock:
@@ -122,6 +135,7 @@ class RunManager:
             )
             self._current = run
         job.on_event = lambda event: run.add(event.as_dict())
+        job.on_findings = run.add_findings
         thread = threading.Thread(target=self._work, args=(run, job, engine, score), name=f"compare-{run.id}", daemon=True)
         self._threads = [t for t in self._threads if t.is_alive()] + [thread]
         thread.start()

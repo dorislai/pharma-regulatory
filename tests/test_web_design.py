@@ -27,6 +27,11 @@ PALETTE = {"bg", "card", "text", "muted", "line", "primary", "on-primary", "prim
            "role-ai", "role-code", "role-human"} | {
     f"{kind}-{part}" for kind in VERDICTS for part in ("bg", "fg")}
 
+# 毛玻璃的材質（半透明的底、玻璃的邊、分隔線、背景場、陰影、模糊程度）：寫成 rgba() 或長度，不算在上面那組色調裡。
+# 新的設計（Apple Pages 加毛玻璃）決定加這一組；它們也只能寫在兩個 :root 裡，其他樣式一樣只能用名字。
+GLASS = {"glass", "glass-strong", "glass-edge", "fill-quiet", "hairline", "bg-tint-a", "bg-tint-b", "bg-tint-c",
+         "shadow-glass", "shadow-paper", "glass-blur"}
+
 HEADLINE = '<h1 id="home-title" class="headline" tabindex="-1">今天要審哪一份文件？</h1>'
 
 TEXT = 4.5     # 一般大小的文字：字色和底色的對比至少要這麼多（WCAG 2 的 AA 標準）
@@ -68,15 +73,20 @@ def test_both_colour_schemes_define_the_same_small_set_of_variables():
     for name, colours in schemes.items():
         assert set(colours) == PALETTE, (name, set(colours) ^ PALETTE)
     assert schemes["淺色"] != schemes["深色"]
-    # 現在的色調是選定的那一組「薄荷配深海藍」：下面這些顏色是選定的色票，其餘是照它配出來的
+    # 現在的色調是選定的那一組「Apple Pages 加毛玻璃」：淡灰的底、白紙、藍色主色、青綠打勾（原本是「薄荷配深海藍」）
     light = schemes["淺色"]
     assert [light[name] for name in ("bg", "card", "text", "muted", "line", "primary", "on-primary", "accent")] == [
-        "#eef6f3", "#ffffff", "#0f2a3d", "#587080", "#d2e3dd", "#0f4c75", "#ffffff", "#2bb3a3"]
+        "#f3f5f8", "#ffffff", "#1d1d1f", "#5f6b76", "#d9dee4", "#0a64c8", "#ffffff", "#1f8f84"]
     assert [(light[f"{kind}-bg"], light[f"{kind}-fg"]) for kind in ("fail", "partial", "pass")] == [
         ("#fbe4e1", "#8e2a22"), ("#f7ebcb", "#6a4a07"), ("#d8f0ea", "#0f5a50")]
-    # 深色版：深海藍黑的底，主色換成青綠（上面的字用深色）
+    # 深色版：近黑的底，主色是亮一點的藍（上面的字用深色）；原本是青綠 #2bb3a3
     dark = schemes["深色"]
-    assert luminance(dark["bg"]) < 0.02 and dark["primary"] == "#2bb3a3" and luminance(dark["on-primary"]) < 0.02
+    assert luminance(dark["bg"]) < 0.02 and dark["primary"] == "#4c9bff" and luminance(dark["on-primary"]) < 0.02
+    # 玻璃的材質兩種模式各有一組（模糊程度兩種模式一樣，只寫在淺色那一組）
+    light_block = re.search(r"^:root \{(.*?)^\}", CSS, flags=re.S | re.M).group(1)
+    dark_block = re.search(r"@media \(prefers-color-scheme: dark\) \{\s*:root \{(.*?)\}\s*\}", CSS, flags=re.S).group(1)
+    assert set(re.findall(r"--([a-z-]+):\s*[^#\s]", light_block)) == GLASS
+    assert set(re.findall(r"--([a-z-]+):\s*[^#\s]", dark_block)) == GLASS - {"glass-blur"}
 
 
 def test_colours_are_only_written_in_the_variable_blocks():
@@ -86,15 +96,15 @@ def test_colours_are_only_written_in_the_variable_blocks():
     rest = re.sub(r"/\*.*?\*/", "", rest, flags=re.S)
     assert not re.findall(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|:\s*(?:white|black|red|gray|grey)\b", rest)
     used = set(re.findall(r"var\(--([a-z-]+)\)", rest))
-    assert used == PALETTE  # 樣式只用這一組變數，而且每一個都真的有用到
+    assert used == PALETTE | GLASS  # 樣式只用色調和玻璃材質這兩組變數，而且每一個都真的有用到
     assert "style=" not in HTML and "style:" not in SCRIPT  # 頁面與程式裡也沒有另外指定顏色
     # 程式只用 style 排審查意見卡片的位置（對齊文件裡的句子），不碰顏色
     assert set(re.findall(r"\.style\.(?:setProperty|removeProperty)\('([a-z-]+)'", SCRIPT)) == {"top", "height"}
     assert not re.findall(r"\.style\.(?!setProperty\('(?:top|height)'|removeProperty\('(?:top|height)')", SCRIPT)
     assert "color-scheme: light dark" in CSS  # 深色模式保留
-    # 點綴色比較淺，只拿來當小面積的裝飾（小色塊、色條、進度條、外框的光暈）：不當字的顏色，上面也不放字
+    # 點綴色比較淺，只拿來當小面積的裝飾（色條、進度條、外框的光暈）：不當字的顏色，上面也不放字
     accent_rules = re.findall(r"([^{}]+)\{([^{}]*var\(--accent\)[^{}]*)\}", rest)
-    assert len(accent_rules) == 5
+    assert len(accent_rules) == 4  # 新設計：側欄名稱前的小方塊改成深色底的文件圖示，不再用點綴色（原本 5 處）
     for selector, body in accent_rules:
         for declaration in body.split(";"):
             if "var(--accent)" in declaration:
@@ -128,7 +138,8 @@ def test_every_text_and_background_pair_is_readable(scheme: str):
     too_faint = [f"{name} {first} 配 {second}：{contrast(first, second):.2f}（至少 {need}）"
                  for name, first, second, need in pairs if contrast(first, second) < need]
     assert not too_faint, "\n".join(too_faint)
-    assert contrast(c["on-primary"], c["primary"]) == pytest.approx(9.09, abs=0.01) or c["primary"] != "#0f4c75"
+    # 新的主色 #0a64c8 配白字是 5.72（原本深海藍 #0f4c75 是 9.09）
+    assert contrast(c["on-primary"], c["primary"]) == pytest.approx(5.72, abs=0.01) or c["primary"] != "#0a64c8"
     # 三個角色的顏色要彼此分得出來：兩兩不是同一個顏色，明暗也有差
     roles = [c["role-ai"], c["role-code"], c["role-human"]]
     assert len(set(roles)) == 3 and all(contrast(a, b) >= 1.15 for a in roles for b in roles if a != b)
@@ -295,4 +306,91 @@ def test_the_review_script_keeps_the_rules_that_make_it_auditable():
     assert "window.indexedDB.open(FILES_DB, 1)" in SCRIPT
     assert set(re.findall(r"api\('[A-Z]+', `?'?(/api/[a-z/]+)", SCRIPT)) <= {
         "/api/config", "/api/estimate", "/api/runs", "/api/runs/", "/api/settings", "/api/settings/check", "/api/examples/",
-        "/api/word/extract"}  # Word 的內文由後端取出（不存檔），比對和編輯器用同一份文字
+        "/api/word/extract",  # Word 的內文由後端取出（不存檔），比對和編輯器用同一份文字
+        "/api/word/annotate"}  # 下載時把改過的段落寫回原本那一份 Word（原檔由頁面送去，後端不存）
+    # 下載 Word 只走這兩條：寫回原檔，寫不回去時照文字重新組
+    assert set(re.findall(r"post\('(/api/word/[a-z]+)'", SCRIPT)) == {"/api/word/annotate", "/api/word/export"}
+
+
+def test_the_editor_opens_right_away_and_comments_arrive_while_comparing():
+    """送出之後直接打開編輯器，審查意見邊比對邊出現；最後的報告到了再以它為準整理一次。"""
+    # 送出之後先打開編輯器（拿不到文件內容時才顯示步驟畫面），再開始讀串流
+    run = SCRIPT[SCRIPT.index("async function runComparison(request, extra) {"):SCRIPT.index("function showOutcome(done) {")]
+    assert run.index("openLiveEditor(") < run.index("await follow(response)") and "goMain('running')" in run
+    # 串流裡的 findings 交給 onFindings；分類和報告、編輯器用的是同一套（commentsFromReport → collectItems、NEEDS_ACTION）
+    assert "else if (event === 'findings') onFindings(payload);" in SCRIPT
+    live = SCRIPT[SCRIPT.index("function onFindings(payload) {"):SCRIPT.index("function liveProgress(event) {")]
+    assert "commentsFromReport(payload)" in live and "editor.live.keys.has(comment.key)" in live
+    assert "key: finding ? finding.id : `${entry.source_id}:${entry.clause_id}#failed`," in SCRIPT
+    # 跑完：以最後的報告為準，人在比對中做過的處理用同一個 key 接回去
+    keep = SCRIPT[SCRIPT.index("function reconcileComments(final, live) {"):SCRIPT.index("async function createReviewDocument(")]
+    assert "return final.map(" in keep and "resolution: seen.resolution" in keep and "kept.edited = seen.edited" in keep
+    assert "comments: reconcileComments(commentsFromReport(report), live)," in SCRIPT
+    # 最上面一行狀態與細的進度條；比對中不能確認、下載，也不能改文件、存草稿
+    assert "`正在比對・第 ${live.current}／共 ${live.total} 條`" in SCRIPT
+    editor = HTML[HTML.index('<section id="view-editor"'):HTML.index('<section id="view-archived"')]
+    assert 'id="live-status" class="live-status" role="status" hidden' in editor and '<progress id="live-bar"' in editor
+    locked = SCRIPT[SCRIPT.index("    if (editor.live) {\n      $('editor-finalize').disabled = true;"):]
+    assert "$('editor-download').disabled = true;" in locked[:300]
+    assert "if (openCount() || state.editor.live) return;" in SCRIPT and "if (editor.live) return;  // 比對還沒跑完" in SCRIPT
+    assert "if (!editor || editor.readOnly || editor.live) return null;" in SCRIPT  # 存草稿
+    assert "if (editor.readOnly || editor.live) {  // 比對中先不能改" in SCRIPT
+    # 沒有跑完：原本的失敗說明（含重跑的按鈕）顯示在編輯器裡
+    assert 'id="editor-failure" class="failure" role="alert" hidden' in editor
+    assert "const box = clear(live ? $('editor-failure') : $('run-failure'));" in SCRIPT
+    # ‹ n / m ›：兩顆真的按鈕，有說明用途的名稱
+    assert 'aria-label="上一則意見">‹</button>' in editor and 'aria-label="下一則意見">›</button>' in editor
+    assert "$('comment-prev').addEventListener('click', () => stepComment(-1));" in SCRIPT
+    # 新進來的意見有一個出現的動畫：寫在 CSS 的類別裡、尊重「減少動態效果」，出現過的不會再播
+    motion = CSS[CSS.index("@media (prefers-reduced-motion: no-preference) {"):]
+    assert ".comment.is-new { animation: pop-in" in motion[:motion.index("\n}\n")]
+    assert "const fresh = !editor.shown.has(comment.id);" in SCRIPT and "editor.shown.add(comment.id);" in SCRIPT
+
+
+def test_each_comment_has_check_edit_and_a_more_menu():
+    """審查意見的三個動作（使用者決定的）：✓ 已處理、✎ 改 AI 的意見、⋯ 更多（不採納要寫理由）。"""
+    card = SCRIPT[SCRIPT.index("function commentCard(comment) {"):SCRIPT.index("function cardMenu(comment, items) {")]
+    # ✓：打勾就是「已修正」，之後這一則從右邊收起來（預設只顯示未處理的）；句子一字沒改要先問一次（上面的測試守著）
+    assert "'aria-label': '已處理，收起這則意見', text: '✓', on: { click: () => markFixed(comment) }" in card
+    assert "filter: doc.status === 'finalized' ? 'all' : 'open'" in SCRIPT  # 定稿後只能看，才顯示全部
+    assert "[['open', '未處理'], ['all', '全部（含已處理）']]" in SCRIPT     # 「全部」仍看得到處理過的和它的紀錄
+    # ✎：改 AI 的意見
+    assert "'aria-label': '編輯這則意見', text: '✎', on: { click: () => startEdit(comment) }" in card
+    # ⋯：一顆真的按鈕，打開選單；鍵盤按得到（上下鍵、Esc 回到按鈕）
+    menu = SCRIPT[SCRIPT.index("function cardMenu(comment, items) {"):SCRIPT.index("function startEdit(comment) {")]
+    assert "h('button', {" in menu and "'aria-haspopup': 'menu', 'aria-expanded': String(open)" in menu
+    assert "role: 'menu'" in menu and "role: 'menuitem'" in menu
+    assert "event.key === 'Escape'" in menu and "event.key === 'ArrowDown'" in menu and "setOpen(false, `#${toggleId}`)" in menu
+    # 不採納收在 ⋯ 裡，走原本「要寫理由」的那一條路
+    assert "['不採納（要寫理由）', () => { editor.rejecting = comment.id; }]" in card
+    assert "<details class=\"card-menu\"" not in SCRIPT and "h('details', { class: 'card-menu' }" not in SCRIPT
+
+
+def test_editing_a_comment_keeps_the_ai_original_and_needs_a_reviewer():
+    edit = SCRIPT[SCRIPT.index("function editBlock(comment) {"):SCRIPT.index("function resolutionBlock(comment) {")]
+    # 要先填審閱者（和定稿用同一個檢查）
+    assert "const missing = reviewerMissing('改了 AI 的意見要記下是誰改的。');" in edit
+    assert "reviewerMissing('定稿紀錄要寫明是誰確認的。')" in SCRIPT and "請先在上面填「審閱者」的名字" in SCRIPT
+    # 存的時候 AI 原本的建議與判定留著；再改一次也不會蓋掉
+    assert "original_text: before ? before.original_text : (comment.suggestion || '')," in edit
+    assert "original_verdict: before ? before.original_verdict : aiVerdictOf(comment)," in edit
+    assert "text, verdict, kind:" in edit and "by: reviewerName(), at: nowIso()," in edit
+    assert not re.search(r"comment\.(?:suggestion|kind|verdict|requirement) =(?!=)", SCRIPT)  # AI 的原文一律不改
+    # 記進操作紀錄；卡片上寫明是誰改的；改過仍是未處理（不碰 resolution）
+    assert "logAction(`編輯意見：${comment.id}" in edit and "comment.resolution" not in edit
+    assert "`已由 ${comment.edited.by} 編輯（${localTime(comment.edited.at)}）`" in SCRIPT
+    # 判定只能從原本那一套名稱裡選
+    assert "const EDIT_VERDICTS = ['不符合', '部分符合', '文件未提及', '需人工確認', '符合', '不適用'];" in SCRIPT
+
+
+def test_exports_show_both_the_ai_original_and_the_human_edit():
+    lines = SCRIPT[SCRIPT.index("function editLines(comment) {"):SCRIPT.index("async function openFileSpace() {")]
+    assert "`AI 原意見：判定「${edit.original_verdict}」；建議：${edit.original_text || '（沒有建議）'}`" in lines
+    assert "`人工修改：判定「${edit.verdict}」；建議：${edit.text}（${edit.by}，${localTime(edit.at)}）`" in lines
+    # Word 的註解
+    note = SCRIPT[SCRIPT.index("function commentNote(comment) {"):SCRIPT.index("async function downloadDocument(")]
+    assert "if (comment.edited) lines.push(...editLines(comment));" in note and "處理：" in note
+    # 審閱紀錄（Markdown）
+    record = SCRIPT[SCRIPT.index("async function downloadRecord(doc) {"):SCRIPT.index("function inlineEdit(")]
+    assert "if (comment.edited) lines.push(...editLines(comment).map((line) => `- ${line}`));" in record
+    assert record.index("editLines(comment)") < record.index("- 處理：")

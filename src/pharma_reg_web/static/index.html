@@ -169,12 +169,22 @@
         <label class="pill-field"><span>審閱者</span><input type="text" id="doc-reviewer" class="doc-rev" maxlength="40" placeholder="你的名字"></label>
       </div>
       <div class="editor-actions">
+        <span id="comment-nav" class="comment-nav" role="group" aria-label="在還沒處理的審查意見之間跳" hidden>
+          <button type="button" id="comment-prev" class="icon-button" title="上一則意見" aria-label="上一則意見">‹</button>
+          <span id="comment-nav-count" class="comment-nav-count" aria-live="polite"></span>
+          <button type="button" id="comment-next" class="icon-button" title="下一則意見" aria-label="下一則意見">›</button>
+        </span>
         <span id="review-progress" class="review-progress" role="status"></span>
         <button type="button" id="editor-report" class="button is-quiet is-small">完整報告</button>
         <button type="button" id="editor-download" class="button is-small">下載</button>
         <button type="button" id="editor-finalize" class="button is-primary is-small">確認</button>
       </div>
+      <div id="live-status" class="live-status" role="status" hidden>
+        <span id="live-text"></span>
+        <progress id="live-bar" max="1" value="0" aria-label="比對進度"></progress>
+      </div>
     </div>
+    <div id="editor-failure" class="failure" role="alert" hidden></div>
     <div id="editor-notices"></div>
     <div id="finalize-panel" class="card" hidden>
       <h2>確認：全部審查意見都處理完了</h2>
